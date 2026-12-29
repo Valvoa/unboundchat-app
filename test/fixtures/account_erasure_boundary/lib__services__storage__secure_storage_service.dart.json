@@ -1,0 +1,352 @@
+{
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteDeviceWide#1": {
+    "member": "delete",
+    "digest": "114c69aeec4ce648777147c9cd181aa0dd19ae6cc1c14c434b3519a2831d0c03",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLegacyBackupKeyMaterial#1": {
+    "member": "_deleteLogical",
+    "digest": "b21aaa4ce78232d2c69232a33d84236e2702ef18e853b57dc722a18fa9b87573",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLegacyBackupKeyMaterial#2": {
+    "member": "_deleteLogical",
+    "digest": "38a0a9036f7a5819ee38277bb4317cfc82a065155b564523cea3b05260dad860",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLegacyBackupKeyMaterial#3": {
+    "member": "_deleteLogical",
+    "digest": "6f5a831b2014bd4e20c4c320b124692d37e278e9029ec7a973dc44d8f4bf9771",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLegacyBackupKeyMaterial#4": {
+    "member": "_deleteLogical",
+    "digest": "092bf69515e96b819e2969470c5c25d04233b0f949be55d6d17b7475eaa96306",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLegacyBackupKeyMaterial#5": {
+    "member": "_deleteLogical",
+    "digest": "5043428167901e6ce68ad046ad223c31675aebb534311b24bb2c16d55c735708",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._deleteLogical#1": {
+    "member": "delete",
+    "digest": "29ca8874955fe956b44e012618a8267b0745cfe7e61f753567484789c58e7a39",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._migrateLegacyBackupV2KeyMaterial#1": {
+    "member": "_writeBackupV3KeyMaterial",
+    "digest": "fb267a372e7b332329c33f501bc1385b00f9f591a701a537cabfe02e9aedf5fb",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._migrateLegacyBackupV2KeyMaterial#2": {
+    "member": "_writeLogical",
+    "digest": "a5a105b0ff6cca4233d295c64033f06b019fb9d585f9c16961e733521ff5ef87",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._saveBackupEncryptionVerifier#1": {
+    "member": "_writeLogical",
+    "digest": "e9b6ef597a27fec30bb0f5447bc8954851c6bf6409a3014d3972d9ad44821bcf",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._saveBackupV3KeyMaterialFromPassword#1": {
+    "member": "_writeBackupV3KeyMaterial",
+    "digest": "0e5733c406c07ca2017c1329e9d8f189e68a39164a206491995011bec90de7b2",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._writeBackupV3KeyMaterial#1": {
+    "member": "_writeLogical",
+    "digest": "80066efb962def53f510f2e2f3a3c6a8bc830142480c9e719f1bc653b96e9cca",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._writeDeviceWide#1": {
+    "member": "write",
+    "digest": "29a0cb30401a8cd7802373c15efb2a314275833b18bf5e6285022d7f3cd03a1a",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService._writeLogical#1": {
+    "member": "write",
+    "digest": "246337b09b032ec6ce898cc2b2ed3e8ae7b5b45ef6f165db8a151a93700b80c1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.delete#1": {
+    "member": "_deleteLogical",
+    "digest": "64f3d9ae583da21122d145fba4da49f342db6f6bafa05cf5561f3e39c21b2833",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAccountNamespace#1": {
+    "member": "delete",
+    "digest": "0f8b70a8bf8c4b32e750b7965311ba3e8d2e36677c12ec993f26eae1038059b5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteApiKey#1": {
+    "member": "_keysDeleteApiKey",
+    "digest": "45eed69d118947390fc3227fb7c378cf04efc79496f0776377900ff0157dc7d3",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinThrottle#1": {
+    "member": "_deleteDeviceWide",
+    "digest": "c3f35f81cfd53fc0454b327315454f96596dc15f7d099597f1bb77f3c0236214",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinVerifier#1": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "505149acd5121aeffdbff823a948554d98167b7f3e07d2a66423cc88991d8b2f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinVerifier#2": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "bf1cfbd520326e93cbedf8a9fac7d03592209901a7a78a47f2da8642cce90671",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinVerifier#3": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "5ba31a282528d070458118b787ae64ac42b4f3a7f1be12916e813f6e38982cda",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinVerifier#4": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "bf309039ccf7cdbcd30fa956d6b41eab7be09de9f14f2989ad733d80a803b074",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteAppLockPinVerifier#5": {
+    "member": "_deleteDeviceWide",
+    "digest": "1ba115f7e524f17e86a1d3167f4f1dcbcb05b2478c964f27298bfce3071e2374",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#1": {
+    "member": "_deleteLogical",
+    "digest": "5ee9792595647889ad8ce43a5258214d114ebf5edae5a346c3bffec3a4a4deae",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#2": {
+    "member": "_deleteLogical",
+    "digest": "a0d2e8ff296b0e7dab7b3ebb87c7470fbfa17fc3e18ee09f4ee1d0c3f2ba4a59",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#3": {
+    "member": "_deleteLogical",
+    "digest": "f09bf0ab6c160b44030be753eb619fb97e5848dbfd0ccda7161e13ebb916cc86",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#4": {
+    "member": "_deleteLogical",
+    "digest": "1d03f47728622f5ece8b1f3c0803ffee4e3a7eaaab1c749bfb4e46923a0099ca",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#5": {
+    "member": "_deleteLogical",
+    "digest": "56efaf1e276186d22736e645dd821f53b2a0a10e3d1b0f350e44d69649325bda",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#6": {
+    "member": "_deleteLogical",
+    "digest": "d9017272d12220e7ec7596564118a3c089b3c0d0babaefdfe0695ddfe4d41471",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteBackupEncryptionKey#7": {
+    "member": "_deleteLogical",
+    "digest": "9a69afef5a09d380952feab9c4bab5ce49b9d663ca17212f824f3e4dbb15ccbc",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deleteCodexCredentials#1": {
+    "member": "_deleteLogical",
+    "digest": "73532bc04ab3e723e001baf73926ce3fe068148016108ea64b28cfe4d0dac932",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deletePendingAnonymousAccountSetup#1": {
+    "member": "delete",
+    "digest": "088a04402c22407f04a87b5ee2b7b874899fcb64a949fe95e2fafbbc3c1176db",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deletePendingBackupRestoreTransaction#1": {
+    "member": "_deleteLogical",
+    "digest": "ad9d219355c030fd601134350d540163eff31829dcb554b41d95ca7f4449b8e0",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.deletePrivateFileBootstrap#1": {
+    "member": "_deleteLogical",
+    "digest": "40303c1468002539001c51ea3555aefc21c7c3d2aa5c13f1f2ae3ae6b953245e",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.ensureBackupEncryptionVerifier#1": {
+    "member": "_saveBackupEncryptionVerifier",
+    "digest": "872a89d389362f460660155ab2b7b0192b8f91b9d869e80d90f31e0481da1b4a",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.ensureBackupV2KeyMaterial#1": {
+    "member": "_migrateLegacyBackupV2KeyMaterial",
+    "digest": "1a8331398e5c77255bd34fe134cccdfb18eb9eab7b4ec66bf417d8b7723e4c23",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.ensureBackupV2KeyMaterial#2": {
+    "member": "_saveBackupV3KeyMaterialFromPassword",
+    "digest": "bf092e30eed0754c4a044424964689b3d5d79c03226a8e0133121cc357aeeaef",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.ensureBackupV2KeyMaterial#3": {
+    "member": "_saveBackupEncryptionVerifier",
+    "digest": "f826b2947c859601296438c01e0396f159239aaa2f9056e1dd5a4fdf6aea25e4",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.ensureBackupV2KeyMaterial#4": {
+    "member": "_writeLogical",
+    "digest": "35cd3ebe03ccb924c34043fc530dcbe0e52e34e50b0b1a791f7ad908e2d06f94",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.importBackupEncryptionConfiguration#1": {
+    "member": "_writeLogical",
+    "digest": "c320b52ffc8f9c79f6ef1feb3c318265011bd2be145c6dcf176c6a5e377be531",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.importBackupEncryptionConfiguration#2": {
+    "member": "_deleteLogical",
+    "digest": "9c2929c1bfe9f44edbcc3b30353eeb52dec03eaefc87e40c7ede29e8bc78af8d",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.importBackupEncryptionConfiguration#3": {
+    "member": "_writeLogical",
+    "digest": "6ab11edaa70456890de785926025ef2482a82b016432a9fdcc97d5bce610997d",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveApiKey#1": {
+    "member": "_keysSaveApiKey",
+    "digest": "915e546e47870c9256249e4bff4ae7a4b86c15521a07bde67c1b60e007b8c8df",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#1": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "bbcda027b7ccf6b555b27edee2e3709d4abf368e29f3a970bc4cca0cd75c2890",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#10": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "52aab2373966cfbf0acd48cec1e978a1cb650f8f1e742de0606cf9b1201f9425",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#11": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "e994cb864ae9441c456719e7cd59bf9c3a8efb124228bf91f18fec19058ecee1",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#2": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "52aab2373966cfbf0acd48cec1e978a1cb650f8f1e742de0606cf9b1201f9425",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#3": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "e994cb864ae9441c456719e7cd59bf9c3a8efb124228bf91f18fec19058ecee1",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#4": {
+    "member": "writeOwned",
+    "digest": "5c20731f6d225816907005a90cdb4dcaf770c22fc023884fd8acc62a4e855101",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#5": {
+    "member": "writeOwned",
+    "digest": "995227d2e50bf705e293d1a48c07db53fb01ca3eceb9498049e632181cee9f6f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#6": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "e994cb864ae9441c456719e7cd59bf9c3a8efb124228bf91f18fec19058ecee1",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#7": {
+    "member": "writeOwned",
+    "digest": "945331bac9b31824561d9d0ae19ec2286c9a67e89d363c4a9ee923c21aca0ae6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#8": {
+    "member": "writeOwned",
+    "digest": "aebe277b6ff106bff4f15b7f22e882d8337d44089c60e565fec26660cb5cc8f3",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier#9": {
+    "member": "writeOwned",
+    "digest": "ada22247823f1a1bc5262e4d6acbc6d0df0a0cd06da30dc2801cf54c976b6a2b",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveAppLockPinVerifier.writeOwned#1": {
+    "member": "write",
+    "digest": "658256420706b72f7030ada735642fd58904e315e7fce8d19d27419f07a069a0",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveBackupEncryptionKey#1": {
+    "member": "_saveBackupV3KeyMaterialFromPassword",
+    "digest": "c6771ba79375b9bcdd558352eeef2de940743a5ecf6f51719f4c4aa8220b3b71",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.saveBackupEncryptionKey#2": {
+    "member": "_writeLogical",
+    "digest": "046433684dcd037972a11bb25fbf690609d4a2a9850e0e37de602830e36a0800",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.verifyBackupEncryptionPassword#1": {
+    "member": "_saveBackupEncryptionVerifier",
+    "digest": "2647493e803287de932fa782a3adcad065bab33a5b6b886c8a9b7b2b9901c4d1",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.verifyBackupEncryptionPassword#2": {
+    "member": "_saveBackupEncryptionVerifier",
+    "digest": "0051cec51287599b183fe5e011515bcf05b3e7b5f3d54654e9c5e0826e86298e",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.write#1": {
+    "member": "_writeLogical",
+    "digest": "d0523ba8c37e7ca5459ed398fee6dbf92e03200bab156c5680c106a01a8031d1",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writeAppLockPinThrottle#1": {
+    "member": "_writeDeviceWide",
+    "digest": "f666963c9f5ebbf59a76fb76b9d9f5018d097cc5ba33c9de39e7ae8f0db13c7f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writeCodexCredentials#1": {
+    "member": "_writeLogical",
+    "digest": "15ee68fd1e0414b8794738a35c9bddb1d00271756e1bc54c4bd75d919e187ba9",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writePendingAnonymousAccountSetup#1": {
+    "member": "write",
+    "digest": "5ec7735f9fae9e6f50f79f96229060f0bc802f0e185f8c0840b9cdee7bf96741",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writePendingBackupRestoreTransaction#1": {
+    "member": "_writeLogical",
+    "digest": "b8c59e177587adb7cd124a61777a6a1d6d5dbde0d31fffa8251ee17e683dc297",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writePrivateFileBootstrap#1": {
+    "member": "_writeLogical",
+    "digest": "2ff9d0d5b456e100d7b38da67ff5a01ea4302e76ee1b034a05c5f505e1283700",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_service.dart#SecureStorageService.writeWorkspaceOwnerInstallSecret#1": {
+    "member": "_writeLogical",
+    "digest": "3238467d9914a14447d49c155bc26f09839850d01f74ef8551fab1ad80955eb4",
+    "classifications": []
+  }
+}

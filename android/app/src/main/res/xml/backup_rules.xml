@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<full-backup-content>
+    <!-- Private data moves only through the app-owned encrypted backup flow. -->
+    <exclude domain="root" path="." />
+    <exclude domain="file" path="." />
+    <exclude domain="database" path="." />
+    <exclude domain="sharedpref" path="." />
+    <exclude domain="external" path="." />
+    <exclude domain="device_root" path="." />
+    <exclude domain="device_file" path="." />
+    <exclude domain="device_database" path="." />
+    <exclude domain="device_sharedpref" path="." />
+    <!-- A restored install must receive a new relay device identity. -->
+    <exclude domain="sharedpref" path="unboundchat_hermes_relay_installation.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureKeyStorage:unboundchat_hermes_relay_installation.xml" />
+    <exclude domain="sharedpref" path="FlutterSecureStorageConfiguration:unboundchat_hermes_relay_installation.xml" />
+    <!-- Pending taps belong to this install and must never move to another device. -->
+    <exclude domain="sharedpref" path="hermes_fcm_signals.xml" />
+        <!-- Preview credentials and cursors belong only to this installation. -->
+        <exclude domain="sharedpref" path="hermes_notification_preview.xml" />
+        <exclude domain="database" path="androidx.work.workdb" />
+        <exclude domain="database" path="androidx.work.workdb-wal" />
+        <exclude domain="database" path="androidx.work.workdb-shm" />
+</full-backup-content>

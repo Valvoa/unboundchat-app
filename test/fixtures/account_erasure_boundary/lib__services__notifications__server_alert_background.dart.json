@@ -1,0 +1,17 @@
+{
+  "lib/services/notifications/server_alert_background.dart#drainServerAlertBackgroundOutcomes#1": {
+    "member": "invokeMethod",
+    "digest": "1a1b6e0a23b7de5097e1ed31b13842b8ecdba7559be7af741833601008a182f3",
+    "classifications": []
+  },
+  "lib/services/notifications/server_alert_background.dart#serverAlertBackgroundMain#1": {
+    "member": "invokeMethod",
+    "digest": "3d183e1ffe1b3bad2c2e4525be5d6b9b065080b54a519ae60ce27ab5ffb18360",
+    "classifications": []
+  },
+  "lib/services/notifications/server_alert_background.dart#serverAlertBackgroundMain#2": {
+    "member": "invokeMethod",
+    "digest": "029551768258655de7f78a25f92198ae839c8cdcaef8e03904486a0b0feffd88",
+    "classifications": []
+  }
+}

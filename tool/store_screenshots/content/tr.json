@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Kendi yapay zekâ aracınız, gerçek uygulamada",
+    "UnboundChat sunucuları sohbetlerinizi okuyamaz.",
+    "Hermes veya OpenClaw bağlayın",
+    "Cihazları QR koduyla ekleyin",
+    "Her cihazı görün ve yönetin",
+    "Ya da yüzlerce modelle sohbet edin",
+    "Kaynaklarını doğrulayabileceğiniz yanıtlar",
+    "Dosya, görsel ve ses aynı sohbette"
+  ],
+  "featureHeadline": "Kendi yapay zekâ aracınız",
+  "agentName": "Hermes · ev sunucusu",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex’in telefonu",
+  "laptopName": "Alex’in dizüstü bilgisayarı",
+  "representative": "Temsili demo verileri",
+  "chatTitle": "Lizbon’da bir gün",
+  "chatPrompt": "Lizbon’da sakin bir gün planla.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Lizbon’da bir gün\", \"items\": [{\"title\": \"09.00 · Alfama’da başlangıç\"}, {\"title\": \"11.00 · Nehir boyunca\", \"detail\": \"Praça do Comércio’ya yürü.\"}, {\"title\": \"13.00 · Baixa’da öğle yemeği\"}, {\"title\": \"16.00 · Seyir noktasında gün batımı\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Şehirler neden ağaç diker?",
+  "researchPrompt": "Ağaçlar şehirleri serinletmeye nasıl yardımcı olur?",
+  "researchAnswer": "## Doğal yollarla daha serin bir şehir\n\nAğaçlar, gölgeleri ve yapraklarından salınan suyla sokakları serinletir.\n\n**Ana fikir:** yetişkin ağaçları korumak ve yürüyüş güzergâhlarına ağaç dikmek. Sonuçlar iklime, türlere ve sokak tasarımına bağlıdır.",
+  "mediaTitle": "Hafta sonu fikirleri",
+  "mediaPrompt": "Bu dosyaları benim için düzenle.",
+  "mediaAnswer": "Görselin, eşya listen ve sesli notun bir arada. Bir plan yapalım.",
+  "documentName": "Eşya listesi.pdf",
+  "imageName": "UnboundChat logosu.png",
+  "voiceName": "Gezi fikirleri.m4a",
+  "modelVariant": "Akıl Yürütme",
+  "topics": [
+    "Lizbon’da bir gün",
+    "Haftalık yemek planı",
+    "Kararsız çalışan bir testi düzeltme",
+    "Bir uyku araştırmasını özetleme",
+    "Bahçe planlama",
+    "Okuma listesi",
+    "Viyana’ya tren yolculuğu",
+    "Balkon bahçesi fikirleri",
+    "Asenkron fonksiyonları anlama",
+    "Mevsimlik yemek planı",
+    "Müze notları",
+    "Araştırma: temiz enerji",
+    "Sakin bir yürüyüş rotası",
+    "Yeni bir dil öğrenme",
+    "Python betiği incelemesi",
+    "Bir haftalık kolay öğle yemekleri",
+    "Elektrikli bisikletleri karşılaştırma",
+    "Halka açık bir konferanstan notlar",
+    "Porto şehir rehberi",
+    "Ekşi maya hazırlama",
+    "Dart’ta liste sıralama",
+    "Araştırma: okyanus akıntıları",
+    "Aile pikniği planlama",
+    "Kütüphane okuma planı",
+    "Mercimek çorbası tarifi",
+    "Yerel doğa yürüyüşleri rehberi"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Ağaçlar ve bitki örtüsü",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Gölge ve evapotranspirasyon havayı serinletmeye yardımcı olur."
+    },
+    {
+      "title": "Kentsel yeşil alanlar",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Yeşil alanlar sağlıklı kent ortamlarını destekler."
+    },
+    {
+      "title": "Şehirler ve iklim",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Kentsel uyum, yeşil altyapıyı da içerir."
+    }
+  ],
+  "workPcName": "Alex’in iş bilgisayarı",
+  "projectNames": [
+    "Portekiz gezisi",
+    "Ev ofisi"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Lizbon’da bir günüm var. Nereden başlamalıyım?",
+      "answer": "Sakin sokakları, çinili evleri ve bir kahveyle Alfama’dan başla. Sonra nehir boyunca merkeze doğru ilerle."
+    },
+    {
+      "prompt": "Hepsini yürüyerek yapabilir miyim?",
+      "answer": "Evet. Yokuşlar için rahat ayakkabılar giy ve molalara zaman ayır. Öğleden sonraki planı esnek tut."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Hafta sonu gezisine hazırlanıyorum.",
+      "answer": "Rotanı, eşya listeni ve kısa fikirlerini bu sohbette tut; böylece kolayca bulabilirsin."
+    },
+    {
+      "prompt": "Eşya listemde neler olmalı?",
+      "answer": "Seyahat belgeleri, kat kat giyebileceğin rahat kıyafetler ve şarj aletiyle başla. Su şişesi ve hava durumuna göre gerekenleri ekle."
+    },
+    {
+      "prompt": "Telefonumdan birkaç not göndereceğim.",
+      "answer": "Görseli, belgeyi ve sesli notu buraya gönder. Plan yapmaya hazır olduğunda hepsini birlikte inceleyebilirsin."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Şehir sıcaklıkları hakkında okuyorum. Neleri karşılaştırmalıyım?",
+      "answer": "Gölgeye, yüzey malzemelerine ve yerel hava durumuna bak. Günün aynı saatinde alınan ölçümleri karşılaştırmak daha kolaydır."
+    },
+    {
+      "prompt": "Bir mahalle planını yararlı kılan nedir?",
+      "answer": "Yürüyüş güzergâhlarına ve yoğun kullanılan kamusal alanlara öncelik ver. Farklı yaklaşımları karşılaştır ve her birinin dayandığı kanıtları kontrol et."
+    }
+  ],
+  "researchAgentName": "Hermes · araştırma sunucusu",
+  "writingAgentName": "Hermes · yazı sunucusu"
+}

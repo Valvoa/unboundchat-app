@@ -1,0 +1,12 @@
+{
+  "type": "callout",
+  "introducedIn": 2,
+  "whenToUse": "Practical warning, deadline or gotcha; never emotional support.",
+  "schema": "Required: kind, text",
+  "limits": "kind tip|note|warning|important|success; text ≤2000; at most 2 callouts per answer.",
+  "example": {
+    "type": "callout",
+    "kind": "warning",
+    "text": "Carry **water**."
+  }
+}

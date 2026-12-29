@@ -1,0 +1,175 @@
+{
+  "now": 1792584000000,
+  "secret": "4444444444444444444444444444444444444444444444444444444444444444",
+  "fixture_seeds": {
+    "device": "1111111111111111111111111111111111111111111111111111111111111111",
+    "connector": "2222222222222222222222222222222222222222222222222222222222222222",
+    "owner": "3333333333333333333333333333333333333333333333333333333333333333"
+  },
+  "proofs": {
+    "hash": "cd48d42e539c3871da08619ee8e2112d48233986f6c324bbea56a304c6e89dc0",
+    "connector_proof": "9ac895014c00e1beaf841917bdfb615d6a14b0fb09b04aef4d848d2b5dbe3a37",
+    "device_proof": "1653cf5c5da863208f088a1cdd80d2e2720b8dc6e7c8d2614c25b1126d6bfa75"
+  },
+  "commit": {
+    "transcript": {
+      "setup": {
+        "extension": "boot_pairing_v1",
+        "mode": "e2e_v1",
+        "url": "wss://mailbox.example/e2e/v1",
+        "operation_id": "c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0c0",
+        "binding": "gw-boot-vector",
+        "pair_id": "d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0d0",
+        "issued": 1792584000000,
+        "expires": 1792584600000,
+        "owner_key": "17cb79fb2b4120f2b1ec65e4198d6e08b28e813feb01e4a400839b85e18080ce",
+        "device": {
+          "id": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+          "key_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+          "sign_key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+          "enc_key": "7b4e909bbe7ffe44c465a220037d608ee35897d31ef972f07f74892cb0f73f13",
+          "admin": true
+        },
+        "device_nonce": "e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0e0",
+        "provider": "hetzner"
+      },
+      "server_id": "42",
+      "connector": {
+        "id": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+        "key_id": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+        "sign_key": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+        "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+        "admin": false
+      },
+      "connector_nonce": "f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0f0"
+    },
+    "connector_proof": "9ac895014c00e1beaf841917bdfb615d6a14b0fb09b04aef4d848d2b5dbe3a37",
+    "connector_signature": "52bc5d59b2922ef66bb3df4bc769e22ea139c8f15ceaf0993c64aae1ed443f5cb3e3b9b793e8e3ff8c97d4e19145170c596ccb61cec166abe60ccfd2bf191601",
+    "device_proof": "1653cf5c5da863208f088a1cdd80d2e2720b8dc6e7c8d2614c25b1126d6bfa75",
+    "device_signature": "16ed7ade48b61bed033fd09df926fb05e846d12dc3cbcf985ae838d085e7cf1a7f51f5441c6e00745aadf2362aa3b6536d7231cad4fcd6196ef00acd49cd610d",
+    "list": {
+      "body": {
+        "v": 1,
+        "binding": "gw-boot-vector",
+        "epoch": 1,
+        "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+        "owner_key": "17cb79fb2b4120f2b1ec65e4198d6e08b28e813feb01e4a400839b85e18080ce",
+        "connector": {
+          "id": "b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0b0",
+          "key_id": "b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1b1",
+          "sign_key": "a09aa5f47a6759802ff955f8dc2d2a14a5c99d23be97f864127ff9383455a4f0",
+          "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+          "admin": false
+        },
+        "devices": [
+          {
+            "id": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+            "key_id": "a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1a1",
+            "sign_key": "d04ab232742bb4ab3a1368bd4615e4e6d0224ab71a016baf8520a332c9778737",
+            "enc_key": "7b4e909bbe7ffe44c465a220037d608ee35897d31ef972f07f74892cb0f73f13",
+            "admin": true
+          }
+        ]
+      },
+      "signer": "owner",
+      "signature": "829747d52fe4bd42b9dd6b968a62de198bd0f614307c5ba7d510b7a5bbf57a6d34b8f223c5ec687d4ea16dac592116f25e4ba1e9ba8065ea8a7c1e4b9b063603"
+    }
+  },
+  "negative": [
+    {
+      "id": "expired",
+      "now": 1792584600000,
+      "code": "pair_expired"
+    },
+    {
+      "id": "wrong_secret",
+      "secret": "5555555555555555555555555555555555555555555555555555555555555555",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_operation_id",
+      "path": "transcript.setup.operation_id",
+      "value": "88888888888888888888888888888888",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_pair_id",
+      "path": "transcript.setup.pair_id",
+      "value": "88888888888888888888888888888888",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_device_nonce",
+      "path": "transcript.setup.device_nonce",
+      "value": "8888888888888888888888888888888888888888888888888888888888888888",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_owner_key",
+      "path": "transcript.setup.owner_key",
+      "value": "8888888888888888888888888888888888888888888888888888888888888888",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_url",
+      "path": "transcript.setup.url",
+      "value": "wss://other.example/e2e/v1",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_provider",
+      "path": "transcript.setup.provider",
+      "value": "digitalOcean",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_server",
+      "path": "transcript.server_id",
+      "value": "43",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "changed_expiry",
+      "path": "transcript.setup.expires",
+      "value": 1792584599999,
+      "code": "invalid_signature"
+    },
+    {
+      "id": "role_swap",
+      "path": "connector_proof",
+      "value": "1653cf5c5da863208f088a1cdd80d2e2720b8dc6e7c8d2614c25b1126d6bfa75",
+      "code": "invalid_signature"
+    },
+    {
+      "id": "manual_pair_confusion",
+      "path": "transcript.setup.extension",
+      "value": "pair",
+      "code": "downgrade_refused"
+    },
+    {
+      "id": "non_owner_list",
+      "path": "list.signer",
+      "value": "a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0a0",
+      "code": "list_rollback"
+    },
+    {
+      "id": "changed_phone",
+      "path": "transcript.setup.device.enc_key",
+      "value": "9999999999999999999999999999999999999999999999999999999999999999",
+      "code": "invalid_signature"
+    }
+  ],
+  "peer_time_checks": [
+    {
+      "now": 1792583999200
+    },
+    {
+      "now": 1792583940000
+    },
+    {
+      "now": 1792583939000,
+      "code": "clock_skew",
+      "clockSkewMs": 61000
+    }
+  ]
+}

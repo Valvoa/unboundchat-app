@@ -1,0 +1,94 @@
+{
+  "defaultActivated": false,
+  "files": {
+    "guest_abi.js": {
+      "bytes": 7997,
+      "sha256": "d5f57aa0d52ba22ee96093cbf4f810117cb397ba38be1b73d1e7ced96b1a0291"
+    },
+    "guest_module_bootstrap.js": {
+      "bytes": 1819,
+      "sha256": "0f8d7e6988f71ff66125f3be2c1e36a24a98dc72998f6e271d77f28b93705837"
+    },
+    "guest_pdf_host.js": {
+      "bytes": 7434,
+      "sha256": "0e72b3289041ab702e12a30a5e18136e1af57deb1b4d4dfc0a7f2349021a07fe"
+    },
+    "guest_streams.js": {
+      "bytes": 18009,
+      "sha256": "7e79f0b331ab261e61cb333cf8d9e38bd52a0b6ac6d8a7624fa2f495f5bb065c"
+    },
+    "owned_job_coordinator.mjs": {
+      "bytes": 4504,
+      "sha256": "73f23d400da97222e5896e5d1bcc0fa5009a3978952845bc7587cd5b90dc23f2"
+    },
+    "owned_runtime.mjs": {
+      "bytes": 51667,
+      "sha256": "6e2b2d5c27bc99fad49b191181329ba9616fa395402fdb422e51d7f1aead13c9"
+    },
+    "owned_runtime.wasm": {
+      "bytes": 1508251,
+      "sha256": "13607dbf3e8d36077bba017c594906f862c73de93848c6747ab4dcaa937106e4"
+    },
+    "owned_worker_adapter.mjs": {
+      "bytes": 14262,
+      "sha256": "80ec3c6194d461f70af17d3943f537653a1874948f83cb6af16c6a78f3e4da81"
+    },
+    "worker_bootstrap.mjs": {
+      "bytes": 7129,
+      "sha256": "d21c44a341915abb7287fefa173dbf21d2b1016daed3b677a2ee8d0e0f577e58"
+    }
+  },
+  "guestRegistry": [
+    {
+      "asset": "assets/agent_code/quickjs/guest_streams.js",
+      "bytes": 18009,
+      "name": "guest_streams.js",
+      "sha256": "7e79f0b331ab261e61cb333cf8d9e38bd52a0b6ac6d8a7624fa2f495f5bb065c"
+    },
+    {
+      "asset": "assets/agent_code/quickjs/guest_abi.js",
+      "bytes": 7997,
+      "name": "guest_abi.js",
+      "sha256": "d5f57aa0d52ba22ee96093cbf4f810117cb397ba38be1b73d1e7ced96b1a0291"
+    },
+    {
+      "asset": "assets/agent_code/quickjs/guest_pdf_host.js",
+      "bytes": 7434,
+      "name": "guest_pdf_host.js",
+      "sha256": "0e72b3289041ab702e12a30a5e18136e1af57deb1b4d4dfc0a7f2349021a07fe"
+    },
+    {
+      "asset": "assets/agent_code/quickjs/guest_module_bootstrap.js",
+      "bytes": 1819,
+      "name": "guest_module_bootstrap.js",
+      "sha256": "0f8d7e6988f71ff66125f3be2c1e36a24a98dc72998f6e271d77f28b93705837"
+    },
+    {
+      "asset": "assets/agent_code/pdf.mjs",
+      "bytes": 810118,
+      "name": "pdf.mjs",
+      "sha256": "43c67d941a73a2d65be72c97f5e68d9a7963df53b219cc1c0aa85f2b8bd1c9bd"
+    },
+    {
+      "asset": "assets/agent_code/pdf.worker.mjs",
+      "bytes": 2186232,
+      "name": "pdf.worker.mjs",
+      "sha256": "08ee175af31a8537ee0ddee910717db78c6751e2016c4ddc3f033d5047ed5aa0"
+    },
+    {
+      "asset": "assets/agent_code/xlsx.full.min.js",
+      "bytes": 951904,
+      "name": "xlsx.full.min.js",
+      "sha256": "cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41"
+    },
+    {
+      "asset": "assets/agent_code/stdlib.js",
+      "bytes": 2234,
+      "name": "stdlib.js",
+      "sha256": "f5b26b4937e1e260c444bb395e5f31d5fdf01f623f0b713618bb95c0eb187371"
+    }
+  ],
+  "nativeRetirement": "unqualified",
+  "profile": "37176bbf8d957652e22bdfe0525fdd9859d12d1e78b18e2d1e368d3fac589be6",
+  "version": 1
+}

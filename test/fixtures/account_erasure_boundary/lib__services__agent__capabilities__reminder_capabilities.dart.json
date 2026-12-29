@@ -1,0 +1,14 @@
+{
+  "lib/services/agent/capabilities/reminder_capabilities.dart#AgentCancelReminderCapability.execute#1": {
+    "member": "cancel",
+    "digest": "5020fb4fc5ea0529bae9b07c950a2e726a53421e57365965203ff8c7e6898422",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/capabilities/reminder_capabilities.dart#AgentScheduleReminderCapability.execute#1": {
+    "member": "schedule",
+    "digest": "143921c4e016eda468d5f96508e13f1e5d6524fb360d83faec20d5089ac38ffd",
+    "classifications": []
+  }
+}

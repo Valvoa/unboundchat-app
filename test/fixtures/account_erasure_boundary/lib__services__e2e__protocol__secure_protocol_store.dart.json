@@ -1,0 +1,23 @@
+{
+  "lib/services/e2e/protocol/secure_protocol_store.dart#SecureProtocolStore.replaceRetiredForAddCode#1": {
+    "member": "write",
+    "digest": "800c4f99a7e315518eee33ad6e69f85c318a933a716e6191b964f30e2f6055fc",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/e2e/protocol/secure_protocol_store.dart#SecureProtocolStore.transaction#1": {
+    "member": "write",
+    "digest": "b9a797817592bca61ddf435eeca01f26dc6d5e2ffa64220b2f2e9b13fa75a557",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/e2e/protocol/secure_protocol_store.dart#SecureProtocolStore.wipeIdentity#1": {
+    "member": "delete",
+    "digest": "f8dea503a3dc19123f394360759cf9041d8eddf062fbbc65222910a38137d35d",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

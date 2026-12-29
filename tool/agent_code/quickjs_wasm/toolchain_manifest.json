@@ -1,0 +1,40 @@
+{
+  "formatVersion": 1,
+  "emscriptenVersion": "4.0.15",
+  "emscriptenTagCommit": "09f52557f0d48b65b8c724853ed8f4e8bf80e669",
+  "releaseCommit": "b412b6307e541b93dd93f01b61181e15c17302ec",
+  "emsdkTagCommit": "389a68bc35dcff7ebae4614e1615099dafda00d1",
+  "LLVMCommit": "20d4e5cb8c51dc191e06554dd0d0def84a9edd0a",
+  "BinaryenCommit": "cf756c92997182276122c2f0a9ac567d2d39ef42",
+  "releaseEmscriptenCommit": "7c936a664b4c8eb6adda34db5447cae473b13d81",
+  "archive": {
+    "url": "https://storage.googleapis.com/webassembly/emscripten-releases-builds/linux/b412b6307e541b93dd93f01b61181e15c17302ec/wasm-binaries.tar.xz?generation=1758070450856931",
+    "generation": "1758070450856931",
+    "bytes": 353229388,
+    "SHA256": "c0ed25c30e1d747072de0c9053cde27ca83a8d2424e8bc6b7d39dccf42fcba35",
+    "MD5": "59d3a5a6ad29a357cb5e1498a2528a57"
+  },
+  "asyncRuntimeRelativePath": "emscripten/src/lib/libasync.js",
+  "asyncRuntimeSHA256": "4ab8a4e491e43141b74a8364a4360c16a9f4b25a9b6076826aa2b41ee163d39f",
+  "nodeVersion": "22.17.0",
+  "nodeBinarySHA256": "8071ae0fca095a272ad698a90c7061801a86fb6392ddb81e922b68a91a4374b9",
+  "status": "ARCHIVE_RETRIEVED_NOT_EXTRACTED_NOT_COMPILED",
+  "noGlobalToolchainActivation": true,
+  "preparedBuildCaps": {
+    "memoryMax": 6442450944,
+    "swapMax": 0,
+    "pidsMax": 512,
+    "hostReserveBytes": 21474836480,
+    "finiteSeconds": 600,
+    "EMCC_CORES": 2,
+    "wasmMaximumBytes": 268435456,
+    "initialWasmBytes": 33554432,
+    "wasmStackBytes": 1048576,
+    "asyncifyStackBytes": 1048576,
+    "quickjsHeapMaximumBytes": 134217728,
+    "quickjsStackMaximumBytes": 262144,
+    "prototypeWireReplyBytes": 33554432,
+    "prototypeRpcPayloadBytes": 20971520
+  },
+  "capsQualification": "Root6GiB/swap0/reserve20GiB finite compilation window still required; WASM and guest heap/stack values are prototype build caps, not activated public product limits."
+}

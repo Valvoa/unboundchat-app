@@ -1,0 +1,17 @@
+{
+  "lib/features/settings/presentation/providers/backup_provider.dart#BackupEncryptionStateNotifier.changePassword#1": {
+    "member": "saveBackupEncryptionKey",
+    "digest": "8728a18a906ba3cac85d7fa18f83f9f5fad61f876b51cfc8df72e0e2ccb1f8bc",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/providers/backup_provider.dart#BackupEncryptionStateNotifier.enableEncryption#1": {
+    "member": "saveBackupEncryptionKey",
+    "digest": "5e1bffd5eb9711cbb50580e7f6bf5bb848e14ece5ec7d69dfc6dd6f11c1073d2",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/providers/backup_provider.dart#BackupEncryptionStateNotifier.verifyPassword#1": {
+    "member": "verifyBackupEncryptionPassword",
+    "digest": "e0e5211e93f0406f999731722a7f04f2adf52abe6a943a2615977f805bba3c0b",
+    "classifications": []
+  }
+}

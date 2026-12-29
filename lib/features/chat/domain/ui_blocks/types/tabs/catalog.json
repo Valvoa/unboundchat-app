@@ -1,0 +1,20 @@
+{
+  "type": "tabs",
+  "introducedIn": 2,
+  "whenToUse": "Alternative plans or versions (budget/comfort); compare for distinct options side by side.",
+  "schema": "Required: tabs. Each tab: label, content",
+  "limits": "2–5 tabs; content ≤800.",
+  "example": {
+    "type": "tabs",
+    "tabs": [
+      {
+        "label": "Budget",
+        "content": "Bring a picnic."
+      },
+      {
+        "label": "Comfort",
+        "content": "Book lunch."
+      }
+    ]
+  }
+}

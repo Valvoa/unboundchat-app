@@ -1,0 +1,108 @@
+#!/bin/sh
+#
+# Pre-commit hook: issue tracker flush + dart format and secret checks
+#
+# Ensures:
+# 1. Tracker issues are flushed before commit
+# 2. All staged .dart files are properly formatted
+# 3. Staged content contains no forbidden paths or detected secrets
+#
+
+REPO_ROOT=$(git rev-parse --show-toplevel) || {
+    echo "Error: Could not resolve the repository root" >&2
+    exit 1
+}
+cd "$REPO_ROOT" || {
+    echo "Error: Could not enter repository root: $REPO_ROOT" >&2
+    exit 1
+}
+
+# ============ Issue Tracker Flush ============
+
+if command -v bd >/dev/null 2>&1; then
+    BEADS_DIR=""
+    if git rev-parse --git-dir >/dev/null 2>&1; then
+        if [ "$(git rev-parse --git-dir)" != "$(git rev-parse --git-common-dir)" ]; then
+            MAIN_REPO_ROOT="$(git rev-parse --git-common-dir)"
+            MAIN_REPO_ROOT="$(dirname "$MAIN_REPO_ROOT")"
+            if [ -d "$MAIN_REPO_ROOT/.beads" ]; then
+                BEADS_DIR="$MAIN_REPO_ROOT/.beads"
+            fi
+        else
+            if [ -d .beads ]; then
+                BEADS_DIR=".beads"
+            fi
+        fi
+    fi
+
+    if [ -n "$BEADS_DIR" ]; then
+        # Skip for Dolt backend
+        if [ -f "$BEADS_DIR/metadata.json" ]; then
+            if grep -q '"backend"[[:space:]]*:[[:space:]]*"dolt"' "$BEADS_DIR/metadata.json" 2>/dev/null; then
+                BEADS_DIR=""
+            fi
+        fi
+
+        if [ -n "$BEADS_DIR" ]; then
+            # bd >= 1.1 dropped `bd sync`; `bd export` is the equivalent
+            # flush there. Try both before declaring failure.
+            if ! bd sync --flush-only >/dev/null 2>&1 &&
+               ! bd export -o "$BEADS_DIR/issues.jsonl" >/dev/null 2>&1; then
+                echo "Error: Failed to flush bd changes to storage" >&2
+                echo "Tried 'bd sync --flush-only' and 'bd export -o $BEADS_DIR/issues.jsonl'" >&2
+                exit 1
+            fi
+
+            if [ -f "$BEADS_DIR/issues.jsonl" ]; then
+                if [ "$(git rev-parse --git-dir)" = "$(git rev-parse --git-common-dir)" ]; then
+                    git add "$BEADS_DIR/issues.jsonl" 2>/dev/null || true
+                fi
+            fi
+        fi
+    fi
+fi
+
+# ============ Dart Format Check ============
+
+# Collect staged .dart files
+DART_FILES=$(git diff --cached --name-only --diff-filter=ACMR -- '*.dart')
+
+if [ -n "$DART_FILES" ]; then
+    # Check if dart is available
+    if ! command -v dart >/dev/null 2>&1; then
+        echo "Error: Dart is required to verify staged .dart files. Add the Flutter SDK bin directory to PATH and retry." >&2
+        exit 1
+    else
+        # Run dart format in dry-run mode on staged files
+        UNFORMATTED=$(dart format --set-exit-if-changed --line-length=80 --output=none $DART_FILES 2>&1)
+        if [ $? -ne 0 ]; then
+            echo "Error: The following staged .dart files are not formatted:" >&2
+            echo "$UNFORMATTED" >&2
+            echo "" >&2
+            echo "Run: dart format --line-length=80 <files>" >&2
+            echo "Or:  dart format --line-length=80 lib/ test/" >&2
+            exit 1
+        fi
+    fi
+fi
+
+# ============ Secret Check ============
+
+if ! command -v bash >/dev/null 2>&1; then
+    echo "Error: Bash is required for secret scanning; install Bash and retry." >&2
+    exit 1
+fi
+
+if [ -n "${GITLEAKS_BIN:-}" ]; then
+    if [ ! -x "$GITLEAKS_BIN" ]; then
+        echo "Error: Gitleaks v8.30.1 is required; install it or set GITLEAKS_BIN to its executable." >&2
+        exit 1
+    fi
+elif ! command -v gitleaks >/dev/null 2>&1; then
+    echo "Error: Gitleaks v8.30.1 is required; install it and retry." >&2
+    exit 1
+fi
+
+bash "$REPO_ROOT/scripts/check_secrets.sh" --staged || exit 1
+
+exit 0

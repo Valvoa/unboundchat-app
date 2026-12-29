@@ -1,0 +1,18 @@
+{
+  "keys": [
+    "protocolVersion",
+    "type",
+    "gatewayId",
+    "channelId",
+    "clientActionId",
+    "state"
+  ],
+  "sample": {
+    "protocolVersion": 2,
+    "type": "stop_requested",
+    "gatewayId": "gw-contract",
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "clientActionId": "11111111-1111-4111-8111-111111111111",
+    "state": "requested"
+  }
+}

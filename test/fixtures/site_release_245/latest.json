@@ -1,0 +1,19 @@
+{
+  "manifest_version": 2,
+  "windows_update_enabled": false,
+  "version": "1.5.245",
+  "build_number": 634,
+  "release_notes": null,
+  "release_date": "2026-11-22T14:58:11.067232Z",
+  "min_version": null,
+  "android_version": "1.5.245",
+  "android_build_number": 634,
+  "android_min_version": null,
+  "android_download_url": "https://releases.unboundchat.net/v1.5.245/android/UnboundChat-1.5.245+634-direct.apk",
+  "android_file_size": 272487381,
+  "android_sha256": "15982b0a72fab77991989be71f2313ac611a8da205f6dcfae255d654d5bbdff0",
+  "download_url": "https://releases.unboundchat.net/v1.5.245/android/UnboundChat-1.5.245+634-direct.apk",
+  "signature_algorithm": "Ed25519",
+  "signed_payload": "eyJtYW5pZmVzdF92ZXJzaW9uIjoyLCJ3aW5kb3dzX3VwZGF0ZV9lbmFibGVkIjpmYWxzZSwidmVyc2lvbiI6IjEuNS4yNDUiLCJidWlsZF9udW1iZXIiOjYzNCwicmVsZWFzZV9ub3RlcyI6bnVsbCwicmVsZWFzZV9kYXRlIjoiMjAyNi0xMS0yMlQxNDo1ODoxMS4wNjcyMzJaIiwibWluX3ZlcnNpb24iOm51bGwsImFuZHJvaWRfdmVyc2lvbiI6IjEuNS4yNDUiLCJhbmRyb2lkX2J1aWxkX251bWJlciI6NjM0LCJhbmRyb2lkX21pbl92ZXJzaW9uIjpudWxsLCJhbmRyb2lkX2Rvd25sb2FkX3VybCI6Imh0dHBzOi8vcmVsZWFzZXMudW5ib3VuZGNoYXQubmV0L3YxLjUuMjQ1L2FuZHJvaWQvVW5ib3VuZENoYXQtMS41LjI0NSs2MzQtZGlyZWN0LmFwayIsImFuZHJvaWRfZmlsZV9zaXplIjoyNzI0ODczODEsImFuZHJvaWRfc2hhMjU2IjoiMTU5ODJiMGE3MmZhYjc3OTkxOTg5YmU3MWYyMzEzYWM2MTFhOGRhMjA1ZjZkY2ZhZTI1NWQ2NTRkNWJiZGZmMCJ9",
+  "signature": "hRl2rpnFAko9V4DKjWYCcdKo9c2dviPuZ27L4HBlL1nX5DdqSG0lnQp0kDg9uFSUo_GP56kHLUAqocbV9uEADQ"
+}

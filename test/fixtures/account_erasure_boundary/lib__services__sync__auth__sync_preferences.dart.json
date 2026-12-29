@@ -1,0 +1,49 @@
+{
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences._rollbackResetActivation#1": {
+    "member": "write",
+    "digest": "719526017a53abb8a5f6924799435e75ba988038bb4a5de3af02ab5f6c35c30e",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.clearAttachmentSyncEnabled#1": {
+    "member": "delete",
+    "digest": "879de719de9ed3965768419750b09e8ab4d1a3f8018a9b9bf263e033df85895b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.clearSyncEnabled#1": {
+    "member": "delete",
+    "digest": "a1051f4d2d64d390f3b949e417302fe1748161637852549ec1c0e2efbd664b8d",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.enableForResetActivation#1": {
+    "member": "write",
+    "digest": "49a597a22c11e07fd5db704c85cc842d421109cbe368076347b14b6adc42f87b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.enableForResetActivation.rollback#1": {
+    "member": "_rollbackResetActivation",
+    "digest": "b96a5a7a17599d21fded27be705fdb8873651307fbe1c51ed20027526f6321b4",
+    "classifications": []
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.setAttachmentSyncEnabled#1": {
+    "member": "write",
+    "digest": "0e1821583081c6168534d81ab64dfa174d0383446ddb1f039daefe7a46e41388",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/sync_preferences.dart#SyncPreferences.setSyncEnabled#1": {
+    "member": "write",
+    "digest": "78e22634e3d8fb851db1f3d1a7de41516908be0edf54fbd9cac1e74226aee4f8",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "lib/services/storage/private_files/private_file_publication.dart#_PreparedPublication.plan#1": {
+    "member": "planPreparedPublication",
+    "digest": "247e35912dd7cf3000f0f5f18c5352e0ed508c044b4833223ce0cf892bad01a9",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_publication.dart#_PreparedPublication.retire#1": {
+    "member": "_retirePrepared",
+    "digest": "22a1a702a57ef1df0057988b2ffdf7e9a75607ce78aa7e8ca9360872a2ff9692",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_publication.dart#_PrivateFilePublicationPreparation._recoverPrepared#1": {
+    "member": "_retirePrepared",
+    "digest": "5d7fd0ecf49f8b217171bea841e665a598a5036ca7cd1bd038f72d3ef72cece6",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_publication.dart#_PrivateFilePublicationPreparation._retirePrepared#1": {
+    "member": "finish",
+    "digest": "bd1530977af4da77662e0703db8933ef1d4095e38dc2f68ed792070b20a4c0d5",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_publication.dart#_PrivateFilePublicationPreparation._retirePrepared#2": {
+    "member": "finishAbort",
+    "digest": "3560bd6fcc7d957ed6806e42ade93abd5df340858e10bcf932e167c276ca9ba1",
+    "classifications": []
+  }
+}

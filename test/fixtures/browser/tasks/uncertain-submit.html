@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>uncertain-submit</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','uncertain-submit');</script>
+<form method="post" action="/api/uncertain"><input name="item" value="fixture-item"><button>Submit once</button></form>

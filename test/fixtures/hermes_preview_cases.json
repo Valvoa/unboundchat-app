@@ -1,0 +1,408 @@
+[
+  {
+    "name": "block-only news",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт."
+  },
+  {
+    "name": "prose after news comes first",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```\n\n**Почему важно:** дорога открыта.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Почему важно: дорога открыта."
+  },
+  {
+    "name": "prose before news",
+    "content": "Вот новости.\n```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Вот новости."
+  },
+  {
+    "name": "two blocks",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```\n```ui\n{\"type\":\"quote\",\"text\":\"Будем жить.\",\"author\":\"Анна\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт. · Будем жить. — Анна"
+  },
+  {
+    "name": "alias fence",
+    "content": "```news\n{\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт."
+  },
+  {
+    "name": "malformed JSON",
+    "content": "```ui\n{broken\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Agent chat"
+  },
+  {
+    "name": "malformed with prose",
+    "content": "Ответ готов.\n```ui\n{broken\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Ответ готов."
+  },
+  {
+    "name": "unclosed fence",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Agent chat"
+  },
+  {
+    "name": "unclosed with prose",
+    "content": "Ответ готов.\n```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Ответ готов."
+  },
+  {
+    "name": "block plus buttons",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```\n```buttons\n[{\"text\":\"Open\",\"send\":\"go\"}]\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт."
+  },
+  {
+    "name": "cron-wrapped block",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\n```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт."
+  },
+  {
+    "name": "emoji Cyrillic limit",
+    "content": "ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ😀😀хвост",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ😀😀"
+  },
+  {
+    "name": "surrogate pair at cut",
+    "content": "ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ😀хвост",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯЯ"
+  },
+  {
+    "name": "emoji title bound",
+    "content": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀😀"
+  },
+  {
+    "name": "tool-progress line",
+    "content": "💻 terminal()",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "thinking marker",
+    "content": "💬 Проверяю новости.",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "lifecycle notice",
+    "content": "✅ Approved once",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "tool plus thinking",
+    "content": "🔎 web_search(['query'])\n{\"query\":\"news\"}\n💬 Проверяю новости.",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "tool plus answer",
+    "content": "🔎 web_search(['query'])\n{\"query\":\"news\"}\nМост открыт.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Мост открыт."
+  },
+  {
+    "name": "thinking plus answer",
+    "content": "💬 Проверяю новости.\nМост открыт.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Мост открыт."
+  },
+  {
+    "name": "prompt looks like tool",
+    "content": "💻 terminal()",
+    "kind": "prompt",
+    "expectedClass": "needs_input",
+    "expectedText": "💻 terminal()"
+  },
+  {
+    "name": "prompt looks like lifecycle",
+    "content": "✅ Approved once",
+    "kind": "prompt",
+    "expectedClass": "needs_input",
+    "expectedText": "✅ Approved once"
+  },
+  {
+    "name": "prompt looks like thinking",
+    "content": "💬 Проверяю новости.",
+    "kind": "prompt",
+    "expectedClass": "needs_input",
+    "expectedText": "💬 Проверяю новости."
+  },
+  {
+    "name": "media with caption block",
+    "content": "```ui\n{\"type\":\"news\",\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\n```",
+    "kind": "media",
+    "expectedClass": "final",
+    "expectedText": null
+  },
+  {
+    "name": "media overrides 💻 terminal()",
+    "content": "💻 terminal()",
+    "kind": "media",
+    "expectedClass": "final",
+    "expectedText": null
+  },
+  {
+    "name": "media overrides ✅ Approved once",
+    "content": "✅ Approved once",
+    "kind": "media",
+    "expectedClass": "final",
+    "expectedText": null
+  },
+  {
+    "name": "media overrides 💬 Проверяю новости.",
+    "content": "💬 Проверяю новости.",
+    "kind": "media",
+    "expectedClass": "final",
+    "expectedText": null
+  },
+  {
+    "name": "booking summary",
+    "content": "```ui\n{\"type\":\"booking\",\"title\":\"Dinner\",\"kind\":\"restaurant\",\"start\":\"2026-10-19T19:00:00+02:00\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Dinner — 2026-10-19T19:00:00+02:00"
+  },
+  {
+    "name": "event summary",
+    "content": "```ui\n{\"type\":\"event\",\"title\":\"Concert\",\"start\":\"2026-10-19T20:00:00+02:00\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Concert — 2026-10-19T20:00:00+02:00"
+  },
+  {
+    "name": "flight summary",
+    "content": "```ui\n{\"type\":\"flight\",\"number\":\"OU123\",\"date\":\"2026-10-19\",\"from\":{\"code\":\"ZAG\",\"scheduled\":\"2026-10-19T12:00:00+02:00\"},\"to\":{\"code\":\"SPU\"}}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "OU123 ZAG → SPU — 2026-10-19T12:00:00+02:00"
+  },
+  {
+    "name": "ticker summary",
+    "content": "```ui\n{\"type\":\"ticker\",\"symbol\":\"ABC\",\"name\":\"Example\",\"price\":12.5,\"currency\":\"EUR\",\"asOf\":\"2026-10-19T12:00:00Z\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ABC 12.5 EUR"
+  },
+  {
+    "name": "score summary",
+    "content": "```ui\n{\"type\":\"score\",\"status\":\"final\",\"home\":{\"name\":\"A\",\"score\":2},\"away\":{\"name\":\"B\",\"score\":1}}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "A 2 – 1 B"
+  },
+  {
+    "name": "quote summary",
+    "content": "```ui\n{\"type\":\"quote\",\"text\":\"Words\",\"author\":\"Anna\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Words — Anna"
+  },
+  {
+    "name": "weather summary",
+    "content": "```ui\n{\"type\":\"weather\",\"location\":\"Zagreb\",\"now\":{\"temp\":20,\"condition\":\"clear\"}}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Zagreb — clear"
+  },
+  {
+    "name": "callout summary",
+    "content": "```ui\n{\"type\":\"callout\",\"tone\":\"info\",\"text\":\"Remember this\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Remember this"
+  },
+  {
+    "name": "new_future_type summary",
+    "content": "```ui\n{\"type\":\"new_future_type\",\"title\":\"Future answer\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Future answer"
+  },
+  {
+    "name": "json is ordinary code",
+    "content": "```json\n{\"type\":\"news\",\"title\":\"Example\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "{\"type\":\"news\",\"title\":\"Example\"}"
+  },
+  {
+    "name": "tilde alias CRLF",
+    "content": "~~~~NEWS\r\n{\"title\":\"Хорватия: новости\",\"summary\":\"Мост снова открыт.\",\"urgency\":\"breaking\",\"region\":\"Хорватия\"}\r\n~~~~",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Хорватия: новости — Мост снова открыт."
+  },
+  {
+    "name": "buttons alone",
+    "content": "```buttons\n[{\"text\":\"Continue\",\"send\":\"go\"}]\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Continue"
+  },
+  {
+    "name": "pending buttons",
+    "content": "```buttons\n[",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "limited thinking",
+    "content": "[unbound:limited_copy]\n\n💬 Checking.",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "cron thinking",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\n💬 Checking.",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "empty",
+    "content": "",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "white space",
+    "content": "   \n ",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "incomplete terminal",
+    "content": "💻 terminal\n```\nls",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "mcp progress",
+    "content": "🛠️ mcp__Server__Tool(['query'])\n{\"query\":\"x\"}",
+    "kind": "text",
+    "expectedClass": "silent",
+    "expectedText": null
+  },
+  {
+    "name": "weak tool plus prose",
+    "content": "📖 Reading\nAn answer.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "📖 Reading An answer."
+  },
+  {
+    "name": "strong tool plus prose",
+    "content": "💻 terminal()\nAn answer.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "An answer."
+  },
+  {
+    "name": "ordinary words about thinking",
+    "content": "I am thinking about tomorrow.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "I am thinking about tomorrow."
+  },
+  {
+    "name": "alias ordinary text",
+    "content": "```news\nordinary words\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ordinary words"
+  },
+  {
+    "name": "generic nested content",
+    "content": "```ui\n{\"type\":\"facts\",\"items\":[{\"text\":\"Remember\"}]}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Remember"
+  },
+  {
+    "name": "generic title wins",
+    "content": "```ui\n{\"type\":\"facts\",\"title\":\"Overview\",\"items\":[{\"text\":\"Remember\"}]}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Overview"
+  },
+  {
+    "name": "no first string",
+    "content": "```ui\n{\"type\":\"stats\",\"items\":[]}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "Agent chat"
+  },
+  {
+    "name": "scheduled score no result",
+    "content": "```ui\n{\"type\":\"score\",\"status\":\"scheduled\",\"home\":{\"name\":\"A\"},\"away\":{\"name\":\"B\"}}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "A vs B"
+  },
+  {
+    "name": "block long summary",
+    "content": "```ui\n{\"type\": \"news\", \"title\": \"News\", \"summary\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "News — xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+  },
+  {
+    "name": "long card with trailing prose",
+    "content": "```ui\n{\"type\": \"news\", \"title\": \"News\", \"summary\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\"}\n```\nThe key point.",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "The key point."
+  },
+  {
+    "name": "ticker whole price",
+    "content": "```ui\n{\"type\":\"ticker\",\"symbol\":\"ABC\",\"name\":\"Example\",\"price\":12.0,\"currency\":\"EUR\",\"asOf\":\"2026-10-19T12:00:00Z\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ABC 12 EUR"
+  },
+  {
+    "name": "ticker zero price",
+    "content": "```ui\n{\"type\":\"ticker\",\"symbol\":\"ABC\",\"name\":\"Example\",\"price\":-0.0,\"currency\":\"EUR\",\"asOf\":\"2026-10-19T12:00:00Z\"}\n```",
+    "kind": "text",
+    "expectedClass": "final",
+    "expectedText": "ABC 0 EUR"
+  }
+]

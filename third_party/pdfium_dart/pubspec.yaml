@@ -1,0 +1,72 @@
+name: pdfium_dart
+description: Dart FFI bindings for PDFium library. Provides low-level access to PDFium's C API from Dart.
+version: 0.2.5
+homepage: https://github.com/espresso3389/pdfrx
+repository: https://github.com/espresso3389/pdfrx/tree/master/packages/pdfium_dart
+issue_tracker: https://github.com/espresso3389/pdfrx/issues
+
+environment:
+  sdk: ^3.10.0
+# UnboundChat patch (pdfium_dart): `resolution: workspace` removed. This copy
+# is a path override outside the pdfrx workspace, and the vendored package
+# check resolves and tests it on its own.
+
+dependencies:
+  archive:
+  # UnboundChat patch (pdfium_dart): code_assets and hooks are pinned to the
+  # app's pubspec.lock, so the vendored check compiles and tests this hook
+  # against the hook API the app build actually uses. Bump with the app.
+  code_assets: 1.0.0
+  # UnboundChat patch (pdfium_dart): the build hook pins PDFium by SHA-256.
+  # Already a direct app dependency, so no new package enters the graph.
+  crypto:
+  ffi:
+  hooks: 1.0.2
+  http:
+
+dev_dependencies:
+  # UnboundChat patch (pdfium_dart): `ffigen` removed; it is only needed to
+  # regenerate lib/src/pdfium_bindings.dart (tool/ffigen.dart). Add it back
+  # for that, together with a PDFium bump.
+  lints:
+  test:
+
+# To generate the bindings, run:
+#  dart tool/ffigen.dart
+ffigen:
+  output:
+    bindings: "lib/src/pdfium_bindings.dart"
+  description: "Bindings for PDFium C API"
+  headers:
+    entry-points:
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_signature.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_sysfontinfo.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_javascript.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_text.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_searchex.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_progressive.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdfview.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_edit.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_attachment.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_annot.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_catalog.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_ppo.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_formfill.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_save.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_doc.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_structtree.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_dataavail.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_fwlevent.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_ext.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_transformpage.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_flatten.h"
+      - ".dart_tool/pdfium_headers/chromium_7811/include/fpdf_thumbnail.h"
+    include-directives:
+      - ".dart_tool/pdfium_headers/chromium_7811/include/**"
+  preamble: |
+    // ignore_for_file: unused_field
+    // dart format off
+  name: "PDFium"
+  comments:
+    style: any
+    length: full

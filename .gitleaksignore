@@ -1,0 +1,4 @@
+# SHA-256 of protocol/vectors/agent-credentials-v1.json, not an API key.
+# The legacyPins test verifies byte identity of pre-r7 protocol fixtures.
+# Ignore only this historical digest finding; new credentials still scan.
+fadb58719342a6fda2b4aed55c7d0e8dfaa5d511:protocol/reference/ts/trusted-add-auto.test.ts:generic-api-key:21

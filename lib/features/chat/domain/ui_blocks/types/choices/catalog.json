@@ -1,0 +1,22 @@
+{
+  "type": "choices",
+  "introducedIn": 1,
+  "whenToUse": "Omit unless the user asks for a choice or a decision is needed to finish the task.",
+  "schema": "Required: options. Each option: label",
+  "limits": "2–6 options; reply defaults to label. Put last; selection sends a user reply. Never append unasked follow-up menus (\"What next?\", \"Learn more?\") after a complete answer.",
+  "example": {
+    "type": "choices",
+    "prompt": "Which route?",
+    "options": [
+      {
+        "label": "Train",
+        "reply": "Show trains"
+      },
+      {
+        "label": "Car"
+      }
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"choices\",\"prompt\":\"…\",\"options\":[{\"label\":\"…\",\"reply\":\"…\"}]}. 2–6 options.",
+  "legacyAppLine": "{\"type\":\"choices\",\"prompt\":\"…\",\"options\":[{\"label\":\"…\",\"reply\":\"…\"}]}. 2 to 6 options; the chosen reply becomes the user's next message. Put it at the end of the answer."
+}

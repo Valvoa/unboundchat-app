@@ -1,0 +1,80 @@
+{
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._clearKeyImportJournal#1": {
+    "member": "_keyDelete",
+    "digest": "cf6bd9d65ee32de666f3f42a9f72a61b02ae881249e1f4c6e10f56d54fa33cc2",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keyDelete#1": {
+    "member": "delete",
+    "digest": "080b55d8bd2ec70b11a93e5d254222d01e3ac760764eabcdd6f7c7dff4975b29",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keyWrite#1": {
+    "member": "write",
+    "digest": "cd2a825306dd85ca7be2bcdde9651d8177bcb53a13be3cba42354ca1adccf123",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysDeleteAllApiKeys#1": {
+    "member": "_keyDelete",
+    "digest": "c8dcbaee2df94c9cd7fbd2385d254818bb881cb469d8c9645458985c8c6b26cb",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysDeleteApiKey#1": {
+    "member": "_keyDelete",
+    "digest": "81c8027f8cda64014af20bde618d2571ef1fccb88439c46600a90ca501c2b19b",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysImportAllApiKeys#1": {
+    "member": "_keyWrite",
+    "digest": "d3d79d8083e692308d62d5b422ede7c31d2e2daf3ddf998b693e4a15e9226e8f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysImportAllApiKeys#2": {
+    "member": "_keyDelete",
+    "digest": "bd64927098e0e22357ba47294a3dcd273864646bb5d6aed9ce2d6b80c0c1964a",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysImportAllApiKeys#3": {
+    "member": "_keyWrite",
+    "digest": "79ef3b66fc9c249580bcda8d47534c0f0f962a90fe7f43aefe35b1128411f075",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysImportAllApiKeys#4": {
+    "member": "_keyWrite",
+    "digest": "d3d79d8083e692308d62d5b422ede7c31d2e2daf3ddf998b693e4a15e9226e8f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._keysSaveApiKey#1": {
+    "member": "_keyWrite",
+    "digest": "c821ad48452531a56eeb4944defea28eef5e699b56f8283322d129ec538cb5fa",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._restoreKeySnapshot#1": {
+    "member": "_keyDelete",
+    "digest": "06de6349158dc7616b3f52af51daded6dccc50ed9d0439f302242c8f28cc607e",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/storage/secure_storage_api_keys.dart#_ApiKeyStorage._restoreKeySnapshot#2": {
+    "member": "_keyWrite",
+    "digest": "b34fdb961ce8c566e0523353885747a8b4c8a588b4d70c97bea99e449e4b5ede",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

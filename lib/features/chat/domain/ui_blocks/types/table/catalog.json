@@ -1,0 +1,31 @@
+{
+  "type": "table",
+  "introducedIn": 1,
+  "whenToUse": "Rows with shared columns; compare for a few alternatives.",
+  "schema": "Required: columns, rows. Each column: label",
+  "limits": "1–8 columns, 1–100 rows; each row matches column count. Cells: string ≤120, number or null. align start|end. Split or summarize excess rows explicitly.",
+  "example": {
+    "type": "table",
+    "columns": [
+      {
+        "label": "City"
+      },
+      {
+        "label": "Cost",
+        "align": "end"
+      }
+    ],
+    "rows": [
+      [
+        "Split",
+        30
+      ],
+      [
+        "Zadar",
+        20
+      ]
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"table\",\"columns\":[{\"label\":\"City\"},{\"label\":\"Price\",\"align\":\"end\"}],\"rows\":[[\"Split\",120]]}. Max 8 columns, 100 rows.",
+  "legacyAppLine": "{\"type\":\"table\",\"columns\":[{\"label\":\"City\"},{\"label\":\"Price\",\"align\":\"end\"}],\"rows\":[[\"Split\",120]]}. Max 8 columns and 100 rows, 120 characters per cell. Split or summarize larger tables; never silently omit rows."
+}

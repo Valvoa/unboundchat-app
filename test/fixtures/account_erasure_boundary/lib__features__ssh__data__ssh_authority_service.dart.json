@@ -1,0 +1,123 @@
+{
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._clearTrustForTarget#1": {
+    "member": "write",
+    "digest": "cc0ddcf6651bf966cefde1006348bd6ff127cd156a252845683bd34087e8f739",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._clearTrustForTarget#2": {
+    "member": "write",
+    "digest": "bb80c021558af422356e591edc27aca3061b1e815986caf8953ae0aa96f935ca",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._mirror#1": {
+    "member": "_clearTrustForTarget",
+    "digest": "f2d0f368dbad048239ba69be722c5294c13245f1b6315e0658159263e88ecb6e",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._mirror#2": {
+    "member": "write",
+    "digest": "7f78c7cc7f24f133c5d4f802ecb080600fde9dba60502a9dca657d25ff0daf79",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._mirror#3": {
+    "member": "delete",
+    "digest": "b5a47340a455229cc43023b9a4722b14c7e2cc68d87a725416d9b154b97f43fb",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._mirror#4": {
+    "member": "delete",
+    "digest": "4f7f9a42cb2e95b9376f1a97c8e439f53c0d8d53cab19f1bbbc3dbd3eeae65bd",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._mirror#5": {
+    "member": "delete",
+    "digest": "65949ebea396ebf3caca4c7a33b4b084571a54ae79e11cd98ad429aaa34a775f",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService._readCloud#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "afc12a2cb3b35eda8210f8d909720fb468140ec1d4c80d9d9f9a35576f0066f6",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.deleteTarget#1": {
+    "member": "_clearTrustForTarget",
+    "digest": "112941df07eed40dd68d94ef07e84a841770c6e424c9a7562defdd7b3bf7f1ec",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.deleteTarget#2": {
+    "member": "delete",
+    "digest": "29788f93f78d3eabbe96854e328eeacb63c448ed8c06708e01862e1af037fd57",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.deleteTarget#3": {
+    "member": "delete",
+    "digest": "087580dcf44c74d79491a733c28ed58f50e2fbef8987bee0375d7bfc19604daf",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.deleteTarget#4": {
+    "member": "delete",
+    "digest": "975d59dc6816f98ee980fb6bcf1bf24da0a1ea380f503ab683dc69965d9ba810",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.saveTarget#1": {
+    "member": "_clearTrustForTarget",
+    "digest": "3028eff02500615b9c74c7d2e4e8ed243eb2f251c5a5ef81dee64e0cc045ffbb",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.saveTarget#2": {
+    "member": "delete",
+    "digest": "bbe54c99dc94f40f9535018d43de5df07fe75517e767aee4424adc3f3a3df9b9",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.saveTarget#3": {
+    "member": "write",
+    "digest": "235ac58c0d7ec03fcf52b0462652bd97f8378431ca799454701400354a39b34f",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.saveTarget#4": {
+    "member": "_clearTrustForTarget",
+    "digest": "3028eff02500615b9c74c7d2e4e8ed243eb2f251c5a5ef81dee64e0cc045ffbb",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.setGrant#1": {
+    "member": "_clearTrustForTarget",
+    "digest": "fcf00f6a1532b6913ac6a98f01ce12ece71355f05de7f83486cdd0560a778b80",
+    "classifications": []
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.setGrant#2": {
+    "member": "delete",
+    "digest": "c179fe50b743695e519f8352343f443488c718fe7d7e3ce9fca2991c4338deac",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/ssh/data/ssh_authority_service.dart#SshAuthorityService.setGrant#3": {
+    "member": "write",
+    "digest": "f8c95ff92c6faffc47402a1031f418fd43f33a49bbe71611d9d66819d662a569",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

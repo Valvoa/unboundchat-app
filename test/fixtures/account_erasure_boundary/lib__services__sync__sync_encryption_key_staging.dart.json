@@ -1,0 +1,22 @@
+{
+  "lib/services/sync/sync_encryption_key_staging.dart#_SyncEncryptionKeyStaging._persistKeys#1": {
+    "member": "write",
+    "digest": "516f6de35f54e5d3f7d6f5b240b5c9e565dcfbb09894447bcd0c1f4cc9f270ba",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_key_staging.dart#_SyncEncryptionKeyStaging._persistKeys#2": {
+    "member": "write",
+    "digest": "bbe003fe84dde50dd86dcf1c9ba3149c341dc88defe68498474bcde78a529387",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_key_staging.dart#_SyncEncryptionKeyStaging._persistKeys#3": {
+    "member": "write",
+    "digest": "3f43a4caa50b95aee2cc371f7eda444e3989f64cc792cecc6e456d5a46cc23d9",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_key_staging.dart#_SyncEncryptionKeyStaging._persistVerifiedKeys#1": {
+    "member": "_persistKeys",
+    "digest": "d63eddc1ce6973055680545e23834a8c934af7671eeb29e7d521c460eaa30010",
+    "classifications": []
+  }
+}

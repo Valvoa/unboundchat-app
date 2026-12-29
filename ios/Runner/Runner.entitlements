@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<!-- APNs remains disabled. Reviewed enabling must add aps-environment with
+	     the actual signed development/production value and matching
+	     HERMES_APNS_ENVIRONMENT sandbox/production context. An empty entitlement
+	     is deliberately not injected into existing Apple signing profiles. -->
+	<key>com.apple.developer.applesignin</key>
+	<array>
+		<string>Default</string>
+	</array>
+	<key>keychain-access-groups</key>
+	<array>
+		<string>$(AppIdentifierPrefix)com.marko.unboundchat</string>
+	</array>
+</dict>
+</plist>

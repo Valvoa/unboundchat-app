@@ -1,0 +1,9 @@
+{
+  "lib/services/platform/screen_awake.dart#ScreenAwake._apply#1": {
+    "member": "invokeMethod",
+    "digest": "9f4a0a4f095daf6bbd1f1807306efbf5df8b4f9a135c76b4cddb85cd46331660",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

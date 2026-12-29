@@ -1,0 +1,33 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8">
+<title>WebView2 async result check</title>
+<h1>WebView2 async result check</h1>
+<button id="run" type="button">Run async check</button>
+<button id="delay" type="button">Start delayed text</button>
+<output id="result" aria-live="polite">Ready</output>
+<p><a href="?navigation=1">Navigate and wait</a></p>
+<script>
+  const output = document.querySelector('#result');
+  let busy;
+  function run() {
+    clearInterval(busy);
+    let ticks = 0;
+    output.textContent = 'Busy 0';
+    busy = setInterval(() => {
+      output.textContent = `Busy ${++ticks}`;
+    }, 100);
+    // Page-agent settling needs about 5.9 s: longer than the old CDP limit,
+    // shorter than its own 6 s settle deadline and Android's 25 s limit.
+    setTimeout(() => {
+      clearInterval(busy);
+      output.textContent = 'DONE';
+    }, 5500);
+  }
+  document.querySelector('#run').onclick = run;
+  document.querySelector('#delay').onclick = () => {
+    output.textContent = 'Waiting';
+    setTimeout(() => { output.textContent = 'DELAYED DONE'; }, 1500);
+  };
+  if (new URLSearchParams(location.search).has('navigation')) run();
+</script>

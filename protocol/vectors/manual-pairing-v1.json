@@ -1,0 +1,23 @@
+{
+  "now": 1792584000000,
+  "value": {
+    "origin": "https://mailbox.example",
+    "operationId": "abababababababababababababababab",
+    "setupHash": "1212121212121212121212121212121212121212121212121212121212121212",
+    "secret": "3434343434343434343434343434343434343434343434343434343434343434",
+    "candidateToken": "5656565656565656565656565656565656565656565656565656565656565656",
+    "expires": 1792584600000
+  },
+  "code": "ubp1.F2h0dHBzOi8vbWFpbGJveC5leGFtcGxlAAABoV5eScCrq6urq6urq6urq6urq6urEhISEhISEhISEhISEhISEhISEhISEhISEhISEhISEhI0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NDQ0NFZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZWVlZW.27d3f148",
+  "negative": [
+    "expired",
+    "future",
+    "checksum",
+    "padding",
+    "truncated",
+    "wrong_version",
+    "origin_path",
+    "credentials",
+    "insecure_origin"
+  ]
+}

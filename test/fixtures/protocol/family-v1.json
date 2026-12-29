@@ -1,0 +1,191 @@
+{
+  "warning": "PUBLIC TEST MATERIAL ONLY. Fixed seeds MUST NOT be used live.",
+  "now": 1792530000000,
+  "family_id": "0000000000000000000000000000000a",
+  "owner": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+  "profile_owner": "34b4d9043156cb6dcf0beb0a2949b7559c940d2bcb6dbe8c53a9b30278e3a746",
+  "admin": "c86d01ad8b2fb694b22ff60e3c9d9e7ed90db5604772b74450d40913b9a9cbaf",
+  "member": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+  "genesis": {
+    "body": {
+      "v": 1,
+      "type": "family_policy_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "owner_key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+      "revision": 1,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "members": [
+        {
+          "id": "0000000000000000000000000000000b",
+          "key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+          "role": "owner"
+        }
+      ]
+    },
+    "signature": "4dd1921eca70d53b561d40b49ebb77cc47199008d4b0f5f0b0dcf14ca7eee0f35ea5aea5d2c35464550b832d5b8c4f041abffcdfcbe44618bbca190000112f03"
+  },
+  "invite": {
+    "body": {
+      "v": 1,
+      "type": "family_invite_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "policy_hash": "d9b819c1ff108a1135f39ba74a8e0f2876b162c8665871ca573985d55eab5d56",
+      "revision": 1,
+      "invite_id": "0000000000000000000000000000000c",
+      "member": {
+        "id": "0000000000000000000000000000000d",
+        "key": "c86d01ad8b2fb694b22ff60e3c9d9e7ed90db5604772b74450d40913b9a9cbaf",
+        "role": "admin"
+      },
+      "issued": 1792530000000,
+      "expires": 1792530600000
+    },
+    "signature": "2851463ef9f33ff7c783ff150f01d06db4314baa8f6d1f2f4a97569ab5e6ccc388589c6b9128921d688fcd2fd588665585ad671388a1abb23a88d30002861203"
+  },
+  "acceptance": {
+    "body": {
+      "v": 1,
+      "type": "family_accept_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "invite_hash": "f979b3597e26d5d953a4ccfa1bac4a7418fa84a22859618421e3a6dd4ce24ddf",
+      "member_id": "0000000000000000000000000000000d"
+    },
+    "signature": "d48553bf8452b0ce3c388c4c927ddc2a471cc3e8f11e6e81cb37064b62466aa3a744191a9b3686feccede6a45854bbfb3a9fb32429abff6f262c46b65aa2f10e"
+  },
+  "added": {
+    "body": {
+      "v": 1,
+      "type": "family_policy_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "owner_key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+      "revision": 2,
+      "previous": "d9b819c1ff108a1135f39ba74a8e0f2876b162c8665871ca573985d55eab5d56",
+      "members": [
+        {
+          "id": "0000000000000000000000000000000b",
+          "key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+          "role": "owner"
+        },
+        {
+          "id": "0000000000000000000000000000000d",
+          "key": "c86d01ad8b2fb694b22ff60e3c9d9e7ed90db5604772b74450d40913b9a9cbaf",
+          "role": "admin"
+        }
+      ]
+    },
+    "signature": "fed396ea2114abcc4e17600f8c016506e42c5354a57b9a384e3a161597767750394d801f68715e566d9e63bb4d71b46e0f051f1f43ca676d3c345efe687f9705"
+  },
+  "memberInvite": {
+    "body": {
+      "v": 1,
+      "type": "family_invite_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "policy_hash": "f9aebac05f56f8ea75f08e3f337708cd835c02250825090e1eaca565c5426b00",
+      "revision": 2,
+      "invite_id": "0000000000000000000000000000000e",
+      "member": {
+        "id": "0000000000000000000000000000000f",
+        "key": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+        "role": "member"
+      },
+      "issued": 1792530000000,
+      "expires": 1792530600000
+    },
+    "signature": "2a77981fa8781aae12e6808bab58659078ef846b31b0637ad60eb2787b7aa2aac8174cb10327cec41c611e9d08079927c820023b89f001bbf3e4790fab422c0c"
+  },
+  "memberAcceptance": {
+    "body": {
+      "v": 1,
+      "type": "family_accept_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "invite_hash": "69873012cc0f83ac844f0116391bddb6564293ba66df06e33ef82959803ea983",
+      "member_id": "0000000000000000000000000000000f"
+    },
+    "signature": "f5f95b476b0b4226bb40fcb2ac0c466f8152ec2603ffde3fa4afa049d7e97be9f9e58c116960e8c9a9a2691efbd0f5e2cf146a1899e61f493a73dac9510eac06"
+  },
+  "full": {
+    "body": {
+      "v": 1,
+      "type": "family_policy_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "owner_key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+      "revision": 3,
+      "previous": "f9aebac05f56f8ea75f08e3f337708cd835c02250825090e1eaca565c5426b00",
+      "members": [
+        {
+          "id": "0000000000000000000000000000000b",
+          "key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+          "role": "owner"
+        },
+        {
+          "id": "0000000000000000000000000000000d",
+          "key": "c86d01ad8b2fb694b22ff60e3c9d9e7ed90db5604772b74450d40913b9a9cbaf",
+          "role": "admin"
+        },
+        {
+          "id": "0000000000000000000000000000000f",
+          "key": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+          "role": "member"
+        }
+      ]
+    },
+    "signature": "8819f9524dbeb0db6000854b17b9a830a1cd7803d6d657adf1163fa1d6ba8d5f5fbbb6faf0c651788061fc2b03893ffa14a4e068ba7997639e52d12fe0263d0c"
+  },
+  "removed": {
+    "body": {
+      "v": 1,
+      "type": "family_policy_v1",
+      "family_id": "0000000000000000000000000000000a",
+      "owner_key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+      "revision": 4,
+      "previous": "0e0bcb51b5c3d672c177ce7cdc9ce7d01cac3f03fcba2fbdc69c9c0cc3525457",
+      "members": [
+        {
+          "id": "0000000000000000000000000000000b",
+          "key": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+          "role": "owner"
+        },
+        {
+          "id": "0000000000000000000000000000000f",
+          "key": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+          "role": "member"
+        }
+      ]
+    },
+    "signature": "396c838fb003dfb99a5d2a9d79de2933433fda99f479490666ce4c59d834afc47457674c7409de430b2f2b67b0bd991998313a31ed27e1213032e2bf7cee5204"
+  },
+  "profile": {
+    "body": {
+      "v": 1,
+      "type": "profile_policy_v1",
+      "binding": "gw-cloud-vector",
+      "owner_key": "34b4d9043156cb6dcf0beb0a2949b7559c940d2bcb6dbe8c53a9b30278e3a746",
+      "family_id": "0000000000000000000000000000000a",
+      "family_owner": "014e4d922c596a380adfc9eed722e835822f1236761693e4babb61e1afbb04f1",
+      "member_id": "0000000000000000000000000000000f",
+      "member_key": "19204c8c3ba85ba059cd18ac9017bd02a18da5d10c68fb779a34be43ef067791",
+      "revision": 1,
+      "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+      "active": true
+    },
+    "signature": "d1361d254a19377c39a3c669b3c68e49f67f2fd2e80f3864ae31433ecf1dd7a7192108ab1e064985e9067d604121731588e10689702aea60cf10cac68b9e3e09"
+  },
+  "negatives": [
+    {
+      "name": "admin changes policy",
+      "error": "invalid_signature"
+    },
+    {
+      "name": "payer opts in profile",
+      "error": "invalid_signature"
+    },
+    {
+      "name": "old family policy",
+      "error": "rollback"
+    },
+    {
+      "name": "uninvited member",
+      "error": "invitation_required"
+    }
+  ]
+}

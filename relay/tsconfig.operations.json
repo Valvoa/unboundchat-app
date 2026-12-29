@@ -1,0 +1,33 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "types": [
+      "node"
+    ]
+  },
+  "include": [
+
+    "test/hermes-operations*.ts",
+
+
+
+    "test/run-tests-node-runtime.test.ts",
+    "test/stock-server-ownership.test.ts",
+
+
+
+
+
+
+
+
+    "vitest.operations.config.ts",
+    "tool/run-tests.ts",
+
+
+
+
+
+  ],
+  "exclude": []
+}

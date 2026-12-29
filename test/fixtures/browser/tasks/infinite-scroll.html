@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>infinite-scroll</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','infinite-scroll');</script>
+<h1>Growing results</h1><div id="list" style="height:200px;overflow:auto"><ul id="items"></ul></div><p id="end"></p><script>
+let count=0;function grow(){for(let n=0;n<5&&count<15;n++){const li=document.createElement('li');li.dataset.itemId=String(++count);li.textContent='Result '+count;li.style.height='70px';document.querySelector('#items').append(li);}record('items',count);if(count===15)document.querySelector('#end').textContent='End of results';}grow();document.querySelector('#list').addEventListener('scroll',e=>{if(e.target.scrollTop+e.target.clientHeight>=e.target.scrollHeight-2)grow();});
+</script>

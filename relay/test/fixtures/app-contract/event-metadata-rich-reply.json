@@ -1,0 +1,14 @@
+{
+  "keys": [
+    "version",
+    "contentKind",
+    "textFormat",
+    "replyToMessageId"
+  ],
+  "sample": {
+    "version": 2,
+    "contentKind": "text",
+    "textFormat": "plain",
+    "replyToMessageId": null
+  }
+}

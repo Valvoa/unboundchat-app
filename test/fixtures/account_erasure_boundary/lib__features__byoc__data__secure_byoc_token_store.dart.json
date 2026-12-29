@@ -1,0 +1,16 @@
+{
+  "lib/features/byoc/data/secure_byoc_token_store.dart#SecureByocTokenStore.delete#1": {
+    "member": "delete",
+    "digest": "13d55caf5cc0478a105692741dfa95f218fdbd06b465942f5b2c48a2fac6b1dc",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/byoc/data/secure_byoc_token_store.dart#SecureByocTokenStore.save#1": {
+    "member": "write",
+    "digest": "4a76c80cde64d8bc6047cda4eccd9de1636616093d7e0ead02344af3626c06db",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

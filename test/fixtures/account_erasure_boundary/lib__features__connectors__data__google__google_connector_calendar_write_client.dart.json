@@ -1,0 +1,32 @@
+{
+  "lib/features/connectors/data/google/google_connector_calendar_write_client.dart#GoogleCalendarWriteClient._upsertEvent#1": {
+    "member": "upsertItem",
+    "digest": "2e5f028833dee610b329150c96864ed4ed6d6b798617694dbef7ee671caab7d8",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_calendar_write_client.dart#GoogleCalendarWriteClient.createEvent#1": {
+    "member": "_upsertEvent",
+    "digest": "2e8cff7dc9e933e0421a59c16ee8c6eb108b67296caf2ba0da897771efa5ccae",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_calendar_write_client.dart#GoogleCalendarWriteClient.deleteEvent#1": {
+    "member": "markItemDeleted",
+    "digest": "a04036eb30f3dc4da7fbf7e8a6a11301eff78fc9372d398f976fe33a4409371a",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_calendar_write_client.dart#GoogleCalendarWriteClient.updateEvent#1": {
+    "member": "_upsertEvent",
+    "digest": "0a31aa31731aabdbeed681669bf0769b8766dbae10ec5b8e5cd7bb4eff4ce430",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_calendar_write_client.dart#_CalendarConditionalClient.send#1": {
+    "member": "send",
+    "digest": "592fc5c966bd1e3f76a6fb87b3fc9ece117b901dfa408bfd336458de41d933fc",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "keys": [
+    "gatewayId",
+    "channelId",
+    "displayName",
+    "archived",
+    "home",
+    "createdAt"
+  ],
+  "sample": {
+    "gatewayId": "gw-contract",
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "displayName": "Contract",
+    "archived": false,
+    "home": true,
+    "createdAt": 1700000000000
+  }
+}

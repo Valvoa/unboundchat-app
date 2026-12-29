@@ -1,0 +1,61 @@
+{
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService._reconcileVisibility#1": {
+    "member": "cancelUnrestricted",
+    "digest": "c2b5417219145ae53c5b84005470945ff271bc291bd4d8477381ceb263382ff7",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService._reconcileVisibility#2": {
+    "member": "write",
+    "digest": "a2799fe31bdcd516f06f4550366f860f86e06bfda64835d96a3e2c4a30e40fb3",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService._reconcileVisibility#3": {
+    "member": "cancelUnrestricted",
+    "digest": "c2b5417219145ae53c5b84005470945ff271bc291bd4d8477381ceb263382ff7",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService._schedule#1": {
+    "member": "write",
+    "digest": "9a6d07550292db6b4547cafaf8867eaf31e252a21414ef5c63df58207100b4e1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService.cancel#1": {
+    "member": "delete",
+    "digest": "ea6cfe13a13a437d6b6103b021aea2cad7762173dcd5177365cee3d7674e4273",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService.cancelUnrestricted#1": {
+    "member": "delete",
+    "digest": "c7ac6c6cd85091f074d79cfa6090c91c78b055301910968a6cd655abbb41a018",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService.eraseOwnedTaskReminders#1": {
+    "member": "cancelUnrestricted",
+    "digest": "a949542be8b706622a6eed48ecd380577a34d53131c95cc7f549fe9313329ed1",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService.schedule#1": {
+    "member": "_schedule",
+    "digest": "9edacff743e77857e716069e73f9105a10cceacd96d730a3f4782299e6268d1c",
+    "classifications": []
+  },
+  "lib/services/agent/agent_reminder_service.dart#AgentReminderService.scheduleTask#1": {
+    "member": "_schedule",
+    "digest": "aae133bef362de323e1e24eb4622ea35352736861896273b2c50bc8c9c1e38b1",
+    "classifications": []
+  }
+}

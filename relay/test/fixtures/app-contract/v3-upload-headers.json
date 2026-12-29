@@ -1,0 +1,24 @@
+{
+  "keys": [
+    "x-hermes-channel-id",
+    "x-hermes-conversation-id",
+    "x-client-message-id",
+    "x-media-action-id",
+    "x-media-kind",
+    "content-type",
+    "content-length",
+    "x-media-sha256",
+    "x-media-filename-utf8"
+  ],
+  "sample": {
+    "x-hermes-channel-id": "11111111-1111-4111-8111-111111111111",
+    "x-hermes-conversation-id": "33333333-3333-4333-8333-333333333333",
+    "x-client-message-id": "11111111-1111-4111-8111-111111111111",
+    "x-media-action-id": "11111111-1111-4111-8111-111111111111",
+    "x-media-kind": "document",
+    "content-type": "application/octet-stream",
+    "content-length": "5",
+    "x-media-sha256": "0000000000000000000000000000000000000000000000000000000000000000",
+    "x-media-filename-utf8": "Y29udHJhY3QuYmlu"
+  }
+}

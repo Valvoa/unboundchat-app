@@ -1,0 +1,20 @@
+{
+  "lib/features/connectors/data/google/google_connector_account_service.dart#GoogleConnectorAccountService._publishConsent.publish#1": {
+    "member": "upsertAccount",
+    "digest": "7209750b79d570634ad2f0b74b2f246589319ab9e81cc2e0967e4512b82bebb2",
+    "classifications": [
+      "opaque key: computed expression",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_account_service.dart#GoogleConnectorAccountService._publishConsent.publish#2": {
+    "member": "stageDesktopCredentials",
+    "digest": "3605468dd5c757796dc63cec1a3b6c0c6b087f75e415263e4e173766a964ebd2",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_account_service.dart#GoogleConnectorAccountService.disconnect#1": {
+    "member": "disconnectAccount",
+    "digest": "857066fc6f2fbdaeb73a5d1a1f7b1242992928a6575f7458451d214ef9fef959",
+    "classifications": []
+  }
+}

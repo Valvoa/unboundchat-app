@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Dein KI-Agent in einer echten App",
+    "Die Server von UnboundChat können deine Chats nicht lesen.",
+    "Hermes oder OpenClaw verbinden",
+    "Geräte per QR-Code hinzufügen",
+    "Alle Geräte sehen und verwalten",
+    "Oder mit Hunderten Modellen chatten",
+    "Antworten mit überprüfbaren Quellen",
+    "Dateien, Bilder und Sprachnachrichten im Chat"
+  ],
+  "featureHeadline": "Dein eigener KI-Agent",
+  "agentName": "Hermes · Heimserver",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex’ Smartphone",
+  "laptopName": "Alex’ Laptop",
+  "representative": "Beispielhafte Demodaten",
+  "chatTitle": "Ein Tag in Lissabon",
+  "chatPrompt": "Plane einen entspannten Tag in Lissabon.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Ein Tag in Lissabon\", \"items\": [{\"title\": \"09:00 · Start in Alfama\"}, {\"title\": \"11:00 · Am Fluss entlang\", \"detail\": \"Geh zur Praça do Comércio.\"}, {\"title\": \"13:00 · Mittagessen in Baixa\"}, {\"title\": \"16:00 · Sonnenuntergang am Aussichtspunkt\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Warum Städte Bäume pflanzen",
+  "researchPrompt": "Wie helfen Bäume, Städte abzukühlen?",
+  "researchAnswer": "## Eine kühlere Stadt – ganz natürlich\n\nBäume kühlen Straßen durch Schatten und Wasser, das ihre Blätter abgeben.\n\n**Das Fazit:** Große, ausgewachsene Bäume schützen und entlang von Fußwegen pflanzen. Die Wirkung hängt von Klima, Baumarten und Straßengestaltung ab.",
+  "mediaTitle": "Ideen fürs Wochenende",
+  "mediaPrompt": "Ordne diese Dateien für mich.",
+  "mediaAnswer": "Dein Bild, deine Packliste und deine Sprachnotiz sind hier zusammen. Lass uns einen Plan machen.",
+  "documentName": "Packliste.pdf",
+  "imageName": "UnboundChat-Logo.png",
+  "voiceName": "Reiseideen.m4a",
+  "modelVariant": "Reasoning",
+  "topics": [
+    "Ein Tag in Lissabon",
+    "Speiseplan für die Woche",
+    "Einen unzuverlässigen Test reparieren",
+    "Eine Schlafstudie zusammenfassen",
+    "Einen Garten planen",
+    "Leseliste",
+    "Eine Zugreise nach Wien",
+    "Ideen für einen Balkongarten",
+    "Asynchrone Funktionen verstehen",
+    "Ein saisonaler Speiseplan",
+    "Museumsnotizen",
+    "Recherche: saubere Energie",
+    "Ein ruhiger Spazierweg",
+    "Eine neue Sprache lernen",
+    "Ein Python-Skript prüfen",
+    "Eine Woche mit einfachen Mittagessen",
+    "Elektrofahrräder vergleichen",
+    "Notizen aus einem öffentlichen Vortrag",
+    "Ein Stadtführer für Porto",
+    "Ein Sauerteigansatz",
+    "Eine Liste in Dart sortieren",
+    "Recherche: Meeresströmungen",
+    "Ein Familienpicknick planen",
+    "Ein Leseplan für die Bibliothek",
+    "Ein Rezept für Linsensuppe",
+    "Ein Wegweiser für Wanderungen vor Ort"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bäume und Vegetation",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Schatten und Evapotranspiration helfen, die Luft zu kühlen."
+    },
+    {
+      "title": "Städtische Grünflächen",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Grünflächen tragen zu einem gesunden Stadtumfeld bei."
+    },
+    {
+      "title": "Städte und Klima",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Grüne Infrastruktur gehört zur Klimaanpassung in Städten."
+    }
+  ],
+  "workPcName": "Alex’ Arbeits-PC",
+  "projectNames": [
+    "Reise nach Portugal",
+    "Arbeitszimmer"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Ich habe einen Tag in Lissabon. Wo soll ich anfangen?",
+      "answer": "Starte in Alfama mit ruhigen Gassen, gefliesten Häusern und einem Kaffee. Folge dann dem Fluss Richtung Zentrum."
+    },
+    {
+      "prompt": "Kann ich alles zu Fuß machen?",
+      "answer": "Ja. Trag bequeme Schuhe für die Hügel und lass Zeit für Pausen. Halte dir den Nachmittag offen."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Ich bereite einen Wochenendausflug vor.",
+      "answer": "Sammle deine Route, Packliste und spontanen Ideen in diesem Chat, damit du sie leicht wiederfindest."
+    },
+    {
+      "prompt": "Was gehört auf meine Packliste?",
+      "answer": "Fang mit Reisedokumenten, bequemer Kleidung im Zwiebellook und einem Ladegerät an. Ergänze eine Wasserflasche und alles, was du je nach Wetter brauchst."
+    },
+    {
+      "prompt": "Ich schicke ein paar Notizen vom Smartphone.",
+      "answer": "Schick das Bild, das Dokument und die Sprachnotiz hierher. Wenn du bereit zum Planen bist, kannst du sie zusammen durchgehen."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Ich lese über Temperaturen in Städten. Was sollte ich vergleichen?",
+      "answer": "Achte auf Schatten, Oberflächenmaterialien und das lokale Wetter. Messungen zur gleichen Tageszeit lassen sich leichter vergleichen."
+    },
+    {
+      "prompt": "Was macht einen guten Plan für ein Viertel aus?",
+      "answer": "Setze Fußwege und belebte öffentliche Plätze an erste Stelle. Vergleiche mehrere Ansätze und prüfe jeweils die Belege."
+    }
+  ],
+  "researchAgentName": "Hermes · Rechercheserver",
+  "writingAgentName": "Hermes · Schreibserver"
+}

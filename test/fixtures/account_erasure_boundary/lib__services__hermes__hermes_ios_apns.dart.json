@@ -1,0 +1,14 @@
+{
+  "lib/services/hermes/hermes_ios_apns.dart#HermesIosApnsBridge._invoke#1": {
+    "member": "invokeMethod",
+    "digest": "fe5630d34d44af19754451891fb637440356f99ae082711d4355c9603c947dd0",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_ios_apns.dart#MethodChannelHermesIosApnsPlatform.invokeMethod#1": {
+    "member": "invokeMethod",
+    "digest": "8cb47504a2035b3e60f8fec9a84db49fe233c4399cbed981a082cd13ad9a6806",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

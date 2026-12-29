@@ -1,0 +1,253 @@
+{
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._commitRecoverySave#1": {
+    "member": "_writeCallbackIntent",
+    "digest": "e9b91cf8686413b1c6f68f7730a30ef91275bc6fba17c848b54630c5065f2080",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._commitRecoverySave#2": {
+    "member": "write",
+    "digest": "8e4701a22383eeaa73f70a75b611593930a00b872895d9a5f31d6d4d727e98f6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._commitRecoverySave#3": {
+    "member": "_writeCallbackIntent",
+    "digest": "e9b91cf8686413b1c6f68f7730a30ef91275bc6fba17c848b54630c5065f2080",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._discardOrphanedSavePending#1": {
+    "member": "delete",
+    "digest": "6ca779202b983b375745e042ed49e80a266493c578d6e3aeaf46ce7a6606f3d6",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileInterruptedAuthCallback#1": {
+    "member": "delete",
+    "digest": "b8e672f5131ee304b900164fe95cd0213f83ae8f3d7ed68d13dd9ad7216788f6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileInterruptedAuthCallback#2": {
+    "member": "_removeFromBothStores",
+    "digest": "b014268d05065fa344bfa186d90dab7040621ac12879b4d879f09b45f80ca196",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileInterruptedAuthCallback#3": {
+    "member": "delete",
+    "digest": "903f04d347c021473c3dc3bffbfa20d54b6989331441486fb450cf2c1ce023f7",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileRecoverySave#1": {
+    "member": "write",
+    "digest": "02d8d65b78d2414432141334a137a6108d89acd08d1db3ff0b497dd9810d6aa1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileRecoverySave#2": {
+    "member": "delete",
+    "digest": "b480971c76c6b7b7f0223606c915735c649b870fbb0e29858c953d99c6f034ea",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileRecoverySave#3": {
+    "member": "delete",
+    "digest": "6b513e86091ad379cdeea14aa6963d8843346b25f562f60f8c50eba6ed4d3cf8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._reconcileRecoverySave#4": {
+    "member": "delete",
+    "digest": "a2a3355b95c1de6642f579d466912bb61a760570e826df17c7fbdaaa4edfcd41",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._removeSaveVerifierAndCandidate#1": {
+    "member": "delete",
+    "digest": "89aa19e72f87cdc191887d5a69bc803591be9da923372992f824fd51a020048d",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._removeSaveVerifierAndCandidate#2": {
+    "member": "delete",
+    "digest": "3dca1f217e94a340c09b92844760292f4d90f01c24c709509e4185570fb41beb",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._replayRecoverySave#1": {
+    "member": "write",
+    "digest": "6d72c8d084df511d8e86949bcb5c641af008504892b86857ba2e15ccfd92969a",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._retireRecoveryBeforeSessionChange#1": {
+    "member": "getItem",
+    "digest": "c50c28c5a8edb5beb6f2872dab0883cc19e4aac410b7c3770c7ca7c8277f7a19",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._retireRecoveryBeforeSessionChange#2": {
+    "member": "_removeFromBothStores",
+    "digest": "0594d05b119fec29b00915e1d567686da5166e25712e1b6c567cf14153ac9bd9",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._retireRecoveryBeforeSessionChange#3": {
+    "member": "delete",
+    "digest": "9dfecb61151deff0b6ec5535e391f7bb8c46d577ef35bc817918ca858568be74",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._retireRecoveryBeforeSessionChange#4": {
+    "member": "delete",
+    "digest": "cdf6a4a280fd43c907a8a49891598f832c5ae2bb56b7654bb8a7a945e2f20fb6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._retireRecoverySave#1": {
+    "member": "delete",
+    "digest": "350195b4a3c15af93e068d066a3a8ce068fa9890b8434d1a2279342d7fb977e2",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._writeCallbackIntent#1": {
+    "member": "write",
+    "digest": "44ede02efd92012cdf3aaf61251cff389b0f11e68dfced9594c5af0f7e09dda8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage._writeSavePending#1": {
+    "member": "write",
+    "digest": "4d712f762dba3afcfcb1342d620b224d57041f2cba03f40935467547a74bac75",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.armCallbackIntent#1": {
+    "member": "getItem",
+    "digest": "4c19ef97ca1cca81a9c985b69c2067fbaea91f2f1af211642de3da0c746f1ff8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.armCallbackIntent#2": {
+    "member": "_writeCallbackIntent",
+    "digest": "8084b229922383cb2b37e9cca5d755e73617d40acc94fd99a6d94f65cb58e8ef",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.beginRecoveryPasswordUpdate#1": {
+    "member": "delete",
+    "digest": "b641ae66941ee774211524f37bcf0d2c6a6617b8572b667f1df2d59a6ade1d2a",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.beginRecoveryPasswordUpdate#2": {
+    "member": "delete",
+    "digest": "25a19b11f2646c98a428a6e7252f3a832b9034170779adeded8337585d07e82a",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.beginRecoveryPasswordUpdate#3": {
+    "member": "_writeCallbackIntent",
+    "digest": "627f7b34d59b4f861895c201db023d42c7dc11c0c48267799a4cf01338350e5d",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.claimCallbackIntent#1": {
+    "member": "getItem",
+    "digest": "47dbabc067d657b76590dcbf918f1f37cae2ead6049810bff740022b2e496a37",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.claimCallbackIntent#2": {
+    "member": "_writeCallbackIntent",
+    "digest": "feb253e6f2df7f65c5b32607c548068cf57ba930dcb645344426ef55e2e08fa9",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.commitProvedCallbackSession#1": {
+    "member": "_commitRecoverySave",
+    "digest": "c5b21de92ee4cdfc94829d0cc3f7b6cba0622d464a7df7a4fea08782f7c3c5b6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.commitProvedCallbackSession#2": {
+    "member": "write",
+    "digest": "2d314b6dfe159c6e13236e448aec5a60458e63e19a25daf848333c0c52a30a93",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.commitProvedCallbackSession#3": {
+    "member": "_writeCallbackIntent",
+    "digest": "5fd71e0b1855bd84a9b654523c341abfb1e2e9383204d514ddf1528c40cb87a8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.completeRecoveryIntent#1": {
+    "member": "commitProvedCallbackSession",
+    "digest": "0e32fecee0ccbb581595ac4ea9be98d0008a96db419fa55c00fc6ea07b6ded29",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.completeRecoveryIntent#2": {
+    "member": "_writeCallbackIntent",
+    "digest": "3ea7dd272519df9e1971506c2d834c2cf1859033b405fa3dc2a6bc9fba63418f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.discardCallbackCandidate#1": {
+    "member": "delete",
+    "digest": "9832b2de9240e7d6fbce2c48d7e678bdfb572f5a39268efd93c205acc05b22d7",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.discardCallbackCandidate#2": {
+    "member": "write",
+    "digest": "6335b69acbee107543ec3c31b62e25a6968f3bec17adaf42b5cbe426723fe0db",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.discardCallbackCandidate#3": {
+    "member": "delete",
+    "digest": "dc481bdd4d4356e03fb73bc8aad73ca4776422d0a62bae725771ce9fc9e303c0",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.prepareCallbackIntent#1": {
+    "member": "_writeCallbackIntent",
+    "digest": "0405f7fe1fb5bbe4c2ccee08cebaa4497e3ed214547b212c490b87b69bb615eb",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.prepareCallbackIntent#2": {
+    "member": "removeItem",
+    "digest": "b3639840fbf70d643c0a0f6ea18c447ac91a6dd151042efb27b53aaf4ddad2a5",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.releaseRejectedRecoveryClaim#1": {
+    "member": "getItem",
+    "digest": "bc6d523a07759d6a12b9e8ca102b9bf00b9227557a20d5231a44fa855cb7b450",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.releaseRejectedRecoveryClaim#2": {
+    "member": "_writeCallbackIntent",
+    "digest": "7429e8e3152b5a578cd7ae3f5a77160f5107c5e118b26defcce443fa4c0da6d8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.releaseRejectedRecoveryClaim#3": {
+    "member": "_writeCallbackIntent",
+    "digest": "d9bbbb38166cac5607282876e4ddb305495ba0dbdee2494e15afadb645f7d7b6",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.restoreRecoveryAfterRefusedUpdate#1": {
+    "member": "_writeCallbackIntent",
+    "digest": "23ccd29d0b68dc07350629b5d00dec442cd49c271f116a74f30be152c056c94d",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.restoreRecoveryAfterRefusedUpdate#2": {
+    "member": "_writeCallbackIntent",
+    "digest": "1b9ddda49b020efd5914d6116f491fce94e57898dc7c1c1ceb6731f1dcdde166",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.retireCallbackIntent#1": {
+    "member": "getItem",
+    "digest": "3e44049aa7747782b314523daba20648f3af28eef9ad6a0f5970c1de074476d3",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.retireCallbackIntent#2": {
+    "member": "removeItem",
+    "digest": "c1d4fb012a9ed7a625c1188fb9da0e08920dcd794f50858e8b7b6e57a3ac02fc",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.retireCallbackIntent#3": {
+    "member": "delete",
+    "digest": "6b2a2353f7bf33f0950dcc9c03d5275d2bf29998f69dbe735983f7af0317fd00",
+    "classifications": []
+  },
+  "lib/services/storage/secure_auth_callback_intent.dart#SecureAuthCallbackIntentStorage.retireCallbackIntent#4": {
+    "member": "delete",
+    "digest": "ec166320e01e89d509ae28856a9098774d7a3cab4641ed5812bc9d0177ef2880",
+    "classifications": []
+  }
+}

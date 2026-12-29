@@ -1,0 +1,47 @@
+{
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#RiverpodLocalDataPartitionHooks.eraseActiveAccountData#1": {
+    "member": "eraseAiTransferConsentAccount",
+    "digest": "0851c5d3e26327cedc53fbbb66a11aa61a5e89bfe05ae95540e4a2d1ad510006",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#RiverpodLocalDataPartitionHooks.eraseActiveAccountData#2": {
+    "member": "delete",
+    "digest": "776f13e012345440e11e4f799d085a84ad65fc250583f2b1c17ce8d74ec7c3a4",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#RiverpodLocalDataPartitionHooks.eraseActiveAccountData#3": {
+    "member": "delete",
+    "digest": "2692ddfec3042e8aaf60105a35052ef85428ba65d888df2bb34ed32eab941e1c",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#RiverpodLocalDataPartitionHooks.eraseActiveAccountData#4": {
+    "member": "delete",
+    "digest": "376df1ca45a2e17f9a383fa60dedadb1adb75375193ebd6ad6c58446bf228bbc",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#RiverpodLocalDataPartitionHooks.eraseActiveAccountData#5": {
+    "member": "delete",
+    "digest": "0a451a7ed0409a55c771e6fd5bfeaebd694aa0c570e881bf62af3b92e7631403",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#eraseLocalDataAccountDatabaseArtifacts#1": {
+    "member": "deleteEncryptionKey",
+    "digest": "c1305af3f5937e6fcaf9b0e395b1bbca99bd7985758c1bd21d2b49539a8f83ab",
+    "classifications": []
+  },
+  "lib/services/local_data/riverpod_local_data_partition_hooks.dart#eraseLocalDataAccountDatabaseArtifacts#2": {
+    "member": "deleteEncryptionKey",
+    "digest": "c1305af3f5937e6fcaf9b0e395b1bbca99bd7985758c1bd21d2b49539a8f83ab",
+    "classifications": []
+  }
+}

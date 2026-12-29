@@ -1,0 +1,9 @@
+{
+  "lib/services/notifications/agent_notification_action_bridge.dart#forwardAgentNotificationAction#1": {
+    "member": "send",
+    "digest": "643bb4ac81d05ccd13f366a04aa322d346d8542e821dae0a67abe49a9508799c",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

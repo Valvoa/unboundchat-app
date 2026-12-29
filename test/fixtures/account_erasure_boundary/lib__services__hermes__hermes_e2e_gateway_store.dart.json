@@ -1,0 +1,50 @@
+{
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore._finishRemoval#1": {
+    "member": "_write",
+    "digest": "6d9148828489bf8d4cf513c1301e0b7aa1cabc9c231accfee52d3574c252ccd5",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore._finishRemoval#2": {
+    "member": "_write",
+    "digest": "6d9148828489bf8d4cf513c1301e0b7aa1cabc9c231accfee52d3574c252ccd5",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore._read#1": {
+    "member": "_finishRemoval",
+    "digest": "65f49dcd8004a298442c5a256638c9415cc4b3f946f5a84e6b6071373c859c3c",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore._write#1": {
+    "member": "_writeKey",
+    "digest": "57c68e520f4fad6fa15d08057a8c5b99ffa8ddadec57d75f88840e0ddddd79d6",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore._writeKey#1": {
+    "member": "write",
+    "digest": "c3c41b52c79ea45e2acc4208c4ebd5244bf9e47c75dac6672c98d904a36c596f",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore.paired#1": {
+    "member": "_writeKey",
+    "digest": "855f0da0d89128fab5aba1cb1500362daa9f9e9d8487ef4e3afb75d10eb0dd2b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore.removeBinding#1": {
+    "member": "_finishRemoval",
+    "digest": "28b32c93a56a00901f04f16b44a4f32d42231368b658387b989c27986142ee3b",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_e2e_gateway_store.dart#HermesE2eGatewayStore.saveAgentProfile#1": {
+    "member": "_writeKey",
+    "digest": "e07c4096a0fdea4a79dff526008cd3f4f6e0854fe1b5c37f0f6e411ce834906b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

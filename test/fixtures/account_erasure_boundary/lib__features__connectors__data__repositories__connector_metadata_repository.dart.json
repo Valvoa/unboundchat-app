@@ -1,0 +1,93 @@
+{
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.cleanupStaleItems#1": {
+    "member": "write",
+    "digest": "134eb70056198a6b6292259be8a195fc048388956460f8702cc0c30eeb6ac91b",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.deleteAccount#1": {
+    "member": "delete",
+    "digest": "c7beef6c0e83576104d38fc9a3aa4e17d8a314f3ac3f01b99d54a5a91903e3e4",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.deleteCursor#1": {
+    "member": "delete",
+    "digest": "1d7ac24878bfa35b245f38df56b5059349872c9f4fc2c3e3d6aed109c0617eea",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.markAccountsAuthRequired#1": {
+    "member": "write",
+    "digest": "9467c7189e93e11911b8993d3e2d6e309c80e8d63851f9ecd5dd33614d10acd1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.markItemDeleted#1": {
+    "member": "write",
+    "digest": "a428eb80acbe205a520e37794c845b9fb2dd088bb5ba1cb8a3d781d1bdaef7bc",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.removeRefusedGoogleCalendarScopes#1": {
+    "member": "write",
+    "digest": "612647bd61f0b3fffb465b7e2fdba147bf084621009d2c2f73f6dc3097c27fee",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.updateAccountStatus#1": {
+    "member": "write",
+    "digest": "f047d17bf58b8cf9fb74ae698a1b4586e63eaabdc27ea70ec566ad3bf512c376",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.updateCursorStatus#1": {
+    "member": "write",
+    "digest": "3ac5dd81ce1d37d2c6dbae80e3290da32f59cb2699a10d5439ce0751e3152a4c",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.updateItemSnippet#1": {
+    "member": "write",
+    "digest": "c56fe8d588ada1b7efe1eb978ac4323a3026f38375a3579d761241256c8afd32",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.upsertAccount#1": {
+    "member": "write",
+    "digest": "0014e2f827395c7d3b06cfc5a0dfaca4ac8e813b589cfa87a1509cc5a2ca0268",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.upsertCursor#1": {
+    "member": "cleanupStaleItems",
+    "digest": "6b78aeb148f30d9deb54e61e9aa4744d5ed9a058a3adac36bba625e161146b1d",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.upsertCursor#2": {
+    "member": "write",
+    "digest": "ce4b4ef7e7b112f6158bb1bd59f7c4aeddd0e4ed6fc0d37af50b68a1f0971f82",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_metadata_repository.dart#ConnectorMetadataRepository.upsertItem#1": {
+    "member": "write",
+    "digest": "801701abe8ab0e46f8bf2616d0057f1c7b995d3c060ba55147be37cfa8cd7a12",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

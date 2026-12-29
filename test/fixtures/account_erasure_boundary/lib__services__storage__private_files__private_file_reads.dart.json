@@ -1,0 +1,22 @@
+{
+  "lib/services/storage/private_files/private_file_reads.dart#_PrivateFileReadPreparation._recoverReadLeases#1": {
+    "member": "finishConsumer",
+    "digest": "9d6b764556532906580f3f5ec292c0e3a65d8133729adc1ff9d139c0c77511b6",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_reads.dart#_PrivateReadLifetime.close#1": {
+    "member": "finishConsumer",
+    "digest": "9663b4029164607b439e0680c4cd6cd7215213ab0ffbff08d5cd27bec3ca54c5",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_reads.dart#_PrivateReadLifetime.prepare#1": {
+    "member": "beginConsumer",
+    "digest": "1176a7fca039836625ea0b008ee95eacd944300d74ad5f218446fad037c1e5d9",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_reads.dart#_PrivateReadLifetime.prepare#2": {
+    "member": "beginWorkspaceRead",
+    "digest": "6623375fa066e8501504db0171114de7bc76f7c97c64a08c85a9043a3cf47efe",
+    "classifications": []
+  }
+}

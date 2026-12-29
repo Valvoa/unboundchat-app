@@ -1,0 +1,316 @@
+{
+  "extension": "history_import_v1",
+  "requests": {
+    "positive": [
+      {
+        "command": "list",
+        "after": "",
+        "limit": 20
+      },
+      {
+        "command": "begin",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "session": "telegram-1"
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        }
+      },
+      {
+        "command": "cancel",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      },
+      {
+        "command": "resume",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+      }
+    ],
+    "negative": [
+      {
+        "command": "list",
+        "after": "",
+        "limit": 21
+      },
+      {
+        "command": "list",
+        "after": "",
+        "limit": 20,
+        "path": "/tmp/private"
+      },
+      {
+        "command": "begin",
+        "job": "bad",
+        "session": "telegram-1"
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "cursor": {
+          "after": -1,
+          "offset": 0
+        }
+      },
+      {
+        "command": "resume",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "strategy": "resume"
+      }
+    ]
+  },
+  "results": {
+    "positive": [
+      {
+        "command": "list",
+        "sessions": [
+          {
+            "session": "telegram-1",
+            "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+            "importedFrom": "telegram",
+            "title": null,
+            "startedAt": 100000,
+            "endedAt": null,
+            "messageCount": 2,
+            "readOnly": true
+          }
+        ],
+        "next": null
+      },
+      {
+        "command": "begin",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "active",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        }
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "complete",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": 2,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "user",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1
+          }
+        ]
+      }
+    ],
+    "negative": [
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "ok",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": 2,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "user",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1
+          }
+        ]
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "complete",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": 2,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "bad\nrole",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1
+          }
+        ]
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "complete",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": false
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": 2,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "user",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1
+          }
+        ]
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "complete",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": -1,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "user",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1
+          }
+        ]
+      },
+      {
+        "command": "page",
+        "job": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "state": "complete",
+        "session": {
+          "session": "telegram-1",
+          "conversation": "hi-dddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddddd",
+          "importedFrom": "telegram",
+          "title": null,
+          "startedAt": 100000,
+          "endedAt": null,
+          "messageCount": 2,
+          "readOnly": true
+        },
+        "cursor": {
+          "after": 0,
+          "offset": 0
+        },
+        "next": {
+          "after": 2,
+          "offset": 0
+        },
+        "events": [
+          {
+            "id": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+            "message": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+            "role": "user",
+            "text": "Fixture 🦀",
+            "at": 101000,
+            "offset": 0,
+            "final": true,
+            "unavailableMedia": 1,
+            "url": "https://example.test"
+          }
+        ]
+      }
+    ]
+  }
+}

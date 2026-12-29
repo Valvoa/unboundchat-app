@@ -1,0 +1,9 @@
+{
+  "family": "JetBrains Mono",
+  "source": "https://raw.githubusercontent.com/google/fonts/9710da1eacb3be272583c3224dcb70f9da6eadbb/ofl/jetbrainsmono/JetBrainsMono%5Bwght%5D.ttf",
+  "upstreamCommit": "9710da1eacb3be272583c3224dcb70f9da6eadbb",
+  "fontSha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda",
+  "license": "SIL Open Font License 1.1",
+  "licenseFile": "JetBrainsMono-LICENSE.txt",
+  "modifications": "None"
+}

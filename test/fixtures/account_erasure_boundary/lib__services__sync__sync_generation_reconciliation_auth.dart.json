@@ -1,0 +1,12 @@
+{
+  "lib/services/sync/sync_generation_reconciliation_auth.dart#_GenerationReconciliationAuth._adoptReconciliationIdentity#1": {
+    "member": "write",
+    "digest": "b6606cd84497fb4ee723b574ffde0d836767804ba02bffbe699be806d12e3f01",
+    "classifications": []
+  },
+  "lib/services/sync/sync_generation_reconciliation_auth.dart#_GenerationReconciliationAuth._adoptReconciliationIdentity#2": {
+    "member": "write",
+    "digest": "726d812fcba6c6c10331876e38e230a4946353fe11c28c8f88d0b7269b4d2f45",
+    "classifications": []
+  }
+}

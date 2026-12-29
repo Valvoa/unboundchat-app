@@ -1,0 +1,41 @@
+{
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled._checkPendingBackupOnce#1": {
+    "member": "_cleanupScheduledBackupTargets",
+    "digest": "1fa1bfc9ff05c192d33277b88f037f0d5b465bf1e59f2b05484fa87d1bf6bb23",
+    "classifications": []
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled._cleanupBackupsForSettings#1": {
+    "member": "_cleanupProviderBackups",
+    "digest": "bd38d9ef64999a11e96bd1bbd34cb6cecf38c0124c7167005eb02aaffa8fe689",
+    "classifications": []
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled._cleanupBackupsForSettings#2": {
+    "member": "_cleanupProviderBackups",
+    "digest": "d6ba724aa12423e554a007dba9de12970d2d9d41df061adaf7200398f0e9406c",
+    "classifications": []
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled._cleanupProviderBackups#1": {
+    "member": "deleteBackup",
+    "digest": "c62867a5d88ceb511ba743635daaae3eb89e5464fc2bdb41d17a08bb96747b6b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled._cleanupScheduledBackupTargets#1": {
+    "member": "deleteBackup",
+    "digest": "a1f69205d8fdad2a212d710c4157a0930f5c28546328ce13e1d7e3b8678b988c",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled.executeDesktopCompatibility#1": {
+    "member": "_cleanupBackupsForSettings",
+    "digest": "6c0bfd50b60e4bce0a3afc350f64f38233d0caa8f26eddc9dccff3e4c04a0f10",
+    "classifications": []
+  },
+  "lib/services/backup/backup_job_scheduled.dart#BackupJobScheduled.executeMobileCompatibility#1": {
+    "member": "_cleanupBackupsForSettings",
+    "digest": "5000a0767885fb9a9986800d2beadcecc1221a067e47d92a001a05162d1c7261",
+    "classifications": []
+  }
+}

@@ -1,0 +1,612 @@
+{
+  "version": 1,
+  "upstream": "hermes-agent@6f7a7991",
+  "notice": "NOTICE.md",
+  "categories": [
+    "autonomous-ai-agents/DESCRIPTION.md",
+    "creative/DESCRIPTION.md",
+    "data-science/DESCRIPTION.md",
+    "email/DESCRIPTION.md",
+    "media/DESCRIPTION.md",
+    "productivity/DESCRIPTION.md",
+    "research/DESCRIPTION.md",
+    "software-development/DESCRIPTION.md",
+    "web/DESCRIPTION.md"
+  ],
+  "skills": [
+    {
+      "name": "claude-code",
+      "category": "autonomous-ai-agents",
+      "path": "autonomous-ai-agents/claude-code",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/autonomous-ai-agents/claude-code",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "codex",
+      "category": "autonomous-ai-agents",
+      "path": "autonomous-ai-agents/codex",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/autonomous-ai-agents/codex",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "opencode",
+      "category": "autonomous-ai-agents",
+      "path": "autonomous-ai-agents/opencode",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/autonomous-ai-agents/opencode",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "unboundchat-agent",
+      "category": "autonomous-ai-agents",
+      "path": "autonomous-ai-agents/unboundchat-agent",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "architecture-diagram",
+      "category": "creative",
+      "path": "creative/architecture-diagram",
+      "files": [
+        "SKILL.md",
+        "templates/template.html"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/creative/architecture-diagram",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "baoyu-infographic",
+      "category": "creative",
+      "path": "creative/baoyu-infographic",
+      "files": [
+        "SKILL.md",
+        "references/analysis-framework.md",
+        "references/base-prompt.md",
+        "references/layouts/bento-grid.md",
+        "references/layouts/binary-comparison.md",
+        "references/layouts/bridge.md",
+        "references/layouts/circular-flow.md",
+        "references/layouts/comic-strip.md",
+        "references/layouts/comparison-matrix.md",
+        "references/layouts/dashboard.md",
+        "references/layouts/dense-modules.md",
+        "references/layouts/funnel.md",
+        "references/layouts/hierarchical-layers.md",
+        "references/layouts/hub-spoke.md",
+        "references/layouts/iceberg.md",
+        "references/layouts/isometric-map.md",
+        "references/layouts/jigsaw.md",
+        "references/layouts/linear-progression.md",
+        "references/layouts/periodic-table.md",
+        "references/layouts/story-mountain.md",
+        "references/layouts/structural-breakdown.md",
+        "references/layouts/tree-branching.md",
+        "references/layouts/venn-diagram.md",
+        "references/layouts/winding-roadmap.md",
+        "references/structured-content-template.md",
+        "references/styles/aged-academia.md",
+        "references/styles/bold-graphic.md",
+        "references/styles/chalkboard.md",
+        "references/styles/claymation.md",
+        "references/styles/corporate-memphis.md",
+        "references/styles/craft-handmade.md",
+        "references/styles/cyberpunk-neon.md",
+        "references/styles/hand-drawn-edu.md",
+        "references/styles/ikea-manual.md",
+        "references/styles/kawaii.md",
+        "references/styles/knolling.md",
+        "references/styles/lego-brick.md",
+        "references/styles/morandi-journal.md",
+        "references/styles/origami.md",
+        "references/styles/pixel-art.md",
+        "references/styles/pop-laboratory.md",
+        "references/styles/retro-pop-grid.md",
+        "references/styles/storybook-watercolor.md",
+        "references/styles/subway-map.md",
+        "references/styles/technical-schematic.md",
+        "references/styles/ui-wireframe.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/creative/baoyu-infographic",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "design-md",
+      "category": "creative",
+      "path": "creative/design-md",
+      "files": [
+        "SKILL.md",
+        "templates/starter.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/creative/design-md",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "humanizer",
+      "category": "creative",
+      "path": "creative/humanizer",
+      "files": [
+        "SKILL.md",
+        "references/license.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/creative/humanizer",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "songwriting-and-ai-music",
+      "category": "creative",
+      "path": "creative/songwriting-and-ai-music",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/creative/songwriting-and-ai-music",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "writing",
+      "category": "creative",
+      "path": "creative/writing",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "data-analysis",
+      "category": "data-science",
+      "path": "data-science/data-analysis",
+      "files": [
+        "SKILL.md",
+        "scripts/table.js"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "email-inbox-triage",
+      "category": "email",
+      "path": "email/email-inbox-triage",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/email/email-inbox-triage",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "gif-search",
+      "category": "media",
+      "path": "media/gif-search",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/media/gif-search",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "document-to-action-items",
+      "category": "productivity",
+      "path": "productivity/document-to-action-items",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/document-to-action-items",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "docx",
+      "category": "productivity",
+      "path": "productivity/docx",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/docx",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "google-workspace",
+      "category": "productivity",
+      "path": "productivity/google-workspace",
+      "files": [
+        "SKILL.md",
+        "references/daily-brief.md",
+        "references/gmail-search-syntax.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/google-workspace",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "meeting-action-items",
+      "category": "productivity",
+      "path": "productivity/meeting-action-items",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/meeting-action-items",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "pdf",
+      "category": "productivity",
+      "path": "productivity/pdf",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/pdf",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "powerpoint",
+      "category": "productivity",
+      "path": "productivity/powerpoint",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/powerpoint",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "product-price-monitor",
+      "category": "productivity",
+      "path": "productivity/product-price-monitor",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/product-price-monitor",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "summarize",
+      "category": "productivity",
+      "path": "productivity/summarize",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "tracker",
+      "category": "productivity",
+      "path": "productivity/tracker",
+      "files": [
+        "SKILL.md",
+        "scripts/tracker.js",
+        "templates/expenses.csv",
+        "templates/habits.csv",
+        "templates/meals.csv",
+        "templates/mood.csv",
+        "templates/weight.csv",
+        "templates/workouts.csv"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "weekly-review-planning",
+      "category": "productivity",
+      "path": "productivity/weekly-review-planning",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/weekly-review-planning",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "xlsx",
+      "category": "productivity",
+      "path": "productivity/xlsx",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/productivity/xlsx",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "arxiv",
+      "category": "research",
+      "path": "research/arxiv",
+      "files": [
+        "SKILL.md",
+        "scripts/arxiv.js"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/research/arxiv",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "competitor-news-monitor",
+      "category": "research",
+      "path": "research/competitor-news-monitor",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/research/competitor-news-monitor",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "deep-research",
+      "category": "research",
+      "path": "research/deep-research",
+      "files": [
+        "SKILL.md",
+        "references/child-brief.md",
+        "references/report-structure.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "grounded-citations",
+      "category": "research",
+      "path": "research/grounded-citations",
+      "files": [
+        "SKILL.md",
+        "references/citation-formats.md",
+        "references/grounding-rationale.md",
+        "scripts/sources.js"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/research/grounded-citations",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "llm-wiki",
+      "category": "research",
+      "path": "research/llm-wiki",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/research/llm-wiki",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "weather",
+      "category": "research",
+      "path": "research/weather",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "web-research",
+      "category": "research",
+      "path": "research/web-research",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "codebase-inspection",
+      "category": "software-development",
+      "path": "software-development/codebase-inspection",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/codebase-inspection",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "github",
+      "category": "software-development",
+      "path": "software-development/github",
+      "files": [
+        "SKILL.md",
+        "references/auth.md",
+        "references/ci-troubleshooting.md",
+        "references/code-review.md",
+        "references/conventional-commits.md",
+        "references/github-api-cheatsheet.md",
+        "references/issue-to-pr.md",
+        "references/issues.md",
+        "references/pr-workflow.md",
+        "references/repo-management.md",
+        "references/review-output-template.md",
+        "templates/bug-report.md",
+        "templates/feature-request.md",
+        "templates/pr-body-bugfix.md",
+        "templates/pr-body-feature.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/github",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "requesting-code-review",
+      "category": "software-development",
+      "path": "software-development/requesting-code-review",
+      "files": [
+        "SKILL.md",
+        "references/review-lenses.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/requesting-code-review",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "simplify-code",
+      "category": "software-development",
+      "path": "software-development/simplify-code",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/simplify-code",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "skill-authoring",
+      "category": "software-development",
+      "path": "software-development/skill-authoring",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/hermes-agent-skill-authoring",
+      "license": "MIT",
+      "requires_tools": []
+    },
+    {
+      "name": "spike",
+      "category": "software-development",
+      "path": "software-development/spike",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/spike",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "systematic-debugging",
+      "category": "software-development",
+      "path": "software-development/systematic-debugging",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/systematic-debugging",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "test-driven-development",
+      "category": "software-development",
+      "path": "software-development/test-driven-development",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/software-development/test-driven-development",
+      "license": "MIT",
+      "requires_tools": [
+        "terminal"
+      ]
+    },
+    {
+      "name": "web",
+      "category": "web",
+      "path": "web",
+      "files": [
+        "SKILL.md"
+      ],
+      "provenance": "bundled",
+      "source": "unboundchat",
+      "license": "MIT",
+      "requires_tools": [
+        "browser_navigate"
+      ]
+    },
+    {
+      "name": "blocked-page-recovery",
+      "category": "web",
+      "path": "web/blocked-page-recovery",
+      "files": [
+        "SKILL.md",
+        "scripts/recover.js"
+      ],
+      "provenance": "bundled",
+      "source": "hermes-agent@6f7a7991 skills/web/blocked-page-recovery",
+      "license": "MIT",
+      "requires_tools": []
+    }
+  ]
+}

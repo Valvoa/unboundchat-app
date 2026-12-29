@@ -1,0 +1,44 @@
+{
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#1": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#2": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#3": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#4": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#5": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/services/debug_control/debug_control_server.dart#DebugControlServer._clearStateInternal#6": {
+    "member": "delete",
+    "digest": "7de4ccbc9d9185f5761ea0eb945b78d9dedf7d6d40198a521c2ce5d9592a69ed",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  }
+}

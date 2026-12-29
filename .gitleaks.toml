@@ -1,0 +1,198 @@
+# SPDX-License-Identifier: MIT
+title = "UnboundChat secret scanning"
+
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Generated Apple dependency lockfiles contain package names that resemble key assignments"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^ios/Podfile\.lock$''',
+  '''^macos/Podfile\.lock$''',
+]
+
+[[allowlists]]
+description = "OpenAPI examples contain documented schema keys, not credentials"
+targetRules = ["generic-api-key"]
+paths = ['''^docs/openapi\.yaml$''']
+
+[[allowlists]]
+description = "Backup restore variable names are not API credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+# The 2026-09-20 extraction moved these declarations unchanged. Full-history
+# scans still inspect their original path, so pin both exact source files.
+paths = [
+  '''^lib/services/backup/backup_service\.dart$''',
+  '''^lib/services/backup/backup_service_restore_payload\.dart$''',
+]
+regexTarget = "line"
+# Match only the complete nonliteral first line of these conditional
+# assignments. Their following lines read secure storage or decode a restore
+# payload. A credential literal assigned to either name must still fail.
+regexes = [
+  '''^\s*final localKeyMaterial = isV2Encrypted && !hasPassphrase\s*$''',
+  '''^\s*apiKeysToRestore = isV2Encrypted\s*$''',
+]
+
+[[allowlists]]
+description = "Redaction tests intentionally contain synthetic JWT fixtures"
+targetRules = ["jwt"]
+paths = [
+  '''^test/unit/utils/sensitive_data_redactor_test\.dart$''',
+  '''^test/unit/services/debug_control/session_logger_redaction_test\.dart$''',
+]
+
+[[allowlists]]
+description = "Unbound Cloud grant test vectors are signed by a published test-only key (kid test-v1); no private key is stored"
+targetRules = ["jwt", "generic-api-key"]
+paths = ['''^test/fixtures/cloud_grant_v1\.json$''']
+
+[[allowlists]]
+description = "Historical Supabase anon JWTs are public client identifiers"
+targetRules = ["jwt"]
+paths = ['''^lib/services/analytics/supabase_config\.dart$''']
+
+[[allowlists]]
+description = "Vendored OpenRouter documentation uses placeholder authorization examples"
+targetRules = ["curl-auth-header"]
+paths = ['''^docs/llms-full\.txt$''']
+
+# ─── Redaction and leak-canary test fixtures ────────────────────────────────
+#
+# These files exist to prove that secrets DO NOT escape: each one feeds a
+# synthetic credential through a redactor, a log line or an error path and
+# asserts it never reaches the output. The fixture has to look like the real
+# thing for the test to be worth anything, so the scanner finding it is the
+# test working, not a leak.
+#
+# Scoped per rule and per file rather than blanket-excluding test/ — a
+# credential committed into any other test still fails the scan. These entries
+# are what made the release profile's full-history scan pass for the first
+# time; it was added on 2026-08-01 and had never been run until the 1.5.91
+# release attempt, when it found all thirteen of these at once.
+
+[[allowlists]]
+description = "Redaction tests intentionally carry synthetic API-key fixtures"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^test/unit/core/utils/log_ref_test\.dart$''',
+  '''^test/unit/services/analytics/analytics_service_test\.dart$''',
+  '''^test/unit/services/analytics/sentry_service_test\.dart$''',
+  '''^test/unit/services/local_data/legacy_guest_workspace_service_test\.dart$''',
+  '''^test/widget/hardening/raw_error_redaction_slice_test\.dart$''',
+]
+
+[[allowlists]]
+description = "Sentry scrub tests intentionally carry synthetic JWT fixtures"
+targetRules = ["jwt"]
+paths = [
+  '''^test/unit/services/analytics/analytics_service_test\.dart$''',
+  '''^test/unit/services/analytics/sentry_service_test\.dart$''',
+]
+
+[[allowlists]]
+description = "The log leak-canary test carries a synthetic GitHub token by design"
+targetRules = ["github-pat"]
+paths = ['''^test/unit/services/logging/app_logger_leak_canary_test\.dart$''']
+
+[[allowlists]]
+description = "Historical media cleanup compares object-key variables, not credential literals"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^relay/src/gateway-relay\.ts$''']
+regexTarget = "line"
+# Nine historical commits contain this exact comparison. Anchor the whole line:
+# changing either operand to a credential literal must still trigger the scan.
+regexes = ['''^\s*if \(object === null \|\| \(object\.r2_key === chain\.r2_key && object\.state !== "FENCED"\)\) \{\s*$''']
+
+[[allowlists]]
+description = "Bootstrap media cursor copies an R2 locator variable, not a credential literal"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^relay/operator/a4-operation-bootstrap\.ts$''']
+regexTarget = "line"
+regexes = ['''^\s*const current = \{ mediaId: chain\.media_id, key: chain\.r2_key \};\s*$''']
+
+[[allowlists]]
+description = "Health inventory SQL joins two R2 locator columns, not credential literals"
+targetRules = ["generic-api-key"]
+condition = "AND"
+# The G7 extraction (16. 11. 2026.) moved the join unchanged, so pin both exact files.
+paths = [
+  '''^relay/src/gateway-relay\.ts$''',
+  '''^relay/src/gateway/operations\.ts$''',
+]
+regexTarget = "line"
+# Match only this complete column comparison. A quoted key on either side,
+# another statement on the line, or the same text in another file still scans.
+regexes = ['''^\s*ON journal\.media_id=closed\.media_id AND journal\.r2_key=closed\.r2_key\s*$''']
+
+# The default private-key rule can begin at a PEM validation regexp and consume
+# a later real key before a default placeholder allowlist discards that span.
+# Independently scan complete PKCS8 envelopes with a Base64-only body, preserving
+# the default rule for all other key formats and every existing scanner check.
+[[rules]]
+id = "pkcs8-private-key-material"
+description = "Complete PKCS8 private-key PEM contains credential material"
+regex = '''-----BEGIN (?:ENCRYPTED )?PRIVATE KEY-----[ \t\r\n]+[A-Za-z0-9+/= \t\r\n]{64,}-----END (?:ENCRYPTED )?PRIVATE KEY-----'''
+keywords = ["-----begin"]
+
+[[allowlists]]
+description = "Build profiles carry the public Supabase publishable (anon) key and its digest; RLS protects data. These files are excluded from the public export."
+targetRules = ["generic-api-key", "jwt"]
+condition = "AND"
+paths = ['''^config/(production|staging)\.json$''']
+regexTarget = "line"
+regexes = ['''"UNBOUND_SUPABASE_(PUBLISHABLE_KEY|KEY_SHA256)"''']
+
+[[allowlists]]
+description = "Protocol test vectors: RFC 9180 published HPKE vectors and deterministic test-only keys; never real credentials"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^protocol/vectors/[a-z0-9-]+\.json$''',
+  '''^test/fixtures/protocol/[a-z0-9-]+\.json$''',
+  '''^connector/test/fixtures/protocol/[a-z0-9-]+\.json$''',
+]
+
+[[allowlists]]
+description = "BYOC cloud-init snapshot fixture: synthetic repeated-byte boot-pairing IDs and secrets (c0c0…), never real credentials"
+targetRules = ["generic-api-key"]
+paths = [
+  '''^test/fixtures/byoc_boot_cloud_init\.yaml$''',
+]
+
+[[allowlists]]
+description = "Vendored noVNC 1.7.0 integrity manifest: SHA-256 digests of the vendored files, not credentials"
+targetRules = ["generic-api-key"]
+paths = ['''^third_party/novnc/SHA256SUMS\.json$''']
+
+[[allowlists]]
+description = "Cross-stack redaction test constructs a fake PEM from Python source expressions, with no key material"
+targetRules = ["private-key"]
+condition = "AND"
+paths = ['''^test/cross_stack/test_diagnostics\.py$''']
+regexTarget = "match"
+# Orchestrator verified this false positive. Gitleaks spans both source-code
+# marker exercises. Require the exact fake body expression and marker endpoints;
+# the middle cannot contain another PEM delimiter (five consecutive hyphens).
+# A changed expression, another file, or actual key material still scans.
+regexes = ['''^-----BEGIN PRIVATE KEY-----',\s+secret, '-----END PRIVATE KEY-----', f'error: TypeError \{secret\}'\](?:[^-]|-{1,4}[^-])*'-----BEGIN PRIVATE KEY-----$''']
+
+[[allowlists]]
+description = "Protocol reference test pins SHA-256 digests of public test-vector files; the digests are not credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^protocol/reference/ts/trusted-add-auto\.test\.ts$''']
+regexTarget = "line"
+regexes = ['''^\s*"protocol/vectors/[a-z0-9-]+\.json": "[0-9a-f]{64}",?\s*$''']
+
+[[allowlists]]
+description = "Retention manifest SQL contains R2 column comparisons, not credentials"
+targetRules = ["generic-api-key"]
+condition = "AND"
+paths = ['''^relay/test/retention-sql-manifest\.json$''']
+regexTarget = "line"
+# Only SQL value lines are exempt; a real credential anywhere else still fails.
+regexes = ['''^\s*"sql": "(?:[^"\\]|\\.)*",?\s*$''']

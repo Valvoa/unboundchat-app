@@ -1,0 +1,16 @@
+// SPDX-License-Identifier: MIT
+{
+  "$schema": "../../node_modules/wrangler/config-schema.json",
+  "name": "unbound-cross-stack-local",
+  "main": "worker.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "durable_objects": { "bindings": [
+    { "name": "GATEWAY_RELAY", "class_name": "GatewayRelay" },
+    { "name": "GATEWAY_DIRECTORY", "class_name": "GatewayDirectory" },
+    { "name": "HARNESS_CONTROL", "class_name": "HarnessControl" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GatewayRelay", "GatewayDirectory", "HarnessControl"] }],
+  "vars": { "CLOUD_PLAN_ENFORCEMENT": "off", "HERMES_APNS_ENABLED": "false", "RELAY_TEST_MODE": "true" },
+  "observability": { "enabled": false }
+}

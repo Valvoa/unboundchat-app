@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Je eigen AI-agent in een app",
+    "De servers van UnboundChat kunnen je chats niet lezen.",
+    "Verbind Hermes of OpenClaw",
+    "Voeg apparaten toe met een QR-code",
+    "Bekijk en beheer elk apparaat",
+    "Of chat met honderden modellen",
+    "Antwoorden met bronnen die je controleert",
+    "Bestanden, beelden en spraak samen"
+  ],
+  "featureHeadline": "Je eigen AI-agent",
+  "agentName": "Hermes · thuisserver",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Telefoon van Alex",
+  "laptopName": "Laptop van Alex",
+  "representative": "Representatieve demogegevens",
+  "chatTitle": "Een dag in Lissabon",
+  "chatPrompt": "Plan een ontspannen dag in Lissabon.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Een dag in Lissabon\", \"items\": [{\"title\": \"09:00 · Begin in Alfama\"}, {\"title\": \"11:00 · Langs de rivier\", \"detail\": \"Wandel naar Praça do Comércio.\"}, {\"title\": \"13:00 · Lunch in Baixa\"}, {\"title\": \"16:00 · Zonsondergang bij het uitzichtpunt\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Waarom steden bomen planten",
+  "researchPrompt": "Hoe helpen bomen steden af te koelen?",
+  "researchAnswer": "## Een koelere stad, op natuurlijke wijze\n\nBomen koelen straten met schaduw en water dat hun bladeren afgeven.\n\n**De kern:** bescherm volwassen bomen en plant langs wandelroutes. Het resultaat hangt af van klimaat, boomsoorten en de inrichting van straten.",
+  "mediaTitle": "Ideeën voor het weekend",
+  "mediaPrompt": "Orden deze bestanden voor me.",
+  "mediaAnswer": "Je afbeelding, paklijst en spraaknotitie staan bij elkaar. Laten we een plan maken.",
+  "documentName": "Paklijst.pdf",
+  "imageName": "UnboundChat-logo.png",
+  "voiceName": "Reisideeën.m4a",
+  "modelVariant": "Redeneren",
+  "topics": [
+    "Een dag in Lissabon",
+    "Weekmenu",
+    "Een instabiele test oplossen",
+    "Een slaaponderzoek samenvatten",
+    "Een tuin ontwerpen",
+    "Leeslijst",
+    "Een treinreis naar Wenen",
+    "Ideeën voor een balkontuin",
+    "Asynchrone functies begrijpen",
+    "Een seizoensmenu",
+    "Museumnotities",
+    "Onderzoek: schone energie",
+    "Een rustige wandelroute",
+    "Een nieuwe taal leren",
+    "Een Python-script beoordelen",
+    "Een week met eenvoudige lunches",
+    "Elektrische fietsen vergelijken",
+    "Notities van een openbare lezing",
+    "Een stadsgids voor Porto",
+    "Een zuurdesemstarter",
+    "Een lijst sorteren in Dart",
+    "Onderzoek: zeestromingen",
+    "Een familiepicknick plannen",
+    "Een leesplan voor de bibliotheek",
+    "Een recept voor linzensoep",
+    "Een gids voor lokale wandeltochten"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Bomen en vegetatie",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Schaduw en evapotranspiratie helpen de lucht af te koelen."
+    },
+    {
+      "title": "Stedelijke groene ruimten",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Groene ruimten dragen bij aan een gezonde stedelijke omgeving."
+    },
+    {
+      "title": "Steden en klimaat",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Groene infrastructuur is onderdeel van klimaatadaptatie in steden."
+    }
+  ],
+  "workPcName": "Werk-pc van Alex",
+  "projectNames": [
+    "Reis naar Portugal",
+    "Thuiskantoor"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Ik heb één dag in Lissabon. Waar begin ik?",
+      "answer": "Begin in Alfama met rustige straatjes, betegelde huizen en een kop koffie. Volg daarna de rivier richting het centrum."
+    },
+    {
+      "prompt": "Kan ik alles te voet doen?",
+      "answer": "Ja. Draag comfortabele schoenen voor de heuvels en neem tijd voor pauzes. Houd de middag flexibel."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Ik bereid een weekendje weg voor.",
+      "answer": "Bewaar je route, paklijst en losse ideeën in deze chat, zodat je ze makkelijk terugvindt."
+    },
+    {
+      "prompt": "Wat moet er op mijn paklijst?",
+      "answer": "Begin met reisdocumenten, comfortabele kleding in laagjes en een oplader. Voeg een waterfles toe en wat je voor het weer nodig hebt."
+    },
+    {
+      "prompt": "Ik stuur wat notities vanaf mijn telefoon.",
+      "answer": "Stuur de afbeelding, het document en de spraaknotitie hierheen. Je kunt ze samen bekijken wanneer je een plan wilt maken."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Ik lees over temperaturen in steden. Wat moet ik vergelijken?",
+      "answer": "Kijk naar schaduw, oppervlaktematerialen en het plaatselijke weer. Metingen op hetzelfde tijdstip zijn makkelijker te vergelijken."
+    },
+    {
+      "prompt": "Wat maakt een buurtplan nuttig?",
+      "answer": "Geef voorrang aan wandelroutes en drukbezochte openbare ruimten. Vergelijk verschillende benaderingen en controleer de onderbouwing van elke aanpak."
+    }
+  ],
+  "researchAgentName": "Hermes · onderzoeksserver",
+  "writingAgentName": "Hermes · schrijfserver"
+}

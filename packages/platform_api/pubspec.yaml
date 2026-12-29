@@ -1,0 +1,6 @@
+name: platform_api
+description: SDK-free UnboundChat platform ports.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.9.0

@@ -1,0 +1,32 @@
+{
+  "keys": [
+    "channelId",
+    "conversationId",
+    "gatewayId",
+    "threadId",
+    "legacyChannelId",
+    "parentConversationId",
+    "title",
+    "origin",
+    "jobId",
+    "lifecycle",
+    "createdAt",
+    "updatedAt",
+    "revision"
+  ],
+  "sample": {
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "conversationId": "11111111-1111-4111-8111-111111111111",
+    "gatewayId": "gw-contract",
+    "threadId": null,
+    "legacyChannelId": "11111111-1111-4111-8111-111111111111",
+    "parentConversationId": null,
+    "title": "Original root",
+    "origin": "legacy",
+    "jobId": null,
+    "lifecycle": "active",
+    "createdAt": 1700000000000,
+    "updatedAt": 1700000000000,
+    "revision": 1
+  }
+}

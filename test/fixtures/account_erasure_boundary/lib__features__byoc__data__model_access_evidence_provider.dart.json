@@ -1,0 +1,23 @@
+{
+  "lib/features/byoc/data/model_access_evidence_provider.dart#ModelAccessEvidenceWriter.save#1": {
+    "member": "save",
+    "digest": "84f1e9cdebd95a6229c8b66842c2df5b512b855a5048dcc06a32aa2b341b96b9",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/model_access_evidence_provider.dart#ModelAccessEvidenceWriter.verifyOnChatOpen#1": {
+    "member": "save",
+    "digest": "25b2c12425ad8850af1e2d9db05ff8e3db33cd05eb5409f0fc4e0c4f2452ff40",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/model_access_evidence_provider.dart#ModelAccessEvidenceWriter.verifyOnChatOpen#2": {
+    "member": "save",
+    "digest": "573b314063d1c8e730cb84fb2de21471a4e85cf4cc8473fb572098f41b9a70e1",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

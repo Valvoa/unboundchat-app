@@ -1,0 +1,12 @@
+{
+  "lib/services/system_tray/system_tray_service.dart#SystemTrayService._hasLinuxTrayHost#1": {
+    "member": "invokeMethod",
+    "digest": "64fef824ca74a4876026576de03972752db5b057423583892026b11881c2a050",
+    "classifications": []
+  },
+  "lib/services/system_tray/system_tray_service.dart#SystemTrayService.initialize#1": {
+    "member": "setMethodCallHandler",
+    "digest": "a73cd923112d75d13daeae91a7ba00743d2f9568e21d173075f26155b7bd0231",
+    "classifications": []
+  }
+}

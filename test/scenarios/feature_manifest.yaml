@@ -1,0 +1,107 @@
+# SPDX-License-Identifier: MIT
+# UnboundChat scenario test manifest.
+#
+# Maps each user-facing feature to the scenario test files that cover
+# it. The runner (tool/run_scenarios.dart) uses this to produce a
+# feature-keyed report at build/test-report.json.
+#
+# Update protocol: every new screen file under
+#   lib/features/<feature>/presentation/screens/
+# must have a matching scenario test in
+#   test/scenarios/<feature>/<screen>_test.dart
+# and an entry below before the PR merges.
+
+features:
+  onboarding:
+    description: First-run onboarding flow
+    scenarios:
+      - test/scenarios/onboarding/onboarding_screen_test.dart
+      - test/scenarios/onboarding/onboarding_first_run_flow_test.dart
+
+  chat:
+    description: Chat screen, conversations list, search, image gallery
+    scenarios:
+      - test/scenarios/chat/chat_screen_test.dart
+      - test/scenarios/chat/conversations_list_screen_test.dart
+      - test/scenarios/chat/search_screen_test.dart
+      - test/scenarios/chat/image_gallery_screen_test.dart
+      - test/scenarios/chat/chat_send_message_flow_test.dart
+      - test/scenarios/chat/search_query_flow_test.dart
+
+  agent:
+    description: Agentic chat, permissions, workspace, artifacts, and history
+    scenarios:
+      - test/scenarios/agent/permission_prompt_flow_test.dart
+      - test/scenarios/agent/workspace_file_upload_flow_test.dart
+      - test/scenarios/agent/artifact_browser_flow_test.dart
+      - test/scenarios/agent/cancel_flow_test.dart
+      - test/scenarios/agent/history_resume_refine_flow_test.dart
+      - test/scenarios/agent/deep_research_refine_flow_test.dart
+      - test/scenarios/agent/drive_workflows_flow_test.dart
+      - test/scenarios/agent/gmail_workflows_flow_test.dart
+      - test/scenarios/agent/calendar_contacts_workflows_flow_test.dart
+      - test/scenarios/agent/spreadsheet_workflows_flow_test.dart
+      - test/scenarios/agent/browser_v2_flow_test.dart
+      - test/scenarios/agent/ocr_workflows_flow_test.dart
+      - test/scenarios/agent/live_model_stream_flow_test.dart
+      - test/scenarios/agent/runtime_v2_start_path_test.dart
+      - test/scenarios/agent/runtime_v2_resume_flow_test.dart
+      - test/scenarios/agent/runtime_v2_memory_hub_flow_test.dart
+
+  projects:
+    description: Projects (replaced Folders in agent runtime v2)
+    scenarios:
+      - test/scenarios/projects/projects_screen_test.dart
+      - test/scenarios/projects/projects_organize_flow_test.dart
+
+  models:
+    description: Model selection across providers
+    scenarios:
+      - test/scenarios/models/model_selection_screen_test.dart
+
+  settings:
+    description: Settings screen and all sub-screens
+    scenarios:
+      - test/scenarios/settings/settings_screen_test.dart
+      - test/scenarios/settings/sync_settings_screen_test.dart
+      - test/scenarios/settings/backup_settings_screen_test.dart
+      - test/scenarios/settings/api_key_setup_screen_test.dart
+      - test/scenarios/settings/app_lock_settings_screen_test.dart
+      - test/scenarios/settings/auth_method_screen_test.dart
+      - test/scenarios/settings/recovery_phrase_entry_screen_test.dart
+      - test/scenarios/settings/helper_models_screen_test.dart
+      - test/scenarios/settings/log_settings_screen_test.dart
+      - test/scenarios/settings/restore_screen_test.dart
+      - test/scenarios/settings/stats_screen_test.dart
+      - test/scenarios/settings/account_section_test.dart
+      - test/scenarios/settings/sync_conflicts_screen_test.dart
+      - test/scenarios/settings/system_prompts_screen_test.dart
+      - test/scenarios/settings/lock_screen_test.dart
+      - test/scenarios/settings/anon_account_setup_screen_test.dart
+      - test/scenarios/settings/email_auth_screen_test.dart
+
+  local_data:
+    description: Account-local database encryption, migration, and recovery
+    scenarios:
+      - test/scenarios/local_data/local_database_encryption_flow_test.dart
+      - test/scenarios/local_data/account_deletion_recovery_flow_test.dart
+
+  subscription:
+    description: Subscription screen, paywall, device management
+    scenarios:
+      - test/scenarios/subscription/subscription_screen_test.dart
+      - test/scenarios/subscription/device_management_screen_test.dart
+      - test/scenarios/subscription/subscription_paywall_flow_test.dart
+      - test/scenarios/subscription/active_trial_entitlement_flow_test.dart
+      - test/scenarios/subscription/store_trial_purchase_flow_test.dart
+
+  self_hosted:
+    description: Self-hosted endpoint configuration
+    scenarios:
+      - test/scenarios/self_hosted/self_hosted_endpoints_screen_test.dart
+      - test/scenarios/self_hosted/edit_endpoint_screen_test.dart
+
+  localization:
+    description: Multi-locale rendering smoke (de, ja)
+    scenarios:
+      - test/scenarios/_locales/all_top_screens_de_ja_test.dart

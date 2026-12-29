@@ -1,0 +1,107 @@
+// SPDX-License-Identifier: MIT
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "unboundchat-hermes-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "ai": { "binding": "AI", "remote": false },
+  "send_email": [{ "name": "OPS_ALERT_EMAIL" }],
+  "vars": {
+    "CLOUD_PLAN_ENFORCEMENT": "off",
+    // Dormant until the complete revision-6 client/connector flow is qualified.
+    "TRUSTED_ADD_AUTO_ENABLED": "false",
+    "TRUSTED_ADD_CODE_ENABLED": "false",
+    "GUEST_ADMISSION_MODE": "on",
+    "RELAY_TITLE_MODEL": "@cf/meta/llama-3.3-70b-instruct-fp8-fast",
+    "RELAY_AUTO_TITLE_ENABLED": "true",
+    "HERMES_APNS_ENABLED": "false",
+    "APNS_ENVIRONMENT": "",
+    "APNS_TOPIC": "",
+    "RELAY_OPERATIONS_MODE": "serving",
+    // Operator drill subjects: comma-separated exact account ids admitted by the
+    // internal expire-now route. Empty means the drill seam does not exist.
+    "RELAY_DRILL_SUBJECT_ACCOUNT_IDS": "",
+    "RELAY_ABUSE_PREVIOUS_KEY": "",
+    "RELAY_ABUSE_CUTOVER_AT": "",
+    "RELAY_INTERNAL_PROOF_PREVIOUS_FORMAT": "",
+    "RELAY_INTERNAL_PROOF_PREVIOUS_KEY_VERSION": "",
+    "RELAY_INTERNAL_PROOF_CUTOVER_AT": "",
+    "SUPABASE_URL": "https://exampleproductionref.supabase.co",
+    "RELAY_DATA_KEY_VERSION": "1",
+    "RELAY_OPERATIONAL_KEY_VERSION": "1",
+    "RELAY_INVENTORY_BASELINE_ID": "",
+    "HERMES_PRIVATE_MEDIA_ENABLED": "false",
+    "HERMES_MEDIA_SELF_SERVE_ADMISSION": "false",
+    "HERMES_MEDIA_QUALIFICATION_ID": "",
+    "HERMES_MEDIA_PUBLIC_ORIGIN": ""
+  },
+  "secrets": {
+    "required": [
+      "OPS_ALERT_TO",
+      "SUPABASE_PUBLISHABLE_KEY",
+      "UNBOUND_SUPABASE_SECRET_KEY",
+      "RELAY_DATA_KEYS",
+      "RELAY_OPERATIONAL_KEYS",
+      "RELAY_DELETION_TOKEN",
+      "RELAY_INTERNAL_KEY",
+      "RELAY_ABUSE_KEY",
+      "FCM_SERVICE_ACCOUNT_JSON",
+      "FCM_CREDENTIAL_REVISION",
+      "RELAY_ENROLLMENT_SIGNING_KEYS",
+      "RELAY_ENROLLMENT_SIGNING_KEY_VERSION",
+      "RELAY_GATEWAY_ID_KEYS",
+      "RELAY_GATEWAY_ID_KEY_VERSION",
+      "RELAY_INTERNAL_PROOF_KEYS",
+      "RELAY_INTERNAL_PROOF_KEY_VERSION",
+      "RELAY_FINGERPRINT_KEYS",
+      "RELAY_FINGERPRINT_KEY_VERSION"
+    ]
+  },
+  "durable_objects": {
+    "bindings": [
+      { "name": "APNS_PROVIDER_CREDENTIALS", "class_name": "ApnsProviderCredentials" },
+      {
+        "name": "ENROLLMENT_TOKEN",
+        "class_name": "EnrollmentToken"
+      },
+      {
+        "name": "GATEWAY_RELAY",
+        "class_name": "GatewayRelay"
+      },
+      {
+        "name": "RELAY_ACCOUNT",
+        "class_name": "RelayAccount"
+      },
+      {
+        "name": "GATEWAY_DIRECTORY",
+        "class_name": "GatewayDirectory"
+      },
+      {
+        "name": "ABUSE_GUARD",
+        "class_name": "AbuseGuard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EnrollmentToken", "GatewayRelay"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["RelayAccount", "GatewayDirectory", "AbuseGuard"]
+    },
+    { "tag": "v3", "new_sqlite_classes": ["ApnsProviderCredentials"] }
+  ],
+  "observability": {
+    "enabled": true,
+    "logs": {
+      "head_sampling_rate": 1
+    },
+    "traces": {
+      "enabled": true,
+      "head_sampling_rate": 0.01
+    }
+  }
+}

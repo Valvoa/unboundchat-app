@@ -1,0 +1,117 @@
+{
+  "warning": "PUBLIC TEST MATERIAL ONLY. Fixed seeds MUST NOT be used live.",
+  "now": 1792530000000,
+  "trust": {
+    "issuer": "unbound-test",
+    "keys": {
+      "00000000000000000000000000000001": "d62f016a1efd1e4fdf793eb42cd84471e1ba9f0cf04d1287b5cc71f616287cb8"
+    }
+  },
+  "scope": {
+    "account": "00000000000000000000000000000002",
+    "binding": "gw-cloud-vector"
+  },
+  "grant": {
+    "body": {
+      "v": 1,
+      "type": "service_grant_v1",
+      "issuer": "unbound-test",
+      "key_id": "00000000000000000000000000000001",
+      "grant_id": "00000000000000000000000000000003",
+      "account": "00000000000000000000000000000002",
+      "binding": "gw-cloud-vector",
+      "audience": "mailbox",
+      "generation": 1,
+      "issued": 1792530000000,
+      "expires": 1792530900000,
+      "services": [
+        "backup",
+        "mailbox",
+        "push"
+      ],
+      "quotas": {
+        "envelopes_daily": null,
+        "push_daily": null,
+        "media_bytes": 10737418240,
+        "backup_bytes": 53687091200,
+        "retention_ms": 2419200000,
+        "people": 6
+      }
+    },
+    "signature": "9555a5cac0d2a4c56697ff8f0dbd077869e9b36a581a4ca1894012e318b9968f3bc0664dad126ae9fef527cb5d4365809fee53e7e7da85ecbc4e9c60febb8607"
+  },
+  "status": {
+    "body": {
+      "v": 1,
+      "type": "service_status_v1",
+      "issuer": "unbound-test",
+      "key_id": "00000000000000000000000000000001",
+      "account": "00000000000000000000000000000002",
+      "binding": "gw-cloud-vector",
+      "generation": 1,
+      "active": true,
+      "issued": 1792530000000,
+      "expires": 1792530060000
+    },
+    "signature": "4334968110f4cd077baeb1b4c772dc33aaf2cba32cd9ff81a145312a018ed761a8200cec88c47a5668c218eb960df5741397569e3f3ae176f5798be938bd1506"
+  },
+  "revoked": {
+    "body": {
+      "v": 1,
+      "type": "service_status_v1",
+      "issuer": "unbound-test",
+      "key_id": "00000000000000000000000000000001",
+      "account": "00000000000000000000000000000002",
+      "binding": "gw-cloud-vector",
+      "generation": 2,
+      "active": false,
+      "issued": 1792530001000,
+      "expires": 1792530061000
+    },
+    "signature": "79a774ea270ca4c2494a4191e186ce8c08874c7520cd677fd4536c2e8e48fc69d4b85f8bc755bc93e7c135598fa29b2e169fd7f3540f37d1c34eb80f42695f0e"
+  },
+  "link": {
+    "body": {
+      "v": 1,
+      "type": "cloud_link_v1",
+      "mailbox": "https://mailbox.example",
+      "account": "00000000000000000000000000000002",
+      "binding": "gw-cloud-vector",
+      "cloud_account": "00000000000000000000000000000004",
+      "owner_key": "34b4d9043156cb6dcf0beb0a2949b7559c940d2bcb6dbe8c53a9b30278e3a746",
+      "nonce": "0505050505050505050505050505050505050505050505050505050505050505",
+      "issued": 1792530000000,
+      "expires": 1792530600000
+    },
+    "signature": "00260a7f4aea54492318734e8052e3a987875282af6bbd66482058f9c60ba28c66fef8e9aaff2472418cb405f5793c5da237f94affb08001d6ea386ed5823903"
+  },
+  "grant_body_hash": "d1fed586e6c91557a52d540ae2ee78af63c111d169013d4c5e89f596c0012276",
+  "negatives": [
+    {
+      "name": "wrong audience",
+      "audience": "push",
+      "error": "wrong_scope"
+    },
+    {
+      "name": "wrong account",
+      "account": "00000000000000000000000000000009",
+      "error": "wrong_scope"
+    },
+    {
+      "name": "wrong binding",
+      "binding": "gw-other",
+      "error": "wrong_scope"
+    },
+    {
+      "name": "status expiry",
+      "now": 1792530060000,
+      "error": "expired"
+    },
+    {
+      "name": "refund generation",
+      "status": "revoked",
+      "now": 1792530001000,
+      "error": "revoked"
+    }
+  ]
+}

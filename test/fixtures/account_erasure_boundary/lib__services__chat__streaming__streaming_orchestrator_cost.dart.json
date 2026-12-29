@@ -1,0 +1,37 @@
+{
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._failContinuationForAttachment#1": {
+    "member": "_dropDeletedConversation",
+    "digest": "4e579ee7ccc9fd511877961ebd6e87bf54a96a8c5d106fd7e316cca03419e406",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#1": {
+    "member": "_failContinuationForAttachment",
+    "digest": "a789fa2d5dbe653fc7068dd180298fcb3ce0bb4368b97e246cbd738df8bb5453",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#2": {
+    "member": "_dropDeletedConversation",
+    "digest": "9f0f3d1bd942e1cad4fa764acff83db8c8fda971a1b5bf24a6abf2e667c8cb52",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#3": {
+    "member": "settleCapturedCosts",
+    "digest": "6341ac84f1a37a8b69d34481b4183dbaac039f1c00aac552ddca473bd795bdaf",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#4": {
+    "member": "attachChunkListener",
+    "digest": "a36f232ff667c6399d704c979a0c7e4e939410b50cc6652409ecce4193a26c64",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#5": {
+    "member": "_persist",
+    "digest": "bb6a9715286a48c2a92d8fd12babc3349c8a69fa1356f89bd60ec847eab7f774",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_cost.dart#_StreamingOrchestratorCost._startNextIteration#6": {
+    "member": "settleCapturedCosts",
+    "digest": "6341ac84f1a37a8b69d34481b4183dbaac039f1c00aac552ddca473bd795bdaf",
+    "classifications": []
+  }
+}

@@ -1,0 +1,370 @@
+{
+  "now": 1800000000,
+  "publicKey": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+  "vectors": [
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJmcmVlIiwiaWF0IjoxODAwMDAwMDAwLCJwYWlkX3VudGlsIjowLCJwaGFzZSI6ImZyZWUiLCJleHAiOjE4MDAwMDA5MDAsImRvd25sb2FkX3VudGlsIjowLCJsaW1pdHMiOnsic3RvcmFnZV9ieXRlcyI6MjY4NDM1NDU2LCJoaXN0b3J5X2RheXMiOjcsImRldmljZXMiOjIsInNlcnZlcnMiOjEsIm1lbWJlcnMiOjEsImZ1bGxfaGlzdG9yeSI6ZmFsc2UsIm9mZmxpbmVfYWxlcnRzIjpmYWxzZSwicGFpZF93cml0ZXMiOmZhbHNlfX0.4jB_wpMJDh0DAK3u1yzuiu8SFcpGg-Nz6-xLsQHvxIp00nKdsDs7vr8ZzXVcgvnFOxTvJD8ec30rpZ66KnyLAg",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "free",
+        "iat": 1800000000,
+        "paid_until": 0,
+        "phase": "free",
+        "exp": 1800000900,
+        "download_until": 0,
+        "limits": {
+          "storage_bytes": 268435456,
+          "history_days": 7,
+          "devices": 2,
+          "servers": 1,
+          "members": 1,
+          "full_history": false,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJwZXJzb25hbCIsImlhdCI6MTgwMDAwMDAwMCwicGFpZF91bnRpbCI6MTgwMDA4NjQwMCwicGhhc2UiOiJhY3RpdmUiLCJleHAiOjE4MDAwMDA5MDAsImRvd25sb2FkX3VudGlsIjoxODAzMjgzMjAwLCJsaW1pdHMiOnsic3RvcmFnZV9ieXRlcyI6NTAwMDAwMDAwMDAsImhpc3RvcnlfZGF5cyI6MzY1LCJkZXZpY2VzIjoxMCwic2VydmVycyI6NSwibWVtYmVycyI6MSwiZnVsbF9oaXN0b3J5Ijp0cnVlLCJvZmZsaW5lX2FsZXJ0cyI6dHJ1ZSwicGFpZF93cml0ZXMiOnRydWV9fQ.MMqsZiruXby3Ple_-ypZs3MDHwPd9D_7DTpdPPXtRiV10iQ5QnpI3-TZ8XKqHlsq_wv-NbkQLl2IlwPRQKhsBQ",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "personal",
+        "iat": 1800000000,
+        "paid_until": 1800086400,
+        "phase": "active",
+        "exp": 1800000900,
+        "download_until": 1803283200,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 1,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJwZXJzb25hbCIsImlhdCI6MTgwMDAwMDAwMCwicGFpZF91bnRpbCI6MTc5OTk5OTk5OSwicGhhc2UiOiJncmFjZSIsImV4cCI6MTgwMDAwMDkwMCwiZG93bmxvYWRfdW50aWwiOjE4MDMxOTY3OTksImxpbWl0cyI6eyJzdG9yYWdlX2J5dGVzIjo1MDAwMDAwMDAwMCwiaGlzdG9yeV9kYXlzIjozNjUsImRldmljZXMiOjEwLCJzZXJ2ZXJzIjo1LCJtZW1iZXJzIjoxLCJmdWxsX2hpc3RvcnkiOnRydWUsIm9mZmxpbmVfYWxlcnRzIjp0cnVlLCJwYWlkX3dyaXRlcyI6dHJ1ZX19.N0Ky1pxvMV13GgrAbQ9WuB6AwsYm7TDsb4AmaAPHC2H55etl_uY26lyH7bt7f3Dh0uw6rzRAPccWD7D3_FeRBA",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "personal",
+        "iat": 1800000000,
+        "paid_until": 1799999999,
+        "phase": "grace",
+        "exp": 1800000900,
+        "download_until": 1803196799,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 1,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJwZXJzb25hbCIsImlhdCI6MTgwMDAwMDAwMCwicGFpZF91bnRpbCI6MTc5OTMwODgwMCwicGhhc2UiOiJkb3dubG9hZCIsImV4cCI6MTgwMDAwMDkwMCwiZG93bmxvYWRfdW50aWwiOjE4MDI1MDU2MDAsImxpbWl0cyI6eyJzdG9yYWdlX2J5dGVzIjo1MDAwMDAwMDAwMCwiaGlzdG9yeV9kYXlzIjozNjUsImRldmljZXMiOjIsInNlcnZlcnMiOjEsIm1lbWJlcnMiOjEsImZ1bGxfaGlzdG9yeSI6dHJ1ZSwib2ZmbGluZV9hbGVydHMiOmZhbHNlLCJwYWlkX3dyaXRlcyI6ZmFsc2V9fQ.NAB9CMFcJh_3cOZ7sIptDhmMrc5YUK0a_ofwFoikS94W3zGVoMqtNEzhEl8VxOMmftPBW0rSyXxJocQScEFzBg",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "personal",
+        "iat": 1800000000,
+        "paid_until": 1799308800,
+        "phase": "download",
+        "exp": 1800000900,
+        "download_until": 1802505600,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 2,
+          "servers": 1,
+          "members": 1,
+          "full_history": true,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJwZXJzb25hbCIsImlhdCI6MTgwMDAwMDAwMCwicGFpZF91bnRpbCI6MTc5NjcxNjgwMCwicGhhc2UiOiJmcmVlIiwiZXhwIjoxODAwMDAwOTAwLCJkb3dubG9hZF91bnRpbCI6MTc5OTkxMzYwMCwibGltaXRzIjp7InN0b3JhZ2VfYnl0ZXMiOjI2ODQzNTQ1NiwiaGlzdG9yeV9kYXlzIjo3LCJkZXZpY2VzIjoyLCJzZXJ2ZXJzIjoxLCJtZW1iZXJzIjoxLCJmdWxsX2hpc3RvcnkiOmZhbHNlLCJvZmZsaW5lX2FsZXJ0cyI6ZmFsc2UsInBhaWRfd3JpdGVzIjpmYWxzZX19.cU6VfweldfqGJI1-kLTyUGu6LnqgXByb9FFZJAWbAYGv7aq1QbYyFozeIHfJKUMr36S12sKMUb5z_BffZ9CpCw",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "personal",
+        "iat": 1800000000,
+        "paid_until": 1796716800,
+        "phase": "free",
+        "exp": 1800000900,
+        "download_until": 1799913600,
+        "limits": {
+          "storage_bytes": 268435456,
+          "history_days": 7,
+          "devices": 2,
+          "servers": 1,
+          "members": 1,
+          "full_history": false,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJmYW1pbHkiLCJpYXQiOjE4MDAwMDAwMDAsInBhaWRfdW50aWwiOjE4MDAwODY0MDAsInBoYXNlIjoiYWN0aXZlIiwiZXhwIjoxODAwMDAwOTAwLCJkb3dubG9hZF91bnRpbCI6MTgwMzI4MzIwMCwibGltaXRzIjp7InN0b3JhZ2VfYnl0ZXMiOjUwMDAwMDAwMDAwLCJoaXN0b3J5X2RheXMiOjM2NSwiZGV2aWNlcyI6MTAsInNlcnZlcnMiOjUsIm1lbWJlcnMiOjYsImZ1bGxfaGlzdG9yeSI6dHJ1ZSwib2ZmbGluZV9hbGVydHMiOnRydWUsInBhaWRfd3JpdGVzIjp0cnVlfX0.ZwVTS_MRB3Ld5shB4125SYNl446ExT6Dy0hre5HOiVTlUMfKkptAoUHtlCo-gq2OO3f_8D-MirPTRrA6FJHoAg",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "family",
+        "iat": 1800000000,
+        "paid_until": 1800086400,
+        "phase": "active",
+        "exp": 1800000900,
+        "download_until": 1803283200,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJmYW1pbHkiLCJpYXQiOjE4MDAwMDAwMDAsInBhaWRfdW50aWwiOjE3OTk5OTk5OTksInBoYXNlIjoiZ3JhY2UiLCJleHAiOjE4MDAwMDA5MDAsImRvd25sb2FkX3VudGlsIjoxODAzMTk2Nzk5LCJsaW1pdHMiOnsic3RvcmFnZV9ieXRlcyI6NTAwMDAwMDAwMDAsImhpc3RvcnlfZGF5cyI6MzY1LCJkZXZpY2VzIjoxMCwic2VydmVycyI6NSwibWVtYmVycyI6NiwiZnVsbF9oaXN0b3J5Ijp0cnVlLCJvZmZsaW5lX2FsZXJ0cyI6dHJ1ZSwicGFpZF93cml0ZXMiOnRydWV9fQ.gvvNgUWbfuWBDF5fHG2bZRFgl3AgA_a1293YPcg_fO7W1D5qOvOQyCGY0tI5lPfqe0G_EkWhu9vZXomGGZl5AA",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "family",
+        "iat": 1800000000,
+        "paid_until": 1799999999,
+        "phase": "grace",
+        "exp": 1800000900,
+        "download_until": 1803196799,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJmYW1pbHkiLCJpYXQiOjE4MDAwMDAwMDAsInBhaWRfdW50aWwiOjE3OTkzMDg4MDAsInBoYXNlIjoiZG93bmxvYWQiLCJleHAiOjE4MDAwMDA5MDAsImRvd25sb2FkX3VudGlsIjoxODAyNTA1NjAwLCJsaW1pdHMiOnsic3RvcmFnZV9ieXRlcyI6NTAwMDAwMDAwMDAsImhpc3RvcnlfZGF5cyI6MzY1LCJkZXZpY2VzIjoyLCJzZXJ2ZXJzIjoxLCJtZW1iZXJzIjo2LCJmdWxsX2hpc3RvcnkiOnRydWUsIm9mZmxpbmVfYWxlcnRzIjpmYWxzZSwicGFpZF93cml0ZXMiOmZhbHNlfX0.s_a0V313A-h_qs1ARa7R88_S7QVhgYAmz6IpGnEeNT0oju2NIl9Buf-aEzfdrw2ktJsyY0Pf6aziUo0cP4T_Bw",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "family",
+        "iat": 1800000000,
+        "paid_until": 1799308800,
+        "phase": "download",
+        "exp": 1800000900,
+        "download_until": 1802505600,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 2,
+          "servers": 1,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJmYW1pbHkiLCJpYXQiOjE4MDAwMDAwMDAsInBhaWRfdW50aWwiOjE3OTY3MTY4MDAsInBoYXNlIjoiZnJlZSIsImV4cCI6MTgwMDAwMDkwMCwiZG93bmxvYWRfdW50aWwiOjE3OTk5MTM2MDAsImxpbWl0cyI6eyJzdG9yYWdlX2J5dGVzIjoyNjg0MzU0NTYsImhpc3RvcnlfZGF5cyI6NywiZGV2aWNlcyI6Miwic2VydmVycyI6MSwibWVtYmVycyI6NiwiZnVsbF9oaXN0b3J5IjpmYWxzZSwib2ZmbGluZV9hbGVydHMiOmZhbHNlLCJwYWlkX3dyaXRlcyI6ZmFsc2V9fQ._0ctEWFSpxIKF9FHhobU49sYv4XG1d0xaILwP0Z6LS83B7S1qEyC79JDba-R1LdkgyRZ3ayzfUAOby5dy-PIAQ",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "family",
+        "iat": 1800000000,
+        "paid_until": 1796716800,
+        "phase": "free",
+        "exp": 1800000900,
+        "download_until": 1799913600,
+        "limits": {
+          "storage_bytes": 268435456,
+          "history_days": 7,
+          "devices": 2,
+          "servers": 1,
+          "members": 6,
+          "full_history": false,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJsZWdhY3lfcHJvIiwiaWF0IjoxODAwMDAwMDAwLCJwYWlkX3VudGlsIjoxODAwMDg2NDAwLCJwaGFzZSI6ImFjdGl2ZSIsImV4cCI6MTgwMDAwMDkwMCwiZG93bmxvYWRfdW50aWwiOjE4MDMyODMyMDAsImxpbWl0cyI6eyJzdG9yYWdlX2J5dGVzIjo1MDAwMDAwMDAwMCwiaGlzdG9yeV9kYXlzIjozNjUsImRldmljZXMiOjEwLCJzZXJ2ZXJzIjo1LCJtZW1iZXJzIjo2LCJmdWxsX2hpc3RvcnkiOnRydWUsIm9mZmxpbmVfYWxlcnRzIjp0cnVlLCJwYWlkX3dyaXRlcyI6dHJ1ZX19.4JubQc9Y83w_IX11i0HMFHIVdD4ZadY1qYi7UDY00lxmh0h_kDXvRSPvbZrn9D1TlxRN0giGyEbhpoKGOTwnBA",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "legacy_pro",
+        "iat": 1800000000,
+        "paid_until": 1800086400,
+        "phase": "active",
+        "exp": 1800000900,
+        "download_until": 1803283200,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJsZWdhY3lfcHJvIiwiaWF0IjoxODAwMDAwMDAwLCJwYWlkX3VudGlsIjoxNzk5OTk5OTk5LCJwaGFzZSI6ImdyYWNlIiwiZXhwIjoxODAwMDAwOTAwLCJkb3dubG9hZF91bnRpbCI6MTgwMzE5Njc5OSwibGltaXRzIjp7InN0b3JhZ2VfYnl0ZXMiOjUwMDAwMDAwMDAwLCJoaXN0b3J5X2RheXMiOjM2NSwiZGV2aWNlcyI6MTAsInNlcnZlcnMiOjUsIm1lbWJlcnMiOjYsImZ1bGxfaGlzdG9yeSI6dHJ1ZSwib2ZmbGluZV9hbGVydHMiOnRydWUsInBhaWRfd3JpdGVzIjp0cnVlfX0.mwa9NES_xy3F1b3Bep6GBOxm4fNn0nuRjCuEqa10lf8-dQPimffr1JR5WEOpq0N9WHLJUGnYg8qAzDwoJmzRCQ",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "legacy_pro",
+        "iat": 1800000000,
+        "paid_until": 1799999999,
+        "phase": "grace",
+        "exp": 1800000900,
+        "download_until": 1803196799,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 10,
+          "servers": 5,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": true,
+          "paid_writes": true
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJsZWdhY3lfcHJvIiwiaWF0IjoxODAwMDAwMDAwLCJwYWlkX3VudGlsIjoxNzk5MzA4ODAwLCJwaGFzZSI6ImRvd25sb2FkIiwiZXhwIjoxODAwMDAwOTAwLCJkb3dubG9hZF91bnRpbCI6MTgwMjUwNTYwMCwibGltaXRzIjp7InN0b3JhZ2VfYnl0ZXMiOjUwMDAwMDAwMDAwLCJoaXN0b3J5X2RheXMiOjM2NSwiZGV2aWNlcyI6Miwic2VydmVycyI6MSwibWVtYmVycyI6NiwiZnVsbF9oaXN0b3J5Ijp0cnVlLCJvZmZsaW5lX2FsZXJ0cyI6ZmFsc2UsInBhaWRfd3JpdGVzIjpmYWxzZX19.WmCqyurxmfFgYGfR0rJT-2Mi3-n7Gr6PeAKOOR46XZrNE3reHElu-xRxAPs7tIuLbwnHXF08b9O_vqdNSCl9Bg",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "legacy_pro",
+        "iat": 1800000000,
+        "paid_until": 1799308800,
+        "phase": "download",
+        "exp": 1800000900,
+        "download_until": 1802505600,
+        "limits": {
+          "storage_bytes": 50000000000,
+          "history_days": 365,
+          "devices": 2,
+          "servers": 1,
+          "members": 6,
+          "full_history": true,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    },
+    {
+      "token": "eyJhbGciOiJFZERTQSIsInR5cCI6IlVCQy1HUkFOVCIsImtpZCI6InRlc3QtdjEifQ.eyJ2IjoxLCJpc3MiOiJ1bmJvdW5kY2hhdCIsImF1ZCI6InVuYm91bmQtY2xvdWQiLCJmYW1pbHlfaWQiOiIxMTExMTExMS0xMTExLTQxMTEtODExMS0xMTExMTExMTExMTEiLCJtZW1iZXJfaWQiOiIyMjIyMjIyMi0yMjIyLTQyMjItODIyMi0yMjIyMjIyMjIyMjIiLCJkZXZpY2Vfa2V5IjoiQTZFSHZfUE9FTDRkY04wWTUwdkFtV2ZrMWpDYnBRMWZIZHlHWkJKVk1iZyIsImdyYW50X3ZlcnNpb24iOjMsInBsYW4iOiJsZWdhY3lfcHJvIiwiaWF0IjoxODAwMDAwMDAwLCJwYWlkX3VudGlsIjoxNzk2NzE2ODAwLCJwaGFzZSI6ImZyZWUiLCJleHAiOjE4MDAwMDA5MDAsImRvd25sb2FkX3VudGlsIjoxNzk5OTEzNjAwLCJsaW1pdHMiOnsic3RvcmFnZV9ieXRlcyI6MjY4NDM1NDU2LCJoaXN0b3J5X2RheXMiOjcsImRldmljZXMiOjIsInNlcnZlcnMiOjEsIm1lbWJlcnMiOjYsImZ1bGxfaGlzdG9yeSI6ZmFsc2UsIm9mZmxpbmVfYWxlcnRzIjpmYWxzZSwicGFpZF93cml0ZXMiOmZhbHNlfX0.4rpm_JHXZ79k-tPRei97dWTtT_9OfMtg4lIZvAf7ZLfs6I0mBmDxKeZmQVpnmyKb1BP8UyVKncb1x6wY-HLdBw",
+      "claims": {
+        "v": 1,
+        "iss": "unboundchat",
+        "aud": "unbound-cloud",
+        "family_id": "11111111-1111-4111-8111-111111111111",
+        "member_id": "22222222-2222-4222-8222-222222222222",
+        "device_key": "A6EHv_POEL4dcN0Y50vAmWfk1jCbpQ1fHdyGZBJVMbg",
+        "grant_version": 3,
+        "plan": "legacy_pro",
+        "iat": 1800000000,
+        "paid_until": 1796716800,
+        "phase": "free",
+        "exp": 1800000900,
+        "download_until": 1799913600,
+        "limits": {
+          "storage_bytes": 268435456,
+          "history_days": 7,
+          "devices": 2,
+          "servers": 1,
+          "members": 6,
+          "full_history": false,
+          "offline_alerts": false,
+          "paid_writes": false
+        }
+      }
+    }
+  ]
+}

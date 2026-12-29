@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "나만의 AI 에이전트\n앱에서 만나세요",
+    "우리 서버는\n채팅을 읽을 수 없어요",
+    "Hermes 또는\nOpenClaw 연결",
+    "QR 코드로\n기기 추가",
+    "모든 기기를\n확인하고 관리",
+    "수백 가지 모델과\n채팅",
+    "출처를 확인하는\n답변",
+    "파일, 이미지, 음성\n한 채팅에"
+  ],
+  "featureHeadline": "나만의 AI 에이전트",
+  "agentName": "Hermes · 홈 서버",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex의 휴대폰",
+  "laptopName": "Alex의 노트북",
+  "representative": "설명용 데모 데이터",
+  "chatTitle": "리스본에서의 하루",
+  "chatPrompt": "리스본에서 여유로운 하루를 보낼 계획을 짜 줘.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"리스본에서의 하루\", \"items\": [{\"title\": \"09:00 · 알파마에서 시작\"}, {\"title\": \"11:00 · 강을 따라 산책\", \"detail\": \"Praça do Comércio까지 걸어가세요.\"}, {\"title\": \"13:00 · 바이샤에서 점심\"}, {\"title\": \"16:00 · 전망대에서 일몰 감상\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "도시에 나무를 심는 이유",
+  "researchPrompt": "나무는 어떻게 도시를 시원하게 해 줄까?",
+  "researchAnswer": "## 자연의 힘으로 더 시원한 도시\n\n나무는 그늘을 만들고 잎에서 수분을 내보내 거리를 시원하게 합니다.\n\n**핵심은:** 다 자란 나무를 보호하고 보행로를 따라 나무를 심는 것입니다. 효과는 기후, 수종, 거리 설계에 따라 달라집니다.",
+  "mediaTitle": "주말을 위한 아이디어",
+  "mediaPrompt": "이 파일들을 정리해 줘.",
+  "mediaAnswer": "이미지, 짐 목록, 음성 메모가 한곳에 모였어요. 계획을 세워 볼까요?",
+  "documentName": "짐 목록.pdf",
+  "imageName": "UnboundChat 로고.png",
+  "voiceName": "여행 아이디어.m4a",
+  "modelVariant": "추론",
+  "topics": [
+    "리스본에서의 하루",
+    "주간 식단",
+    "불안정한 테스트 수정",
+    "수면 연구 요약",
+    "정원 계획",
+    "독서 목록",
+    "빈으로 가는 기차 여행",
+    "발코니 정원 아이디어",
+    "비동기 함수 이해하기",
+    "제철 식단",
+    "박물관 메모",
+    "리서치: 청정에너지",
+    "조용한 산책길",
+    "새로운 언어 배우기",
+    "Python 스크립트 검토",
+    "일주일간 간단한 점심",
+    "전기 자전거 비교",
+    "공개 강연 메모",
+    "포르투 도시 가이드",
+    "사워도우 발효종 만들기",
+    "Dart에서 리스트 정렬",
+    "리서치: 해류",
+    "가족 피크닉 계획",
+    "도서관 독서 계획",
+    "렌틸 수프 레시피",
+    "근교 하이킹 가이드"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "나무와 식생",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "그늘과 증발산은 공기를 식히는 데 도움이 됩니다."
+    },
+    {
+      "title": "도시 녹지",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "녹지는 건강한 도시 환경을 만드는 데 기여합니다."
+    },
+    {
+      "title": "도시와 기후",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "도시의 기후 적응에는 녹색 기반 시설도 포함됩니다."
+    }
+  ],
+  "workPcName": "Alex의 업무용 PC",
+  "projectNames": [
+    "포르투갈 여행",
+    "홈 오피스"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "리스본에 하루 머물러. 어디서 시작하면 좋을까?",
+      "answer": "조용한 골목과 타일로 장식된 집이 있는 알파마에서 커피 한 잔으로 시작하세요. 그런 다음 강을 따라 도심으로 걸어가세요."
+    },
+    {
+      "prompt": "전부 걸어서 다닐 수 있어?",
+      "answer": "네. 언덕길에 편한 신발을 신고 쉬어 갈 시간을 남겨 두세요. 오후 일정은 여유롭게 잡는 게 좋아요."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "주말 여행을 준비하고 있어.",
+      "answer": "경로, 짐 목록, 떠오르는 아이디어를 이 채팅에 모아 두면 쉽게 찾을 수 있어요."
+    },
+    {
+      "prompt": "짐 목록에 뭘 넣어야 할까?",
+      "answer": "여행 서류, 겹쳐 입기 좋은 편한 옷, 충전기부터 챙기세요. 물병과 날씨에 필요한 물품도 추가하세요."
+    },
+    {
+      "prompt": "휴대폰으로 메모 몇 개 보낼게.",
+      "answer": "이미지, 문서, 음성 메모를 여기에 보내세요. 계획을 세울 때 한꺼번에 살펴볼 수 있어요."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "도시 기온에 대해 읽고 있어. 뭘 비교하면 좋을까?",
+      "answer": "그늘, 지표면 재료, 지역 날씨를 살펴보세요. 같은 시간대에 측정한 값을 비교하면 더 수월해요."
+    },
+    {
+      "prompt": "동네 계획이 유용하려면 뭐가 중요할까?",
+      "answer": "보행로와 사람이 많이 모이는 공공 공간을 우선하세요. 여러 접근법을 비교하고 각각의 근거를 확인하세요."
+    }
+  ],
+  "researchAgentName": "Hermes · 리서치 서버",
+  "writingAgentName": "Hermes · 글쓰기 서버"
+}

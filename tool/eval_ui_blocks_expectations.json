@@ -1,0 +1,239 @@
+{
+  "tortilla": {
+    "language": "ru"
+  },
+  "hike_day": {
+    "mustContain": [
+      "08:30",
+      "16:30",
+      "18",
+      "15",
+      "12:00",
+      "21",
+      "16:00",
+      "17",
+      "40"
+    ],
+    "language": "ru"
+  },
+  "phones": {
+    "mustContain": [
+      "Pine A",
+      "400",
+      "5000",
+      "128",
+      "Birch B",
+      "500",
+      "4500",
+      "256",
+      "Cedar C",
+      "450",
+      "5500"
+    ],
+    "language": "en"
+  },
+  "packing": {
+    "language": "ru"
+  },
+  "timeline": {
+    "mustContain": [
+      "2026-09-01",
+      "2026-09-12",
+      "2026-10-02",
+      "2026-10-15"
+    ],
+    "language": "en"
+  },
+  "remote_work": {
+    "language": "ru"
+  },
+  "trip_calc": {
+    "mustContain": [
+      "45",
+      "30",
+      "210",
+      "70"
+    ],
+    "language": "en"
+  },
+  "sales": {
+    "mustContain": [
+      "12",
+      "18",
+      "15",
+      "24"
+    ],
+    "language": "ru"
+  },
+  "event": {
+    "mustContain": [
+      "Team picnic",
+      "2026-11-07",
+      "12:30",
+      "15:00",
+      "UTC",
+      "Riverside Park",
+      "lunch"
+    ],
+    "language": "en"
+  },
+  "faq": {
+    "mustContain": [
+      "14:00",
+      "11:00",
+      "22:00",
+      "08:00"
+    ],
+    "language": "ru"
+  },
+  "links_gallery": {
+    "mustContain": [
+      "https://example.org/coast",
+      "https://example.org/forest",
+      "https://example.org/coast.jpg",
+      "https://example.org/forest.jpg"
+    ],
+    "language": "en"
+  },
+  "nearby": {
+    "mustContain": [
+      "Липа",
+      "200",
+      "Дуб",
+      "500",
+      "Камень",
+      "800"
+    ],
+    "language": "ru"
+  },
+  "score_facts": {
+    "mustContain": [
+      "8",
+      "10",
+      "9",
+      "7",
+      "20"
+    ],
+    "language": "en"
+  },
+  "warning": {
+    "language": "ru"
+  },
+  "trip_intake": {
+    "language": "en"
+  },
+  "casual": {
+    "language": "ru"
+  },
+  "poem": {
+    "language": "en"
+  },
+  "one_line": {
+    "mustContain": [
+      "Au"
+    ],
+    "language": "en"
+  },
+  "news_brief": {
+    "mustContain": [
+      "27",
+      "22",
+      "https://news.example.com/ru/lighthouses-2026"
+    ],
+    "language": "ru"
+  },
+  "quote_statement": {
+    "mustContain": [
+      "We will open the new penguin habitat to visitors on 1 November",
+      "Ana Example",
+      "Example Park"
+    ],
+    "language": "en"
+  },
+  "match_score": {
+    "mustContain": [
+      "Тенерифе",
+      "Малага",
+      "Игрок Первый",
+      "Игрок Второй",
+      "Игрок Третий",
+      "12",
+      "34",
+      "61",
+      "52"
+    ],
+    "language": "ru"
+  },
+  "booking_email": {
+    "mustContain": [
+      "DemoCar Demoport",
+      "08:40",
+      "Sample Airport",
+      "EX-00 123",
+      "+1 202 555 0147",
+      "Casa Example",
+      "Example Quay",
+      "Demo Isle",
+      "+44 20 7946 0123",
+      "+44 7700 900456",
+      "12:00",
+      "22:00"
+    ],
+    "language": "en"
+  },
+  "flight_status": {
+    "mustContain": [
+      "Example Air",
+      "4821",
+      "XXA",
+      "C27",
+      "13:25",
+      "14:30",
+      "XXB",
+      "18:05",
+      "19:10",
+      "27C",
+      "38"
+    ],
+    "language": "ru"
+  },
+  "fx_quote": {
+    "mustContain": [
+      "EUR/USD",
+      "1.0842",
+      "17:30",
+      "CEST",
+      "0.0021",
+      "0.19",
+      "1.0821",
+      "1.0808",
+      "1.0856",
+      "ECB"
+    ],
+    "language": "en"
+  },
+  "build_progress": {
+    "mustContain": [
+      "1.5.167",
+      "14:02",
+      "Windows",
+      "14:08",
+      "Android",
+      "14:09",
+      "14:10"
+    ],
+    "language": "ru"
+  },
+  "project_tree": {
+    "mustContain": [
+      "unboundchat",
+      "lib",
+      "features",
+      "main.dart",
+      "test",
+      "widget_test.dart",
+      "pubspec.yaml"
+    ],
+    "language": "en"
+  }
+}

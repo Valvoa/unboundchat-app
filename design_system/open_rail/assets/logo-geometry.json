@@ -1,0 +1,45 @@
+{
+  "_doc": "Open mark geometry for the animated logo. viewBox 0 0 1024 1024. The whole artwork is wrapped in translate(15, -70). The static logo must look exactly like assets/logo.svg; the animation only moves the pixel groups and draws the rail stroke.",
+  "viewBox": [0, 0, 1024, 1024],
+  "artworkTranslate": [15, -70],
+  "rail": {
+    "path": "M 489 331 H 320 C 273 331 239 368 239 418 V 637 C 239 688 275 724 322 724 H 344 V 811 C 344 829 362 838 376 826 L 474 724 H 659 C 708 724 739 690 739 642 V 553",
+    "strokeLinecap": "round",
+    "strokeLinejoin": "round",
+    "openings": [[489, 331], [739, 553]],
+    "layersBottomToTop": [
+      {"stroke": "#118fe6", "width": 76, "opacity": 0.06, "role": "glow"},
+      {"stroke": "#1aa9f2", "width": 58, "opacity": 0.10, "role": "glow"},
+      {"stroke": "#29dfff", "width": 44, "opacity": 0.14, "role": "glow"},
+      {"stroke": "#0d67bb", "width": 34, "opacity": 0.90, "role": "outline"},
+      {"stroke": "#3ba8f3", "width": 27, "opacity": 1.00, "role": "body"},
+      {"stroke": "gradient:rail-cyan", "width": 17, "opacity": 1.00, "role": "core"},
+      {"stroke": "#d2ffff", "width": 5, "opacity": 0.56, "role": "highlight"}
+    ]
+  },
+  "gradients": {
+    "rail-cyan": {"x1": 236, "y1": 818, "x2": 760, "y2": 304, "stops": [[0, "#74efff"], [0.46, "#9cffff"], [1, "#54dfff"]]},
+    "pixel-cyan": {"x1": 575, "y1": 490, "x2": 828, "y2": 185, "stops": [[0, "#87f7ff"], [0.54, "#5ce8ff"], [1, "#9cffff"]]},
+    "pixel-blue": {"x1": 735, "y1": 470, "x2": 820, "y2": 340, "stops": [[0, "#33c9ef"], [1, "#188ac4"]]},
+    "_units": "userSpaceOnUse: gradient coordinates are in artwork space and move with the pixel when it is translated"
+  },
+  "pixelLayersPerRect": [
+    {"fill": "#27dfff", "stroke": "#27dfff", "strokeWidth": 38, "opacity": 0.05, "role": "glow"},
+    {"fill": "#27dfff", "stroke": "#27dfff", "strokeWidth": 24, "opacity": 0.09, "role": "glow"},
+    {"fill": "#0d67bb", "stroke": "#0d67bb", "strokeWidth": 12, "strokeLinejoin": "round", "opacity": 0.9, "role": "outline"},
+    {"fill": "gradient:pixel-cyan | gradient:pixel-blue", "stroke": "#b9ffff (cyan) | #7deeff (blue)", "strokeWidth": 1, "strokeOpacity": 0.42, "role": "fill"}
+  ],
+  "pixels": {
+    "_format": "[x, y, width, height, rx, kind]  kind: cyan | blue | spark (spark is a single #c9ffff rect with no glow/outline)",
+    "list": [
+      [577, 403, 85, 86, 11, "cyan"], [676, 316, 66, 69, 8, "cyan"], [673, 218, 41, 43, 4, "cyan"], [582, 310, 32, 33, 3, "cyan"],
+      [781, 283, 29, 29, 3, "cyan"], [803, 182, 22, 24, 2, "cyan"], [560, 269, 14, 15, 1, "cyan"], [534, 301, 13, 13, 1, "cyan"],
+      [513, 331, 12, 12, 1, "cyan"], [593, 219, 10, 10, 1, "cyan"], [765, 234, 9, 9, 1, "cyan"], [852, 355, 8, 8, 1, "cyan"],
+      [479, 313, 21, 22, 1, "cyan"], [488, 302, 22, 22, 1, "cyan"], [500, 320, 14, 14, 1, "cyan"], [514, 331, 11, 12, 1, "cyan"],
+      [717, 527, 12, 12, 1, "cyan"], [727, 536, 18, 18, 1, "cyan"], [741, 542, 14, 14, 1, "cyan"],
+      [727, 436, 33, 34, 3, "blue"], [799, 386, 18, 18, 2, "blue"], [751, 500, 12, 12, 1, "blue"], [737, 516, 10, 9, 1, "blue"],
+      [769, 482, 3, 3, 0.7, "spark"]
+    ],
+    "animationOrder": "Sort ascending by min(distance(center, [489,331]), distance(center, [739,553])). Index i in that sorted order drives every stagger."
+  }
+}

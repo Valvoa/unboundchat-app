@@ -1,0 +1,22 @@
+{
+  "lib/services/sync/sync_pipeline/realtime_subscription.dart#RealtimeSubscription._readProfileAccountState#1": {
+    "member": "getCloudAccountState",
+    "digest": "c542c29144b4dc2fa1e1003395070edcc97a554f1fc8aec0c8edd260cb7a1142",
+    "classifications": []
+  },
+  "lib/services/sync/sync_pipeline/realtime_subscription.dart#RealtimeSubscription.subscribe#1": {
+    "member": "getCloudAccountState",
+    "digest": "51b687bbf6ff21a9821c3debeca6e5ade58c22c3c36a4e72480890c1866db934",
+    "classifications": []
+  },
+  "lib/services/sync/sync_pipeline/realtime_subscription.dart#RealtimeSubscription.subscribe#2": {
+    "member": "getCloudAccountState",
+    "digest": "51b687bbf6ff21a9821c3debeca6e5ade58c22c3c36a4e72480890c1866db934",
+    "classifications": []
+  },
+  "lib/services/sync/sync_pipeline/realtime_subscription.dart#RealtimeSubscription.subscribe#3": {
+    "member": "getCloudAccountState",
+    "digest": "51b687bbf6ff21a9821c3debeca6e5ade58c22c3c36a4e72480890c1866db934",
+    "classifications": []
+  }
+}

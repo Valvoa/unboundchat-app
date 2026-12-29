@@ -1,0 +1,91 @@
+{
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage._clearCanonicalSession#1": {
+    "member": "delete",
+    "digest": "c3544ced78973c45f8710123713828fc26bc047a49e72750b05880833d03b292",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage._initialize#1": {
+    "member": "_migrateLegacyValue",
+    "digest": "99821eed95d87a950c72710827e43a85a35065d4c998753ef3020741cd9bcaf4",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage._migrateLegacyValue#1": {
+    "member": "write",
+    "digest": "2eabcb2851e260cca84ac2add70df6c3f6e31a41d08f51b473a3488f14d0a303",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage._removeFromBothStores#1": {
+    "member": "delete",
+    "digest": "9a39f9ddbc96ef79e21950b483229b40092dc2a273c95e4fe49b7e7b48f67651",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.getItem#1": {
+    "member": "_migrateLegacyValue",
+    "digest": "3bd3259fce1d9a9f03ee2da0f590673f528386eb70ec7a78d760c0e3de37d9a0",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.persistSession#1": {
+    "member": "_writeSavePending",
+    "digest": "9fd7a785266e00d4d0a2fdfd8a135809b4cc085e24f0f291bcb214d3522c4cec",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.persistSession#2": {
+    "member": "write",
+    "digest": "9677880a752cb91f009e264024270598ec52b2d788816b25694d26902aa5d46b",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.persistSession#3": {
+    "member": "write",
+    "digest": "0b2cf312fafeca8bc141f6486664dd60273bbababe254bcd06dcf02098e0a4c5",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.removeItem#1": {
+    "member": "_removeFromBothStores",
+    "digest": "5344a1b4d846636eeb42dd570b50a6fe60a05b6e9c1869ecfccb2cc6528e8b78",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.removePersistedSession#1": {
+    "member": "_writeSavePending",
+    "digest": "7f562e1498fc4f4d4b09db4fc3bfd4d0bbe0f404a0ee2212cac32e22d24ea7e5",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.removePersistedSession#2": {
+    "member": "write",
+    "digest": "e2592c2f91ffabfd2e91d196dfbf5aebe93a4849c2126e1cdc84ab5fc89adc1e",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.removePersistedSession#3": {
+    "member": "_removeFromBothStores",
+    "digest": "5850b8c5ded756276d8cb5bcd3915b17f32dfaa61484b10592ac2ee467326a20",
+    "classifications": []
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#SecureSupabaseAuthStorage.setItem#1": {
+    "member": "write",
+    "digest": "6ce1975901917d92472caeed7a85ac212833eba83541952c400eb34b59a78e29",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#_FlutterSupabaseAuthSecretStore.delete#1": {
+    "member": "delete",
+    "digest": "3e04e63df921d652db59c2da90d9527a7e67585eff720ec978271d022bba525d",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_supabase_auth_storage.dart#_FlutterSupabaseAuthSecretStore.write#1": {
+    "member": "write",
+    "digest": "1b969f6c92b6ee4a85a3f68a127004c8fa6ad343aa65fa8bb308fdb9319f8728",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

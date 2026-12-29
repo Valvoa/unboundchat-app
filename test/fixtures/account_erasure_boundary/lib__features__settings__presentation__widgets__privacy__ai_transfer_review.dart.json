@@ -1,0 +1,17 @@
+{
+  "lib/features/settings/presentation/widgets/privacy/ai_transfer_review.dart#_PermissionsDialogState._revoke#1": {
+    "member": "revoke",
+    "digest": "9892ec34a7e8427739a51a7f740892cf0cafa12a55d547c1bb90780162d08672",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/widgets/privacy/ai_transfer_review.dart#_PermissionsDialogState.build#1": {
+    "member": "_revoke",
+    "digest": "d3a6d6033716b6d9a2bc0a5aaf8267b7ca4a89bdf22f40f781aa1dbf698fcfdb",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/widgets/privacy/ai_transfer_review.dart#_PermissionsDialogState.build#2": {
+    "member": "_revoke",
+    "digest": "d3a6d6033716b6d9a2bc0a5aaf8267b7ca4a89bdf22f40f781aa1dbf698fcfdb",
+    "classifications": []
+  }
+}

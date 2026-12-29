@@ -1,0 +1,12 @@
+{
+  "lib/services/e2e/desktop_stream/native_desktop_capture_guard.dart#NativeDesktopCaptureGuard.protect#1": {
+    "member": "invokeMethod",
+    "digest": "3ae0b664cd6be2774a46e7b89a1161b6366f11e3f0771da6273395c27d4dc9cd",
+    "classifications": []
+  },
+  "lib/services/e2e/desktop_stream/native_desktop_capture_guard.dart#NativeDesktopCaptureGuard.release#1": {
+    "member": "invokeMethod",
+    "digest": "879b4a812d4120ebfb4d26b671c3c741d9ae6166c6120202ac2b7191e0d429d4",
+    "classifications": []
+  }
+}

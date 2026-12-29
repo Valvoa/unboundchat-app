@@ -1,0 +1,22 @@
+{
+  "lib/services/storage/private_files/private_file_workspace_store.dart#_PreparedWorkspacePublication.plan#1": {
+    "member": "planWorkspacePublication",
+    "digest": "48431bad7d35292a173b708658878fadbf8323a3f244b18e9af8b7213defef39",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_workspace_store.dart#_PreparedWorkspacePublication.retire#1": {
+    "member": "_retireWorkspace",
+    "digest": "b61d5276195845131cec74acca212770dafcb5226bd222eb905896ecfc254748",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_workspace_store.dart#_WorkspaceCandidateOwner._retireWorkspace#1": {
+    "member": "finish",
+    "digest": "0d6b6a0cee76105b9af322da0e6ce52b8a063395771d04b1a5eedc5d1c8bbdda",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_workspace_store.dart#_WorkspaceCandidateOwner._retireWorkspace#2": {
+    "member": "finishAbort",
+    "digest": "b3ac6edf6f05fc68f0d4fda2236419acf6d6237f7f61c06f490b95a626de9a18",
+    "classifications": []
+  }
+}

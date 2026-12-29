@@ -1,0 +1,58 @@
+{
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier._revokeRejectedKey#1": {
+    "member": "write",
+    "digest": "5da68e67ea7c4321558c725af1edd9bb55d1b24cb91dd83ab8bbf3668daede14",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier._saveApiKey#1": {
+    "member": "write",
+    "digest": "13ce803a2b39df0acf46716b0b7d7ac3379fe06f86b9653095b361a351e055eb",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier._saveApiKey#2": {
+    "member": "saveApiKey",
+    "digest": "14af05ef01066a4950750eee433945b41508fb47701f27260074415aa3fb40b9",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier.deleteKey#1": {
+    "member": "deleteApiKey",
+    "digest": "4b17927b9636faaf455d4b3812e6fc007a845e5a611826403c2de6b06dc6dd43",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier.deleteKey#2": {
+    "member": "delete",
+    "digest": "8487e8ae3c06047d4aa6576de6feaf6d5be91f83c8dba1387cf485a24b87239e",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier.saveAndValidate#1": {
+    "member": "_saveApiKey",
+    "digest": "8a75f88e4488fc7c81bb4d89a813f53182fbc94626d07af4c7b81341e4290eaf",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier.saveAndValidate#2": {
+    "member": "_revokeRejectedKey",
+    "digest": "5c9a8b99021d318b4cbe0bc3de1d43c9bc6e2e98be78fccedf04960e14309a22",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/presentation/providers/api_key_provider.dart#ApiKeyNotifier.saveForIdentityHandoff#1": {
+    "member": "_saveApiKey",
+    "digest": "dd93f6ce57ff47dedb50674e354883f21e612b7d3c17090a4c4713f6c5bb81e0",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

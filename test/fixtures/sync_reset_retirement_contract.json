@@ -1,0 +1,24 @@
+{
+  "request": {
+    "method": "POST",
+    "path": "/functions/v1/sync-blob-storage",
+    "headers": {
+      "authorization": "Bearer e30.e30.fixture",
+      "content-type": "application/json",
+      "x-unbound-app-build": "638"
+    },
+    "body": {
+      "action": "retirement-cleanup",
+      "resetGeneration": "8",
+      "capability": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA="
+    }
+  },
+  "responses": {
+    "200": { "deleted": 0, "pending": 0 },
+    "400": { "error": "invalid_reset_capability" },
+    "403": { "error": "sync_delete_denied" },
+    "423": { "error": "sync_reset_account_deleting" },
+    "426": { "error": "sync_reset_update_required" },
+    "500": { "error": "blob_operation_failed" }
+  }
+}

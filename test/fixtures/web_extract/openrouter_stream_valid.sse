@@ -1,0 +1,7 @@
+data: {"choices":[{"delta":{"content":"A result","annotations":[{"type":"url_citation","url_citation":{"url":"https://example.org/a","title":"Source A","start_index":0,"end_index":8}}]},"finish_reason":null}]}
+
+data: {"choices":[{"delta":{"server_tool_calls":[{"id":"search-1","type":"openrouter:web_search","query":"latest news"}]},"finish_reason":null}]}
+
+data: {"choices":[{"finish_reason":"stop"}]}
+
+data: [DONE]

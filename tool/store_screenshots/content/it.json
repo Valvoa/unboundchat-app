@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Il tuo agente IA, in un’app",
+    "I server di UnboundChat non possono leggere le tue chat.",
+    "Collega Hermes o OpenClaw",
+    "Aggiungi dispositivi con un codice QR",
+    "Controlla ogni dispositivo",
+    "Oppure chatta con centinaia di modelli",
+    "Risposte con fonti da verificare",
+    "File, immagini e voce in chat"
+  ],
+  "featureHeadline": "Il tuo agente IA",
+  "agentName": "Hermes · server domestico",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Telefono di Alex",
+  "laptopName": "Portatile di Alex",
+  "representative": "Dati dimostrativi",
+  "chatTitle": "Un giorno a Lisbona",
+  "chatPrompt": "Organizza una giornata tranquilla a Lisbona.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Un giorno a Lisbona\", \"items\": [{\"title\": \"09:00 · Si parte da Alfama\"}, {\"title\": \"11:00 · Lungo il fiume\", \"detail\": \"Raggiungi a piedi Praça do Comércio.\"}, {\"title\": \"13:00 · Pranzo a Baixa\"}, {\"title\": \"16:00 · Tramonto al belvedere\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Perché le città piantano alberi",
+  "researchPrompt": "In che modo gli alberi rinfrescano le città?",
+  "researchAnswer": "## Una città più fresca, naturalmente\n\nGli alberi rinfrescano le strade con l’ombra e l’acqua rilasciata dalle foglie.\n\n**Il punto chiave:** proteggere gli alberi adulti e piantarne lungo i percorsi pedonali. I risultati dipendono dal clima, dalle specie e dalla conformazione delle strade.",
+  "mediaTitle": "Idee per il fine settimana",
+  "mediaPrompt": "Organizza questi file per me.",
+  "mediaAnswer": "L’immagine, la lista per la valigia e la nota vocale sono tutte qui. Prepariamo un programma.",
+  "documentName": "Lista per la valigia.pdf",
+  "imageName": "Logo UnboundChat.png",
+  "voiceName": "Idee per il viaggio.m4a",
+  "modelVariant": "Ragionamento",
+  "topics": [
+    "Un giorno a Lisbona",
+    "Menù settimanale",
+    "Correggere un test instabile",
+    "Riassumere uno studio sul sonno",
+    "Progettare un giardino",
+    "Lista di letture",
+    "Un viaggio in treno a Vienna",
+    "Idee per un giardino sul balcone",
+    "Capire le funzioni asincrone",
+    "Un menù di stagione",
+    "Appunti dal museo",
+    "Ricerca: energia pulita",
+    "Un percorso tranquillo a piedi",
+    "Imparare una nuova lingua",
+    "Revisione di uno script Python",
+    "Una settimana di pranzi semplici",
+    "Confronto tra biciclette elettriche",
+    "Appunti da una conferenza pubblica",
+    "Una guida di Porto",
+    "Un lievito madre",
+    "Ordinare una lista in Dart",
+    "Ricerca: correnti oceaniche",
+    "Organizzare un picnic in famiglia",
+    "Un piano di lettura in biblioteca",
+    "Una ricetta per la zuppa di lenticchie",
+    "Una guida alle escursioni locali"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Alberi e vegetazione",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "L’ombra e l’evapotraspirazione aiutano a rinfrescare l’aria."
+    },
+    {
+      "title": "Spazi verdi urbani",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Gli spazi verdi favoriscono un ambiente urbano sano."
+    },
+    {
+      "title": "Città e clima",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "L’adattamento urbano include le infrastrutture verdi."
+    }
+  ],
+  "workPcName": "PC di lavoro di Alex",
+  "projectNames": [
+    "Viaggio in Portogallo",
+    "Studio in casa"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Ho un giorno a Lisbona. Da dove comincio?",
+      "answer": "Comincia da Alfama, tra strade tranquille, case rivestite di azulejos e un caffè. Poi segui il fiume verso il centro."
+    },
+    {
+      "prompt": "Posso fare tutto a piedi?",
+      "answer": "Sì. Indossa scarpe comode per le salite e lascia tempo per le soste. Tieni flessibile il programma del pomeriggio."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Sto preparando un viaggio per il fine settimana.",
+      "answer": "Conserva il percorso, la lista per la valigia e le idee veloci in questa chat per ritrovarli facilmente."
+    },
+    {
+      "prompt": "Cosa metto nella lista per la valigia?",
+      "answer": "Comincia con i documenti di viaggio, vestiti comodi da indossare a strati e un caricabatterie. Aggiungi una borraccia e il necessario in base al meteo."
+    },
+    {
+      "prompt": "Invierò qualche appunto dal telefono.",
+      "answer": "Invia qui l’immagine, il documento e la nota vocale. Potrai rivederli insieme quando vorrai preparare un programma."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Sto leggendo delle temperature nelle città. Cosa dovrei confrontare?",
+      "answer": "Considera l’ombra, i materiali delle superfici e il meteo locale. È più facile confrontare misurazioni prese alla stessa ora."
+    },
+    {
+      "prompt": "Cosa rende utile un piano per un quartiere?",
+      "answer": "Dai priorità ai percorsi pedonali e agli spazi pubblici frequentati. Confronta più approcci e verifica le prove a sostegno di ciascuno."
+    }
+  ],
+  "researchAgentName": "Hermes · server di ricerca",
+  "writingAgentName": "Hermes · server di scrittura"
+}

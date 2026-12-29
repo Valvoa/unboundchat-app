@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat bruker mikrofonen din til å ta opp talemeldinger. Du kan for eksempel ta opp et muntlig spørsmål som transkriberes til en samtale med KI.";

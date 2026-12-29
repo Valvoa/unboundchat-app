@@ -1,0 +1,63 @@
+{
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController._cleanupProviderBackups#1": {
+    "member": "deleteBackup",
+    "digest": "c59c79d992cfffde719fe63466d479c3c2f1196b7e1c96ec29edd1ff63b5cfae",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController._deleteAllProviderBackups#1": {
+    "member": "deleteBackup",
+    "digest": "b40e4ced1b4e2524fca38ca3f5713093577f6947f79685b72b1a17b4f680eb0e",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.cleanupOldRemoteBackups#1": {
+    "member": "_cleanupProviderBackups",
+    "digest": "8255732956e88f5b4d0b1f0f73ab617f2ccbac383cc9c542dd0197bfac1e5c91",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.cleanupOldRemoteBackups#2": {
+    "member": "_cleanupProviderBackups",
+    "digest": "c3bc348068c53c6427899cd4bea219157793ac06e1479b60327c1027b2434365",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.deleteRemoteBackup#1": {
+    "member": "deleteBackup",
+    "digest": "f69adcecfd6397f146899c886024342723f3b0b17c5476b76f15137ab91f9410",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.restoreFromCloud#1": {
+    "member": "restoreFromCloud",
+    "digest": "1ab72ed40fb5908e152ba81fc7999050c9fa652ce8b4c440de087009940f39a1",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.restoreFromFile#1": {
+    "member": "restoreFromFile",
+    "digest": "f268842ea1479921e3dee87387af36f970f8d01235763f7b31f0c73b8d02fcef",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.runForegroundBackup#1": {
+    "member": "runForeground",
+    "digest": "4c8b59be8590f5d5499a5ced44ee77cabcb2ba1d93bb6bf1a8e0581b1a1510d5",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.runForegroundBackup#2": {
+    "member": "checkAndExecutePendingBackup",
+    "digest": "0071977280c70745ce827e301776e2304c70334bd5ca0218e41a85c75af796e1",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.saveNetworkShareConfig#1": {
+    "member": "saveConfig",
+    "digest": "10f8ea1c1f047c09f8deda4c677f8a0efbac38995a2cc95fdcfdb0df0dd884c1",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_backup_controller.dart#SettingsBackupController.saveS3Config#1": {
+    "member": "saveConfig",
+    "digest": "b9e38d83e39b77936627ec984b6b2a6372dac5d463527d5f135d220d88ec17f1",
+    "classifications": []
+  }
+}

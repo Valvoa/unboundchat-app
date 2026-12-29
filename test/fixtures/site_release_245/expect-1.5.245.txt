@@ -1,0 +1,5 @@
+https://releases.unboundchat.net/v1.5.245/android/UnboundChat-1.5.245+634-direct.apk 272487381 15982b0a72fab77991989be71f2313ac611a8da205f6dcfae255d654d5bbdff0
+https://releases.unboundchat.net/v1.5.245/linux/UnboundChat-1.5.245+634-amd64.deb 262827746 d48571815c6bb14d4d946b5802803c6c13740bf404b1a9de464f36c2eec17301
+https://releases.unboundchat.net/v1.5.245/linux/UnboundChat-1.5.245+634-x86_64.rpm 275877905 bab738fee30568b58b4ba3050a2d83ace55a6a259b95f23673c23af1fe07b032
+https://releases.unboundchat.net/v1.5.245/linux/UnboundChat-1.5.245+634-x86_64.AppImage 343927288 285e78db8eb0139b16ad5e70ca7f5f15c3a6763188811c8986f3ce58b20e58c4
+MANIFEST 1.5.245+634

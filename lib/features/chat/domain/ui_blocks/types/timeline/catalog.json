@@ -1,0 +1,17 @@
+{
+  "type": "timeline",
+  "introducedIn": 2,
+  "whenToUse": "Dated sequence; dayplan for timed stops, steps for undated procedures.",
+  "schema": "Required: items. Each item: date, title",
+  "limits": "1–20 items; detail ≤400. Preserve date labels and order; YYYY-MM-DD enables day status.",
+  "example": {
+    "type": "timeline",
+    "items": [
+      {
+        "date": "2026-10-23",
+        "title": "Arrive",
+        "detail": "Settle in."
+      }
+    ]
+  }
+}

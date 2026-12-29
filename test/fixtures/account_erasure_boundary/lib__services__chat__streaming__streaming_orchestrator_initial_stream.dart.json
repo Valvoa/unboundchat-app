@@ -1,0 +1,7 @@
+{
+  "lib/services/chat/streaming/streaming_orchestrator_initial_stream.dart#StreamingOrchestratorInitialStream.createInitialStream#1": {
+    "member": "_withGeminiFailover",
+    "digest": "06d52110652b4d024b71d3d5a1dabb31e5c26160be8293fb652cc724d1e00f56",
+    "classifications": []
+  }
+}

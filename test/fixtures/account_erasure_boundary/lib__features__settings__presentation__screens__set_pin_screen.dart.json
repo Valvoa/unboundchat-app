@@ -1,0 +1,12 @@
+{
+  "lib/features/settings/presentation/screens/set_pin_screen.dart#_SetPinScreenState._submit#1": {
+    "member": "authorizePinChange",
+    "digest": "6163466dc2824f8482b5adad2f68cbb582be5d16d96c46935dad1b5dfa3b9e67",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/set_pin_screen.dart#_SetPinScreenState._submit#2": {
+    "member": "setPin",
+    "digest": "9dea013713b578bd78b19ead4537733a82e385c8b9ee189259da17037b94a192",
+    "classifications": []
+  }
+}

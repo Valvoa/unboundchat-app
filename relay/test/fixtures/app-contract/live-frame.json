@@ -1,0 +1,13 @@
+{
+  "keys": [
+    "type",
+    "event"
+  ],
+  "sample": {
+    "type": "live",
+    "event": {
+      "version": 1,
+      "type": "topology_changed"
+    }
+  }
+}

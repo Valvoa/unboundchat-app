@@ -1,0 +1,10 @@
+{
+  "baseRows": 148894,
+  "calibrationRows": 8836,
+  "testRows": 8811,
+  "baseSha256": "b3d5a97c8d4491f7e2cf84a9c4c1c3cc814aee52595a94531084d5080b0bef98",
+  "originalHoldoutUnchanged": true,
+  "addedTrainingRows": 3656,
+  "removedTrainingRows": 34,
+  "netNewTrainingRows": 3622
+}

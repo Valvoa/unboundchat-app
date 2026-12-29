@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat, sesli mesaj kaydetmek için mikrofonunuzu kullanır. Örneğin, yapay zekâ ile sohbet için metne dönüştürülecek bir soruyu sesli olarak kaydedebilirsiniz.";

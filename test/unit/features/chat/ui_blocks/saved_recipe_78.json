@@ -1,0 +1,65 @@
+{
+  "type": "recipe",
+  "title": "Papas arrugadas con mojo picón",
+  "servings": 4,
+  "time": "45 min",
+  "ingredients": [
+    {
+      "qty": 1,
+      "unit": "kg",
+      "name": "small Canary potatoes (papas bonitas) or small waxy new potatoes"
+    },
+    {
+      "qty": 1,
+      "unit": "l",
+      "name": "water — just enough to barely cover them"
+    },
+    {
+      "qty": 250,
+      "unit": "g",
+      "name": "coarse sea salt"
+    },
+    {
+      "qty": 4,
+      "name": "garlic cloves"
+    },
+    {
+      "qty": 2,
+      "name": "dried picona peppers, or 3–4 dried guindillas"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "name": "cumin seeds"
+    },
+    {
+      "qty": 1,
+      "unit": "tsp",
+      "name": "pimentón — sweet or hot, to taste"
+    },
+    {
+      "qty": 20,
+      "unit": "ml",
+      "name": "white wine vinegar"
+    },
+    {
+      "qty": 150,
+      "unit": "ml",
+      "name": "extra virgin olive oil"
+    },
+    {
+      "qty": 1,
+      "name": "pinch of coarse salt for the mojo"
+    }
+  ],
+  "steps": [
+    "Make the mojo first so it can sit. Traditionally in a mortar: pound the garlic, the deseeded dried peppers, the cumin seeds and a pinch of salt into a smooth paste.",
+    "Add the pimentón, then trickle in the oil and vinegar slowly, pounding until thick and emulsified. Loosen with a splash of water if it tightens too much. A blender works and is faster, though it gives a looser sauce.",
+    "Wash the potatoes but do not peel or cut them. Put them in a wide pot and add hot water only to the level of the potatoes — they should be barely covered, not swimming.",
+    "Add the 250 g of coarse salt. That sounds absurd; it is not. The potatoes take only what they need and the rest stays in the pot.",
+    "Boil hard, uncovered, until the water has almost gone — roughly 20–25 minutes for small potatoes. Test with a fork from about 18 minutes; timing depends entirely on size.",
+    "When barely a quarter of the water is left, start shaking the pot by its handles in a circular motion. Do not stir with a spoon or fork — a spoon crushes them and defeats the point. Keep shaking until the water is completely gone.",
+    "Off the heat, leave them uncovered in the pot so they dry rather than steam. They should come out wrinkled with a fine white salt crust.",
+    "Serve hot with the mojo at room temperature, so the oil in the sauce melts into the potato."
+  ]
+}

@@ -1,0 +1,36 @@
+{
+  "type": "weather",
+  "introducedIn": 2,
+  "whenToUse": "Sourced conditions/forecasts; never infer from a trip plan.",
+  "schema": "Required: location, now (temp, condition). Optional hourly: each time, temp, condition. Optional daily: each day, min, max, condition",
+  "limits": "unit C|F (default C); condition clear|partly|cloudy|rain|showers|storm|snow|fog|wind|night-clear|night-cloudy. hourly ≤24; daily ≤7; min≤max; precip 0–100.",
+  "example": {
+    "type": "weather",
+    "location": "Santa Cruz",
+    "source": "Sample forecast",
+    "unit": "C",
+    "now": {
+      "temp": 24,
+      "condition": "clear",
+      "wind": "18 km/h",
+      "feels": 23
+    },
+    "hourly": [
+      {
+        "time": "20:00",
+        "temp": 22,
+        "condition": "partly",
+        "precip": 10
+      }
+    ],
+    "daily": [
+      {
+        "day": "Sun",
+        "min": 18,
+        "max": 25,
+        "condition": "clear",
+        "precip": 0
+      }
+    ]
+  }
+}

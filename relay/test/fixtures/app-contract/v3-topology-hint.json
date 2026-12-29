@@ -1,0 +1,12 @@
+{
+  "keys": [
+    "version",
+    "type",
+    "topologyRevision"
+  ],
+  "sample": {
+    "version": 2,
+    "type": "topology_changed",
+    "topologyRevision": 1
+  }
+}

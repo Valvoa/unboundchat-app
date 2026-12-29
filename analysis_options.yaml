@@ -1,0 +1,50 @@
+# SPDX-License-Identifier: MIT
+# This file configures the analyzer, which statically analyzes Dart code to
+# check for errors, warnings, and lints.
+#
+# Ratchet analyzer rules only after the current codebase already satisfies
+# the stricter setting. Do not loosen rules without a documented reason.
+
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    # Isolated flavor copies have their own graph and checks.
+    - build/**
+    - packages/**
+    # Profile templates are installed at the app root by build_flavor.py.
+    # Their asset/path entries intentionally refer to that root, not here.
+    - build_profiles/**
+    # Vendored runtime libraries and tests are intentionally analyzed. Only
+    # upstream examples and generation tools sit outside the app quality gate.
+    - third_party/lucide_icons/example/**
+    - third_party/lucide_icons/tool/**
+    - third_party/phosphor_flutter/example/**
+    - third_party/shared_preferences_foundation/pigeons/**
+    - test_*.dart
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+    # Generated localization sources — owned by `flutter gen-l10n`.
+    - "lib/l10n/app_localizations*.dart"
+  # Severity overrides for ratcheted analyzer findings.
+  errors:
+    # Current ratchet: no known offenders remain, so new occurrences fail.
+    dead_null_aware_expression: error
+    # Burn-down completed 2026-07-31; the analyzer now owns this invariant.
+    unawaited_futures: warning
+
+linter:
+  rules:
+    prefer_const_constructors: true
+    prefer_const_declarations: true
+    prefer_const_literals_to_create_immutables: true
+    # ── Phase 0 additions: observability lints. ──
+    # These fire at info severity so they show up in `flutter analyze`
+    # without failing the build. Phases 1 and 4 will tighten them.
+    empty_catches: true        # Phase 4 fixes the 77 silent catches.
+    unawaited_futures: true    # Catches fire-and-forget Future calls.
+    # `avoid_print` is already on via flutter_lints. The 7 `print()` calls in
+    # production code are addressed in Phase 1 alongside debugPrint().
+
+# Additional information about this file can be found at
+# https://dart.dev/guides/language/analysis-options

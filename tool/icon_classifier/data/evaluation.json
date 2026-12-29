@@ -1,0 +1,1702 @@
+{
+  "overall": {
+    "rows": 30733,
+    "top1": 0.5645722838642502,
+    "top3": 0.7186412000130153,
+    "category": 0.7119057690430481,
+    "acceptable": 0.6094100803696353
+  },
+  "perLanguage": {
+    "ar": {
+      "rows": 1639,
+      "top1": 0.7071384990848079,
+      "top3": 0.8206223306894448,
+      "category": 0.8090298962782184,
+      "acceptable": 0.7333740085417938
+    },
+    "cs": {
+      "rows": 1579,
+      "top1": 0.6903103229892337,
+      "top3": 0.8163394553514883,
+      "category": 0.8017732742241925,
+      "acceptable": 0.7289423685877138
+    },
+    "da": {
+      "rows": 1448,
+      "top1": 0.6526243093922652,
+      "top3": 0.7859116022099447,
+      "category": 0.774171270718232,
+      "acceptable": 0.68853591160221
+    },
+    "de": {
+      "rows": 1397,
+      "top1": 0.6478167501789549,
+      "top3": 0.7931281317108089,
+      "category": 0.7738010021474588,
+      "acceptable": 0.7022190408017179
+    },
+    "el": {
+      "rows": 1231,
+      "top1": 0.5621445978878961,
+      "top3": 0.7043054427294883,
+      "category": 0.7043054427294883,
+      "acceptable": 0.6100731112916328
+    },
+    "en": {
+      "rows": 904,
+      "top1": 0.6172566371681416,
+      "top3": 0.7588495575221239,
+      "category": 0.7599557522123894,
+      "acceptable": 0.665929203539823
+    },
+    "es": {
+      "rows": 892,
+      "top1": 0.5392376681614349,
+      "top3": 0.7051569506726457,
+      "category": 0.6939461883408071,
+      "acceptable": 0.5751121076233184
+    },
+    "fa": {
+      "rows": 741,
+      "top1": 0.5870445344129555,
+      "top3": 0.757085020242915,
+      "category": 0.7219973009446694,
+      "acceptable": 0.6356275303643725
+    },
+    "fi": {
+      "rows": 912,
+      "top1": 0.46710526315789475,
+      "top3": 0.631578947368421,
+      "category": 0.6074561403508771,
+      "acceptable": 0.5109649122807017
+    },
+    "fr": {
+      "rows": 920,
+      "top1": 0.5380434782608695,
+      "top3": 0.6771739130434783,
+      "category": 0.6967391304347826,
+      "acceptable": 0.5815217391304348
+    },
+    "he": {
+      "rows": 900,
+      "top1": 0.47555555555555556,
+      "top3": 0.6355555555555555,
+      "category": 0.6355555555555555,
+      "acceptable": 0.5122222222222222
+    },
+    "hi": {
+      "rows": 910,
+      "top1": 0.5340659340659341,
+      "top3": 0.6956043956043956,
+      "category": 0.7087912087912088,
+      "acceptable": 0.5868131868131868
+    },
+    "hu": {
+      "rows": 906,
+      "top1": 0.48123620309050774,
+      "top3": 0.6214128035320088,
+      "category": 0.630242825607064,
+      "acceptable": 0.5231788079470199
+    },
+    "id": {
+      "rows": 901,
+      "top1": 0.6570477247502775,
+      "top3": 0.8268590455049944,
+      "category": 0.7891231964483907,
+      "acceptable": 0.7003329633740288
+    },
+    "it": {
+      "rows": 917,
+      "top1": 0.5387131952017448,
+      "top3": 0.7022900763358778,
+      "category": 0.6826608505997819,
+      "acceptable": 0.5997818974918212
+    },
+    "ja": {
+      "rows": 925,
+      "top1": 0.44216216216216214,
+      "top3": 0.5989189189189189,
+      "category": 0.5989189189189189,
+      "acceptable": 0.4864864864864865
+    },
+    "ko": {
+      "rows": 922,
+      "top1": 0.5433839479392625,
+      "top3": 0.7093275488069414,
+      "category": 0.6843817787418656,
+      "acceptable": 0.5878524945770065
+    },
+    "ms": {
+      "rows": 906,
+      "top1": 0.6445916114790287,
+      "top3": 0.7947019867549668,
+      "category": 0.7682119205298014,
+      "acceptable": 0.6876379690949227
+    },
+    "nb": {
+      "rows": 901,
+      "top1": 0.5782463928967814,
+      "top3": 0.7436182019977803,
+      "category": 0.7258601553829079,
+      "acceptable": 0.6237513873473918
+    },
+    "nl": {
+      "rows": 919,
+      "top1": 0.55930359085963,
+      "top3": 0.7181719260065288,
+      "category": 0.7290533188248096,
+      "acceptable": 0.6245919477693145
+    },
+    "pl": {
+      "rows": 910,
+      "top1": 0.5032967032967033,
+      "top3": 0.6648351648351648,
+      "category": 0.6593406593406593,
+      "acceptable": 0.5494505494505495
+    },
+    "pt": {
+      "rows": 916,
+      "top1": 0.5534934497816594,
+      "top3": 0.7379912663755459,
+      "category": 0.7139737991266376,
+      "acceptable": 0.6135371179039302
+    },
+    "ro": {
+      "rows": 910,
+      "top1": 0.4868131868131868,
+      "top3": 0.6373626373626373,
+      "category": 0.6736263736263737,
+      "acceptable": 0.521978021978022
+    },
+    "ru": {
+      "rows": 916,
+      "top1": 0.5043668122270742,
+      "top3": 0.638646288209607,
+      "category": 0.6844978165938864,
+      "acceptable": 0.5425764192139738
+    },
+    "sv": {
+      "rows": 902,
+      "top1": 0.5532150776053215,
+      "top3": 0.7106430155210643,
+      "category": 0.7084257206208425,
+      "acceptable": 0.5975609756097561
+    },
+    "th": {
+      "rows": 890,
+      "top1": 0.5314606741573034,
+      "top3": 0.7134831460674157,
+      "category": 0.6898876404494382,
+      "acceptable": 0.5775280898876405
+    },
+    "tr": {
+      "rows": 900,
+      "top1": 0.55,
+      "top3": 0.7344444444444445,
+      "category": 0.7077777777777777,
+      "acceptable": 0.6044444444444445
+    },
+    "uk": {
+      "rows": 898,
+      "top1": 0.4922048997772829,
+      "top3": 0.6603563474387528,
+      "category": 0.6748329621380846,
+      "acceptable": 0.5456570155902004
+    },
+    "vi": {
+      "rows": 905,
+      "top1": 0.5845303867403315,
+      "top3": 0.7701657458563536,
+      "category": 0.7513812154696132,
+      "acceptable": 0.6397790055248619
+    },
+    "zh": {
+      "rows": 905,
+      "top1": 0.487292817679558,
+      "top3": 0.6419889502762431,
+      "category": 0.6508287292817679,
+      "acceptable": 0.5204419889502763
+    },
+    "zh_TW": {
+      "rows": 911,
+      "top1": 0.4950603732162459,
+      "top3": 0.6531284302963776,
+      "category": 0.6509330406147091,
+      "acceptable": 0.535675082327113
+    }
+  },
+  "oldFrozenTopical": {
+    "overall": {
+      "rows": 7284,
+      "top1": 0.671334431630972,
+      "top3": 0.8180944535969248,
+      "category": 0.7973640856672158,
+      "acceptable": 0.7158154859967051
+    },
+    "perLanguage": {
+      "ar": {
+        "rows": 235,
+        "top1": 0.6425531914893617,
+        "top3": 0.7872340425531915,
+        "category": 0.774468085106383,
+        "acceptable": 0.6808510638297872
+      },
+      "cs": {
+        "rows": 235,
+        "top1": 0.6808510638297872,
+        "top3": 0.7957446808510639,
+        "category": 0.7787234042553192,
+        "acceptable": 0.723404255319149
+      },
+      "da": {
+        "rows": 235,
+        "top1": 0.7106382978723405,
+        "top3": 0.8638297872340426,
+        "category": 0.8425531914893617,
+        "acceptable": 0.7531914893617021
+      },
+      "de": {
+        "rows": 236,
+        "top1": 0.7245762711864406,
+        "top3": 0.8389830508474576,
+        "category": 0.8389830508474576,
+        "acceptable": 0.7669491525423728
+      },
+      "el": {
+        "rows": 233,
+        "top1": 0.6266094420600858,
+        "top3": 0.8068669527896996,
+        "category": 0.7467811158798283,
+        "acceptable": 0.6952789699570815
+      },
+      "en": {
+        "rows": 235,
+        "top1": 0.6936170212765957,
+        "top3": 0.8595744680851064,
+        "category": 0.825531914893617,
+        "acceptable": 0.7574468085106383
+      },
+      "es": {
+        "rows": 235,
+        "top1": 0.7319148936170212,
+        "top3": 0.8595744680851064,
+        "category": 0.8638297872340426,
+        "acceptable": 0.7574468085106383
+      },
+      "fa": {
+        "rows": 235,
+        "top1": 0.6851063829787234,
+        "top3": 0.8638297872340426,
+        "category": 0.825531914893617,
+        "acceptable": 0.7361702127659574
+      },
+      "fi": {
+        "rows": 235,
+        "top1": 0.6425531914893617,
+        "top3": 0.774468085106383,
+        "category": 0.7829787234042553,
+        "acceptable": 0.6893617021276596
+      },
+      "fr": {
+        "rows": 235,
+        "top1": 0.7148936170212766,
+        "top3": 0.8425531914893617,
+        "category": 0.8127659574468085,
+        "acceptable": 0.7531914893617021
+      },
+      "he": {
+        "rows": 235,
+        "top1": 0.6170212765957447,
+        "top3": 0.7702127659574468,
+        "category": 0.7872340425531915,
+        "acceptable": 0.6595744680851063
+      },
+      "hi": {
+        "rows": 235,
+        "top1": 0.7446808510638298,
+        "top3": 0.8638297872340426,
+        "category": 0.8595744680851064,
+        "acceptable": 0.8042553191489362
+      },
+      "hu": {
+        "rows": 236,
+        "top1": 0.6101694915254238,
+        "top3": 0.7415254237288136,
+        "category": 0.7542372881355932,
+        "acceptable": 0.6652542372881356
+      },
+      "id": {
+        "rows": 236,
+        "top1": 0.7754237288135594,
+        "top3": 0.902542372881356,
+        "category": 0.8601694915254238,
+        "acceptable": 0.826271186440678
+      },
+      "it": {
+        "rows": 235,
+        "top1": 0.723404255319149,
+        "top3": 0.8723404255319149,
+        "category": 0.8297872340425532,
+        "acceptable": 0.774468085106383
+      },
+      "ja": {
+        "rows": 235,
+        "top1": 0.6212765957446809,
+        "top3": 0.7617021276595745,
+        "category": 0.7446808510638298,
+        "acceptable": 0.6553191489361702
+      },
+      "ko": {
+        "rows": 235,
+        "top1": 0.6595744680851063,
+        "top3": 0.8127659574468085,
+        "category": 0.774468085106383,
+        "acceptable": 0.6978723404255319
+      },
+      "ms": {
+        "rows": 235,
+        "top1": 0.7276595744680852,
+        "top3": 0.8808510638297873,
+        "category": 0.8468085106382979,
+        "acceptable": 0.7787234042553192
+      },
+      "nb": {
+        "rows": 234,
+        "top1": 0.6923076923076923,
+        "top3": 0.8504273504273504,
+        "category": 0.8076923076923077,
+        "acceptable": 0.7264957264957265
+      },
+      "nl": {
+        "rows": 235,
+        "top1": 0.7063829787234043,
+        "top3": 0.8425531914893617,
+        "category": 0.8382978723404255,
+        "acceptable": 0.774468085106383
+      },
+      "pl": {
+        "rows": 235,
+        "top1": 0.5787234042553191,
+        "top3": 0.7063829787234043,
+        "category": 0.7021276595744681,
+        "acceptable": 0.6
+      },
+      "pt": {
+        "rows": 234,
+        "top1": 0.717948717948718,
+        "top3": 0.8504273504273504,
+        "category": 0.8290598290598291,
+        "acceptable": 0.7564102564102564
+      },
+      "ro": {
+        "rows": 236,
+        "top1": 0.597457627118644,
+        "top3": 0.7584745762711864,
+        "category": 0.7627118644067796,
+        "acceptable": 0.6313559322033898
+      },
+      "ru": {
+        "rows": 234,
+        "top1": 0.6965811965811965,
+        "top3": 0.7735042735042735,
+        "category": 0.8076923076923077,
+        "acceptable": 0.7222222222222222
+      },
+      "sv": {
+        "rows": 235,
+        "top1": 0.6595744680851063,
+        "top3": 0.7957446808510639,
+        "category": 0.7787234042553192,
+        "acceptable": 0.6978723404255319
+      },
+      "th": {
+        "rows": 235,
+        "top1": 0.6723404255319149,
+        "top3": 0.8425531914893617,
+        "category": 0.8,
+        "acceptable": 0.723404255319149
+      },
+      "tr": {
+        "rows": 235,
+        "top1": 0.625531914893617,
+        "top3": 0.8170212765957446,
+        "category": 0.7829787234042553,
+        "acceptable": 0.6851063829787234
+      },
+      "uk": {
+        "rows": 234,
+        "top1": 0.6410256410256411,
+        "top3": 0.8418803418803419,
+        "category": 0.7777777777777778,
+        "acceptable": 0.6923076923076923
+      },
+      "vi": {
+        "rows": 236,
+        "top1": 0.6567796610169492,
+        "top3": 0.8516949152542372,
+        "category": 0.809322033898305,
+        "acceptable": 0.6949152542372882
+      },
+      "zh": {
+        "rows": 235,
+        "top1": 0.6170212765957447,
+        "top3": 0.7659574468085106,
+        "category": 0.7276595744680852,
+        "acceptable": 0.6510638297872341
+      },
+      "zh_TW": {
+        "rows": 235,
+        "top1": 0.6170212765957447,
+        "top3": 0.7659574468085106,
+        "category": 0.7446808510638298,
+        "acceptable": 0.6595744680851063
+      }
+    }
+  },
+  "oldFrozenAll": {
+    "overall": {
+      "rows": 8811,
+      "top1": 0.6158211326750652,
+      "top3": 0.766655317217115,
+      "category": 0.7543979117012825,
+      "acceptable": 0.6697310180456247
+    },
+    "perLanguage": {
+      "ar": {
+        "rows": 285,
+        "top1": 0.5614035087719298,
+        "top3": 0.6912280701754386,
+        "category": 0.6842105263157895,
+        "acceptable": 0.6
+      },
+      "cs": {
+        "rows": 285,
+        "top1": 0.6210526315789474,
+        "top3": 0.7403508771929824,
+        "category": 0.7403508771929824,
+        "acceptable": 0.6771929824561403
+      },
+      "da": {
+        "rows": 285,
+        "top1": 0.6421052631578947,
+        "top3": 0.7929824561403509,
+        "category": 0.7789473684210526,
+        "acceptable": 0.6877192982456141
+      },
+      "de": {
+        "rows": 286,
+        "top1": 0.6783216783216783,
+        "top3": 0.8111888111888111,
+        "category": 0.8391608391608392,
+        "acceptable": 0.7587412587412588
+      },
+      "el": {
+        "rows": 282,
+        "top1": 0.5602836879432624,
+        "top3": 0.7304964539007093,
+        "category": 0.6879432624113475,
+        "acceptable": 0.6312056737588653
+      },
+      "en": {
+        "rows": 283,
+        "top1": 0.6607773851590106,
+        "top3": 0.8197879858657244,
+        "category": 0.7985865724381626,
+        "acceptable": 0.7314487632508834
+      },
+      "es": {
+        "rows": 285,
+        "top1": 0.6736842105263158,
+        "top3": 0.8140350877192982,
+        "category": 0.8105263157894737,
+        "acceptable": 0.712280701754386
+      },
+      "fa": {
+        "rows": 285,
+        "top1": 0.5964912280701754,
+        "top3": 0.7578947368421053,
+        "category": 0.7368421052631579,
+        "acceptable": 0.6385964912280702
+      },
+      "fi": {
+        "rows": 285,
+        "top1": 0.5543859649122806,
+        "top3": 0.6877192982456141,
+        "category": 0.6842105263157895,
+        "acceptable": 0.6
+      },
+      "fr": {
+        "rows": 282,
+        "top1": 0.6773049645390071,
+        "top3": 0.8191489361702128,
+        "category": 0.7836879432624113,
+        "acceptable": 0.723404255319149
+      },
+      "he": {
+        "rows": 284,
+        "top1": 0.5598591549295775,
+        "top3": 0.704225352112676,
+        "category": 0.721830985915493,
+        "acceptable": 0.602112676056338
+      },
+      "hi": {
+        "rows": 285,
+        "top1": 0.6771929824561403,
+        "top3": 0.8,
+        "category": 0.8280701754385965,
+        "acceptable": 0.7333333333333333
+      },
+      "hu": {
+        "rows": 285,
+        "top1": 0.5649122807017544,
+        "top3": 0.6912280701754386,
+        "category": 0.7192982456140351,
+        "acceptable": 0.6210526315789474
+      },
+      "id": {
+        "rows": 286,
+        "top1": 0.7307692307692307,
+        "top3": 0.8881118881118881,
+        "category": 0.8321678321678322,
+        "acceptable": 0.7972027972027972
+      },
+      "it": {
+        "rows": 285,
+        "top1": 0.6350877192982456,
+        "top3": 0.8,
+        "category": 0.775438596491228,
+        "acceptable": 0.7228070175438597
+      },
+      "ja": {
+        "rows": 285,
+        "top1": 0.543859649122807,
+        "top3": 0.6666666666666666,
+        "category": 0.6596491228070176,
+        "acceptable": 0.5719298245614035
+      },
+      "ko": {
+        "rows": 285,
+        "top1": 0.624561403508772,
+        "top3": 0.7929824561403509,
+        "category": 0.7368421052631579,
+        "acceptable": 0.6596491228070176
+      },
+      "ms": {
+        "rows": 283,
+        "top1": 0.6254416961130742,
+        "top3": 0.7703180212014135,
+        "category": 0.7455830388692579,
+        "acceptable": 0.6713780918727915
+      },
+      "nb": {
+        "rows": 282,
+        "top1": 0.6453900709219859,
+        "top3": 0.8085106382978723,
+        "category": 0.7730496453900709,
+        "acceptable": 0.6950354609929078
+      },
+      "nl": {
+        "rows": 285,
+        "top1": 0.6701754385964912,
+        "top3": 0.8210526315789474,
+        "category": 0.8245614035087719,
+        "acceptable": 0.7578947368421053
+      },
+      "pl": {
+        "rows": 285,
+        "top1": 0.5649122807017544,
+        "top3": 0.7263157894736842,
+        "category": 0.743859649122807,
+        "acceptable": 0.6350877192982456
+      },
+      "pt": {
+        "rows": 283,
+        "top1": 0.6501766784452296,
+        "top3": 0.8091872791519434,
+        "category": 0.773851590106007,
+        "acceptable": 0.7031802120141343
+      },
+      "ro": {
+        "rows": 286,
+        "top1": 0.5174825174825175,
+        "top3": 0.6713286713286714,
+        "category": 0.7307692307692307,
+        "acceptable": 0.548951048951049
+      },
+      "ru": {
+        "rows": 284,
+        "top1": 0.602112676056338,
+        "top3": 0.6901408450704225,
+        "category": 0.7147887323943662,
+        "acceptable": 0.6302816901408451
+      },
+      "sv": {
+        "rows": 281,
+        "top1": 0.6263345195729537,
+        "top3": 0.7686832740213523,
+        "category": 0.7615658362989324,
+        "acceptable": 0.6761565836298933
+      },
+      "th": {
+        "rows": 283,
+        "top1": 0.6254416961130742,
+        "top3": 0.8091872791519434,
+        "category": 0.7632508833922261,
+        "acceptable": 0.6713780918727915
+      },
+      "tr": {
+        "rows": 284,
+        "top1": 0.6197183098591549,
+        "top3": 0.8133802816901409,
+        "category": 0.7816901408450704,
+        "acceptable": 0.7007042253521126
+      },
+      "uk": {
+        "rows": 283,
+        "top1": 0.607773851590106,
+        "top3": 0.8162544169611308,
+        "category": 0.7703180212014135,
+        "acceptable": 0.6890459363957597
+      },
+      "vi": {
+        "rows": 286,
+        "top1": 0.6538461538461539,
+        "top3": 0.8321678321678322,
+        "category": 0.8041958041958042,
+        "acceptable": 0.7027972027972028
+      },
+      "zh": {
+        "rows": 284,
+        "top1": 0.5633802816901409,
+        "top3": 0.7253521126760564,
+        "category": 0.6725352112676056,
+        "acceptable": 0.5985915492957746
+      },
+      "zh_TW": {
+        "rows": 284,
+        "top1": 0.5563380281690141,
+        "top3": 0.6971830985915493,
+        "category": 0.7077464788732394,
+        "acceptable": 0.6126760563380281
+      }
+    }
+  },
+  "newTest": {
+    "overall": {
+      "rows": 2364,
+      "top1": 0.7258883248730964,
+      "top3": 0.8510998307952623,
+      "category": 0.8244500846023689,
+      "acceptable": 0.7631133671742809
+    },
+    "perLanguage": {
+      "ar": {
+        "rows": 503,
+        "top1": 0.6441351888667992,
+        "top3": 0.7813121272365805,
+        "category": 0.7634194831013916,
+        "acceptable": 0.679920477137177
+      },
+      "cs": {
+        "rows": 534,
+        "top1": 0.6835205992509363,
+        "top3": 0.8352059925093633,
+        "category": 0.8033707865168539,
+        "acceptable": 0.7265917602996255
+      },
+      "da": {
+        "rows": 525,
+        "top1": 0.7828571428571428,
+        "top3": 0.8876190476190476,
+        "category": 0.8628571428571429,
+        "acceptable": 0.8076190476190476
+      },
+      "de": {
+        "rows": 480,
+        "top1": 0.75,
+        "top3": 0.8708333333333333,
+        "category": 0.8375,
+        "acceptable": 0.7958333333333333
+      },
+      "el": {
+        "rows": 322,
+        "top1": 0.7950310559006211,
+        "top3": 0.8975155279503105,
+        "category": 0.8726708074534162,
+        "acceptable": 0.8322981366459627
+      }
+    }
+  },
+  "lunaTest": {
+    "overall": {
+      "rows": 19558,
+      "top1": 0.5219858881276204,
+      "top3": 0.6810001022599448,
+      "category": 0.6791594232539114,
+      "acceptable": 0.5636568156253196
+    },
+    "perLanguage": {
+      "ar": {
+        "rows": 851,
+        "top1": 0.7931844888366627,
+        "top3": 0.8871915393654524,
+        "category": 0.8777908343125734,
+        "acceptable": 0.8096357226792009
+      },
+      "cs": {
+        "rows": 760,
+        "top1": 0.7210526315789474,
+        "top3": 0.8315789473684211,
+        "category": 0.8236842105263158,
+        "acceptable": 0.75
+      },
+      "da": {
+        "rows": 638,
+        "top1": 0.5501567398119123,
+        "top3": 0.6990595611285266,
+        "category": 0.6990595611285266,
+        "acceptable": 0.5909090909090909
+      },
+      "de": {
+        "rows": 631,
+        "top1": 0.5562599049128367,
+        "top3": 0.7258320126782885,
+        "category": 0.6957210776545166,
+        "acceptable": 0.6053882725832013
+      },
+      "el": {
+        "rows": 627,
+        "top1": 0.4433811802232855,
+        "top3": 0.5933014354066986,
+        "category": 0.6251993620414673,
+        "acceptable": 0.4864433811802233
+      },
+      "en": {
+        "rows": 621,
+        "top1": 0.5974235104669887,
+        "top3": 0.7310789049919485,
+        "category": 0.7423510466988728,
+        "acceptable": 0.6360708534621579
+      },
+      "es": {
+        "rows": 607,
+        "top1": 0.47611202635914335,
+        "top3": 0.6540362438220758,
+        "category": 0.6392092257001647,
+        "acceptable": 0.5107084019769358
+      },
+      "fa": {
+        "rows": 456,
+        "top1": 0.581140350877193,
+        "top3": 0.756578947368421,
+        "category": 0.7127192982456141,
+        "acceptable": 0.6337719298245614
+      },
+      "fi": {
+        "rows": 627,
+        "top1": 0.4274322169059011,
+        "top3": 0.6060606060606061,
+        "category": 0.5725677830940988,
+        "acceptable": 0.4704944178628389
+      },
+      "fr": {
+        "rows": 638,
+        "top1": 0.47648902821316613,
+        "top3": 0.6144200626959248,
+        "category": 0.658307210031348,
+        "acceptable": 0.5188087774294671
+      },
+      "he": {
+        "rows": 616,
+        "top1": 0.4366883116883117,
+        "top3": 0.6038961038961039,
+        "category": 0.5957792207792207,
+        "acceptable": 0.4707792207792208
+      },
+      "hi": {
+        "rows": 625,
+        "top1": 0.4688,
+        "top3": 0.648,
+        "category": 0.6544,
+        "acceptable": 0.52
+      },
+      "hu": {
+        "rows": 621,
+        "top1": 0.4428341384863124,
+        "top3": 0.5893719806763285,
+        "category": 0.5893719806763285,
+        "acceptable": 0.4782608695652174
+      },
+      "id": {
+        "rows": 615,
+        "top1": 0.6227642276422765,
+        "top3": 0.7983739837398374,
+        "category": 0.7691056910569106,
+        "acceptable": 0.6552845528455284
+      },
+      "it": {
+        "rows": 632,
+        "top1": 0.495253164556962,
+        "top3": 0.6582278481012658,
+        "category": 0.6408227848101266,
+        "acceptable": 0.5443037974683544
+      },
+      "ja": {
+        "rows": 640,
+        "top1": 0.396875,
+        "top3": 0.56875,
+        "category": 0.571875,
+        "acceptable": 0.4484375
+      },
+      "ko": {
+        "rows": 637,
+        "top1": 0.5070643642072213,
+        "top3": 0.6718995290423861,
+        "category": 0.6609105180533752,
+        "acceptable": 0.5557299843014128
+      },
+      "ms": {
+        "rows": 623,
+        "top1": 0.6532905296950241,
+        "top3": 0.8057784911717496,
+        "category": 0.7784911717495987,
+        "acceptable": 0.695024077046549
+      },
+      "nb": {
+        "rows": 619,
+        "top1": 0.5476575121163166,
+        "top3": 0.7140549273021002,
+        "category": 0.7043618739903069,
+        "acceptable": 0.5912762520193862
+      },
+      "nl": {
+        "rows": 634,
+        "top1": 0.5094637223974764,
+        "top3": 0.6719242902208202,
+        "category": 0.6861198738170347,
+        "acceptable": 0.5646687697160884
+      },
+      "pl": {
+        "rows": 625,
+        "top1": 0.4752,
+        "top3": 0.6368,
+        "category": 0.6208,
+        "acceptable": 0.5104
+      },
+      "pt": {
+        "rows": 633,
+        "top1": 0.5102685624012638,
+        "top3": 0.7061611374407583,
+        "category": 0.6872037914691943,
+        "acceptable": 0.5734597156398105
+      },
+      "ro": {
+        "rows": 624,
+        "top1": 0.47275641025641024,
+        "top3": 0.6217948717948718,
+        "category": 0.6474358974358975,
+        "acceptable": 0.5096153846153846
+      },
+      "ru": {
+        "rows": 632,
+        "top1": 0.46044303797468356,
+        "top3": 0.615506329113924,
+        "category": 0.6708860759493671,
+        "acceptable": 0.5031645569620253
+      },
+      "sv": {
+        "rows": 621,
+        "top1": 0.5201288244766505,
+        "top3": 0.6843800322061192,
+        "category": 0.6843800322061192,
+        "acceptable": 0.5619967793880838
+      },
+      "th": {
+        "rows": 607,
+        "top1": 0.4876441515650741,
+        "top3": 0.6688632619439868,
+        "category": 0.6556836902800659,
+        "acceptable": 0.5337726523887973
+      },
+      "tr": {
+        "rows": 616,
+        "top1": 0.5178571428571429,
+        "top3": 0.698051948051948,
+        "category": 0.6737012987012987,
+        "acceptable": 0.560064935064935
+      },
+      "uk": {
+        "rows": 615,
+        "top1": 0.43902439024390244,
+        "top3": 0.5886178861788618,
+        "category": 0.6308943089430894,
+        "acceptable": 0.4796747967479675
+      },
+      "vi": {
+        "rows": 619,
+        "top1": 0.5525040387722132,
+        "top3": 0.7415185783521809,
+        "category": 0.7269789983844911,
+        "acceptable": 0.6106623586429726
+      },
+      "zh": {
+        "rows": 621,
+        "top1": 0.4524959742351047,
+        "top3": 0.6038647342995169,
+        "category": 0.6409017713365539,
+        "acceptable": 0.48470209339774556
+      },
+      "zh_TW": {
+        "rows": 627,
+        "top1": 0.46730462519936206,
+        "top3": 0.6331738437001595,
+        "category": 0.6251993620414673,
+        "acceptable": 0.5007974481658692
+      }
+    }
+  },
+  "genericAsChats": {
+    "rows": 1527,
+    "top1": 0.3510150622134905,
+    "top3": 0.5212835625409299,
+    "category": 0.5494433529796987,
+    "acceptable": 0.449901768172888
+  },
+  "dataCoverageComplete": true,
+  "assetBytes": 2981693,
+  "loadMs": 159.206,
+  "temperature": 0.75,
+  "shipBar": {
+    "targetMet": true,
+    "oldTop1Minimum": 0.64,
+    "oldTop3Minimum": 0.8,
+    "maximumLocaleDropPoints": 3,
+    "maximumAssetBytes": 3000000,
+    "sizeMet": true,
+    "performanceMet": true,
+    "round4LoadMs": 173.829,
+    "round4P95Ms": 0.185,
+    "regressedLocales": [],
+    "perLocaleVsRound2": {
+      "ar": {
+        "round2Top1": 0.5617,
+        "round2Top3": 0.7404000000000001,
+        "top1DeltaPoints": 8.085319148936176,
+        "top3DeltaPoints": 4.683404255319146
+      },
+      "cs": {
+        "round2Top1": 0.5787,
+        "round2Top3": 0.7191,
+        "top1DeltaPoints": 10.215106382978723,
+        "top3DeltaPoints": 7.664468085106391
+      },
+      "da": {
+        "round2Top1": 0.6723,
+        "round2Top3": 0.8255,
+        "top1DeltaPoints": 3.8338297872340443,
+        "top3DeltaPoints": 3.8329787234042567
+      },
+      "de": {
+        "round2Top1": 0.6017,
+        "round2Top3": 0.7542,
+        "top1DeltaPoints": 12.287627118644062,
+        "top3DeltaPoints": 8.478305084745763
+      },
+      "el": {
+        "round2Top1": 0.5451,
+        "round2Top3": 0.6823999999999999,
+        "top1DeltaPoints": 8.150944206008582,
+        "top3DeltaPoints": 12.446695278969965
+      },
+      "en": {
+        "round2Top1": 0.6297999999999999,
+        "round2Top3": 0.7404000000000001,
+        "top1DeltaPoints": 6.381702127659583,
+        "top3DeltaPoints": 11.917446808510634
+      },
+      "es": {
+        "round2Top1": 0.6553,
+        "round2Top3": 0.8340000000000001,
+        "top1DeltaPoints": 7.661489361702123,
+        "top3DeltaPoints": 2.5574468085106328
+      },
+      "fa": {
+        "round2Top1": 0.6723,
+        "round2Top3": 0.8382999999999999,
+        "top1DeltaPoints": 1.2806382978723385,
+        "top3DeltaPoints": 2.5529787234042645
+      },
+      "fi": {
+        "round2Top1": 0.5574,
+        "round2Top3": 0.7404000000000001,
+        "top1DeltaPoints": 8.515319148936173,
+        "top3DeltaPoints": 3.406808510638293
+      },
+      "fr": {
+        "round2Top1": 0.6255,
+        "round2Top3": 0.7829999999999999,
+        "top1DeltaPoints": 8.939361702127668,
+        "top3DeltaPoints": 5.955319148936178
+      },
+      "he": {
+        "round2Top1": 0.6,
+        "round2Top3": 0.7489,
+        "top1DeltaPoints": 1.7021276595744705,
+        "top3DeltaPoints": 2.13127659574468
+      },
+      "hi": {
+        "round2Top1": 0.6766,
+        "round2Top3": 0.8085,
+        "top1DeltaPoints": 6.808085106382977,
+        "top3DeltaPoints": 5.532978723404258
+      },
+      "hu": {
+        "round2Top1": 0.5381,
+        "round2Top3": 0.7161,
+        "top1DeltaPoints": 7.206949152542375,
+        "top3DeltaPoints": 2.5425423728813623
+      },
+      "id": {
+        "round2Top1": 0.7245999999999999,
+        "round2Top3": 0.8475,
+        "top1DeltaPoints": 5.082372881355946,
+        "top3DeltaPoints": 5.504237288135593
+      },
+      "it": {
+        "round2Top1": 0.634,
+        "round2Top3": 0.7957,
+        "top1DeltaPoints": 8.940425531914897,
+        "top3DeltaPoints": 7.664042553191496
+      },
+      "ja": {
+        "round2Top1": 0.4851,
+        "round2Top3": 0.6213000000000001,
+        "top1DeltaPoints": 13.617659574468089,
+        "top3DeltaPoints": 14.040212765957438
+      },
+      "ko": {
+        "round2Top1": 0.5191,
+        "round2Top3": 0.6894,
+        "top1DeltaPoints": 14.047446808510633,
+        "top3DeltaPoints": 12.336595744680846
+      },
+      "ms": {
+        "round2Top1": 0.7191,
+        "round2Top3": 0.8426,
+        "top1DeltaPoints": 0.8559574468085196,
+        "top3DeltaPoints": 3.825106382978727
+      },
+      "nb": {
+        "round2Top1": 0.6453,
+        "round2Top3": 0.7906,
+        "top1DeltaPoints": 4.700769230769231,
+        "top3DeltaPoints": 5.982735042735044
+      },
+      "nl": {
+        "round2Top1": 0.7234,
+        "round2Top3": 0.8255,
+        "top1DeltaPoints": -1.7017021276595767,
+        "top3DeltaPoints": 1.7053191489361685
+      },
+      "pl": {
+        "round2Top1": 0.5404,
+        "round2Top3": 0.6723,
+        "top1DeltaPoints": 3.8323404255319105,
+        "top3DeltaPoints": 3.4082978723404267
+      },
+      "pt": {
+        "round2Top1": 0.6325,
+        "round2Top3": 0.7906,
+        "top1DeltaPoints": 8.5448717948718,
+        "top3DeltaPoints": 5.982735042735044
+      },
+      "ro": {
+        "round2Top1": 0.5593,
+        "round2Top3": 0.7245999999999999,
+        "top1DeltaPoints": 3.815762711864401,
+        "top3DeltaPoints": 3.3874576271186507
+      },
+      "ru": {
+        "round2Top1": 0.6453,
+        "round2Top3": 0.7479,
+        "top1DeltaPoints": 5.128119658119656,
+        "top3DeltaPoints": 2.5604273504273523
+      },
+      "sv": {
+        "round2Top1": 0.6128,
+        "round2Top3": 0.7574,
+        "top1DeltaPoints": 4.677446808510632,
+        "top3DeltaPoints": 3.8344680851063906
+      },
+      "th": {
+        "round2Top1": 0.5787,
+        "round2Top3": 0.7532,
+        "top1DeltaPoints": 9.364042553191487,
+        "top3DeltaPoints": 8.935319148936172
+      },
+      "tr": {
+        "round2Top1": 0.6043,
+        "round2Top3": 0.7489,
+        "top1DeltaPoints": 2.1231914893617088,
+        "top3DeltaPoints": 6.812127659574463
+      },
+      "uk": {
+        "round2Top1": 0.594,
+        "round2Top3": 0.7564,
+        "top1DeltaPoints": 4.702564102564111,
+        "top3DeltaPoints": 8.548034188034192
+      },
+      "vi": {
+        "round2Top1": 0.5932,
+        "round2Top3": 0.7966,
+        "top1DeltaPoints": 6.357966101694923,
+        "top3DeltaPoints": 5.509491525423726
+      },
+      "zh": {
+        "round2Top1": 0.5064,
+        "round2Top3": 0.6766,
+        "top1DeltaPoints": 11.062127659574472,
+        "top3DeltaPoints": 8.935744680851066
+      },
+      "zh_TW": {
+        "round2Top1": 0.5404,
+        "round2Top3": 0.7191,
+        "top1DeltaPoints": 7.66212765957447,
+        "top3DeltaPoints": 4.685744680851068
+      }
+    }
+  },
+  "latency": {
+    "samples": 5000,
+    "meanMs": 0.0858862,
+    "p50Ms": 0.081,
+    "p95Ms": 0.11,
+    "maxMs": 4.095
+  },
+  "runtime": "3.12.2 (stable) (Tue Jun 9 01:11:39 2026 -0700) on \"linux_x64\"",
+  "os": "linux",
+  "data": "Synthetic only. Round-4 corpus and all splits unchanged; no generation. Trials and checkpoints selected using validation only. One final test evaluation.",
+  "acceptableSetsSha256": "9f4c14882597094b65beef3ea1effde082db2b17e18abc37cc038c65f726ffa3",
+  "sampleTitles": [
+    {
+      "cohort": "old",
+      "locale": "ar",
+      "title": "تحديث سيرتي الذاتية",
+      "expected": "briefcase",
+      "predicted": "sparkle",
+      "top3": [
+        "sparkle",
+        "disco-ball",
+        "identification-badge"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "cs",
+      "title": "Jak funguje procesor",
+      "expected": "cpu",
+      "predicted": "cpu",
+      "top3": [
+        "cpu",
+        "head-circuit",
+        "gear"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "de",
+      "title": "Anschlussmöglichkeiten am Laptop",
+      "expected": "laptop",
+      "predicted": "laptop",
+      "top3": [
+        "laptop",
+        "infinity",
+        "identification-badge"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "el",
+      "title": "Επιπλέον βάρη για μπάρα.",
+      "expected": "barbell",
+      "predicted": "barbell",
+      "top3": [
+        "barbell",
+        "bug",
+        "hamburger"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "en",
+      "title": "Predicting tidal waves",
+      "expected": "waves",
+      "predicted": "waves",
+      "top3": [
+        "waves",
+        "beach-ball",
+        "castle-turret"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "es",
+      "title": "Equipo esencial para acampar",
+      "expected": "tent",
+      "predicted": "tent",
+      "top3": [
+        "tent",
+        "video-conference",
+        "megaphone"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "fa",
+      "title": "پل های تاریخی ایران",
+      "expected": "bridge",
+      "predicted": "bridge",
+      "top3": [
+        "bridge",
+        "castle-turret",
+        "fire"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "old",
+      "locale": "fr",
+      "title": "Les secrets de l'univers",
+      "expected": "moon-stars",
+      "predicted": "ghost",
+      "top3": [
+        "ghost",
+        "alien",
+        "rocket"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "he",
+      "title": "שאלות לגבי תאורה",
+      "expected": "lamp",
+      "predicted": "lamp",
+      "top3": [
+        "lamp",
+        "broom",
+        "lightbulb"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "hi",
+      "title": "हील्स का स्टाइल",
+      "expected": "high-heel",
+      "predicted": "high-heel",
+      "top3": [
+        "high-heel",
+        "crown",
+        "sneaker"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "id",
+      "title": "Buku terlaris",
+      "expected": "books",
+      "predicted": "book",
+      "top3": [
+        "book",
+        "books",
+        "book-open"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "it",
+      "title": "Fari come attrazioni turistiche",
+      "expected": "lighthouse",
+      "predicted": "lighthouse",
+      "top3": [
+        "lighthouse",
+        "map-trifold",
+        "person-simple-hike"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "ja",
+      "title": "鼻水の対処法",
+      "expected": "drop",
+      "predicted": "drop",
+      "top3": [
+        "drop",
+        "microscope",
+        "umbrella"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "ko",
+      "title": "음악 관련 메모",
+      "expected": "note",
+      "predicted": "notepad",
+      "top3": [
+        "notepad",
+        "clipboard-text",
+        "note"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "pt",
+      "title": "Custo de armazenamento em nuvem",
+      "expected": "cloud",
+      "predicted": "cloud",
+      "top3": [
+        "cloud",
+        "archive",
+        "gear-six"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "old",
+      "locale": "ru",
+      "title": "Тренировка удара справа",
+      "expected": "tennis-ball",
+      "predicted": "tennis-ball",
+      "top3": [
+        "tennis-ball",
+        "boxing-glove",
+        "volleyball"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "old",
+      "locale": "th",
+      "title": "การสร้างความมั่นใจ",
+      "expected": "person",
+      "predicted": "handshake",
+      "top3": [
+        "handshake",
+        "hand-heart",
+        "hands-clapping"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "uk",
+      "title": "Як знайти спокій через молитву?",
+      "expected": "hands-praying",
+      "predicted": "hands-praying",
+      "top3": [
+        "hands-praying",
+        "peace",
+        "infinity"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "old",
+      "locale": "zh",
+      "title": "制作地图",
+      "expected": "compass",
+      "predicted": "map-trifold",
+      "top3": [
+        "map-trifold",
+        "map-pin",
+        "globe-hemisphere-east"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "old",
+      "locale": "zh_TW",
+      "title": "寬褲",
+      "expected": "pants",
+      "predicted": "pants",
+      "top3": [
+        "pants",
+        "magnifying-glass",
+        "vinyl-record"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "تطوير البرمجيات",
+      "expected": "magic-wand",
+      "predicted": "code",
+      "top3": [
+        "code",
+        "magic-wand",
+        "bug"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Kryptoměny BTC",
+      "expected": "currency-btc",
+      "predicted": "currency-btc",
+      "top3": [
+        "currency-btc",
+        "binary",
+        "sailboat"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Daten visualisieren",
+      "expected": "chart-line-up",
+      "predicted": "presentation-chart",
+      "top3": [
+        "presentation-chart",
+        "chart-bar",
+        "chart-line-up"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Εργασιακή ρουτίνα",
+      "expected": "briefcase",
+      "predicted": "briefcase",
+      "top3": [
+        "briefcase",
+        "users-three",
+        "office-chair"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "حل مشكلة برمجية",
+      "expected": "magic-wand",
+      "predicted": "code",
+      "top3": [
+        "code",
+        "gear",
+        "bug"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "ETH historie",
+      "expected": "currency-eth",
+      "predicted": "currency-eth",
+      "top3": [
+        "currency-eth",
+        "scissors",
+        "soccer-ball"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Budgetplanung",
+      "expected": "chart-pie-slice",
+      "predicted": "calendar",
+      "top3": [
+        "calendar",
+        "briefcase-metal",
+        "buildings"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Πώς να οργανωθώ;",
+      "expected": "briefcase",
+      "predicted": "student",
+      "top3": [
+        "student",
+        "lockers",
+        "notebook"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "استشاري الكود",
+      "expected": "magic-wand",
+      "predicted": "code",
+      "top3": [
+        "code",
+        "magic-wand",
+        "clover"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "RUB dnes",
+      "expected": "currency-rub",
+      "predicted": "currency-rub",
+      "top3": [
+        "currency-rub",
+        "cloud-rain",
+        "chats-circle"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Aufteilung",
+      "expected": "chart-pie-slice",
+      "predicted": "chart-pie-slice",
+      "top3": [
+        "chart-pie-slice",
+        "megaphone",
+        "chart-bar"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Ασφάλεια εγγράφων",
+      "expected": "briefcase-metal",
+      "predicted": "key",
+      "top3": [
+        "key",
+        "briefcase-metal",
+        "archive"
+      ],
+      "confidenceBucket": "low"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "نصائح البرمجة",
+      "expected": "magic-wand",
+      "predicted": "code",
+      "top3": [
+        "code",
+        "magic-wand",
+        "function"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Jen směnárna",
+      "expected": "currency-jpy",
+      "predicted": "currency-jpy",
+      "top3": [
+        "currency-jpy",
+        "pen-nib",
+        "medal"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Geldbeutel",
+      "expected": "tip-jar",
+      "predicted": "wallet",
+      "top3": [
+        "wallet",
+        "piggy-bank",
+        "money"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Ενοικίαση και αγορά γραφείων",
+      "expected": "building-office",
+      "predicted": "building-office",
+      "top3": [
+        "building-office",
+        "building",
+        "building-apartment"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "كتابة كود Python",
+      "expected": "magic-wand",
+      "predicted": "code",
+      "top3": [
+        "code",
+        "magic-wand",
+        "function"
+      ],
+      "confidenceBucket": "medium"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Faktura šablona",
+      "expected": "invoice",
+      "predicted": "invoice",
+      "top3": [
+        "invoice",
+        "receipt",
+        "article"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Tip Jar App",
+      "expected": "tip-jar",
+      "predicted": "tip-jar",
+      "top3": [
+        "tip-jar",
+        "cloud",
+        "rocket-launch"
+      ],
+      "confidenceBucket": "high"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "smart office κτίρια",
+      "expected": "building-office",
+      "predicted": "buildings",
+      "top3": [
+        "buildings",
+        "building",
+        "building-office"
+      ],
+      "confidenceBucket": "medium"
+    }
+  ]
+}

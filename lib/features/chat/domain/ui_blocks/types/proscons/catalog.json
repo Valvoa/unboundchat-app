@@ -1,0 +1,16 @@
+{
+  "type": "proscons",
+  "introducedIn": 2,
+  "whenToUse": "One decision’s tradeoffs; compare for alternatives.",
+  "schema": "Required: pros, cons",
+  "limits": "0–8 points per side, at least one overall.",
+  "example": {
+    "type": "proscons",
+    "pros": [
+      "Walkable"
+    ],
+    "cons": [
+      "Traffic"
+    ]
+  }
+}

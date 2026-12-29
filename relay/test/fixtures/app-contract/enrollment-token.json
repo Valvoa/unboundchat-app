@@ -1,0 +1,10 @@
+{
+  "keys": [
+    "enrollmentToken",
+    "expiresAt"
+  ],
+  "sample": {
+    "enrollmentToken": "synthetic-enrollment-token",
+    "expiresAt": 1700000300
+  }
+}

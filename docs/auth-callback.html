@@ -1,0 +1,153 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UnboundChat - Authentication</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+        }
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.2);
+            max-width: 400px;
+        }
+        .icon {
+            font-size: 64px;
+            margin-bottom: 20px;
+        }
+        h1 {
+            font-size: 24px;
+            margin-bottom: 10px;
+        }
+        p {
+            opacity: 0.9;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+        .status {
+            font-size: 14px;
+            opacity: 0.7;
+        }
+        .error {
+            background: rgba(255, 100, 100, 0.2);
+            border: 1px solid rgba(255, 100, 100, 0.5);
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+        }
+        .spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            border-top-color: white;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 20px auto;
+        }
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <div class="container" id="content">
+        <div class="spinner"></div>
+        <h1>Authenticating...</h1>
+        <p>Please wait while we complete the sign-in process.</p>
+    </div>
+
+    <script>
+        (function() {
+            const container = document.getElementById('content');
+
+            function showSuccess() {
+                container.innerHTML = `
+                    <div class="icon">✓</div>
+                    <h1>Authentication Successful!</h1>
+                    <p>You can now close this tab and return to UnboundChat.</p>
+                    <p class="status">This tab will close automatically...</p>
+                `;
+
+                // Try to close the tab after a short delay
+                setTimeout(function() {
+                    window.close();
+                    // If window.close() doesn't work (common in modern browsers),
+                    // update the message
+                    setTimeout(function() {
+                        document.querySelector('.status').textContent =
+                            'You can safely close this tab now.';
+                    }, 500);
+                }, 1500);
+            }
+
+            function showError(message) {
+                container.innerHTML = `
+                    <div class="icon">✗</div>
+                    <h1>Authentication Failed</h1>
+                    <div class="error">
+                        <p>${message}</p>
+                    </div>
+                    <p style="margin-top: 20px;">Please close this tab and try again in the app.</p>
+                `;
+            }
+
+            // Get the hash fragment (contains tokens after OAuth)
+            const hash = window.location.hash.substring(1);
+            const params = new URLSearchParams(hash);
+
+            // Check for error
+            const error = params.get('error');
+            const errorDescription = params.get('error_description');
+
+            if (error) {
+                showError(errorDescription || error);
+                return;
+            }
+
+            // Check if we have tokens
+            const accessToken = params.get('access_token');
+            const refreshToken = params.get('refresh_token');
+
+            if (!accessToken) {
+                // Maybe tokens are in query string instead
+                const queryParams = new URLSearchParams(window.location.search);
+                if (queryParams.get('error')) {
+                    showError(queryParams.get('error_description') || queryParams.get('error'));
+                    return;
+                }
+
+                // No tokens found - might be direct access
+                showError('No authentication data received. Please start the sign-in process from the UnboundChat app.');
+                return;
+            }
+
+            // Build the deep link URL with all parameters
+            const deepLinkUrl = 'unboundchat://auth-callback#' + hash;
+
+            // Redirect to the app via deep link
+            window.location.href = deepLinkUrl;
+
+            // Show success after a brief moment (in case redirect doesn't navigate away)
+            setTimeout(showSuccess, 500);
+        })();
+    </script>
+</body>
+</html>

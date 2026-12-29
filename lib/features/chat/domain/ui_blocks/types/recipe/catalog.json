@@ -1,0 +1,23 @@
+{
+  "type": "recipe",
+  "introducedIn": 2,
+  "whenToUse": "Cooking quantities and steps; answer recipe requests directly.",
+  "schema": "Required: servings, ingredients, steps. Each ingredient: qty, name",
+  "limits": "servings integer 1–100; 1–40 ingredients; 1–30 steps. qty number 0–1000000 or text ≤80 (numeric text has same bounds); ingredient unit ≤40.",
+  "example": {
+    "type": "recipe",
+    "servings": 2,
+    "time": "10 min",
+    "ingredients": [
+      {
+        "qty": 2,
+        "unit": "large",
+        "name": "eggs"
+      }
+    ],
+    "steps": [
+      "Beat eggs.",
+      "Cook gently."
+    ]
+  }
+}

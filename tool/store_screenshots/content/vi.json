@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Tác tử AI trong ứng dụng",
+    "Máy chủ của UnboundChat không thể đọc các cuộc trò chuyện của bạn.",
+    "Kết nối Hermes hoặc OpenClaw",
+    "Thêm thiết bị bằng mã QR",
+    "Xem và quản lý từng thiết bị",
+    "Trò chuyện với hàng trăm mô hình",
+    "Câu trả lời có nguồn kiểm chứng",
+    "Tệp, ảnh, giọng nói cùng chỗ"
+  ],
+  "featureHeadline": "Tác tử AI của bạn",
+  "agentName": "Hermes · máy chủ tại nhà",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Điện thoại của Alex",
+  "laptopName": "Máy tính xách tay của Alex",
+  "representative": "Dữ liệu minh họa",
+  "chatTitle": "Một ngày ở Lisbon",
+  "chatPrompt": "Lên kế hoạch cho một ngày thư thả ở Lisbon.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Một ngày ở Lisbon\", \"items\": [{\"title\": \"09:00 · Bắt đầu ở Alfama\"}, {\"title\": \"11:00 · Dọc bờ sông\", \"detail\": \"Đi bộ đến Praça do Comércio.\"}, {\"title\": \"13:00 · Ăn trưa ở Baixa\"}, {\"title\": \"16:00 · Ngắm hoàng hôn tại điểm vọng cảnh\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Vì sao các thành phố trồng cây",
+  "researchPrompt": "Cây xanh giúp làm mát thành phố như thế nào?",
+  "researchAnswer": "## Thành phố mát hơn nhờ thiên nhiên\n\nCây làm mát đường phố nhờ bóng râm và nước thoát ra từ lá.\n\n**Điều cốt lõi:** bảo vệ cây trưởng thành và trồng cây dọc các tuyến đi bộ. Hiệu quả phụ thuộc vào khí hậu, loài cây và thiết kế đường phố.",
+  "mediaTitle": "Ý tưởng cho cuối tuần",
+  "mediaPrompt": "Sắp xếp giúp tôi những tệp này.",
+  "mediaAnswer": "Ảnh, danh sách hành lý và ghi chú thoại của bạn đã ở cùng một chỗ. Cùng lên kế hoạch nhé.",
+  "documentName": "Danh sách hành lý.pdf",
+  "imageName": "Biểu trưng UnboundChat.png",
+  "voiceName": "Ý tưởng chuyến đi.m4a",
+  "modelVariant": "Suy luận",
+  "topics": [
+    "Một ngày ở Lisbon",
+    "Thực đơn hằng tuần",
+    "Sửa bài kiểm thử thiếu ổn định",
+    "Tóm tắt nghiên cứu về giấc ngủ",
+    "Lên kế hoạch làm vườn",
+    "Danh sách đọc",
+    "Đi tàu đến Vienna",
+    "Ý tưởng cho vườn ban công",
+    "Hiểu về hàm bất đồng bộ",
+    "Thực đơn theo mùa",
+    "Ghi chép ở bảo tàng",
+    "Nghiên cứu: năng lượng sạch",
+    "Tuyến đi bộ yên tĩnh",
+    "Học một ngôn ngữ mới",
+    "Rà soát tập lệnh Python",
+    "Một tuần với bữa trưa đơn giản",
+    "So sánh xe đạp điện",
+    "Ghi chép từ buổi diễn thuyết công khai",
+    "Cẩm nang thành phố Porto",
+    "Men cái bánh mì chua",
+    "Sắp xếp danh sách trong Dart",
+    "Nghiên cứu: dòng hải lưu",
+    "Lên kế hoạch dã ngoại gia đình",
+    "Kế hoạch đọc tại thư viện",
+    "Công thức súp đậu lăng",
+    "Cẩm nang đi bộ đường dài trong vùng"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Cây và thảm thực vật",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Bóng râm và sự bốc thoát hơi nước giúp làm mát không khí."
+    },
+    {
+      "title": "Không gian xanh đô thị",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Không gian xanh góp phần tạo môi trường đô thị lành mạnh."
+    },
+    {
+      "title": "Thành phố và khí hậu",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Thích ứng đô thị bao gồm cả hạ tầng xanh."
+    }
+  ],
+  "workPcName": "Máy tính làm việc của Alex",
+  "projectNames": [
+    "Chuyến đi Bồ Đào Nha",
+    "Phòng làm việc tại nhà"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Tôi có một ngày ở Lisbon. Nên bắt đầu từ đâu?",
+      "answer": "Hãy bắt đầu ở Alfama với những con phố yên tĩnh, các ngôi nhà ốp gạch và một tách cà phê. Sau đó men theo bờ sông về phía trung tâm."
+    },
+    {
+      "prompt": "Tôi có thể đi bộ toàn bộ không?",
+      "answer": "Có. Hãy mang giày thoải mái để đi đường dốc và dành thời gian nghỉ chân. Giữ lịch buổi chiều linh hoạt nhé."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Tôi đang chuẩn bị cho chuyến đi cuối tuần.",
+      "answer": "Giữ tuyến đường, danh sách hành lý và những ý tưởng nhanh trong cuộc trò chuyện này để dễ tìm lại."
+    },
+    {
+      "prompt": "Tôi nên đưa gì vào danh sách hành lý?",
+      "answer": "Bắt đầu với giấy tờ đi lại, quần áo thoải mái để mặc nhiều lớp và bộ sạc. Thêm bình nước cùng những đồ cần thiết theo thời tiết."
+    },
+    {
+      "prompt": "Tôi sẽ gửi vài ghi chú từ điện thoại.",
+      "answer": "Gửi ảnh, tài liệu và ghi chú thoại vào đây. Bạn có thể xem lại cùng nhau khi sẵn sàng lên kế hoạch."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Tôi đang đọc về nhiệt độ thành phố. Nên so sánh những gì?",
+      "answer": "Xem xét bóng râm, vật liệu bề mặt và thời tiết địa phương. Các số đo cùng thời điểm trong ngày dễ so sánh hơn."
+    },
+    {
+      "prompt": "Điều gì làm nên một kế hoạch hữu ích cho khu dân cư?",
+      "answer": "Ưu tiên tuyến đi bộ và các không gian công cộng đông người. So sánh nhiều cách tiếp cận và kiểm tra bằng chứng cho từng cách."
+    }
+  ],
+  "researchAgentName": "Hermes · máy chủ nghiên cứu",
+  "writingAgentName": "Hermes · máy chủ viết lách"
+}

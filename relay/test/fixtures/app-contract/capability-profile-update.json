@@ -1,0 +1,30 @@
+{
+  "keys": [
+    "protocolVersion",
+    "deviceId",
+    "deviceGeneration",
+    "capabilityRevision",
+    "capabilities",
+    "changed"
+  ],
+  "sample": {
+    "protocolVersion": 2,
+    "deviceId": "11111111-1111-4111-8111-111111111111",
+    "deviceGeneration": "22222222-2222-4222-8222-222222222222",
+    "capabilityRevision": 1,
+    "capabilities": [
+      "interactive_prompts",
+      "linked_threads",
+      "live_stop",
+      "private_media",
+      "reaction_snapshots",
+      "reply_references",
+      "rich_text_events",
+      "transient_status",
+      "ui_blocks_v1",
+      "ui_blocks_v2",
+      "ui_blocks_v3"
+    ],
+    "changed": true
+  }
+}

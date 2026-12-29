@@ -1,0 +1,81 @@
+{
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#1": {
+    "member": "_upsertCursor",
+    "digest": "2228ccdcea1219bb722c060928413ff3d8fc289ab824a360bdcc77e0785deb26",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#2": {
+    "member": "upsert",
+    "digest": "a74b0269e809487e338b7f9df0f20677819d39a912a7e238114ff5d74adc0448",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#3": {
+    "member": "delete",
+    "digest": "ac108b370843bb0f0713362fab761d46855e1ef208ab4fc5b168e7988848ea02",
+    "classifications": []
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#4": {
+    "member": "save",
+    "digest": "939796dcf1a326a948e3702d585ad785048be5f0dde30c8eef9d64c8b24744eb",
+    "classifications": []
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#5": {
+    "member": "_upsertCursor",
+    "digest": "2d464692c30380c2f6e68bad29ac5e1f16310d552dd462276cbef69dfcd767ac",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#6": {
+    "member": "_upsertCursor",
+    "digest": "beaa871f366411b4d399c5f557166012d31cea280890a9bb12bcbf052232df0d",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#7": {
+    "member": "updateAccountStatus",
+    "digest": "939927ce16b63945338d6b86be853e51517f062bdd5b09c8d077fc3984833400",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._runJob#8": {
+    "member": "_upsertCursor",
+    "digest": "e163b67c6400e5598c665f80d62106776c0e59da3de96f4d4377e591f7cae8f8",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler._upsertCursor#1": {
+    "member": "upsertCursor",
+    "digest": "6704ddbdbb82177d28ecc8a361f77ff464d62f785170e715e84bf2f3f1e1d53c",
+    "classifications": [
+      "opaque key: parameter",
+      "opaque key: parameter",
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler.refresh#1": {
+    "member": "_runJob",
+    "digest": "73863c7c93fac6e4e4e0a37dfda5f657d52d5ae98f91d2414b886a214bcb9095",
+    "classifications": []
+  },
+  "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart#ConnectorMetadataSyncScheduler.refreshAll#1": {
+    "member": "refresh",
+    "digest": "e11b00b4342b6202052a0f565dd26bf5f78dcd80f293fa12b76407c47f4ffe78",
+    "classifications": []
+  }
+}

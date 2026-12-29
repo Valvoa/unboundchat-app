@@ -1,0 +1,16 @@
+{
+  "lib/features/settings/data/repositories/api_key_repository_impl.dart#ApiKeyRepositoryImpl.deleteApiKey#1": {
+    "member": "deleteApiKey",
+    "digest": "05848329ee14906cbb2603745bf19d607094950376fbbd2494b3dcedb7f3ac2d",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/features/settings/data/repositories/api_key_repository_impl.dart#ApiKeyRepositoryImpl.saveApiKey#1": {
+    "member": "saveApiKey",
+    "digest": "d02374524814ed2832727b227e0c13192f30caf7bc6fa25f400fb76c00f36ef5",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

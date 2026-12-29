@@ -1,0 +1,14 @@
+{
+  "keys": [
+    "fromExclusive",
+    "throughCursor",
+    "reason",
+    "countsComplete"
+  ],
+  "sample": {
+    "fromExclusive": 0,
+    "throughCursor": 1,
+    "reason": "history_unavailable",
+    "countsComplete": false
+  }
+}

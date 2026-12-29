@@ -1,0 +1,87 @@
+{
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#1": {
+    "member": "initialize",
+    "digest": "17d81467f4accaa8c5ba2867140b5a595e996f423c2749037187414e4e12c8a6",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#2": {
+    "member": "_reconcileCommitted",
+    "digest": "5390a2a83dcbe44e88b17d9911f054099ade0de8816a81d20f3c86ea5d68373b",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#3": {
+    "member": "_reconcileCommitted",
+    "digest": "5390a2a83dcbe44e88b17d9911f054099ade0de8816a81d20f3c86ea5d68373b",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#4": {
+    "member": "_recalculate",
+    "digest": "3eac411922e578b9eb684ec774cb7a54cde1e7632383cdf40222709bb67d3894",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._recalculate#1": {
+    "member": "_recoverJournal",
+    "digest": "ad28d94692708cbbb49f47a381eb9e752f4cc175090202033dd76bf1cfd1a11b",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reconcileCommitted#1": {
+    "member": "_reconcileCommittedNow",
+    "digest": "efbf43ac5a3ec9f20b72e201d0c9e9e1dad1fe52a9b4b287bf63f4edbf7f8e97",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reconcileCommittedNow#1": {
+    "member": "flush",
+    "digest": "dfe5087957877be40858436721b29c8902feb131642693f4e8a0f94edf846f8f",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._recoverJournal#1": {
+    "member": "initialize",
+    "digest": "b8210eef7b2be00c998174e29cb72cc7feed341020729150bf9281488ff859a2",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._recoverJournal#2": {
+    "member": "_reconcileCommitted",
+    "digest": "0ff2a534225a9da22bc2ea7a785d0f9f3d62f8572b8e6ccb1716d2292ab19694",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reserveAdmission#1": {
+    "member": "_recoverJournal",
+    "digest": "7b2cab130e6cd9eb167de48b8eabe8260ab62a3b23e995a984e947e669b55f64",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reserveAdmission#2": {
+    "member": "dispatch",
+    "digest": "54bab656db805ae27f48b1d40417c7714c04234e4caeda0d5f7b39c7f25c59ae",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reserveAdmission#3": {
+    "member": "flush",
+    "digest": "3bcab78f72594155bb992e8b7af1e2cdda76fa9d47a5278983f32b730fbce182",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier.build#1": {
+    "member": "_init",
+    "digest": "994ef17519ece82903fb8840786a4c14e3135d440df7a608dc85e8db934f482f",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier.recalculate#1": {
+    "member": "_recalculate",
+    "digest": "4b2a68d811fb9d4afbc084fdc3cf709f07fbe93506e6d2dcd9143c1ecae4d25e",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier.reserveClosingGenerationAdmission#1": {
+    "member": "_reserveAdmission",
+    "digest": "c5a2f8b37b2d38b7f00daf7df65cb4fa5defb9369f006643b573ae3c1fc38e32",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier.reserveGenerationAdmission#1": {
+    "member": "_reserveAdmission",
+    "digest": "f8a79142edc43125fc39a2ebdc9cf8581aa1807969996d2a8aea56e9577555ee",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier.reserveNestedGenerationAdmission#1": {
+    "member": "_reserveAdmission",
+    "digest": "51dc767ac02a46e97aebc675b2965afa0b0707d9a80c4f67fa0b96b05dcef7dd",
+    "classifications": []
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "lib/services/storage/private_files/private_file_locator.dart#PrivateFileReferencePublication._retireFailedPublicationPlan#1": {
+    "member": "finishAbort",
+    "digest": "3dbb4113076f06d78209447fb3702c0fb39533fbe5aeb0931c332c8012eafa69",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_locator.dart#PrivateFileReferencePublication.planPreparedPublication#1": {
+    "member": "_writeBootstrap",
+    "digest": "0d917026e919d7907427b0c93b2f5d290d2d1080a45779cb28173adc5413078c",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_locator.dart#PrivateFileReferencePublication.planPreparedPublication#2": {
+    "member": "_retireFailedPublicationPlan",
+    "digest": "b83fe367ba2859ec7e46e098887d8d1e8a36802568aacf92719e378b3ca21b25",
+    "classifications": []
+  }
+}

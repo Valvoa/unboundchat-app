@@ -1,0 +1,41 @@
+{
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication._markDesktopGrantRefused#1": {
+    "member": "updateAccountStatus",
+    "digest": "910719a03632b24c2a60fb92616e8ad9ec82ce2c0b7e19a52d646aa418031f34",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication._persistDesktopRefresh#1": {
+    "member": "_stageDesktopCredentials",
+    "digest": "a04b597bdc023a75aa7ddc34834376474699c65faaf4a120d88a27c25327104c",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication._stageDesktopCredentials#1": {
+    "member": "save",
+    "digest": "f7a07599b53969227eba7679bc17a4901e00c54b9182d878f5baefbe0ebe9acc",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication._stageDesktopCredentials.rollback#1": {
+    "member": "delete",
+    "digest": "c570ec670623f49be286ac13411fe1d2e2448c5ec84a462c4c9ca0b14ff2b466",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication._stageDesktopCredentials.rollback#2": {
+    "member": "save",
+    "digest": "a3d490c21eba1893823328498fae23097cd6c7b67111593c85af39805c352806",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#GoogleConnectorDesktopPublication.stageDesktopCredentials#1": {
+    "member": "_stageDesktopCredentials",
+    "digest": "8a7abe4a13a00365a87e86ae7de50857b4e614851ce4669fd070e9f2d7e66d5c",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_desktop_ownership.dart#_DesktopOwnedHttpClient.send#1": {
+    "member": "send",
+    "digest": "74d6c947c89d5e5806e15246627db287f3ba291461d56e93d4b28ef4be7795b6",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "keys": [
+    "mediaId",
+    "kind",
+    "mime",
+    "filename",
+    "size",
+    "sha256"
+  ],
+  "sample": {
+    "mediaId": "11111111-1111-4111-8111-111111111111",
+    "kind": "document",
+    "mime": "application/octet-stream",
+    "filename": "contract.bin",
+    "size": 5,
+    "sha256": "0000000000000000000000000000000000000000000000000000000000000000"
+  }
+}

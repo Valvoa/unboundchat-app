@@ -1,0 +1,4 @@
+{
+  "unusedExports": 19,
+  "reason": "Remaining exports come from mixed-use export * declarations in operation-health.ts and retained-history.ts. Narrowing those declarations requires a rewrite outside EXP1's deletion-only source scope."
+}

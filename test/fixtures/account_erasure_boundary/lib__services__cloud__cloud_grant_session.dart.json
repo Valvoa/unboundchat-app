@@ -1,0 +1,26 @@
+{
+  "lib/services/cloud/cloud_grant_session.dart#CloudGrantCache.write#1": {
+    "member": "delete",
+    "digest": "486b59e212df93fbed32246ce98dd23a58b668b67ae20825bc6755b71b1b5805",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/cloud/cloud_grant_session.dart#CloudGrantCache.write#2": {
+    "member": "write",
+    "digest": "e84b9ed8be09e8382daa0ab299767adfc0265180690aa6e363ec31cfe703147a",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/cloud/cloud_grant_session.dart#CloudGrantSession._clearCache#1": {
+    "member": "write",
+    "digest": "7a34003145705124e5f0a79442cb4d4443a81acfa579d1805dc4106c3c3bd2ed",
+    "classifications": []
+  },
+  "lib/services/cloud/cloud_grant_session.dart#CloudGrantSession._load#1": {
+    "member": "write",
+    "digest": "91ecddce7f27d258a7a1d8180afb4e9482f216130a48ccc4304a8e01b3e2be76",
+    "classifications": []
+  }
+}

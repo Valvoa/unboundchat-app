@@ -1,0 +1,283 @@
+/* SPDX-License-Identifier: MIT */
+/* GENERATED from the Flutter design tokens in lib/core/config/.
+ * Do not edit. Regenerate with:
+ *   UPDATE_CLAUDE_DESIGN_TOKENS=1 flutter test --no-pub test/unit/tooling/claude_design_tokens_test.dart
+ */
+
+:root {
+  /* Families (see fonts.css). */
+  --ub-font-sans: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --ub-font-serif: "InstrumentSerif", Georgia, serif;
+  --ub-font-mono: "JetBrainsMono", ui-monospace, "SFMono-Regular", monospace;
+
+  /* AppSpacing */
+  --ub-space-xs: 4px;
+  --ub-space-s: 8px;
+  --ub-space-m: 12px;
+  --ub-space-l: 16px;
+  --ub-space-xl: 24px;
+  --ub-space-xxl: 32px;
+
+  /* AppRadius */
+  --ub-radius-xs: 4px;
+  --ub-radius-s: 8px;
+  --ub-radius-m: 14px;
+  --ub-radius-l: 20px;
+  --ub-radius-xl: 28px;
+  --ub-radius-pill: 999px;
+
+  /* Platform density, mobile values (PlatformUI). */
+  --ub-radius-control: 8px;
+  --ub-radius-card: 12px;
+  --ub-radius-sheet: 16px;
+  --ub-radius-fab: 16px;
+  --ub-app-bar-height: 56px;
+  --ub-content-padding: 12px 16px;
+  --ub-list-tile-padding: 8px 16px;
+  --ub-input-padding: 14px 16px;
+
+  /* AppMotion */
+  --ub-duration-fast: 120ms;
+  --ub-duration-med: 220ms;
+  --ub-duration-slow: 320ms;
+  --ub-duration-deliberate: 480ms;
+  --ub-duration-stagger: 24ms;
+  --ub-ease-out: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --ub-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --ub-ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* Composites */
+  --ub-bubble-gradient: linear-gradient(180deg, var(--ub-bubble-top), var(--ub-bubble-bottom));
+  --ub-accent-gradient: linear-gradient(180deg, var(--ub-accent-hover), var(--ub-accent));
+}
+
+/* Desktop density: set data-platform on <html>. */
+[data-platform="windows"],
+[data-platform="macos"],
+[data-platform="linux"] {
+  --ub-app-bar-height: 48px;
+  --ub-content-padding: 8px 12px;
+  --ub-list-tile-padding: 4px 12px;
+  --ub-input-padding: 10px 12px;
+}
+
+/* Windows: tighter Fluent-style corners. */
+[data-platform="windows"] {
+  --ub-radius-control: 6px;
+  --ub-radius-card: 10px;
+  --ub-radius-sheet: 12px;
+  --ub-radius-fab: 12px;
+}
+
+/* AppMotion.accessible: reduced motion means instant. */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --ub-duration-fast: 0ms;
+    --ub-duration-med: 0ms;
+    --ub-duration-slow: 0ms;
+    --ub-duration-deliberate: 0ms;
+    --ub-duration-stagger: 0ms;
+  }
+}
+
+/* Type roles (AppTypography). Color stays at the call site. */
+
+.ub-text-screen-title {
+  font-family: var(--ub-font-sans);
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.2px;
+}
+
+.ub-text-section-title {
+  font-family: var(--ub-font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ub-text-control-label {
+  font-family: var(--ub-font-sans);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1.3;
+}
+
+.ub-text-control-value {
+  font-family: var(--ub-font-sans);
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 1.35;
+}
+
+.ub-text-compact-label {
+  font-family: var(--ub-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.ub-text-supporting {
+  font-family: var(--ub-font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.4;
+}
+
+.ub-text-badge {
+  font-family: var(--ub-font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 1.2;
+  letter-spacing: 0.4px;
+}
+
+.ub-text-display-serif {
+  font-family: var(--ub-font-serif);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: -0.32px;
+}
+
+.ub-text-pro-headline-serif {
+  font-family: var(--ub-font-serif);
+  font-size: 30px;
+  font-weight: 400;
+  line-height: 1.05;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-pro-price-serif {
+  font-family: var(--ub-font-serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+}
+
+.ub-text-mono {
+  font-family: var(--ub-font-mono);
+  font-size: 12px;
+  letter-spacing: 0.48px;
+}
+
+.ub-text-display-large {
+  font-family: var(--ub-font-sans);
+  font-size: 57px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-display-medium {
+  font-family: var(--ub-font-sans);
+  font-size: 45px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-display-small {
+  font-family: var(--ub-font-sans);
+  font-size: 36px;
+  font-weight: 300;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-headline-large {
+  font-family: var(--ub-font-sans);
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-headline-medium {
+  font-family: var(--ub-font-sans);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-headline-small {
+  font-family: var(--ub-font-sans);
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: -0.3px;
+}
+
+.ub-text-title-large {
+  font-family: var(--ub-font-sans);
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.3;
+  letter-spacing: 0px;
+}
+
+.ub-text-title-medium {
+  font-family: var(--ub-font-sans);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0px;
+}
+
+.ub-text-title-small {
+  font-family: var(--ub-font-sans);
+  font-size: 14px;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0px;
+}
+
+.ub-text-body-large {
+  font-family: var(--ub-font-sans);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+.ub-text-body-medium {
+  font-family: var(--ub-font-sans);
+  font-size: 14px;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0px;
+}
+
+.ub-text-body-small {
+  font-family: var(--ub-font-sans);
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.6;
+  letter-spacing: 0px;
+}
+
+.ub-text-label-large {
+  font-family: var(--ub-font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+.ub-text-label-medium {
+  font-family: var(--ub-font-sans);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}
+
+.ub-text-label-small {
+  font-family: var(--ub-font-sans);
+  font-size: 11px;
+  font-weight: 500;
+  line-height: 1.6;
+  letter-spacing: 0.1px;
+}

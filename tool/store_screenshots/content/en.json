@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Your own AI agent, in a real app",
+    "UnboundChat's servers can't read your chats",
+    "Connect Hermes or OpenClaw",
+    "Add your devices with a QR code",
+    "See and control every device",
+    "Or chat with hundreds of models",
+    "Answers with sources you can check",
+    "Files, images and voice in one chat"
+  ],
+  "featureHeadline": "Your own AI agent",
+  "agentName": "Hermes · home server",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex’s phone",
+  "laptopName": "Alex’s laptop",
+  "representative": "Representative demo data",
+  "chatTitle": "A day in Lisbon",
+  "chatPrompt": "Plan a relaxed day in Lisbon.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"A day in Lisbon\", \"items\": [{\"title\": \"09:00 · Start in Alfama\"}, {\"title\": \"11:00 · Along the river\", \"detail\": \"Walk to Praça do Comércio.\"}, {\"title\": \"13:00 · Lunch in Baixa\"}, {\"title\": \"16:00 · Sunset at the miradouro\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Why cities plant trees",
+  "researchPrompt": "How do trees help cool cities?",
+  "researchAnswer": "## A cooler city, naturally\n\nTrees cool streets through shade and water released by their leaves.\n\n**The takeaway:** protect mature trees and plant along walking routes. Results depend on climate, species and street design.",
+  "mediaTitle": "Ideas for the weekend",
+  "mediaPrompt": "Organize these files for me.",
+  "mediaAnswer": "Your image, packing list and voice note are together. Let’s make a plan.",
+  "documentName": "Packing list.pdf",
+  "imageName": "UnboundChat logo.png",
+  "voiceName": "Trip ideas.m4a",
+  "modelVariant": "Reasoning",
+  "topics": [
+    "A day in Lisbon",
+    "Weekly meal plan",
+    "Fix a flaky test",
+    "Summarize a sleep study",
+    "Plan a garden",
+    "Reading list",
+    "A train trip to Vienna",
+    "Ideas for a balcony garden",
+    "Understanding async functions",
+    "A seasonal meal plan",
+    "Museum notes",
+    "Research: clean energy",
+    "A quiet walking route",
+    "Learning a new language",
+    "A Python script review",
+    "A week of easy lunches",
+    "Comparing electric bicycles",
+    "Notes from a public lecture",
+    "A city guide to Porto",
+    "A sourdough starter",
+    "Sorting a list in Dart",
+    "Research: ocean currents",
+    "Planning a family picnic",
+    "A library reading plan",
+    "A recipe for lentil soup",
+    "A guide to local hiking"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Trees and vegetation",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Shade and evapotranspiration help cool the air."
+    },
+    {
+      "title": "Urban green spaces",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Green spaces support healthy urban environments."
+    },
+    {
+      "title": "Cities and climate",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Urban adaptation includes green infrastructure."
+    }
+  ],
+  "workPcName": "Alex’s work PC",
+  "projectNames": [
+    "Trip to Portugal",
+    "Home office"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "I have one day in Lisbon. Where should I start?",
+      "answer": "Start in Alfama for quiet streets, tiled houses and a coffee. Then follow the river toward the centre."
+    },
+    {
+      "prompt": "Can I do it all on foot?",
+      "answer": "Yes. Wear comfortable shoes for the hills and leave time to stop. Keep the afternoon flexible."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "I’m getting ready for a weekend trip.",
+      "answer": "Keep your route, packing list and quick ideas in this conversation so they are easy to find."
+    },
+    {
+      "prompt": "What should go on my packing list?",
+      "answer": "Start with travel documents, comfortable layers and a charger. Add a water bottle and anything you need for the weather."
+    },
+    {
+      "prompt": "I’ll send a few notes from my phone.",
+      "answer": "Send the image, document and voice note here. You can review them together when you are ready to make a plan."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "I’m reading about city temperatures. What should I compare?",
+      "answer": "Look at shade, surface materials and local weather. Measurements taken at the same time of day are easier to compare."
+    },
+    {
+      "prompt": "What makes a useful neighbourhood plan?",
+      "answer": "Prioritize walking routes and busy public spaces. Compare several approaches and check the evidence for each one."
+    }
+  ],
+  "researchAgentName": "Hermes · research server",
+  "writingAgentName": "Hermes · writing server"
+}

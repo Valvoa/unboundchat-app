@@ -1,0 +1,50 @@
+# Fedora 43 native RPM build. The caller supplies the pinned Flutter SDK
+# and the verified browser runtime used for the Ubuntu build.
+FROM registry.fedoraproject.org/fedora@sha256:1e1bba2de97628f9b9cb2fa7de2088835c7ac31e898333f9bf0595095985c0ac
+
+RUN dnf -y --setopt=install_weak_deps=False install \
+    at-spi2-core \
+    ca-certificates \
+    clang \
+    cmake \
+    curl \
+    dbus-x11 \
+    ffmpeg-free \
+    findutils \
+    gcc-c++ \
+    git \
+    gnome-keyring \
+    google-noto-color-emoji-fonts \
+    google-noto-sans-cjk-fonts \
+    google-noto-sans-fonts \
+    gstreamer1-devel \
+    gstreamer1-libav \
+    gstreamer1-plugins-base-devel \
+    gstreamer1-plugins-good \
+    gtk3-devel \
+    java-21-openjdk-devel \
+    keybinder3-devel \
+    libayatana-appindicator-gtk3-devel \
+    libcurl-devel \
+    libsecret-devel \
+    make \
+    mesa-dri-drivers \
+    mesa-demos \
+    ninja-build \
+    pkgconf-pkg-config \
+    pulseaudio \
+    pulseaudio-utils \
+    python3 \
+    speech-dispatcher \
+    speech-dispatcher-espeak-ng \
+    sqlcipher-devel \
+    tar \
+    unzip \
+    which \
+    xorg-x11-server-Xvfb \
+    xorg-x11-xauth \
+    xz \
+    xz-devel \
+    && dnf clean all
+
+ENV JAVA_HOME=/usr/lib/jvm/java-21-openjdk

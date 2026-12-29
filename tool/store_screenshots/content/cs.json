@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Vlastní AI agent v opravdové aplikaci",
+    "Servery UnboundChat nemohou číst vaše chaty.",
+    "Připojte Hermes nebo OpenClaw",
+    "Přidejte zařízení pomocí QR kódu",
+    "Mějte každé zařízení pod kontrolou",
+    "Nebo chatujte se stovkami modelů",
+    "Odpovědi se zdroji k ověření",
+    "Soubory, obrázky i hlas v chatu"
+  ],
+  "featureHeadline": "Váš vlastní AI agent",
+  "agentName": "Hermes · domácí server",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alexův telefon",
+  "laptopName": "Alexův notebook",
+  "representative": "Ukázková data",
+  "chatTitle": "Den v Lisabonu",
+  "chatPrompt": "Naplánuj pohodový den v Lisabonu.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Den v Lisabonu\", \"items\": [{\"title\": \"09:00 · Začátek v Alfamě\"}, {\"title\": \"11:00 · Podél řeky\", \"detail\": \"Dojdi na Praça do Comércio.\"}, {\"title\": \"13:00 · Oběd v Baixe\"}, {\"title\": \"16:00 · Západ slunce na vyhlídce\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Proč města sázejí stromy",
+  "researchPrompt": "Jak stromy pomáhají ochlazovat města?",
+  "researchAnswer": "## Chladnější město díky přírodě\n\nStromy ochlazují ulice stínem a vodou, kterou uvolňují jejich listy.\n\n**Co z toho plyne:** chraňme vzrostlé stromy a sázejme podél pěších tras. Výsledky závisí na podnebí, druhu stromů a uspořádání ulic.",
+  "mediaTitle": "Nápady na víkend",
+  "mediaPrompt": "Uspořádej mi tyto soubory.",
+  "mediaAnswer": "Obrázek, seznam věcí i hlasovou poznámku máš pohromadě. Pojďme sestavit plán.",
+  "documentName": "Seznam věcí.pdf",
+  "imageName": "Logo UnboundChat.png",
+  "voiceName": "Nápady na výlet.m4a",
+  "modelVariant": "Uvažování",
+  "topics": [
+    "Den v Lisabonu",
+    "Jídelníček na týden",
+    "Oprava nestabilního testu",
+    "Shrnutí studie o spánku",
+    "Plán zahrady",
+    "Seznam četby",
+    "Vlakem do Vídně",
+    "Nápady na balkonovou zahrádku",
+    "Jak fungují asynchronní funkce",
+    "Sezónní jídelníček",
+    "Poznámky z muzea",
+    "Rešerše: čistá energie",
+    "Klidná pěší trasa",
+    "Učení nového jazyka",
+    "Revize skriptu v Pythonu",
+    "Týden jednoduchých obědů",
+    "Porovnání elektrokol",
+    "Poznámky z veřejné přednášky",
+    "Průvodce Portem",
+    "Chlebový kvásek",
+    "Řazení seznamu v Dartu",
+    "Rešerše: oceánské proudy",
+    "Plánování rodinného pikniku",
+    "Plán četby z knihovny",
+    "Recept na čočkovou polévku",
+    "Průvodce místními túrami"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Stromy a vegetace",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Stín a evapotranspirace pomáhají ochlazovat vzduch."
+    },
+    {
+      "title": "Městská zeleň",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Zelené plochy přispívají ke zdravému prostředí ve městech."
+    },
+    {
+      "title": "Města a klima",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Součástí adaptace měst je zelená infrastruktura."
+    }
+  ],
+  "workPcName": "Alexův pracovní počítač",
+  "projectNames": [
+    "Cesta do Portugalska",
+    "Domácí pracovna"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Mám jeden den v Lisabonu. Kde mám začít?",
+      "answer": "Začni v Alfamě: klidné uličky, domy s kachličkami a káva. Pak pokračuj podél řeky směrem do centra."
+    },
+    {
+      "prompt": "Dá se to celé zvládnout pěšky?",
+      "answer": "Ano. Do kopců si vezmi pohodlné boty a nech si čas na zastávky. Odpoledne si nech volnější."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Chystám se na víkendový výlet.",
+      "answer": "Trasu, seznam věcí i rychlé nápady si ukládej do tohoto chatu, ať je snadno najdeš."
+    },
+    {
+      "prompt": "Co má být na seznamu věcí?",
+      "answer": "Začni cestovními doklady, pohodlným oblečením do vrstev a nabíječkou. Přidej láhev na vodu a věci podle počasí."
+    },
+    {
+      "prompt": "Pošlu pár poznámek z telefonu.",
+      "answer": "Pošli sem obrázek, dokument a hlasovou poznámku. Až budeš chtít plánovat, můžeš si je projít společně."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Čtu si o teplotách ve městech. Co mám porovnávat?",
+      "answer": "Zaměř se na stín, povrchové materiály a místní počasí. Lépe se porovnávají měření ze stejné denní doby."
+    },
+    {
+      "prompt": "Jak má vypadat užitečný plán pro čtvrť?",
+      "answer": "Dej přednost pěším trasám a rušným veřejným prostorům. Porovnej několik přístupů a ověř podklady pro každý z nich."
+    }
+  ],
+  "researchAgentName": "Hermes · výzkumný server",
+  "writingAgentName": "Hermes · server pro psaní"
+}

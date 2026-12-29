@@ -1,0 +1,9 @@
+{
+  "lib/services/backup/cloud_providers/transport_stall.dart#sendBackupRequest#1": {
+    "member": "send",
+    "digest": "b339e7431e45321287152bc8b2951f2ad8f0ecb0f4aa5a357b8a7da4c538ea97",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "lib/features/self_hosted/data/repositories/self_hosted_endpoint_repository.dart#SelfHostedEndpointRepository._getEndpoints#1": {
+    "member": "_stageCredential",
+    "digest": "bd3dd3024b3f16afef19d3240e542ba4f81a033c00fcc6c6a416c181cb7ebb70",
+    "classifications": []
+  },
+  "lib/features/self_hosted/data/repositories/self_hosted_endpoint_repository.dart#SelfHostedEndpointRepository._reconcileCredentials#1": {
+    "member": "delete",
+    "digest": "fad2b4ed5246992e3cf67da206988b44818eb64e92694c9f55062c7b25f0680b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/self_hosted/data/repositories/self_hosted_endpoint_repository.dart#SelfHostedEndpointRepository._stageCredential#1": {
+    "member": "write",
+    "digest": "eea748f05cf5b5ecd0447cc0eef912541002d2233710be467eff5667356119f1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/self_hosted/data/repositories/self_hosted_endpoint_repository.dart#SelfHostedEndpointRepository.addEndpoint#1": {
+    "member": "_stageCredential",
+    "digest": "9681f8e0ec49b5e3665014f52899cc71e73c17dc3bfb030424f854de69dab335",
+    "classifications": []
+  },
+  "lib/features/self_hosted/data/repositories/self_hosted_endpoint_repository.dart#SelfHostedEndpointRepository.updateEndpoint#1": {
+    "member": "_stageCredential",
+    "digest": "ed67f8514f672361a5b8761896957153f087773f8920939fa1af28028f751192",
+    "classifications": []
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "lib/features/desktop_takeover/presentation/desktop_web_view.dart#DesktopWebViewState._rfb#1": {
+    "member": "send",
+    "digest": "af07dddcd73dddec8d8596d9a5c707f8ca2c5f37ce33e275b88cc482664413d9",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

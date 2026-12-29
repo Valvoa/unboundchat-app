@@ -1,0 +1,32 @@
+--- a/components/download/internal/common/download_item_impl.cc
++++ b/components/download/internal/common/download_item_impl.cc
+@@ -1405,10 +1405,14 @@
+   UpdateObservers();
+ }
+ 
+ ResumeMode DownloadItemImpl::GetResumeMode() const {
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
++  // UnboundChat's dedicated automation runtime owns one original response.
++  // Resumption would dispatch a new HTTP request outside its admission owner.
++  if (GetURL().SchemeIsHTTPOrHTTPS())
++    return ResumeMode::INVALID;
+ 
+   // We can't continue without a handle on the intermediate file.
+   // We also can't continue if we don't have some verifier to make sure
+   // we're getting the same file.
+   bool restart_required =
+@@ -2583,10 +2587,14 @@
+ }
+ 
+ void DownloadItemImpl::ResumeInterruptedDownload(
+     ResumptionRequestSource source) {
+   DCHECK_CALLED_ON_VALID_THREAD(thread_checker_);
++  // Also refuse direct scheduler/manual calls before any state mutation or
++  // URLLoaderFactory creation. A fresh download needs fresh app admission.
++  if (GetURL().SchemeIsHTTPOrHTTPS())
++    return;
+   // If we're not interrupted, ignore the request; our caller is drunk.
+   if (state_ != INTERRUPTED_INTERNAL)
+     return;
+ 
+   // We are starting a new request. Shake off all pending operations.

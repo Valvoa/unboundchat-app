@@ -1,0 +1,9 @@
+{
+  "lib/services/debug_control/network_simulator.dart#_SimulatedHttpClient.send#1": {
+    "member": "send",
+    "digest": "a09fccb72e4d27898e2b4f35e095b96b08a726d8b03425d0aa83e68a04137c9d",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

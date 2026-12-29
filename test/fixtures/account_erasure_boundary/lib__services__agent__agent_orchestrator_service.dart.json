@@ -1,0 +1,14 @@
+{
+  "lib/services/agent/agent_orchestrator_service.dart#AgentOrchestratorService._executeWithPermissionWait#1": {
+    "member": "execute",
+    "digest": "680a9e3d4c90a6686f70ed2d5ff8a267a9fa4038c86c79534b3142977a9e013f",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_orchestrator_service.dart#AgentOrchestratorService.new#1": {
+    "member": "_executeWithPermissionWait",
+    "digest": "e96c478178e1866b66c07243b7b2ce5c5416199e2c9b156b4b7e90605347f049",
+    "classifications": []
+  }
+}

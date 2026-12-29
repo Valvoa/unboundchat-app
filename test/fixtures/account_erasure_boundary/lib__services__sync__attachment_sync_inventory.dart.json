@@ -1,0 +1,7 @@
+{
+  "lib/services/sync/attachment_sync_inventory.dart#AttachmentSyncInventory._getPendingAttachmentCount#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "2467c10f2a54a8b819b4206acec02eb1bdffae0eebdce9192a34a13eee6f18e1",
+    "classifications": []
+  }
+}

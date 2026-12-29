@@ -1,0 +1,9 @@
+{
+  "lib/features/chat/presentation/widgets/hermes_prompt_card.dart#_HermesPromptCardState._ownAnswerField#1": {
+    "member": "send",
+    "digest": "ae121fbfdb20c0a01043c62e3a365e614d14cee6e851f97dfaf3e723ac527fe1",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

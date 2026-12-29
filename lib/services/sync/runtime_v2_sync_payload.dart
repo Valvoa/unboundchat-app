@@ -1,0 +1,162 @@
+// SPDX-License-Identifier: MIT
+/// Encrypted payload shapes for the runtime v2 sync entities.
+///
+/// Only stable cross-device fields belong here. Local row IDs, notification
+/// IDs, revision history and physical file locators never leave the device.
+abstract final class RuntimeV2SyncPayload {
+  /// Adds project fields to the old folder shape.
+  static Map<String, Object?> project({
+    required String name,
+    required String? icon,
+    required String? description,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) => {
+    'name': name,
+    'icon': icon,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+    'kind': 'project',
+    'description': description,
+  };
+
+  /// Serializes one skill head without device-local counters or versions.
+  static Map<String, Object?> skill({
+    required String name,
+    required String? category,
+    required String description,
+    required String frontmatterJson,
+    required String body,
+    required String provenance,
+    required String state,
+    required bool pinned,
+    required String contentHash,
+    required String? bundledKey,
+    required String? bundledVersion,
+    required String? bundledContentHash,
+    required bool bundledUpdateAvailable,
+    required String createdBy,
+    required String updatedBy,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required DateTime? archivedAt,
+  }) => {
+    'name': name,
+    'category': category,
+    'description': description,
+    'frontmatter_json': frontmatterJson,
+    'body': body,
+    'provenance': provenance,
+    'state': state,
+    'pinned': pinned,
+    'content_hash': contentHash,
+    'bundled_key': bundledKey,
+    'bundled_version': bundledVersion,
+    'bundled_content_hash': bundledContentHash,
+    'bundled_update_available': bundledUpdateAvailable,
+    'created_by': createdBy,
+    'updated_by': updatedBy,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+    'archived_at': archivedAt?.toUtc().toIso8601String(),
+  };
+
+  /// Serializes one support file and its stable parent sync ID.
+  static Map<String, Object?> skillFile({
+    required String skillSyncId,
+    required String path,
+    required String kind,
+    required String content,
+    required bool isBinary,
+    required int sizeBytes,
+    required String contentHash,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+  }) => {
+    'skill_sync_id': skillSyncId,
+    'path': path,
+    'kind': kind,
+    'content': content,
+    'is_binary': isBinary,
+    'size_bytes': sizeBytes,
+    'content_hash': contentHash,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+  };
+
+  /// Serializes a task without its device-local notification ID.
+  static Map<String, Object?> task({
+    required String uuid,
+    required String title,
+    required String? notes,
+    required DateTime? dueAt,
+    required bool allDay,
+    required String priority,
+    required String status,
+    required DateTime? completedAt,
+    required DateTime? remindAt,
+    required String? sourceConversationSyncId,
+    required int sortOrder,
+    required String? legacyMemoryUuid,
+    required String createdBy,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required DateTime? deletedAt,
+  }) => {
+    'task_uuid': uuid,
+    'title': title,
+    'notes': notes,
+    'due_at': dueAt?.toUtc().toIso8601String(),
+    'all_day': allDay,
+    'priority': priority,
+    'status': status,
+    'completed_at': completedAt?.toUtc().toIso8601String(),
+    'remind_at': remindAt?.toUtc().toIso8601String(),
+    'source_conversation_sync_id': sourceConversationSyncId,
+    'sort_order': sortOrder,
+    'legacy_memory_uuid': legacyMemoryUuid,
+    'created_by': createdBy,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+    'deleted_at': deletedAt?.toUtc().toIso8601String(),
+  };
+
+  /// Serializes workspace metadata; its current blob is stored separately.
+  static Map<String, Object?> workspaceFile({
+    required String uuid,
+    required String scope,
+    required String? scopeSyncId,
+    String? attachmentSyncId,
+    required String path,
+    required String name,
+    required String? mimeType,
+    required String kind,
+    required int sizeBytes,
+    required String? contentHash,
+    required String? extractedText,
+    required String origin,
+    required String? metadata,
+    required DateTime createdAt,
+    required DateTime updatedAt,
+    required DateTime? deletedAt,
+    required String? deletedBy,
+  }) => {
+    'file_uuid': uuid,
+    'scope': scope,
+    'scope_sync_id': scopeSyncId,
+    'attachment_sync_id': attachmentSyncId,
+    'path': path,
+    'name': name,
+    'mime_type': mimeType,
+    'kind': kind,
+    'size_bytes': sizeBytes,
+    'content_hash': contentHash,
+    'extracted_text': extractedText,
+    'origin': origin,
+    'metadata': metadata,
+    'created_at': createdAt.toUtc().toIso8601String(),
+    'updated_at': updatedAt.toUtc().toIso8601String(),
+    'deleted_at': deletedAt?.toUtc().toIso8601String(),
+    'deleted_by': deletedBy,
+  };
+}

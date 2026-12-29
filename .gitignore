@@ -1,0 +1,206 @@
+# Local/IDE config
+.claude/*
+!.claude/commands/
+!.claude/skills/
+.cursor/
+.beads/*
+!.beads/.gitignore
+!.beads/config.yaml
+!.beads/metadata.json
+!.beads/issues.jsonl
+.sentry-native/
+nul
+
+# JVM heap dumps
+*.hprof
+
+# Miscellaneous
+*.class
+*.log
+*.pyc
+*.swp
+.DS_Store
+.atom/
+.build/
+.buildlog/
+.history
+.svn/
+.swiftpm/
+migrate_working_dir/
+
+# IntelliJ related
+*.iml
+*.ipr
+*.iws
+.idea/
+
+# The .vscode folder contains launch configuration and tasks you configure in
+# VS Code which you may wish to be included in version control, so this line
+# is commented out by default.
+#.vscode/
+
+# Flutter/Dart/Pub related
+**/doc/api/
+**/ios/Flutter/.last_build_id
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+.pub-cache/
+.pub/
+/build/
+
+# Symbolication related
+app.*.symbols
+
+# Obfuscation related
+app.*.map.json
+
+# Android Studio will place build artifacts here
+/android/app/debug
+/android/app/profile
+/android/app/release
+
+# JavaScript dependencies and local environment secrets
+node_modules/
+**/node_modules/
+.env
+.env.*
+**/.env
+**/.env.*
+!**/.env.example
+!**/.env.*.example
+
+# Signing keys (never commit these!)
+*.jks
+*.keystore
+android/key.properties
+
+# Local Firebase project configuration (provisioned outside Git)
+android/app/google-services.json
+android/app/src/internalStaging/google-services.json
+android/app/android-internal-staging.defines.json
+
+# OAuth secrets (never commit these!)
+/oauth/
+
+# R2 configuration (contains account ID)
+scripts/.r2config
+R2_cloudflare_token.txt
+
+# Code signing credentials (NEVER commit!)
+*.pfx
+*.p12
+signing/
+scripts/.signingconfig
+scripts/.azuresigning
+scripts/.update-manifest-signing
+
+# Sentry CLI credentials (NEVER commit!)
+scripts/.sentryconfig
+scripts/.appstoreconnect
+
+# Agent-test harness (per-session logs + local env)
+scripts/.agent-test-env
+build/agent-test/
+.venv-agent-test/
+
+# Debug logs
+/debug/
+
+# Build artifacts
+/installers/
+/releases/*
+!/releases/.gitkeep
+# Per-release store notes ARE tracked — they live alongside build artifacts
+# but are versioned for posterity. /release commits them.
+!/releases/v*/
+/releases/v*/*
+!/releases/v*/notes/
+!/releases/v*/notes/**
+
+# Binary executables (not source code)
+docs/*.exe
+docs/*.msi
+
+# Package lock files for local packages
+packages/*/pubspec.lock
+packages/*/example/pubspec.lock
+third_party/*/pubspec.lock
+third_party/*/build/
+
+# Generated example app files
+packages/*/example/android/local.properties
+packages/*/example/ios/Flutter/Generated.xcconfig
+packages/*/example/ios/Flutter/ephemeral/
+packages/*/example/ios/Runner/GeneratedPluginRegistrant.*
+packages/*/example/macos/Flutter/GeneratedPluginRegistrant.swift
+packages/*/example/macos/Flutter/ephemeral/
+packages/*/example/windows/flutter/generated_*
+
+# Temporary test/scratch files
+test_regex.dart
+
+# Claude Code temporary directories
+tmpclaude-*
+
+# Wrangler local cache
+.wrangler/
+
+# Per-test Vitest caches
+relay/vite-cache-*/
+/connector/test/.a-*/
+/relay/build/vite-cache-*/
+
+# Auto Claude data directory
+.auto-claude/
+
+# Temporary build/debug artifacts
+9cfe42eb1v2/
+aab_extract/
+aab_extract2/
+bundletool.jar
+debug_output.txt
+*deps_output.txt
+
+# npm lock file (project uses bun)
+admin/package-lock.json
+
+# Next.js auto-generated
+admin/next-env.d.ts
+
+# Supabase CLI temp cache
+supabase/.temp/
+
+# Auto Claude generated files
+.auto-claude-security.json
+.auto-claude-status
+.claude_settings.json
+.worktrees/
+.security-key
+logs/security/
+
+# Flutter golden-test failure artifacts (auto-generated diffs)
+test/**/failures/
+
+# Flutter test coverage output (lcov + HTML report)
+/coverage/
+
+# Local Python venv for ASC scripts
+.venv-asc/
+
+# Local OpenRouter key for the agent benchmark (never commit)
+scripts/.openrouter_key
+
+# Native browser tests create persistent Chromium profiles here (snap Chromium cannot use /tmp).
+linux/browser/test/profile-*/
+
+# Claude Design sync (claude.ai/design) - staged converter and build output
+.ds-sync/
+ds-bundle/
+.design-sync/.cache/
+.design-sync/learnings/
+.design-sync/node_modules
+
+# Connector test runs write throwaway keys and fixtures here; never commit them.
+connector/build/
+connector/test/openclaw/.tmp/

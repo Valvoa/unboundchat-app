@@ -1,0 +1,76 @@
+{
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._clearResolvedAppLockPinTransaction#1": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "65399f3f5b99718d0364c95c4b388531e6b49693937de3917e27cea5e8958f0b",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._clearResolvedAppLockPinTransaction#2": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "72c3c2f9cfcdd1b82a334759cfafa260bb10f2ebf6db54ff2f46a9d01ca8e4b9",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._clearResolvedAppLockPinTransaction#3": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "a5497c6223d3346205c221863ed4d2f3f3c94a0ff3cca4d65efdfa5270c14bed",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._clearResolvedAppLockPinTransaction#4": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "0a5278fee17e4c8b7002664d2479deeb754445fab9737c5ba09e2e18c518a879",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._deleteAndConfirmAppLockRecord#1": {
+    "member": "_deleteDeviceWide",
+    "digest": "b7669fb5d5382657ff096db5dd9700a2fe5588c6d643a55e7c80f32b7a49fbb8",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._installCommittedAppLockPin#1": {
+    "member": "_writeAndConfirmAppLockRecord",
+    "digest": "8048419d6981490bdd3fd8085de7d087f70869e6b9f496555cae133960deae0f",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._reconcileAppLockPinVerifier#1": {
+    "member": "_installCommittedAppLockPin",
+    "digest": "1bc59ea8a5fbf5d6a46355ea1feaef129f432681369709cee31cc229af79ab52",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._reconcileAppLockPinVerifier#2": {
+    "member": "_installCommittedAppLockPin",
+    "digest": "1bc59ea8a5fbf5d6a46355ea1feaef129f432681369709cee31cc229af79ab52",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._reconcileAppLockPinVerifier#3": {
+    "member": "_restorePreparedAppLockPin",
+    "digest": "ebeda9264d981c2538bddcee847649bec13e221a39c471b1b7d6fc03701301c8",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._restoreAppLockPinWithoutReadableTransaction#1": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "0369ac56b45ba7df920c4b93cd4c5c343d6fe355a04e7d0106b8b7e7367c20c7",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._restoreAppLockPinWithoutReadableTransaction#2": {
+    "member": "_writeAndConfirmAppLockRecord",
+    "digest": "0924cba0467b086810b0c9e4be8ea272a3a7fa1c00aedbba3e738d6fc4596f6a",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._restorePreparedAppLockPin#1": {
+    "member": "_deleteAndConfirmAppLockRecord",
+    "digest": "8ef6e6f7c12e8152a3f78317ded5abda27ea0f839391fb1110f98cd5acaac00d",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._restorePreparedAppLockPin#2": {
+    "member": "_writeAndConfirmAppLockRecord",
+    "digest": "54d56d56f776a68d0ce1268fed196313c430f6e0eab9ccdad4c71ecc8d8d68bf",
+    "classifications": []
+  },
+  "lib/services/storage/secure_storage_app_lock.dart#AppLockSecureStorageRecovery._writeAndConfirmAppLockRecord#1": {
+    "member": "_writeDeviceWide",
+    "digest": "186a0670eecccdb421e042c6bdc95fb06bc68ab2cdd33b5696c48a806bc86ee5",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

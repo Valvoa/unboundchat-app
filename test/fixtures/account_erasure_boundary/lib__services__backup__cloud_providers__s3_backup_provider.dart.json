@@ -1,0 +1,41 @@
+{
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider._sendSigned#1": {
+    "member": "send",
+    "digest": "dd2fbf5900e175f207596eab242adc867dcd64b97a08483b02612bc9a4e47542",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.clearConfig#1": {
+    "member": "write",
+    "digest": "70dd021f60dd67a2e7b3c8cfd1820f63b13d73d97274d751605e8fff94e0918f",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.clearConfig#2": {
+    "member": "delete",
+    "digest": "2709b0b9c0286b0212bad5df08d900e1d3e9c40fc1b3bf025a12b5023c434f7b",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.clearConfig#3": {
+    "member": "delete",
+    "digest": "d536b9b92d082d361a99205187d14b4bbc62d4a873946a73afc0bc6d9efc9add",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.clearConfig#4": {
+    "member": "delete",
+    "digest": "7bb72884281d650b1e7ccbc9ef2a1490a09a0b11384716577b9ddc0fc8fccc85",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.deleteBackup#1": {
+    "member": "delete",
+    "digest": "031b04c67ac413dab09fafdd5c79f0933ee446af4fa674d75a0b8f1c12934412",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/backup/cloud_providers/s3_backup_provider.dart#S3BackupProvider.saveConfig#1": {
+    "member": "write",
+    "digest": "1841eff2650206348b77fc95f8e999c35c79f6d6621a1f9cbad58f09020f60ea",
+    "classifications": []
+  }
+}

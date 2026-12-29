@@ -1,0 +1,34 @@
+# SPDX-License-Identifier: MIT
+# Replace the Hermes image below with your own trusted build.
+# Run: docker compose -f connector/packaging/docker-compose.example.yml up -d
+services:
+  connector:
+    build:
+      context: ../..
+      dockerfile: connector/packaging/Dockerfile
+    restart: unless-stopped
+    volumes:
+      - connector-data:/data
+    networks: [agents]
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+  hermes:
+    image: your-hermes-image:replace-me
+    # Sharing the network namespace preserves localhost-only enrollment.
+    # A normal bridge connection would require a non-loopback connector bind.
+    network_mode: service:connector
+    depends_on:
+      connector:
+        condition: service_healthy
+    restart: unless-stopped
+    volumes:
+      - hermes-data:/home/hermes/.hermes
+    security_opt: [no-new-privileges:true]
+volumes:
+  connector-data:
+  hermes-data:
+networks:
+  agents:
+    driver: bridge

@@ -1,0 +1,30 @@
+{
+  "lib/core/local_data/local_data_partition_controller.dart#LocalDataPartitionController._enqueueAccountDeletionCutover#1": {
+    "member": "_enqueueAccountDeletionCutover",
+    "digest": "1e2b989aa7f5c4739b91f40b28be1c7490782cf408baa4a4d53cead1dfc114e1",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/local_data/local_data_partition_controller.dart#LocalDataPartitionController._enqueueAccountDeletionCutover#2": {
+    "member": "_performAccountDeletionCutover",
+    "digest": "64eeb27e1a5b72050f5c60e650b89efec15d2db494f2302f5be7f86b946d5247",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/local_data/local_data_partition_controller.dart#LocalDataPartitionController._performAccountDeletionCutover#1": {
+    "member": "eraseActiveAccountData",
+    "digest": "d96195ff2e596e4ee76047e0d564d8ee55ea219c6c205185c2f9debd93a485b4",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/local_data/local_data_partition_controller.dart#LocalDataPartitionController.deleteActiveAccountAndSwitchToGuest#1": {
+    "member": "_enqueueAccountDeletionCutover",
+    "digest": "f402fe5c4ba333ae1181db46b513d6a33076ece85d293e3776d1b8ced13ad891",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

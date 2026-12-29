@@ -1,0 +1,12 @@
+{
+  "lib/services/agent/capabilities/connector_metadata_capabilities.dart#AgentListCalendarEventsCapability.execute#1": {
+    "member": "upsert",
+    "digest": "7a22f04580ee0dca000a9ce69e0b67a67a533a629da9430f9e30549bf93f3550",
+    "classifications": []
+  },
+  "lib/services/agent/capabilities/connector_metadata_capabilities.dart#AgentSearchGmailCapability.execute#1": {
+    "member": "upsert",
+    "digest": "030e96134ee4509393f8d579a9160679a3658ba13d7a0b8507c7fea77e1857bd",
+    "classifications": []
+  }
+}

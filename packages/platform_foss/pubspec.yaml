@@ -1,0 +1,12 @@
+name: unbound_platform
+description: UnboundChat SDK-free FOSS adapters.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.9.0
+dependencies:
+  platform_api:
+    path: ../platform_api
+  flutter:
+    sdk: flutter
+  unifiedpush: 6.2.0

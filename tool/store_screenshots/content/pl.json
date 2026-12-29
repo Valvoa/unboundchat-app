@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Własny agent AI w prawdziwej aplikacji",
+    "Serwery UnboundChat nie mogą czytać Twoich czatów.",
+    "Połącz Hermes lub OpenClaw",
+    "Dodaj urządzenia kodem QR",
+    "Zobacz i kontroluj każde urządzenie",
+    "Lub rozmawiaj z setkami modeli",
+    "Odpowiedzi ze źródłami do sprawdzenia",
+    "Pliki, obrazy i głos w czacie"
+  ],
+  "featureHeadline": "Twój własny agent AI",
+  "agentName": "Hermes · serwer domowy",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Telefon Alexa",
+  "laptopName": "Laptop Alexa",
+  "representative": "Przykładowe dane demonstracyjne",
+  "chatTitle": "Dzień w Lizbonie",
+  "chatPrompt": "Zaplanuj spokojny dzień w Lizbonie.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Dzień w Lizbonie\", \"items\": [{\"title\": \"09:00 · Początek w Alfamie\"}, {\"title\": \"11:00 · Wzdłuż rzeki\", \"detail\": \"Przejdź na Praça do Comércio.\"}, {\"title\": \"13:00 · Obiad w Baixie\"}, {\"title\": \"16:00 · Zachód słońca z punktu widokowego\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Dlaczego miasta sadzą drzewa",
+  "researchPrompt": "Jak drzewa pomagają ochładzać miasta?",
+  "researchAnswer": "## Chłodniejsze miasto dzięki naturze\n\nDrzewa chłodzą ulice dzięki cieniowi i wodzie uwalnianej przez liście.\n\n**Najważniejsze:** chrońmy dojrzałe drzewa i sadźmy je wzdłuż tras pieszych. Efekty zależą od klimatu, gatunków i układu ulic.",
+  "mediaTitle": "Pomysły na weekend",
+  "mediaPrompt": "Uporządkuj dla mnie te pliki.",
+  "mediaAnswer": "Twój obraz, lista rzeczy do spakowania i notatka głosowa są razem. Ułóżmy plan.",
+  "documentName": "Lista rzeczy do spakowania.pdf",
+  "imageName": "Logo UnboundChat.png",
+  "voiceName": "Pomysły na wyjazd.m4a",
+  "modelVariant": "Rozumowanie",
+  "topics": [
+    "Dzień w Lizbonie",
+    "Jadłospis na tydzień",
+    "Naprawa niestabilnego testu",
+    "Podsumowanie badania snu",
+    "Planowanie ogrodu",
+    "Lista lektur",
+    "Podróż pociągiem do Wiednia",
+    "Pomysły na ogród na balkonie",
+    "Jak działają funkcje asynchroniczne",
+    "Sezonowy jadłospis",
+    "Notatki z muzeum",
+    "Badania: czysta energia",
+    "Spokojna trasa spacerowa",
+    "Nauka nowego języka",
+    "Przegląd skryptu w Pythonie",
+    "Tydzień prostych obiadów",
+    "Porównanie rowerów elektrycznych",
+    "Notatki z otwartego wykładu",
+    "Przewodnik po Porto",
+    "Zakwas do chleba",
+    "Sortowanie listy w Darcie",
+    "Badania: prądy oceaniczne",
+    "Planowanie rodzinnego pikniku",
+    "Biblioteczny plan czytania",
+    "Przepis na zupę z soczewicy",
+    "Przewodnik po lokalnych szlakach"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Drzewa i roślinność",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Cień i ewapotranspiracja pomagają chłodzić powietrze."
+    },
+    {
+      "title": "Miejskie tereny zielone",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Tereny zielone sprzyjają zdrowemu środowisku miejskiemu."
+    },
+    {
+      "title": "Miasta i klimat",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Adaptacja miast obejmuje zieloną infrastrukturę."
+    }
+  ],
+  "workPcName": "Komputer służbowy Alexa",
+  "projectNames": [
+    "Podróż do Portugalii",
+    "Domowe biuro"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Mam jeden dzień w Lizbonie. Od czego zacząć?",
+      "answer": "Zacznij od Alfamy: spokojnych uliczek, domów z kafelkami i kawy. Potem idź wzdłuż rzeki w stronę centrum."
+    },
+    {
+      "prompt": "Czy całą trasę da się przejść pieszo?",
+      "answer": "Tak. Załóż wygodne buty na wzgórza i zostaw czas na przystanki. Nie planuj popołudnia zbyt sztywno."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Przygotowuję się do weekendowego wyjazdu.",
+      "answer": "Trzymaj trasę, listę rzeczy do spakowania i luźne pomysły w tym czacie, żeby łatwo je znaleźć."
+    },
+    {
+      "prompt": "Co wpisać na listę rzeczy do spakowania?",
+      "answer": "Zacznij od dokumentów podróżnych, wygodnych ubrań na cebulkę i ładowarki. Dodaj butelkę na wodę i rzeczy odpowiednie do pogody."
+    },
+    {
+      "prompt": "Wyślę kilka notatek z telefonu.",
+      "answer": "Wyślij tu obraz, dokument i notatkę głosową. Gdy przyjdzie czas na planowanie, przejrzysz je razem."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Czytam o temperaturach w miastach. Co porównywać?",
+      "answer": "Zwróć uwagę na cień, materiały nawierzchni i lokalną pogodę. Łatwiej porównać pomiary wykonane o tej samej porze dnia."
+    },
+    {
+      "prompt": "Co sprawia, że plan dla dzielnicy jest przydatny?",
+      "answer": "Nadaj priorytet trasom pieszym i ruchliwym przestrzeniom publicznym. Porównaj kilka podejść i sprawdź dowody dla każdego z nich."
+    }
+  ],
+  "researchAgentName": "Hermes · serwer badawczy",
+  "writingAgentName": "Hermes · serwer do pisania"
+}

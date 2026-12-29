@@ -1,0 +1,33 @@
+{
+  "type": "compare",
+  "introducedIn": 1,
+  "whenToUse": "Distinct options side by side; tabs for alternative plans, proscons for one decision, scorecard for ratings.",
+  "schema": "Required: items. Each item: name",
+  "limits": "2–4 items; highlights/pros/cons ≤6 each. pick wins, else first badge.",
+  "example": {
+    "type": "compare",
+    "items": [
+      {
+        "name": "Train",
+        "subtitle": "Rail",
+        "badge": "Pick",
+        "highlights": [
+          "Direct"
+        ],
+        "pros": [
+          "Central"
+        ],
+        "cons": [
+          "Fixed times"
+        ],
+        "price": "€30",
+        "pick": true
+      },
+      {
+        "name": "Car"
+      }
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"compare\",\"items\":[{\"name\":\"A\",\"subtitle\":\"…\",\"badge\":\"Best value\",\"highlights\":[\"…\"],\"pros\":[\"…\"],\"cons\":[\"…\"]}]}. 2–4 items.",
+  "legacyAppLine": "{\"type\":\"compare\",\"items\":[{\"name\":\"A\",\"subtitle\":\"…\",\"badge\":\"Best value\",\"highlights\":[\"…\"],\"pros\":[\"…\"],\"cons\":[\"…\"]}]}. 2 to 4 items."
+}

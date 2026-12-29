@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "专属 AI 智能体\n尽在应用中",
+    "我们的服务器\n无法读取你的聊天",
+    "连接 Hermes\n或 OpenClaw",
+    "扫码添加\n你的设备",
+    "查看并管理\n每台设备",
+    "也能与数百款\n模型聊天",
+    "回答附有\n可核实的来源",
+    "文件、图片、语音\n一个聊天搞定"
+  ],
+  "featureHeadline": "你的专属 AI 智能体",
+  "agentName": "Hermes · 家庭服务器",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex 的手机",
+  "laptopName": "Alex 的笔记本电脑",
+  "representative": "仅供演示的示例数据",
+  "chatTitle": "里斯本一日游",
+  "chatPrompt": "帮我安排在里斯本悠闲的一天。",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"里斯本一日游\", \"items\": [{\"title\": \"09:00 · 从阿尔法玛出发\"}, {\"title\": \"11:00 · 沿河漫步\", \"detail\": \"步行前往 Praça do Comércio。\"}, {\"title\": \"13:00 · 在拜沙吃午餐\"}, {\"title\": \"16:00 · 在观景台看日落\", \"detail\": \"Miradouro de Santa Catarina。\"}]}\n```",
+  "researchTitle": "城市为什么要种树",
+  "researchPrompt": "树木如何帮助城市降温？",
+  "researchAnswer": "## 让城市自然凉下来\n\n树木通过遮阴和叶片释放的水分，为街道降温。\n\n**要点：** 保护成年的树木，并沿步行路线种树。具体效果取决于气候、树种和街道设计。",
+  "mediaTitle": "周末灵感",
+  "mediaPrompt": "帮我整理这些文件。",
+  "mediaAnswer": "图片、行李清单和语音备忘都放在一起了。我们来做个计划吧。",
+  "documentName": "行李清单.pdf",
+  "imageName": "UnboundChat 标志.png",
+  "voiceName": "旅行灵感.m4a",
+  "modelVariant": "推理",
+  "topics": [
+    "里斯本一日游",
+    "每周食谱",
+    "修复不稳定的测试",
+    "总结一项睡眠研究",
+    "规划花园",
+    "阅读清单",
+    "乘火车去维也纳",
+    "阳台花园灵感",
+    "理解异步函数",
+    "时令食谱",
+    "博物馆笔记",
+    "研究：清洁能源",
+    "安静的步行路线",
+    "学习一门新语言",
+    "审查 Python 脚本",
+    "一周简易午餐",
+    "对比电动自行车",
+    "公开讲座笔记",
+    "波尔图城市指南",
+    "培养酸面团酵种",
+    "在 Dart 中对列表排序",
+    "研究：洋流",
+    "规划家庭野餐",
+    "图书馆阅读计划",
+    "扁豆汤食谱",
+    "本地徒步指南"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "树木与植被",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "遮阴和蒸散作用有助于降低空气温度。"
+    },
+    {
+      "title": "城市绿地",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "绿地有助于营造健康的城市环境。"
+    },
+    {
+      "title": "城市与气候",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "城市适应措施包括绿色基础设施。"
+    }
+  ],
+  "workPcName": "Alex 的工作电脑",
+  "projectNames": [
+    "葡萄牙之旅",
+    "家庭办公室"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "我在里斯本有一天时间，应该从哪里开始？",
+      "answer": "从阿尔法玛开始吧，逛逛安静的小巷，看看贴着瓷砖的房屋，再喝杯咖啡。然后沿河向市中心走。"
+    },
+    {
+      "prompt": "全程都能步行吗？",
+      "answer": "可以。记得穿适合走坡路的舒适鞋子，留些时间休息。下午的安排可以灵活一点。"
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "我在准备周末旅行。",
+      "answer": "把路线、行李清单和随手想到的点子放在这个聊天里，查找起来会很方便。"
+    },
+    {
+      "prompt": "行李清单里应该放些什么？",
+      "answer": "先准备旅行证件、方便叠穿的舒适衣物和充电器，再加上水瓶，以及根据天气需要带的东西。"
+    },
+    {
+      "prompt": "我会用手机发几条笔记。",
+      "answer": "把图片、文档和语音备忘发到这里。准备做计划时，就能放在一起查看。"
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "我在阅读关于城市气温的资料，应该比较哪些方面？",
+      "answer": "可以看遮阴、地表材料和当地天气。同一时段测得的数据更容易比较。"
+    },
+    {
+      "prompt": "怎样的社区规划才实用？",
+      "answer": "优先考虑步行路线和人流密集的公共空间。比较几种方案，并核查每种方案的依据。"
+    }
+  ],
+  "researchAgentName": "Hermes · 研究服务器",
+  "writingAgentName": "Hermes · 写作服务器"
+}

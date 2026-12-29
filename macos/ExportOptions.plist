@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>method</key>
+    <string>app-store-connect</string>
+    <key>destination</key>
+    <string>export</string>
+    <key>teamID</key>
+    <string>ABCDE12345</string>
+    <key>signingStyle</key>
+    <string>manual</string>
+    <key>signingCertificate</key>
+    <string>3rd Party Mac Developer Application: Example Operator (ABCDE12345)</string>
+    <key>installerSigningCertificate</key>
+    <string>3rd Party Mac Developer Installer: Example Operator (ABCDE12345)</string>
+    <key>provisioningProfiles</key>
+    <dict>
+        <key>com.marko.unboundchat</key>
+        <string>UnboundChat Mac Store AppleAuth 20260921</string>
+    </dict>
+    <key>uploadSymbols</key>
+    <true/>
+    <key>stripSwiftSymbols</key>
+    <true/>
+</dict>
+</plist>

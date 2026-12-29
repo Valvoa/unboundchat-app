@@ -1,0 +1,17 @@
+{
+  "lib/services/storage/private_files/private_file_workspace_snapshot.dart#PrivateWorkspaceSnapshotAdmission._beginConsumer#1": {
+    "member": "_writeBootstrap",
+    "digest": "8cd62ad6952f37ca16bc9e05e6f3233ad694a4d98e00df48975cd0493ffa1803",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_workspace_snapshot.dart#PrivateWorkspaceSnapshotAdmission._beginConsumer#2": {
+    "member": "_removeBootstrap",
+    "digest": "08b4a929946e57ee89e446fe38430a3da00621f50fe2d5350ab1ee8c7d5c21c9",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_workspace_snapshot.dart#PrivateWorkspaceSnapshotAdmission.beginWorkspaceRead#1": {
+    "member": "_beginConsumer",
+    "digest": "b8daa9a1111ac9c20d6f6c44e08fbc0fba47a4b22a7f858d3ae0fed7a3f726f5",
+    "classifications": []
+  }
+}

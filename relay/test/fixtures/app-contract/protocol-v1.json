@@ -1,0 +1,19 @@
+{
+  "keys": [
+    "protocolVersion",
+    "capabilities",
+    "actions",
+    "eventTypes"
+  ],
+  "sample": {
+    "protocolVersion": 1,
+    "capabilities": [],
+    "actions": [
+      "send_text"
+    ],
+    "eventTypes": [
+      "message_created",
+      "message_edited"
+    ]
+  }
+}

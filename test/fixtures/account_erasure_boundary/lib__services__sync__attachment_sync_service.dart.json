@@ -1,0 +1,7 @@
+{
+  "lib/services/sync/attachment_sync_service.dart#AttachmentSyncService._syncAttachments#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "4cf1ba03072e6a93ce9dd7c1eef09b3191169e0bddd68ad2885df64a5ff2be88",
+    "classifications": []
+  }
+}

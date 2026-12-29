@@ -1,0 +1,110 @@
+{
+  "nodes": {
+    "change_case": {
+      "name": "change_case",
+      "version": "2.2.0",
+      "dependencies": [
+        "meta"
+      ]
+    },
+    "native_toolchain_cmake": {
+      "name": "native_toolchain_cmake",
+      "version": "0.2.7",
+      "dependencies": [
+        "change_case",
+        "code_assets",
+        "glob",
+        "hooks",
+        "logging",
+        "meta",
+        "path",
+        "pub_semver"
+      ]
+    },
+    "unbound_platform": {
+      "name": "unbound_platform",
+      "version": "0.1.0",
+      "dependencies": [
+        "flutter",
+        "platform_api",
+        "unifiedpush"
+      ]
+    },
+    "unifiedpush": {
+      "name": "unifiedpush",
+      "version": "6.2.0",
+      "dependencies": [
+        "flutter",
+        "unifiedpush_android",
+        "unifiedpush_linux",
+        "unifiedpush_platform_interface",
+        "unifiedpush_storage_interface"
+      ]
+    },
+    "unifiedpush_android": {
+      "name": "unifiedpush_android",
+      "version": "3.5.0",
+      "dependencies": [
+        "flutter",
+        "unifiedpush_platform_interface"
+      ]
+    },
+    "unifiedpush_linux": {
+      "name": "unifiedpush_linux",
+      "version": "1.0.0",
+      "dependencies": [
+        "dbus",
+        "flutter",
+        "path",
+        "unifiedpush_platform_interface",
+        "unifiedpush_storage_interface",
+        "uuid",
+        "webpush_encryption",
+        "window_manager"
+      ]
+    },
+    "unifiedpush_platform_interface": {
+      "name": "unifiedpush_platform_interface",
+      "version": "4.0.0",
+      "dependencies": [
+        "flutter",
+        "plugin_platform_interface",
+        "unifiedpush_storage_interface"
+      ]
+    },
+    "unifiedpush_storage_interface": {
+      "name": "unifiedpush_storage_interface",
+      "version": "1.0.0",
+      "dependencies": []
+    },
+    "webcrypto": {
+      "name": "webcrypto",
+      "version": "0.6.1",
+      "dependencies": [
+        "code_assets",
+        "ffi",
+        "hooks",
+        "meta",
+        "native_toolchain_cmake"
+      ]
+    },
+    "webpush_encryption": {
+      "name": "webpush_encryption",
+      "version": "1.0.1",
+      "dependencies": [
+        "webcrypto"
+      ]
+    }
+  },
+  "blocks": {
+    "change_case": "    dependency: transitive\n    description:\n      name: change_case\n      sha256: e41ef3df58521194ef8d7649928954805aeb08061917cf658322305e61568003\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"2.2.0\"\n",
+    "native_toolchain_cmake": "    dependency: transitive\n    description:\n      name: native_toolchain_cmake\n      sha256: de90e8952bad0684bdcff4d674c53d961f5cd1fdcf3a0255a669a35986c4ac1d\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.2.7\"\n",
+    "unifiedpush": "    dependency: transitive\n    description:\n      name: unifiedpush\n      sha256: \"8ed9767f750a1dc6159a77e2171641d0cb825dc87682d1ce1b8618689b79f58e\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"6.2.0\"\n",
+    "unifiedpush_android": "    dependency: transitive\n    description:\n      name: unifiedpush_android\n      sha256: a902e505e91c8e28b54b379bb27f255f66df409274a97af24d6719f12f0d13dc\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"3.5.0\"\n",
+    "unifiedpush_linux": "    dependency: transitive\n    description:\n      name: unifiedpush_linux\n      sha256: c062d5eedd1cec70bcd33270cc4e01ae0ff6501f33d471167c06b34a968adfeb\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.0.0\"\n",
+    "unifiedpush_platform_interface": "    dependency: transitive\n    description:\n      name: unifiedpush_platform_interface\n      sha256: \"83372bc8d794b8b12ef6993b518d7be907dcfc2191bdf6de0ece5c4445d89880\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"4.0.0\"\n",
+    "unifiedpush_storage_interface": "    dependency: transitive\n    description:\n      name: unifiedpush_storage_interface\n      sha256: b8d423a4695efc616aa21d8ab48fb5ef99d6288c68b56282b8faac1579ceabd9\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.0.0\"\n",
+    "webcrypto": "    dependency: transitive\n    description:\n      name: webcrypto\n      sha256: \"9885ed99a846191542dd6ca820c83a098117df56be57453832233a3fef68f3f2\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"0.6.1\"\n",
+    "webpush_encryption": "    dependency: transitive\n    description:\n      name: webpush_encryption\n      sha256: \"5b83272b91acda6ae515fcd980c94f06bf413702282497c5a68f5dfc64fed27f\"\n      url: \"https://pub.dev\"\n    source: hosted\n    version: \"1.0.1\"\n"
+  }
+}

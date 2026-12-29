@@ -1,0 +1,42 @@
+{
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore._cleanupRetiredObjects#1": {
+    "member": "_cleanupRetiredTarget",
+    "digest": "0ca99d9147a34d16446e00d35f86dde0b21dd7a1d84c26a42a2825f2aad5c192",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore._cleanupRetiredObjects#2": {
+    "member": "beginObjectRetirement",
+    "digest": "3c87d07b0a4d682fcda12c0757c9d2536d22f70fc1d46021d06da04841f591c1",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore._cleanupRetiredObjects#3": {
+    "member": "_cleanupRetiredTarget",
+    "digest": "1db8e7eb7bb7a4d185b0642bd0abcbf029deaaec3a14cbf72600f9e146de2268",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore._cleanupRetiredTarget#1": {
+    "member": "finishObjectRetirement",
+    "digest": "b416bc3981e1baa73df5fc84bf0b6f8bec04f978cf8c0216e7172a546090dc9f",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore.cleanupRetiredObjects#1": {
+    "member": "_cleanupRetiredObjects",
+    "digest": "d72186ea793502d5b36514038d61704f2cf7da9c24710af0fb82b91ccc86a292",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore.cleanupWorkspaceHistory#1": {
+    "member": "_cleanupRetiredTarget",
+    "digest": "567b05b34cd6d6ae95532fe186a82e206e7a5459e65d3eb92120fcb6f5309e30",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore.cleanupWorkspaceHistory#2": {
+    "member": "beginObjectRetirement",
+    "digest": "4f1d23b4aeaaf528770b8f8eccc45db06b6d25e06d8a6a269cecf09c46dba106",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_retirement_store.dart#PrivateFileRetirementStore.cleanupWorkspaceHistory#3": {
+    "member": "_cleanupRetiredTarget",
+    "digest": "8a93acda05b62906e2174a06f852c5a69bc3e322a19340926044782ea4f0b403",
+    "classifications": []
+  }
+}

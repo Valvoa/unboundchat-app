@@ -1,0 +1,21 @@
+{
+  "type": "progress",
+  "introducedIn": 3,
+  "whenToUse": "Reported work/shipment status; steps for instructions, checklist for to-dos.",
+  "schema": "Required: title, items. Each item: label, status",
+  "limits": "title/detail/time/eta ≤200, label ≤120; 1–20 items; status done|active|pending|failed|skipped. percent 0–100, else 100*(done+skipped)/items. Failed work incomplete; never invent completion/ETA. time may be text.",
+  "example": {
+    "type": "progress",
+    "title": "Build",
+    "percent": 40,
+    "items": [
+      {
+        "label": "Compile",
+        "status": "active",
+        "detail": "Sources",
+        "time": "14:09"
+      }
+    ],
+    "eta": "Reported: 14:30"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "keys": [
+    "version",
+    "contentKind",
+    "textFormat",
+    "reactions"
+  ],
+  "sample": {
+    "version": 2,
+    "contentKind": "text",
+    "textFormat": "plain",
+    "reactions": [
+      {
+        "actor": "hermes",
+        "emoji": "👍"
+      }
+    ]
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "lib/services/storage/private_files/private_file_migration.dart#PrivateFileMigrationJournal.beginLegacyGroup#1": {
+    "member": "_writeBootstrap",
+    "digest": "e9172ac3d4fa2f29b73166e67876de6e2c4824fedb6b97610c79253f488c0809",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_migration.dart#PrivateFileMigrationJournal.finishLegacyGroup#1": {
+    "member": "_removeBootstrap",
+    "digest": "2f9439613fdaa559e91b6d409920a4d6258527fd3282a61fc3eb194b4b98ff0f",
+    "classifications": []
+  }
+}

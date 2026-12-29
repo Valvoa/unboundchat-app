@@ -1,0 +1,15 @@
+Lobe Icons provider logos
+
+Source: Lobe Icons 1.88.0, packages/static-svg/icons, at
+https://github.com/lobehub/lobe-icons/tree/b9765e861d66bb7f29d28ec1e6753c28541bc8c5
+License: MIT, Copyright (c) 2023 LobeHub. The full grant is reproduced in
+docs/oss/notices/lobe-icons-LICENSE.
+
+This notice covers only those files in assets/icons/providers/ whose name and
+SHA-256 are listed in docs/oss/notices/lobe-icons.sha256, and only while their
+bytes match. THIRD_PARTY_NOTICES.md names each covered file. Any other, new or
+changed file is not covered and stays UNKNOWN until its source is verified.
+
+The logos are trademarks of their respective owners. Their inclusion does not
+imply endorsement. The MIT grant covers copyright only, not trademark rights,
+and this project's own license does not apply to these files.

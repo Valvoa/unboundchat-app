@@ -1,0 +1,31 @@
+{
+  "type": "calc",
+  "introducedIn": 1,
+  "whenToUse": "Interactive what-if calculation; stats for fixed results.",
+  "schema": "Required: inputs, outputs. Each input: id, label, min, max, default. Each output: label, formula",
+  "limits": "1–6 inputs, 1–4 outputs. Unique id [a-z][a-z0-9_]{0,31}; min<max, default in bounds, step>0, unit ≤8, decimals integer 0–6 (default 2). Formula ≤200: ids, numbers, + - * / ^ %, (), min,max,round,floor,ceil,abs,sqrt,pow. Local; sends nothing.",
+  "example": {
+    "type": "calc",
+    "inputs": [
+      {
+        "id": "people",
+        "label": "People",
+        "min": 1,
+        "max": 8,
+        "step": 1,
+        "default": 2,
+        "unit": "people"
+      }
+    ],
+    "outputs": [
+      {
+        "label": "Fare",
+        "formula": "people*30",
+        "unit": "€",
+        "decimals": 2
+      }
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"calc\",\"inputs\":[{\"id\":\"price\",\"label\":\"Price\",\"min\":0,\"max\":500,\"step\":5,\"default\":100,\"unit\":\"€\"},{\"id\":\"people\",\"label\":\"People\",\"min\":1,\"max\":20,\"default\":4}],\"outputs\":[{\"label\":\"Each pays\",\"formula\":\"price/people\",\"unit\":\"€\",\"decimals\":2}]}. Max 6 inputs, 4 outputs. Formulas: input ids, numbers, + - * / ^ %, parentheses, min, max, round, floor, ceil, abs, sqrt, pow. Runs on device; sends nothing back.",
+  "legacyAppLine": "{\"type\":\"calc\",\"inputs\":[{\"id\":\"price\",\"label\":\"Price\",\"min\":0,\"max\":500,\"step\":5,\"default\":100,\"unit\":\"€\"},{\"id\":\"people\",\"label\":\"People\",\"min\":1,\"max\":20,\"default\":4}],\"outputs\":[{\"label\":\"Each pays\",\"formula\":\"price/people\",\"unit\":\"€\",\"decimals\":2}]}. Formulas use input ids, numbers, + - * / ^ %, parentheses and min, max, round, floor, ceil, abs, sqrt, pow. Max 6 inputs and 4 outputs. It runs on the device; nothing is sent back to you."
+}

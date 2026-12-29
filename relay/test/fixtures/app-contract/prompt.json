@@ -1,0 +1,33 @@
+{
+  "keys": [
+    "version",
+    "body",
+    "promptId",
+    "kind",
+    "options",
+    "state",
+    "ownerEvidence",
+    "selectedOptionId"
+  ],
+  "sample": {
+    "version": 1,
+    "body": "Synthetic approval",
+    "promptId": "a1b2c3.1234abcd",
+    "kind": "approval",
+    "options": [
+      {
+        "id": "once",
+        "label": "Allow Once",
+        "style": "primary"
+      },
+      {
+        "id": "deny",
+        "label": "Deny",
+        "style": "danger"
+      }
+    ],
+    "state": "open",
+    "ownerEvidence": "matching",
+    "selectedOptionId": null
+  }
+}

@@ -1,0 +1,24 @@
+{
+  "lib/services/sync/auth/remote_data_wiper.dart#RemoteDataWiper.dispatchFreshReset#1": {
+    "member": "write",
+    "digest": "424d77626457c0008ac0b0661fd56dac8935adea461a930982183344dbc30179",
+    "classifications": []
+  },
+  "lib/services/sync/auth/remote_data_wiper.dart#RemoteDataWiper.dispatchFreshReset#2": {
+    "member": "write",
+    "digest": "424d77626457c0008ac0b0661fd56dac8935adea461a930982183344dbc30179",
+    "classifications": []
+  },
+  "lib/services/sync/auth/remote_data_wiper.dart#RemoteDataWiper.dispatchFreshReset#3": {
+    "member": "write",
+    "digest": "c24505bf96ad0d56d892f420fffbc1a4a7e274466a45a2e66fc764c06b3a760d",
+    "classifications": []
+  },
+  "lib/services/sync/auth/remote_data_wiper.dart#RemoteDataWiper.wipeAllRemoteData#1": {
+    "member": "write",
+    "digest": "cece34fb0bcf2ce68c921d451f3dd5d232b943dac0f00b40b7fdae1b80d806e5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

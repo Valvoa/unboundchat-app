@@ -1,0 +1,17 @@
+**
+!connector/
+!connector/package.json
+!connector/src/
+!connector/src/**
+!relay/
+!relay/src/
+!relay/src/**
+!protocol/
+!protocol/reference/
+!protocol/reference/ts/
+!protocol/reference/ts/**
+!dev/
+!dev/Dockerfile
+!dev/connector-config.json
+!dev/connector-entrypoint.sh
+!dev/hermes-entrypoint.py

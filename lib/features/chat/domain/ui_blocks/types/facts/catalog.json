@@ -1,0 +1,17 @@
+{
+  "type": "facts",
+  "introducedIn": 2,
+  "whenToUse": "Key–value specifications; stats for headline numbers.",
+  "schema": "Required: items. Each item: label, value",
+  "limits": "1–16 items; value is a string ≤400.",
+  "example": {
+    "type": "facts",
+    "kicker": "Trip",
+    "items": [
+      {
+        "label": "Route",
+        "value": "Anaga"
+      }
+    ]
+  }
+}

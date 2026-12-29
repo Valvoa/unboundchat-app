@@ -1,0 +1,12 @@
+{
+  "keys": [
+    "version",
+    "contentKind",
+    "textFormat"
+  ],
+  "sample": {
+    "version": 2,
+    "contentKind": "text",
+    "textFormat": "plain"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "lib/services/background/background_streaming_service.dart#_FlutterForegroundStreamingTaskClient.setEngineOwner#1": {
+    "member": "invokeMethod",
+    "digest": "4ee199df630d4ebfd75871fb837f062fde284d885ccd4b689e41d6853a6fc1af",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/background/background_streaming_service.dart#_FlutterForegroundStreamingTaskClient.setEngineTeardownHandler#1": {
+    "member": "setMethodCallHandler",
+    "digest": "2962da1446cb1c8a10b0024fdbd07fc8647147967550dc39100105604ad22503",
+    "classifications": []
+  }
+}

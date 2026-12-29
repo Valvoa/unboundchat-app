@@ -1,0 +1,9 @@
+{
+  "lib/services/privacy/ai_transfer_consent_provider.dart#eraseAiTransferConsentAccount#1": {
+    "member": "eraseAccount",
+    "digest": "85e4db602424791a31d95724e226d1b83e38f49ec81ffa9a714fe9091afae59f",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

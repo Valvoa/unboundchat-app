@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "專屬 AI 代理程式\n盡在 App 中",
+    "我們的伺服器\n無法讀取你的對話",
+    "連接 Hermes\n或 OpenClaw",
+    "掃描 QR 碼\n新增裝置",
+    "查看並管理\n每台裝置",
+    "也能與數百款\n模型聊天",
+    "回答附有\n可查證的來源",
+    "檔案、圖片、語音\n一個對話搞定"
+  ],
+  "featureHeadline": "你的專屬 AI 代理程式",
+  "agentName": "Hermes · 家用伺服器",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex 的手機",
+  "laptopName": "Alex 的筆記型電腦",
+  "representative": "僅供示範的範例資料",
+  "chatTitle": "里斯本一日遊",
+  "chatPrompt": "幫我安排在里斯本悠閒的一天。",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"里斯本一日遊\", \"items\": [{\"title\": \"09:00 · 從阿爾法瑪出發\"}, {\"title\": \"11:00 · 沿河漫步\", \"detail\": \"步行前往 Praça do Comércio。\"}, {\"title\": \"13:00 · 在拜沙吃午餐\"}, {\"title\": \"16:00 · 在觀景台看夕陽\", \"detail\": \"Miradouro de Santa Catarina。\"}]}\n```",
+  "researchTitle": "城市為什麼要種樹",
+  "researchPrompt": "樹木如何幫助城市降溫？",
+  "researchAnswer": "## 讓城市自然涼下來\n\n樹木透過遮蔭和葉片釋放的水分，為街道降溫。\n\n**重點是：** 保護成熟的樹木，並沿著步行路線種樹。實際效果取決於氣候、樹種和街道設計。",
+  "mediaTitle": "週末靈感",
+  "mediaPrompt": "幫我整理這些檔案。",
+  "mediaAnswer": "圖片、行李清單和語音備忘都放在一起了。我們來做個計畫吧。",
+  "documentName": "行李清單.pdf",
+  "imageName": "UnboundChat 標誌.png",
+  "voiceName": "旅行靈感.m4a",
+  "modelVariant": "推理",
+  "topics": [
+    "里斯本一日遊",
+    "每週菜單",
+    "修正不穩定的測試",
+    "摘要一項睡眠研究",
+    "規劃花園",
+    "閱讀清單",
+    "搭火車去維也納",
+    "陽台花園靈感",
+    "了解非同步函式",
+    "當季菜單",
+    "博物館筆記",
+    "研究：潔淨能源",
+    "安靜的步行路線",
+    "學習一門新語言",
+    "檢閱 Python 腳本",
+    "一週簡易午餐",
+    "比較電動自行車",
+    "公開講座筆記",
+    "波多城市指南",
+    "培養酸種",
+    "在 Dart 中排序清單",
+    "研究：洋流",
+    "規劃家庭野餐",
+    "圖書館閱讀計畫",
+    "扁豆湯食譜",
+    "在地健行指南"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "樹木與植被",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "遮蔭與蒸散作用有助於降低空氣溫度。"
+    },
+    {
+      "title": "都市綠地",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "綠地有助於營造健康的都市環境。"
+    },
+    {
+      "title": "城市與氣候",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "都市調適措施包含綠色基礎設施。"
+    }
+  ],
+  "workPcName": "Alex 的工作電腦",
+  "projectNames": [
+    "葡萄牙之旅",
+    "居家辦公室"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "我在里斯本有一天的時間，該從哪裡開始？",
+      "answer": "從阿爾法瑪開始吧，逛逛安靜的小巷，看看貼著磁磚的房屋，再喝杯咖啡。接著沿河往市中心走。"
+    },
+    {
+      "prompt": "全程都能走路嗎？",
+      "answer": "可以。記得穿適合走坡路的舒適鞋子，留點時間休息。下午的安排可以彈性一點。"
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "我正在準備週末旅行。",
+      "answer": "把路線、行李清單和隨手想到的點子放在這個對話裡，要找的時候就很方便。"
+    },
+    {
+      "prompt": "行李清單裡該放些什麼？",
+      "answer": "先準備旅行證件、方便層次穿搭的舒適衣物和充電器，再加上水壺，以及依天氣需要帶的東西。"
+    },
+    {
+      "prompt": "我會用手機傳幾則筆記。",
+      "answer": "把圖片、文件和語音備忘傳到這裡。準備做計畫時，就能一起查看。"
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "我正在閱讀都市氣溫的資料，該比較哪些方面？",
+      "answer": "可以看遮蔭、地表材質和當地天氣。同一時段測得的數據比較容易比較。"
+    },
+    {
+      "prompt": "怎樣的社區規劃才實用？",
+      "answer": "優先考慮步行路線和人潮較多的公共空間。比較幾種做法，並查證每種做法的依據。"
+    }
+  ],
+  "researchAgentName": "Hermes · 研究伺服器",
+  "writingAgentName": "Hermes · 寫作伺服器"
+}

@@ -1,0 +1,48 @@
+{
+  "keys": [
+    "eventId",
+    "sequence",
+    "createdAt",
+    "type",
+    "gatewayId",
+    "channelId",
+    "messageId",
+    "direction",
+    "content",
+    "metadata",
+    "conversationId",
+    "conversation"
+  ],
+  "sample": {
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "sequence": 1,
+    "createdAt": 1700000000000,
+    "type": "message_created",
+    "gatewayId": "gw-contract",
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "messageId": "11111111-1111-4111-8111-111111111111",
+    "direction": "app_to_hermes",
+    "content": "Synthetic message",
+    "metadata": {
+      "version": 1,
+      "contentKind": "text",
+      "textFormat": "plain"
+    },
+    "conversationId": "33333333-3333-4333-8333-333333333333",
+    "conversation": {
+      "channelId": "11111111-1111-4111-8111-111111111111",
+      "conversationId": "33333333-3333-4333-8333-333333333333",
+      "gatewayId": "gw-contract",
+      "threadId": "33333333-3333-4333-8333-333333333333",
+      "legacyChannelId": null,
+      "parentConversationId": null,
+      "title": "A conversation",
+      "origin": "user",
+      "jobId": null,
+      "lifecycle": "active",
+      "createdAt": 1700000000000,
+      "updatedAt": 1700000000000,
+      "revision": 1
+    }
+  }
+}

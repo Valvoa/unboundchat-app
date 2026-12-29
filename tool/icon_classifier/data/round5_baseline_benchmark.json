@@ -1,0 +1,19 @@
+{
+  "asset": "assets/models/conversation_icons.bin",
+  "bytes": 4947773,
+  "loadMs": 74.164,
+  "meanMs": 0.0493286,
+  "p50Ms": 0.046,
+  "p95Ms": 0.058,
+  "maxMs": 0.248,
+  "samples": 10000,
+  "runtime": "3.12.2 (stable) (Tue Jun 9 01:11:39 2026 -0700) on \"linux_x64\"",
+  "os": "linux",
+  "round": 4,
+  "formatVersion": 3,
+  "featureVersion": 3,
+  "dim": 71,
+  "buckets": 65536,
+  "assetSha256": "ecdca52b19c7fb9a33f22e2173d2d74b3f1be93e5733124cea8ae711161272b9",
+  "comparisonRule": "Same nine-title workload, 1000 warmups and 10000 timed calls. Require load, mean and p95 no greater than this baseline."
+}

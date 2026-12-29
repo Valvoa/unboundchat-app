@@ -1,0 +1,20 @@
+{
+  "type": "steps",
+  "introducedIn": 1,
+  "whenToUse": "Ordered procedure; checklist for to-dos, dayplan for timed stops.",
+  "schema": "Required: items. Each item: title",
+  "limits": "1–20 items; detail ≤400. checkable adds local checkboxes.",
+  "example": {
+    "type": "steps",
+    "checkable": true,
+    "items": [
+      {
+        "title": "Choose route",
+        "detail": "Check travel times.",
+        "meta": "10 min"
+      }
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"steps\",\"checkable\":true,\"items\":[{\"title\":\"…\",\"detail\":\"…\",\"meta\":\"10 min\"}]}. Max 20 items.",
+  "legacyAppLine": "{\"type\":\"steps\",\"checkable\":true,\"items\":[{\"title\":\"…\",\"detail\":\"…\",\"meta\":\"10 min\"}]}. Max 20 items."
+}

@@ -1,0 +1,5 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "Το UnboundChat χρησιμοποιεί το μικρόφωνό σας για την εγγραφή φωνητικών μηνυμάτων. Για παράδειγμα, μπορείτε να ηχογραφήσετε μια προφορική ερώτηση που θα μετατραπεί σε κείμενο για μια συνομιλία με τεχνητή νοημοσύνη.";
+
+/* Camera purpose for device-code scanning. */
+"NSCameraUsageDescription" = "Σάρωση του κωδικού που εμφανίζεται στην άλλη συσκευή";

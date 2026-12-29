@@ -1,0 +1,27 @@
+{
+  "type": "news",
+  "introducedIn": 3,
+  "whenToUse": "One sourced news brief; quote for exact words, facts for static specifications.",
+  "schema": "Required: title, summary. Optional sources: each title, url",
+  "limits": "title ≤160, summary ≤700; urgency breaking|update|normal (default normal); region ≤40, topic ≤80, points ≤6 × 200, unknown ≤400, sources ≤6 (title ≤160). date YYYY-MM-DD or timestamp.",
+  "example": {
+    "type": "news",
+    "urgency": "update",
+    "region": "Europe",
+    "date": "2026-10-18",
+    "topic": "Parliament",
+    "title": "Senate documents",
+    "summary": "The Senate published **documents**.",
+    "points": [
+      "Online now."
+    ],
+    "unknown": "Next date unknown.",
+    "sources": [
+      {
+        "title": "Czech Senate",
+        "url": "https://www.senat.cz/"
+      }
+    ],
+    "image": "https://example.org/news.jpg"
+  }
+}

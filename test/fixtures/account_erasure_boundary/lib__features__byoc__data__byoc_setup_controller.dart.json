@@ -1,0 +1,112 @@
+{
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._deliverModel#1": {
+    "member": "save",
+    "digest": "8f6b42ac49da98d4153c6d0b74d5fbc53b06242085c680e138e75a19daeb19a8",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "recursive key dependencies"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._deliverModel#2": {
+    "member": "save",
+    "digest": "807e05585a362e150ddabc3451fd2ffc9e0c74ff9008380aeaed93956e004e20",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "recursive key dependencies"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._deliverModel#3": {
+    "member": "save",
+    "digest": "807e05585a362e150ddabc3451fd2ffc9e0c74ff9008380aeaed93956e004e20",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "recursive key dependencies"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._deliverModel#4": {
+    "member": "save",
+    "digest": "2b331ae9a17fa49d25729af820aab152cf3c45a7c4988779a7172318a0f635f4",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "recursive key dependencies"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._deliverModel#5": {
+    "member": "deleteKey",
+    "digest": "b51a4ce8b79ca86d01d6a156f4858053e342a8200e6df777652e95b07e7b904b",
+    "classifications": [
+      "opaque key: unproven declaration",
+      "recursive key dependencies"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController._guard#1": {
+    "member": "delete",
+    "digest": "846081e147b81c5add625eb75bea7b4a212d9cdcc5bb48468b6d2184c970d1ea",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.cancel#1": {
+    "member": "deleteKey",
+    "digest": "bf7c31f425cfe109cd314bfd6ddd942882664c747e89a5f8f7330b69bf2dbccc",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.confirmCreate#1": {
+    "member": "saveKey",
+    "digest": "d2561097f2169d66377a804f05f1efe764fdafb6990ea95b57d2a48f6950f372",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.confirmCreate#2": {
+    "member": "save",
+    "digest": "f96c68f70046b9c620dd18ef74ece0235ac35f19c80d5b877980081b50119d7b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.confirmCreate#3": {
+    "member": "deleteKey",
+    "digest": "647ae329f67015cfdd86b618edb0339c7591be8765831f0c68a978de6f727e81",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.initialize#1": {
+    "member": "deleteKey",
+    "digest": "4f8f8b9c8fd90d3a7e58cefcb2f5db1c8f6e1a21df5f69a503d49709fa866dc4",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.selectModelAccess#1": {
+    "member": "saveKey",
+    "digest": "5be3c5fb1dbf00870562e209f80b5618b8869b23e8542f4744661b5d4e4958fa",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.selectModelAccess#2": {
+    "member": "save",
+    "digest": "feafb96496caccf42733a8fc6116a0ad14d8ce89317689e58d4ef668c70ce199",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.validateToken#1": {
+    "member": "delete",
+    "digest": "229695eda187b0297e1ec8ce15d0e27349e824c4b645e2fc18b8c11db7dfbfa5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/byoc/data/byoc_setup_controller.dart#ByocSetupController.validateToken#2": {
+    "member": "save",
+    "digest": "daa0e9e6a19b23ed83d4e9d0da4d5535ac1d2f554bf88f07cf2d509f75e91b72",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

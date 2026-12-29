@@ -1,0 +1,10 @@
+{
+  "keys": [
+    "actor",
+    "emoji"
+  ],
+  "sample": {
+    "actor": "hermes",
+    "emoji": "👍"
+  }
+}

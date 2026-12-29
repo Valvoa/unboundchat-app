@@ -1,0 +1,16 @@
+{
+  "name": "unbound-connector",
+  "version": "0.3.13",
+  "private": true,
+  "type": "module",
+  "description": "Open-source sidecar that connects a vanilla Hermes (and later OpenClaw) on your own server to the UnboundChat app, end-to-end encrypted.",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "bun test",
+    "build": "bun build --compile --minify src/cli/main.ts --outfile dist/unbound-connector"
+  },
+  "devDependencies": {
+    "@types/bun": "^1.4.3",
+    "typescript": "5"
+  }
+}

@@ -1,0 +1,122 @@
+{
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#1": {
+    "member": "resumePendingEncryptionIdentity",
+    "digest": "08a691ad209e1c0508e3ae389fcc658b076a89f098d28aeb2661086b849d8453",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#2": {
+    "member": "initializeAndStoreEncryptionIdentity",
+    "digest": "568888f2c0e442133db57c2e2d078f33d6a8397cf0f107514af60dcfedee3d38",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#3": {
+    "member": "_showPassphraseDialog",
+    "digest": "71259cc5c5f75063d4566b5d14d9d115bc0b0c54c4d3f98742d907e243c37785",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#4": {
+    "member": "_reconcileResetGeneration",
+    "digest": "7ddf51b97ab1ad4c135e38851a1c19e795bf46d81e1413e5e2d52d0ba42fa520",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#5": {
+    "member": "setSyncEnabled",
+    "digest": "33c94086bb178726019f5f68f55cafedc76c11671e68a0b8273c8649f37f378b",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#6": {
+    "member": "_resetAndStoreIdentity",
+    "digest": "9b83141877a8dcc0519373ab7a43120ffcf2173e089f0cdab4ec86b50ba30259",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._applyPassphrase#7": {
+    "member": "setSyncEnabled",
+    "digest": "33c94086bb178726019f5f68f55cafedc76c11671e68a0b8273c8649f37f378b",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._continueAfterAuthentication#1": {
+    "member": "_resolveAuthenticatedEncryption",
+    "digest": "6cccaee1311ffe872687ad4a808e3cab821423219cdb804960b5e6e05fd790b5",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._reconcileResetGeneration#1": {
+    "member": "_resetAndStoreIdentity",
+    "digest": "f95b0c04e106c809339e906fd337b7365de6946f84b72e48c26e1832a5d21e9c",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._reconcileResetGeneration#2": {
+    "member": "setSyncEnabled",
+    "digest": "493fb78ea3493c58393656c0a9a88019f4598bbce8d08b4ed6e856c806f34b33",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._recoverMalformedPendingEncryptionIdentity#1": {
+    "member": "_showPassphraseDialog",
+    "digest": "c3dcd9b1b80800c33aa13606d1945646d9a747fd31a71ae919845ebd9483b058",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._resetAndStoreIdentity#1": {
+    "member": "storeCurrentEncryptionIdentity",
+    "digest": "264f230026b9725ed9c99645cf0ee47fa64a4fd7cd2445c1612f0b69c26a07eb",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._resolveAuthenticatedEncryption#1": {
+    "member": "_showPassphraseDialog",
+    "digest": "0dea230f26f5c03f54829f79efd8394ea11c4377048fa20b6348d456d85701ae",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._resolveAuthenticatedEncryption#2": {
+    "member": "_showPassphraseDialog",
+    "digest": "5c712d693286efaafad05a00ef2a0139b0f796bb29a1631aeb3deb425a058a99",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._showAuthDialog#1": {
+    "member": "_continueAfterAuthentication",
+    "digest": "149fce37d8a1f4311b190427499f8e287c8146ec9bd45cdf9762a03629d3e6df",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState._syncNow#1": {
+    "member": "_showPassphraseDialog",
+    "digest": "0fb1528c5c955fa1333ed741a1a8d948d653c3fdb1bc349f1de74fca67b8c650",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#1": {
+    "member": "_autoPromptForPassphrase",
+    "digest": "cbe57b029d07d99dc14da36df07fa58dd20fc9078122b069d30e4c5148b525db",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#2": {
+    "member": "_continueAfterAuthentication",
+    "digest": "f45f725456ffc63bad6b2b0f82a982cfdcb5fd9d62ac5640d9542f39bca80a61",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#3": {
+    "member": "_syncNow",
+    "digest": "f2317be88a61f63879a6f800bfad93b3c7a823a7c258c07abdf549be77ae39ab",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#4": {
+    "member": "_showAuthDialog",
+    "digest": "aada32b7dcfcb77908d882b31c61d5d5f4646e08c2b2e4dd8bc45dec8ebb7fc5",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#5": {
+    "member": "_recoverMalformedPendingEncryptionIdentity",
+    "digest": "dd823194fabab97b48097a99392f9cc7a80aaf65e062c4a892dc32f013bf8919",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#6": {
+    "member": "_showPassphraseDialog",
+    "digest": "acde9f7bf0096a93b65ace4b427ae7cd5f7c4ae59c5f5e14fb0281a43dfd2077",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.build#7": {
+    "member": "_showChangePassphraseDialog",
+    "digest": "c8e9eec7b96751aeaacaab4d07e0fcc58ab939b7dd8ab4cfd29569fc99ec2527",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_screen.dart#_SyncSettingsScreenState.initState#1": {
+    "member": "_handleForgotPassphrase",
+    "digest": "8381777d97e8ed87058b1e8c9aa46b1003235c762228920e7200fcda21ba1e22",
+    "classifications": []
+  }
+}

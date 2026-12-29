@@ -1,0 +1,91 @@
+{
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._clearDepartingKey#1": {
+    "member": "delete",
+    "digest": "7e1136d8c9425f9866c020d36de423f141e8686b5e926e858e9abff94a8010f7",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._clearJoinedSyncMetadata#1": {
+    "member": "delete",
+    "digest": "79034d43a1405d7a2cb65af3a28edf666d8b690f0d4a32673f8f88a4dffc097b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._eraseSyncSlots#1": {
+    "member": "delete",
+    "digest": "276aba1b61fd2069ba2a5be5d72a83cfa52083fa1794a8285a7fc9dc041bbedc",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._eraseSyncSlots#2": {
+    "member": "delete",
+    "digest": "09bcf823e31a4343734b577da715a8b2d59dd42ede7de807bdae265a645134eb",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._eraseSyncSlots#3": {
+    "member": "delete",
+    "digest": "496bf886d21c6de24d5a66d6bad5e1beb6a4d155c826180efbe05ee55b650188",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._remoteDataWiper#1": {
+    "member": "_writePendingRemoteWipe",
+    "digest": "43f455d3b4159015f1f9a4cebb7cb9089bd008d18ef421a2432178e618c3c39a",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._signInService#1": {
+    "member": "_exchangeOwnedCallback",
+    "digest": "54dcfb59514857a63a00144880f6b430cd6e2d970b9b4d4e21447c455fa68c8a",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService._writePendingRemoteWipe#1": {
+    "member": "writePendingRemoteWipe",
+    "digest": "9886099a108e1638f6a3cfdea976e7de9aa8b24c594293a4962e59e80120bf89",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.ensureCurrentResetGeneration#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "c38d95321648c5676105bc51b2a62670836a9fdd86c191a61e94d51039dc0caf",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.getCloudAccountState#1": {
+    "member": "getCloudAccountState",
+    "digest": "84b99d64d778fc5072ff3191b75df510bc909d4cf776dbfe5639585fe1f72b23",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.hasAnyRemoteSyncRows#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "edddde2fc82cca9f48f70564f4787ed9314e08b42aa9c6d4423206926a7e2834",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.hasCloudData#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "e3a3982a23373dc060a6a8c6d7c09796d35099a66886f8800a511af955d76801",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.readCloudAccountState#1": {
+    "member": "readCloudAccountState",
+    "digest": "e176c4f3598c84824bcb34fca0de35a3edd435fbce1e586a58d44774b929c15f",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.retryPendingEncryptionIdentity#1": {
+    "member": "retryPendingEncryptionIdentity",
+    "digest": "76ee80593e23b8e8de35fa15c0e405a7128100568a5addf344021f4df8d95167",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.setAttachmentSyncEnabled#1": {
+    "member": "setAttachmentSyncEnabled",
+    "digest": "c7f86378ca2eac2ac3604bd48658add4110bc1cc5cd53d42a6c23de88966f1ce",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.setSyncEnabled#1": {
+    "member": "setSyncEnabled",
+    "digest": "a12342e307a6629c03761babd2ba8f3afc902183ab274df1a14b0953dfcf47ec",
+    "classifications": []
+  },
+  "lib/services/sync/sync_auth_service.dart#SyncAuthService.storeEncryptionIdentity#1": {
+    "member": "storeEncryptionIdentity",
+    "digest": "f06f9332a192299b91f644dec5f402d549f320ce4ff3d0b26ea086403d9d1ac1",
+    "classifications": []
+  }
+}

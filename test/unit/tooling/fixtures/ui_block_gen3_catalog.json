@@ -1,0 +1,8 @@
+{
+  "type": "fixture_gen3",
+  "introducedIn": 3,
+  "whenToUse": "Synthetic generation-three test data.",
+  "schema": "{\"type\":\"fixture_gen3\"}",
+  "limits": "Fixture only.",
+  "example": {"type": "fixture_gen3"}
+}

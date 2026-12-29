@@ -1,0 +1,12 @@
+{
+  "lib/services/backup/backup_service.dart#BackupService.restoreFromCloud#1": {
+    "member": "_restoreFromData",
+    "digest": "ea34f4cc6af280decff4f90c09ff6e501445a73335abeed5d7d7b1937d48ab91",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service.dart#BackupService.restoreFromFile#1": {
+    "member": "_restoreFromData",
+    "digest": "ef750367b0d3a53e78a559033f4bd0cf1915d194b3fdcccd470bf33c2ddf4003",
+    "classifications": []
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "lib/services/security/app_lock_service.dart#AppLockService.authorizePinChange#1": {
+    "member": "authorizeChange",
+    "digest": "670ff609a9a75791977cb245043013cf63b0c5c27bdd55b7aa4deb69903155ce",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_service.dart#AppLockService.recoverUnprotectedBiometricLock#1": {
+    "member": "unlock",
+    "digest": "74ea31063e4046df1bb00d6c1d51b7357187b86632bf19db8ae1f3917c65c475",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_service.dart#AppLockService.setPin#1": {
+    "member": "setPin",
+    "digest": "05209429d73a710404f118674710b01562464b2b9cc225538a746ab9907f5985",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_service.dart#AppLockService.unlock#1": {
+    "member": "verifyPin",
+    "digest": "3b56c3eede5e4c246994873124cffd27f4951779333057b2960c67c590991739",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_service.dart#AppLockService.verifyPin#1": {
+    "member": "verify",
+    "digest": "4935d87dd334c4892caa293f87136b73c0d567213c1a32bd63e92b824c21ab1d",
+    "classifications": []
+  }
+}

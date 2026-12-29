@@ -1,0 +1,27 @@
+{
+  "lib/services/backup/cloud_providers/network_share_provider.dart#NetworkShareBackupProvider.clearConfig#1": {
+    "member": "write",
+    "digest": "f212db140cca88c14e9f6b4ee3d617630f4eb9df02eb06b3bacdb4c459491bf1",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/network_share_provider.dart#NetworkShareBackupProvider.clearConfig#2": {
+    "member": "delete",
+    "digest": "fae0cd7625de99382ce9c697d94717b6e902ae1b5a3e8931b31bde3722b99f9c",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/network_share_provider.dart#NetworkShareBackupProvider.clearConfig#3": {
+    "member": "delete",
+    "digest": "26653910f2e4274c9aec5f434539ac28ff3414b1ebe2775ed11212807640ca7e",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/network_share_provider.dart#NetworkShareBackupProvider.clearConfig#4": {
+    "member": "delete",
+    "digest": "05669eaa76d225e6f256e00bcf08da98d0786123bee27262d412622f52fd6ced",
+    "classifications": []
+  },
+  "lib/services/backup/cloud_providers/network_share_provider.dart#NetworkShareBackupProvider.saveConfig#1": {
+    "member": "write",
+    "digest": "4d5d8d5b5707f0bf0a6ba7d3894851b7a8e555c815dcd1b7f4a7aa24d57778c9",
+    "classifications": []
+  }
+}

@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "envelope_receipt": {
+    "deadline": "stored_envelope_history_expiry",
+    "legacy_days": 28,
+    "free_days": 7,
+    "paid_days": 365,
+    "recipient_erase_releases_receipt": false,
+    "late_retry": "idempotency_conflict",
+    "stream_fence": "binding_lifetime"
+  },
+  "file_receipt": {
+    "deadline": "reservation_expiry_after_residual_chunks_are_removed",
+    "legacy_days": 1,
+    "free_days": 7,
+    "paid_days": 365,
+    "missing_legacy_clock": "one_day_from_migration_start_without_extension"
+  },
+  "migration": {
+    "rows_per_step": 128,
+    "new_allocations_until_complete": "temporarily_unavailable",
+    "legacy_drain_without_envelope": "ordinary_receipt_capacity"
+  },
+  "expiry_rows_per_step": 128,
+  "membership_cleanup": {
+    "delivery_rows_per_step": 128,
+    "max_delivery_rows_per_transport_callback": 512,
+    "max_delivery_rows_per_alarm": 256,
+    "cursor": "persisted_per_signed_list_hash",
+    "legacy_repair": "next_access_and_alarms",
+    "new_allocations_until_complete": "allowed_subject_to_existing_quotas",
+    "receipt_expiry": "unchanged",
+    "current_member_deliveries": "preserved"
+  },
+  "epoch_file_cleanup": {
+    "rows_per_step": 128,
+    "max_rows_per_alarm": 256,
+    "cursor": "persisted_per_signed_list_hash_and_phase",
+    "phases": [
+      "orphaned_chunks",
+      "reservations"
+    ],
+    "file_receipts": "preserved_until_retention_expiry",
+    "counter_changes": "transactional_with_reservation_deletion",
+    "credit_release": "after_chunk_phase_completes",
+    "reservation_cleanup_until_receipt_migration": "deferred"
+  }
+}

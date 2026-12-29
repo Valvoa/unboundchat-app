@@ -1,0 +1,64 @@
+{
+  "variants": [
+    {
+      "variant": "captured",
+      "parent": "unbound-captured-browser-counterpart-v1/driver.mjs",
+      "parent_sha256": "0109b448cae0770134e49d18284fe45f8f83bb53225cef17640f66c41cd62115",
+      "derived_sha256": "e8ea58e1f5c47f6a51a6104b0af4e9ccc579cbb7f1c4a2ab9073d06f24402d23",
+      "transform": "fixture-root literals -> import.meta.url directory; add exact current production act-only userGesture field at same Runtime.evaluate call",
+      "classification": "controlled native-derived driver, not identical current production driver",
+      "historical_production_comparison": {
+        "production_sha256": "84097aae975e1a7b4b743204568864307eb39ea8c7259d8729b2a95799df9bfc",
+        "diff_sha256": "3baae291bf3a7f14fe1806fb9ec834666422368741e30c1f50723e91d4ec9b7c",
+        "qualification": "Actual production protocol/process/engine/kernel exercised with controlled native-derived script; does not establish byte-identical current driver coverage."
+      }
+    },
+    {
+      "variant": "extras",
+      "parent": "browser-extras-cancellation-preflight-v1/driver.mjs",
+      "parent_sha256": "5894cd69bdac1b3431900148c10380fd13806c6d49052eb86aba2d651ff2d643",
+      "derived_sha256": "7128118697b2d675ca1c830d6216f6eb347f80661cb5bbd2345d3e239834a1f9",
+      "transform": "fixture-root literals -> import.meta.url directory; add exact current production act-only userGesture field at same Runtime.evaluate call",
+      "classification": "controlled native-derived driver, not identical current production driver",
+      "historical_production_comparison": {
+        "production_sha256": "84097aae975e1a7b4b743204568864307eb39ea8c7259d8729b2a95799df9bfc",
+        "diff_sha256": "d8b0a6582c637f0e5507998415dc7b9edc60c1980397dfafad7fea3d7624ef65",
+        "qualification": "Actual production protocol/process/engine/kernel exercised with controlled native-derived script; does not establish byte-identical current driver coverage."
+      }
+    },
+    {
+      "variant": "download",
+      "parent": "browser-synthetic-download-preflight-v1/driver.mjs",
+      "parent_sha256": "cc891d056bab511ba34a87ee65bf7a5ff75b918e56effd83ae2a8040775d4fa2",
+      "derived_sha256": "f91f4ac7c05fc3f593b7ffb6f66f97a5daf492945df73c6b91c7bec0fd0a8f74",
+      "transform": "fixture-root literals -> import.meta.url directory; add exact current production act-only userGesture field at same Runtime.evaluate call",
+      "classification": "controlled native-derived driver, not identical current production driver",
+      "historical_production_comparison": {
+        "production_sha256": "84097aae975e1a7b4b743204568864307eb39ea8c7259d8729b2a95799df9bfc",
+        "diff_sha256": "c596ddd2546045bbe7c0c590cdd4358ca07d5f3f85a29cb251ab7b7973c1c278",
+        "qualification": "Actual production protocol/process/engine/kernel exercised with controlled native-derived script; does not establish byte-identical current driver coverage."
+      }
+    }
+  ],
+  "current_derivation": {
+    "production_sha256": "d0de9f5db6ed9f22a19828bfc2c9cc073ac476a2162a952c6f88982dd2f2bb00",
+    "unchanged_siblings": {
+      "download_streams.mjs": "f97ae28b1fc38e808ed17f4421502ef23127c9d46d3656770be6c54af81fc812",
+      "chromium.sh": "6666b6a2779dd33adc62b5f4bc022c2006c8ac535c01b7d78866707cb1da2a54",
+      "launch.sh": "01a6a3a688a4850b7825597c7583e597608ebac15e311c9beda88c801c7d5576",
+      "native_actions.mjs": "c0ac9a77d1675b80392fe3fa471a24ed935d9d5106e85cf7c182fda19e45d345",
+      "tabs.mjs": "deb12a0d309e55874660ae9f7367e7ab76c53d3eb5d4ab66c1932bf46fee933e",
+      "upload_transport.mjs": "7156b0d2e0e66072200e1bc4d4e86a8d3e718222b2470c0a3d184155950df6bb"
+    },
+    "hook_sha256": {
+      "captured_route.inc.mjs": "ca65f3a7f123756c746a564d37c06b1a84352f7ac7d09fe309d0e68f1010cdc2",
+      "download_command.inc.mjs": "a689b264863fb3ca15569bcf7d8484b6a925f30046a6112ddba455d6c3d4e677",
+      "download_route.inc.mjs": "ce653186f072c61e59c73c640f75faa983f05fe6124e16b8b49fe908c16f96ac",
+      "extras_command.inc.mjs": "2a94dee1ac146bbfae1b9fd069cb07b71e94b91a634080ea767ca4d094f9e93c",
+      "extras_route.inc.mjs": "6e3514970887b2cdbdb1657539d462a6b3abf0535c5b1d5c9b352a6566a2db01"
+    },
+    "classification": "Current production driver with bounded evaluator-only captured response/held-command controls; unchanged actual owner/stage/native-download admission. Historical parents retained as optional inputs only."
+  },
+  "historical_production_sha256": "84097aae975e1a7b4b743204568864307eb39ea8c7259d8729b2a95799df9bfc",
+  "historical_templates_disclosure": "variants below retain the earlier template parents and comparison receipts only; current executed derivation is current_derivation"
+}

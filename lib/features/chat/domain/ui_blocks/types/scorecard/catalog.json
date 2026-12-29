@@ -1,0 +1,19 @@
+{
+  "type": "scorecard",
+  "introducedIn": 2,
+  "whenToUse": "User-supplied or cited ratings with criteria; compare for unscored alternatives.",
+  "schema": "Required: score, caption, criteria. Each criterion: label, score",
+  "limits": "1–8 criteria; outOf>0 (default 10); every score in [0,outOf]. caption ≤400 explains source/basis; personal fit is not a public review.",
+  "example": {
+    "type": "scorecard",
+    "score": 8,
+    "outOf": 10,
+    "caption": "Your scores, not public reviews",
+    "criteria": [
+      {
+        "label": "Quiet",
+        "score": 9
+      }
+    ]
+  }
+}

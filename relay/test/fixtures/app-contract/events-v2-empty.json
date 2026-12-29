@@ -1,0 +1,16 @@
+{
+  "keys": [
+    "protocolVersion",
+    "kind",
+    "deviceGeneration",
+    "events",
+    "nextCursor"
+  ],
+  "sample": {
+    "protocolVersion": 2,
+    "kind": "empty",
+    "deviceGeneration": "22222222-2222-4222-8222-222222222222",
+    "events": [],
+    "nextCursor": 0
+  }
+}

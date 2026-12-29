@@ -1,0 +1,29 @@
+{
+  "type": "flight",
+  "introducedIn": 3,
+  "whenToUse": "Sourced airport-to-airport leg; booking for the reservation.",
+  "schema": "Required: from, to. Each airport: code",
+  "limits": "code uppercase 3-letter IATA; to uses same fields as from. status scheduled|boarding|departed|delayed|cancelled|landed|diverted (default scheduled). airline ≤60, number ≤10, city/aircraft ≤80, terminal/gate/seat ≤20, duration/baggage ≤40. date YYYY-MM-DD or timestamp; scheduled/actual timestamps. Preserve airport clocks/offsets.",
+  "example": {
+    "type": "flight",
+    "airline": "Example Air",
+    "number": "ZZ4821",
+    "date": "2027-02-16",
+    "from": {
+      "code": "XXA",
+      "city": "Demoport",
+      "terminal": "4",
+      "gate": "5",
+      "scheduled": "2027-02-16T13:25:00+01:00",
+      "actual": "2027-02-16T14:30:00+01:00"
+    },
+    "to": {
+      "code": "XXB"
+    },
+    "status": "delayed",
+    "duration": "3 h 40 min",
+    "seat": "27C",
+    "baggage": "6",
+    "aircraft": "A320"
+  }
+}

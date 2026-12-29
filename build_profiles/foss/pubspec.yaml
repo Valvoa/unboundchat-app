@@ -1,0 +1,420 @@
+name: unboundchat
+description: "UnboundChat - A powerful AI chat application supporting multiple providers including OpenAI, OpenRouter, and more. Features voice chat, image generation, PDF uploads, and customizable settings."
+# The following line prevents the package from being accidentally published to
+# pub.dev using `flutter pub publish`. This is preferred for private packages.
+publish_to: 'none' # Remove this line if you wish to publish to pub.dev
+
+# The following defines the version and build number for your application.
+# A version number is three numbers separated by dots, like 1.2.43
+# followed by an optional build number separated by a +.
+# Both the version and the builder number may be overridden in flutter
+# build by specifying --build-name and --build-number, respectively.
+# In Android, build-name is used as versionName while build-number used as versionCode.
+# Read more about Android versioning at https://developer.android.com/studio/publish/versioning
+# In iOS, build-name is used as CFBundleShortVersionString while build-number is used as CFBundleVersion.
+# Read more about iOS versioning at
+# https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
+# In Windows, build-name is used as the major, minor, and patch parts
+# of the product and file versions while build-number is used as the build suffix.
+version: 1.5.255+648
+
+environment:
+  sdk: ^3.9.0
+
+# Dependencies specify other packages that your package needs in order to work.
+# To automatically upgrade your package dependencies to the latest versions
+# consider running `flutter pub upgrade --major-versions`. Alternatively,
+# dependencies can be manually updated by changing the version numbers below to
+# the latest version available on pub.dev. To see which dependencies have newer
+# versions available, run `flutter pub outdated`.
+dependencies:
+  platform_api:
+    path: packages/platform_api
+  unbound_platform:
+    path: packages/platform_foss
+  flutter:
+    sdk: flutter
+  flutter_localizations:
+    sdk: flutter
+
+  # State Management
+  flutter_riverpod: ^3.4.3
+
+  # Database (using drift for better compatibility)
+  # Keep Drift and sqlite3 on the native-assets generation so encrypted
+  # libraries are resolved consistently for every native target.
+  drift: ^2.34.2
+  sqlite3: ^3.5.0
+  screen_retriever: ^0.2.2
+  path_provider: ^2.1.5
+
+  # Network
+  dio: ^5.11.1
+  # 7.1+ references Apple 26-only NWPath APIs and requires Xcode 26.1.1.
+  connectivity_plus: 7.0.0
+  web_socket_channel: ^3.0.1
+
+  # Analytics & Crash Reporting
+  supabase_flutter: ^2.16.0
+  device_info_plus: '>=12.3.0 <12.4.0'
+  package_info_plus: ^9.0.0
+  battery_plus: ^7.0.0
+
+  # Security
+  flutter_secure_storage: ^10.3.1
+  cryptography: ^2.7.0
+
+  # Google Drive
+  googleapis: ^16.0.0
+  googleapis_auth: ^2.0.0
+
+  # Apple Sign-In (iOS / macOS) — required for App Store Guideline 4.8
+  archive: ^4.0.0
+  aws_common: ^0.7.12
+  aws_signature_v4: ^0.6.10
+  dart_smb2: ^0.1.2
+  workmanager: ^0.9.0
+
+  # Background Processing & Notifications
+  flutter_foreground_task: ^9.0.0
+  flutter_local_notifications: ^21.0.0
+  # Named-timezone scheduling for agent reminders (already resolved via
+  # flutter_local_notifications; declared because lib/ imports it).
+  timezone: ^0.11.0
+
+  # UI
+  gpt_markdown: ^1.1.5
+  re_highlight: ^0.0.3
+  lucide_icons: ^0.257.0
+  scrollable_positioned_list: ^0.3.8
+
+  # SVG Rendering
+  flutter_svg: ^2.0.10+1
+
+  # Files & Images
+  image_picker: ^1.2.0
+  file_picker: ^11.0.2
+  gal: ^2.3.0  # Gallery saving for Android/iOS
+  mime: ^2.0.0
+  desktop_drop: ^0.7.0
+
+  # Desktop features
+  tray_manager: ^0.5.0  # System tray icon support
+  pasteboard: ^0.5.0
+  flutter_image_compress: ^2.4.0
+  image: ^4.5.4  # Pure Dart image processing (Windows fallback)
+
+  # Windows-specific (for clipboard file paste)
+  win32: ^5.0.0
+  ffi: ^2.0.0
+
+  # Voice & Audio
+  flutter_tts: ^4.2.5
+  just_audio: ^0.10.0
+  just_audio_windows: ^0.2.2  # Windows native support for just_audio
+  audioplayers: ^6.1.0  # Cross-platform audio playback for voice messages
+  record: ^6.1.0
+
+  # Storage
+  shared_preferences: ^2.3.3
+
+  # Clipboard (rich text support)
+  super_clipboard: ^0.9.1
+  markdown: ^7.3.0
+
+  # Utils
+  uuid: ^4.5.1
+  intl: ^0.20.2
+  path: ^1.9.0
+  share_plus: ^12.0.1
+  url_launcher: ^6.3.1
+  local_auth: ^3.0.0
+  crypto: ^3.0.7
+  xml: ^6.5.0
+  pdf: ^3.11.1
+  # Desktop
+  window_manager: ^0.5.0
+  app_links: ^7.0.0
+  win32_registry: ^2.0.0
+
+  # Subscriptions (RevenueCat)
+  flutter_acrylic: ^1.1.4
+  flutter_animate: ^4.5.2
+  phosphor_flutter: ^2.1.0
+
+  # Agent-test debug control server (debug-only, gated by AGENT_TEST flag)
+  shelf: ^1.4.0
+  shelf_web_socket: ^3.0.0
+  http: ^1.6.0
+  flutter_inappwebview: ^6.1.5
+  go_router: ^17.3.0
+  video_player: ^2.14.0
+  dartssh2: ^4.1.0
+  qr_flutter: ^4.1.0
+  mobile_scanner: ^7.5.0
+  # PDF preview engine (PDFium): true page count and page size before any
+  # raster. 2.4.8 is the newest release that
+  # supports Flutter 3.44; >=2.5 needs Flutter >=3.47.
+  pdfrx: 2.4.8
+  # Direct only for @useResult on the sync consent gates (a dropped Future<bool>
+  # let transfers run); same 1.18.0 the Flutter SDK already pins.
+  meta: ^1.18.0
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^6.0.0
+
+  # Testing
+  test: ^1.31.0
+  mocktail: ^1.0.4
+  # Two widget tests render network images through it; the app does not.
+  cached_network_image: ^3.4.1
+  integration_test:
+    sdk: flutter
+  yaml: ^3.1.2
+  # Path-provider plugin interface — used by backup_service_test.dart
+  # to install an in-process fake for AppDirectories paths.
+  path_provider_platform_interface: ^2.1.0
+  plugin_platform_interface: ^2.1.0
+  # Used by test/unit/architecture/layering_test.dart to parse imports.
+  analyzer: '>=10.0.0 <13.0.0'
+
+  # Code generation
+  build_runner: ^2.10.5
+  drift_dev: 2.34.0
+
+  # MSIX packaging for Windows Store
+  msix: ^3.16.8
+
+  # Sentry debug symbol upload (automated during flutter build)
+  mockito: ^5.6.4
+
+dependency_overrides:
+  # Same 2.5.6 runtime, with app-only UserDefaults privacy reason added.
+  # Remove when upstream ships equivalent default/App Group declarations.
+  shared_preferences_foundation:
+    path: third_party/shared_preferences_foundation
+  # Same 1.1.3 runtime, with a null check in InAppWebViewManager.dispose()
+  # so an activity destroy after keep-alive disposal cannot crash (B30).
+  # Remove when a stable upstream release ships the 1.2.0-beta.3 fix.
+  flutter_inappwebview_android:
+    path: third_party/flutter_inappwebview_android
+  # Force device_info_plus 12.3 — super_clipboard→super_native_extensions
+  # requires <12. Remove the override once that dependency catches up.
+  device_info_plus: '>=12.3.0 <12.4.0'
+  # 16KB page-aligned fork for Android 15+ Google Play compliance
+  # See: https://github.com/irondash/irondash/issues/75
+  # Remove once PR #77 is merged into main irondash repo
+  irondash_engine_context:
+    git:
+      url: https://github.com/Sabbar-Engineering/irondash
+      ref: 3c8667f62ab0643361f4d9b393ab2b6229d28801
+      path: "engine_context/dart"
+  # Vendored + patched icon packages. Both upstreams are abandoned and their
+  # *IconData classes `extends IconData`, which no longer compiles now that
+  # Flutter marks IconData as a `final class`. The vendored copies flatten the
+  # icon constants to plain IconData (see third_party/*/lib). Remove if the
+  # upstream packages ever ship a fix.
+  phosphor_flutter:
+    path: third_party/phosphor_flutter
+  lucide_icons:
+    path: third_party/lucide_icons
+  # Vendored + patched for Flutter 3.44 framework parity. Upstream's fixed
+  # 10-cycle viewport correction cap and debug-only failure can leave slivers
+  # un-laid-out, then crash release paint with a null layoutOffset. Remove if
+  # upstream adopts the framework's per-child budget and layout behavior.
+  scrollable_positioned_list:
+    path: third_party/scrollable_positioned_list
+  # Same 8.0.0 runtime, with retry-safe initialization (initialized only after
+  # the notification cache loads) and an atomic cache write.
+  # Remove when upstream ships both fixes.
+  flutter_local_notifications_linux:
+    path: third_party/flutter_local_notifications_linux
+  # Same 0.2.5 bindings; the build hook pins the PDFium archive SHA-256 and
+  # fails closed (upstream 0.2.5 downloads it unverified). Remove when a
+  # pdfrx release we can use ships equivalent pinning.
+  pdfium_dart:
+    path: third_party/pdfium_dart
+  # Same 0.4.7 engine: a failed open releases its native source, an
+  # unloadable page fails alone, Pdfrx.maxPageCount refuses before allocating,
+  # and load errors are read on the loading thread. See
+  # third_party/pdfrx_engine/PATCHES.md. Remove when a pdfrx release we can
+  # use ships equivalent fixes.
+  pdfrx_engine:
+    path: third_party/pdfrx_engine
+
+# For information on the generic Dart part of this file, see the
+# following page: https://dart.dev/tools/pub/pubspec
+
+hooks:
+  user_defines:
+    sqlite3:
+      source: sqlcipher
+
+# The following section is specific to Flutter packages.
+flutter:
+  generate: true
+
+  # The following line ensures that the Material Icons font is
+  # included with your application, so that you can use the icons in
+  # the material Icons class.
+  uses-material-design: true
+
+  # To add assets to your application, add an assets section, like this:
+  assets:
+    - assets/fonts/pdf/
+    - assets/models/conversation_icons.bin
+    - assets/licenses/NotoEmoji-OFL.txt
+    - assets/icons/
+    - assets/icons/logo.png
+    - assets/icons/logo.svg
+    - assets/icons/providers/
+    - assets/audio/
+    # execute_code sandbox (runtime v2): pdf.js and the script stdlib.
+    - assets/agent_code/
+    - assets/agent_code/quickjs/
+    # Bundled agent skills (runtime v2). Flutter asset folders are not
+    # recursive, so every directory is listed.
+    - assets/agent_skills/
+    - assets/agent_skills/autonomous-ai-agents/
+    - assets/agent_skills/autonomous-ai-agents/claude-code/
+    - assets/agent_skills/autonomous-ai-agents/codex/
+    - assets/agent_skills/autonomous-ai-agents/opencode/
+    - assets/agent_skills/autonomous-ai-agents/unboundchat-agent/
+    - assets/agent_skills/creative/
+    - assets/agent_skills/creative/architecture-diagram/
+    - assets/agent_skills/creative/architecture-diagram/templates/
+    - assets/agent_skills/creative/baoyu-infographic/
+    - assets/agent_skills/creative/baoyu-infographic/references/
+    - assets/agent_skills/creative/baoyu-infographic/references/layouts/
+    - assets/agent_skills/creative/baoyu-infographic/references/styles/
+    - assets/agent_skills/creative/design-md/
+    - assets/agent_skills/creative/design-md/templates/
+    - assets/agent_skills/creative/humanizer/
+    - assets/agent_skills/creative/humanizer/references/
+    - assets/agent_skills/creative/songwriting-and-ai-music/
+    - assets/agent_skills/creative/writing/
+    - assets/agent_skills/data-science/
+    - assets/agent_skills/data-science/data-analysis/
+    - assets/agent_skills/data-science/data-analysis/scripts/
+    - assets/agent_skills/email/
+    - assets/agent_skills/email/email-inbox-triage/
+    - assets/agent_skills/media/
+    - assets/agent_skills/media/gif-search/
+    - assets/agent_skills/productivity/
+    - assets/agent_skills/productivity/document-to-action-items/
+    - assets/agent_skills/productivity/docx/
+    - assets/agent_skills/productivity/google-workspace/
+    - assets/agent_skills/productivity/google-workspace/references/
+    - assets/agent_skills/productivity/meeting-action-items/
+    - assets/agent_skills/productivity/pdf/
+    - assets/agent_skills/productivity/powerpoint/
+    - assets/agent_skills/productivity/product-price-monitor/
+    - assets/agent_skills/productivity/summarize/
+    - assets/agent_skills/productivity/tracker/
+    - assets/agent_skills/productivity/tracker/scripts/
+    - assets/agent_skills/productivity/tracker/templates/
+    - assets/agent_skills/productivity/weekly-review-planning/
+    - assets/agent_skills/productivity/xlsx/
+    - assets/agent_skills/research/
+    - assets/agent_skills/research/arxiv/
+    - assets/agent_skills/research/arxiv/scripts/
+    - assets/agent_skills/research/competitor-news-monitor/
+    - assets/agent_skills/research/deep-research/
+    - assets/agent_skills/research/deep-research/references/
+    - assets/agent_skills/research/grounded-citations/
+    - assets/agent_skills/research/grounded-citations/references/
+    - assets/agent_skills/research/grounded-citations/scripts/
+    - assets/agent_skills/research/llm-wiki/
+    - assets/agent_skills/research/weather/
+    - assets/agent_skills/research/web-research/
+    - assets/agent_skills/software-development/
+    - assets/agent_skills/software-development/codebase-inspection/
+    - assets/agent_skills/software-development/github/
+    - assets/agent_skills/software-development/github/references/
+    - assets/agent_skills/software-development/github/templates/
+    - assets/agent_skills/software-development/requesting-code-review/
+    - assets/agent_skills/software-development/requesting-code-review/references/
+    - assets/agent_skills/software-development/simplify-code/
+    - assets/agent_skills/software-development/skill-authoring/
+    - assets/agent_skills/software-development/spike/
+    - assets/agent_skills/software-development/systematic-debugging/
+    - assets/agent_skills/software-development/test-driven-development/
+    - assets/agent_skills/web/
+    - assets/agent_skills/web/blocked-page-recovery/
+    - assets/agent_skills/web/blocked-page-recovery/scripts/
+
+  # An image asset can refer to one or more resolution-specific "variants", see
+  # https://flutter.dev/to/resolution-aware-images
+
+  # For details regarding adding assets from package dependencies, see
+  # https://flutter.dev/to/asset-from-package
+
+  # To add custom fonts to your application, add a fonts section here,
+  # in this "flutter" section. Each entry in this list should have a
+  # "family" key with the font family name, and a "fonts" key with a
+  # list giving the asset and other descriptors for the font. For
+  # example:
+  # fonts:
+  #   - family: Schyler
+  #     fonts:
+  #       - asset: fonts/Schyler-Regular.ttf
+  #       - asset: fonts/Schyler-Italic.ttf
+  #         style: italic
+  #   - family: Trajan Pro
+  #     fonts:
+  #       - asset: fonts/TrajanPro.ttf
+  #       - asset: fonts/TrajanPro_Bold.ttf
+  #         weight: 700
+  #
+  fonts:
+    - family: NotoColorEmoji
+      fonts:
+        - asset: assets/fonts/Noto-COLRv1.ttf
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-Light.ttf
+          weight: 300
+        - asset: assets/fonts/Inter-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/Inter-Medium.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-SemiBold.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-Bold.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-ExtraBold.ttf
+          weight: 800
+    - family: InstrumentSerif
+      fonts:
+        - asset: assets/fonts/InstrumentSerif-Regular.ttf
+          weight: 400
+    - family: JetBrainsMono
+      fonts:
+        - asset: assets/fonts/JetBrainsMono-Regular.ttf
+          weight: 400
+        - asset: assets/fonts/JetBrainsMono-Medium.ttf
+          weight: 500
+
+# ─────────────────────────────────────────────────────────────
+# MSIX Configuration for Microsoft Store
+# ─────────────────────────────────────────────────────────────
+msix_config:
+  languages: ar-SA,cs-CZ,da-DK,de-DE,el-GR,en-US,es-ES,fa-IR,fi-FI,fr-FR,he-IL,hi-IN,hu-HU,id-ID,it-IT,ja-JP,ko-KR,ms-MY,nb-NO,nl-NL,pl-PL,pt-BR,ro-RO,ru-RU,sv-SE,th-TH,tr-TR,uk-UA,vi-VN,zh-CN,zh-TW
+  display_name: UnboundChat
+  publisher_display_name: UnboundChat
+  identity_name: unboundchat.UnboundChat
+  publisher: CN=551D1A59-7CF7-4189-8106-BA0AC59AFBAB
+  msix_version: 1.5.255.0
+  logo_path: windows/runner/resources/app_icon.ico
+  # Capabilities required by the app
+  capabilities: internetClient, microphone
+  # Store mode - Microsoft signs the package
+  store: true
+  protocol_activation: unboundchat
+
+# Sentry Dart Plugin Configuration
+# ─────────────────────────────────────────────────────────────
+# Reads SENTRY_AUTH_TOKEN, SENTRY_ORG, SENTRY_PROJECT from environment variables.
+# Do NOT hardcode credentials here.

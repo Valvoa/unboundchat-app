@@ -1,0 +1,597 @@
+{
+ "upstream": "hermes-agent 0.20.5 (v2026.8.31 line)",
+ "source": "hermes_cli/commands.py COMMAND_REGISTRY, entries with cli_only=False",
+ "commands": [
+  {
+   "name": "start",
+   "description": "Acknowledge platform start pings without a reply",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "new",
+   "description": "Start a new session (fresh session ID + history)",
+   "category": "Session",
+   "aliases": [
+    "reset"
+   ],
+   "argsHint": "[name]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "topic",
+   "description": "Enable or inspect Telegram DM topic sessions",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[off|help|session-id]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "save",
+   "description": "Export the current conversation (bare /save shows usage)",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "<json|md|html> [filename] [redact]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "retry",
+   "description": "Retry the last message (resend to agent)",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "undo",
+   "description": "Back up N user turns and re-prompt (default 1)",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[N]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "title",
+   "description": "Set a title for the current session",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[name]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "branch",
+   "description": "Branch the current session (explore a different path)",
+   "category": "Session",
+   "aliases": [
+    "fork"
+   ],
+   "argsHint": "[name]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "compress",
+   "description": "Compress conversation context (add 'here [N]' to keep recent N turns; --preview shows what would happen)",
+   "category": "Session",
+   "aliases": [
+    "compact"
+   ],
+   "argsHint": "[here [N] | focus topic | --preview|--dry-run]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "rollback",
+   "description": "List or restore filesystem checkpoints (restores keep your hand-edits; --all overrides)",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[number] [--all]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "stop",
+   "description": "Kill all running background processes",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "pause",
+   "description": "Pause new work globally (emergency stop); '/pause off' resumes",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[reason | off]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "approve",
+   "description": "Approve a pending dangerous command",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[session|always]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "deny",
+   "description": "Deny a pending dangerous command (optionally with a reason)",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[all] [reason]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "background",
+   "description": "Run a prompt in the background",
+   "category": "Session",
+   "aliases": [
+    "bg",
+    "btw"
+   ],
+   "argsHint": "<prompt>",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "agents",
+   "description": "Show active agents and running tasks",
+   "category": "Session",
+   "aliases": [
+    "tasks"
+   ],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "queue",
+   "description": "Queue a prompt for the next turn (doesn't interrupt)",
+   "category": "Session",
+   "aliases": [
+    "q"
+   ],
+   "argsHint": "<prompt>",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "steer",
+   "description": "Inject a message after the next tool call without interrupting",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "<prompt>",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "goal",
+   "description": "Set a standing goal Hermes works on across turns until achieved",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[text | draft <text> | show | gate add <cmd> | pause | resume | clear | status | wait <pid> | unwait]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "heartbeat",
+   "description": "Set a recurring prompt that re-enters this session when idle",
+   "category": "Session",
+   "aliases": [
+    "hb"
+   ],
+   "argsHint": "[every <interval> <prompt> | status | pause | resume | clear]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "refine",
+   "description": "Review this conversation now and save lessons to memory/skills",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[focus instructions]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "loop",
+   "description": "Re-run a prompt on a recurring interval in this session",
+   "category": "Session",
+   "aliases": [
+    "proactive"
+   ],
+   "argsHint": "[interval] <prompt> [--times N] [--until <condition>] | status | pause | resume | stop",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "moa",
+   "description": "Run one prompt through the default Mixture of Agents preset, then restore your model",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "<prompt>",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "subgoal",
+   "description": "Add or manage extra criteria on the active goal",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[text | remove N | clear]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "status",
+   "description": "Show session, model, token, and context info",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "egress",
+   "description": "Show Docker egress proxy status",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[status]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "context",
+   "description": "Show detailed context window view with usage gauge, category breakdown, compression stats, and throughput",
+   "category": "Session",
+   "aliases": [
+    "ctx"
+   ],
+   "argsHint": "[all]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "whoami",
+   "description": "Show your slash command access (admin / user)",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "profile",
+   "description": "Show active profile name and home directory",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "sethome",
+   "description": "Set this chat as the home channel",
+   "category": "Session",
+   "aliases": [
+    "set-home"
+   ],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "resume",
+   "description": "Resume a previously-named session",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": "[name]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "sessions",
+   "description": "Browse and resume previous sessions",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "model",
+   "description": "Switch model (session-scoped; --global to persist)",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[model] [--provider name] [--global|--session] [--refresh]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "codex-runtime",
+   "description": "Toggle codex app-server runtime for OpenAI/Codex models",
+   "category": "Configuration",
+   "aliases": [
+    "codex_runtime"
+   ],
+   "argsHint": "[auto|codex_app_server]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "personality",
+   "description": "Set a predefined personality",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[name]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "diff",
+   "description": "Show git changes in the working directory",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[staged|all|session] [--stat] [path...]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "footer",
+   "description": "Toggle gateway runtime-metadata footer on final replies",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[on|off|status]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "yolo",
+   "description": "Toggle YOLO mode (skip all dangerous command approvals)",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "approvals",
+   "description": "Show or set the persistent dangerous-command approval mode",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[manual|smart|off]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "reasoning",
+   "description": "Manage reasoning effort and display",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[level|show|hide|full|clamp] [--global]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "fast",
+   "description": "Toggle fast mode — OpenAI Priority Processing / Anthropic Fast Mode (Normal/Fast)",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[normal|fast|status] [--global]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "voice",
+   "description": "Toggle voice mode",
+   "category": "Configuration",
+   "aliases": [],
+   "argsHint": "[on|off|tts|status]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "memory",
+   "description": "Review pending memory writes / toggle the approval gate",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": "[pending|approve|reject|approval] [id|on|off]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "bundles",
+   "description": "List skill bundles (aliases /<name> for multiple skills)",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "learn",
+   "description": "Learn a reusable skill from anything you describe (dirs, URLs, this chat, notes)",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": "<what to learn from>",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "init",
+   "description": "Generate or update AGENTS.md project instructions from a repo scan",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": "[notes]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "suggestions",
+   "description": "Review suggested automations (accept/dismiss)",
+   "category": "Tools & Skills",
+   "aliases": [
+    "suggest"
+   ],
+   "argsHint": "[accept|dismiss N | catalog]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "blueprint",
+   "description": "Set up an automation from a blueprint template",
+   "category": "Tools & Skills",
+   "aliases": [
+    "bp"
+   ],
+   "argsHint": "[name] [slot=value ...]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "curator",
+   "description": "Background skill maintenance (status, run, pin, archive, list-archived)",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": "[subcommand]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "kanban",
+   "description": "Multi-profile collaboration board (tasks, links, comments)",
+   "category": "Tools & Skills",
+   "aliases": [],
+   "argsHint": "[subcommand]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "reload-mcp",
+   "description": "Reload MCP servers from config",
+   "category": "Tools & Skills",
+   "aliases": [
+    "reload_mcp"
+   ],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "reload-skills",
+   "description": "Re-scan ~/.hermes/skills/ for newly installed or removed skills",
+   "category": "Tools & Skills",
+   "aliases": [
+    "reload_skills"
+   ],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "commands",
+   "description": "Browse all commands and skills (paginated)",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[page]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "help",
+   "description": "Show available commands (/help skills lists skill commands, /help <text> filters)",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[skills|<filter>]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "restart",
+   "description": "Gracefully restart the gateway after draining active runs",
+   "category": "Session",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "usage",
+   "description": "Show token usage and rate limits; `reset` redeems a banked Codex limit reset",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[reset [--force]]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "topup",
+   "description": "Show your Nous balance and manage billing on the portal",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "insights",
+   "description": "Show usage insights and analytics",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[days]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "platform",
+   "description": "Pause, resume, or list a failing gateway platform",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "<pause|resume|list> [name]",
+   "cliOnly": false,
+   "gatewayOnly": true
+  },
+  {
+   "name": "update",
+   "description": "Update Hermes Agent to the latest version",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "version",
+   "description": "Show Hermes Agent version",
+   "category": "Info",
+   "aliases": [
+    "v"
+   ],
+   "argsHint": null,
+   "cliOnly": false,
+   "gatewayOnly": false
+  },
+  {
+   "name": "debug",
+   "description": "Upload debug report (system info + logs) and get shareable links",
+   "category": "Info",
+   "aliases": [],
+   "argsHint": "[nous|local]",
+   "cliOnly": false,
+   "gatewayOnly": false
+  }
+ ]
+}

@@ -1,0 +1,27 @@
+{
+  "type": "contact",
+  "introducedIn": 3,
+  "whenToUse": "Sourced person/business contacts; a listing is not a booking.",
+  "schema": "Required: name. Optional phones: each number",
+  "limits": "name/role/org ≤80; ≤3 phones (label ≤40), ≤3 emails (valid address ≤254); address ≤400, hours ≤120, note ≤300.",
+  "example": {
+    "type": "contact",
+    "name": "Casa Example",
+    "role": "Restaurant",
+    "org": "Example",
+    "phones": [
+      {
+        "label": "Bookings",
+        "number": "+44 20 7946 0123"
+      }
+    ],
+    "emails": [
+      "info@example.org"
+    ],
+    "address": "Example Quay",
+    "url": "https://example.org",
+    "hours": "12:00–22:00",
+    "note": "Call to book.",
+    "whatsapp": "+44 7700 900456"
+  }
+}

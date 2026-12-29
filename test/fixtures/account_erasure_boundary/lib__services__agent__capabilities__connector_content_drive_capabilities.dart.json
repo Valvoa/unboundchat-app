@@ -1,0 +1,17 @@
+{
+  "lib/services/agent/capabilities/connector_content_drive_capabilities.dart#AgentExecuteDriveDeleteCapability.execute#1": {
+    "member": "delete",
+    "digest": "ff3b1636e86c23c1a11c3d29b0b45257ca03be2bb3b348edd1c0b9b9f3d07622",
+    "classifications": []
+  },
+  "lib/services/agent/capabilities/connector_content_drive_capabilities.dart#AgentExecuteDriveMoveCapability.execute#1": {
+    "member": "move",
+    "digest": "77da55d9032629c7c12c6de4ce9049bb5b3b13106a8de28f1bc86616c909c67d",
+    "classifications": []
+  },
+  "lib/services/agent/capabilities/connector_content_drive_capabilities.dart#AgentExecuteDriveUploadCapability.execute#1": {
+    "member": "upload",
+    "digest": "d92f420d822d539f2ad555e85c49629ad7c761a0ea2e6fc7aa9bfee572a98989",
+    "classifications": []
+  }
+}

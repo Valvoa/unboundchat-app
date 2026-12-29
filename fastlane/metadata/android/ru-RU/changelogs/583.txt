@@ -1,0 +1,3 @@
+1.5.198 (583)
+Подтверждение запросов Hermes одним касанием. Добавление устройства к зашифрованному агенту по короткому коду.
+Сборка FOSS: уведомления через UnifiedPush; без SDK Google Play Services, Firebase, RevenueCat и Sentry.

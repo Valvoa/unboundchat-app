@@ -1,0 +1,36 @@
+{
+  "type": "form",
+  "introducedIn": 1,
+  "whenToUse": "Collect several missing details; never re-ask for supplied values.",
+  "schema": "Required: fields. Each field: id, label, kind",
+  "limits": "1–8 fields; kind text|number|select|slider|toggle. Unique id [a-z][a-z0-9_]{0,31}. select: 2–12 options, default among them. slider: min<max required; number: min≤max. step>0; default matches kind (text/select string, toggle boolean) and bounds; unit ≤8. Sends user reply.",
+  "example": {
+    "type": "form",
+    "fields": [
+      {
+        "id": "budget",
+        "label": "Budget",
+        "kind": "slider",
+        "min": 10,
+        "max": 100,
+        "step": 5,
+        "default": 30,
+        "unit": "€",
+        "required": true
+      },
+      {
+        "id": "route",
+        "label": "Route",
+        "kind": "select",
+        "options": [
+          "Train",
+          "Car"
+        ],
+        "default": "Train"
+      }
+    ],
+    "submit": "Plan trip"
+  },
+  "legacyRelayLine": "{\"type\":\"form\",\"fields\":[{\"id\":\"budget\",\"label\":\"Budget\",\"kind\":\"number\",\"min\":0,\"unit\":\"€\",\"required\":true},{\"id\":\"style\",\"label\":\"Style\",\"kind\":\"select\",\"options\":[\"Relaxed\",\"Active\"]}],\"submit\":\"Plan my trip\"}. Max 8 fields; lowercase snake_case ids. Kinds: text, number, select, slider (min and max required), toggle.",
+  "legacyAppLine": "{\"type\":\"form\",\"fields\":[{\"id\":\"budget\",\"label\":\"Budget\",\"kind\":\"number\",\"min\":0,\"unit\":\"€\",\"required\":true},{\"id\":\"style\",\"label\":\"Style\",\"kind\":\"select\",\"options\":[\"Relaxed\",\"Active\"]}],\"submit\":\"Plan my trip\"}. Field kinds: text, number, select, slider (needs min and max), toggle. Max 8 fields; ids are lowercase snake_case. The user's answers come back as their next message."
+}

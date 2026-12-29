@@ -1,0 +1,32 @@
+{
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner._prepareBinding#1": {
+    "member": "replaceRetiredForAddCode",
+    "digest": "fa53e66d6ab43a921045d42531a30a9e3236a23d0bbd7f7bf0216a7c710d1f77",
+    "classifications": []
+  },
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner._recoverConsent#1": {
+    "member": "_resume",
+    "digest": "cf279d8a6f573cf4c737d871db0b3c02f11c69eb3f8c8156e4fff6f72ae8d884",
+    "classifications": []
+  },
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner._resume#1": {
+    "member": "_prepareBinding",
+    "digest": "f23086ce28e29fac99ad031ef05bce53ffbec5e1771c0eb5f70351a920731138",
+    "classifications": []
+  },
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner.check#1": {
+    "member": "_resume",
+    "digest": "b27e536398ea37979325e5599b62098a0dbacc744fb7ee20c37dc533d6b97a6d",
+    "classifications": []
+  },
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner.start#1": {
+    "member": "_resume",
+    "digest": "089faf030b995bc786632aadc64d889dc5e0a936a4fde6505a6fdcc9b36a5b5c",
+    "classifications": []
+  },
+  "lib/services/e2e/add_code_joiner.dart#AddCodeJoiner.submit#1": {
+    "member": "_resume",
+    "digest": "dafb00306ac9d752ae5a519fb82b86ed3ee6d80a8b5094dca3866fae7b350db6",
+    "classifications": []
+  }
+}

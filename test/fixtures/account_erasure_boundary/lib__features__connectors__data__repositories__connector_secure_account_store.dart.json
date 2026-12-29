@@ -1,0 +1,54 @@
+{
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore._writeIndex#1": {
+    "member": "delete",
+    "digest": "ae1eaad9e52eab24304b56ac9b8cace590805e81fe2c486270cb87d0518bac08",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore._writeIndex#2": {
+    "member": "write",
+    "digest": "69edf735cc3da8bd39dab94ced8850bbb00a9496ab45500a8d6b4cd2ed4c1ca4",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.delete#1": {
+    "member": "delete",
+    "digest": "f092f0ac50b1a8fb369782d258614fa30d1fe2d7ccef28bef79d2340fcd7a6a6",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.delete#2": {
+    "member": "_writeIndex",
+    "digest": "e545cf71b331ada3844c29dd75fe61872351acbb07131d6b077307216c48ffed",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.deleteAccountSecrets#1": {
+    "member": "delete",
+    "digest": "6192d04c059063ec58887592334602869332bc72cff354c4923cf26bdd446cde",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.deleteAccountSecrets#2": {
+    "member": "delete",
+    "digest": "fe58f058e9f5bccaa3b90c2db3cd260a0f3c7983255aec8d58c5ba0140da2824",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.save#1": {
+    "member": "_writeIndex",
+    "digest": "9c649a64701157ea2e63225085efc1baa75f8059112c4950593416b4c9b6b7e3",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_secure_account_store.dart#SecureStorageConnectorSecureAccountStore.save#2": {
+    "member": "write",
+    "digest": "2e42473d62ab19159f51ee0bd164348cd0d26da822ca8a2d9b896bde84378de5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

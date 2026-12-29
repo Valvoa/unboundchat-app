@@ -1,0 +1,90 @@
+{
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._commitPendingEncryptionIdentity#1": {
+    "member": "_finalizeIdentity",
+    "digest": "67ddccacf3ebf4eebd175373adf6ecfc3327788ae16d03d2ce0aaec871832529",
+    "classifications": []
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._delete#1": {
+    "member": "delete",
+    "digest": "51f5468d37d4660a39e46e029343a9a479206a5065062aefb27f25aafadf324d",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._finalizeIdentity#1": {
+    "member": "_write",
+    "digest": "32ef2ffba17087374911638ea807d03262af3b675701c3e9e20f1987b3c8be2c",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._finalizeIdentity#2": {
+    "member": "_write",
+    "digest": "32ef2ffba17087374911638ea807d03262af3b675701c3e9e20f1987b3c8be2c",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._finalizeIdentity#3": {
+    "member": "_delete",
+    "digest": "cef6bf1fb6f304f044a7029c02ef3a6847189a0e3b6faeb31334622711e0c8e5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._finalizeIdentity#4": {
+    "member": "_delete",
+    "digest": "cef6bf1fb6f304f044a7029c02ef3a6847189a0e3b6faeb31334622711e0c8e5",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore._write#1": {
+    "member": "write",
+    "digest": "d522b7dc6d9754646f852ddf07d0256ce303b6aa8a9b90906a370d3fc821b69e",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.captureMalformedPendingIdentity.delete#1": {
+    "member": "delete",
+    "digest": "266f2696c17b6b405d41f00671acd4f33076c3581f4302a6a7bbf0fd613a55e2",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.captureMalformedPendingIdentity.discard#1": {
+    "member": "delete",
+    "digest": "a4b4ac85774615332d14c6a25214221ff3f7a49924985aed1d35aed55a83bfee",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.captureMalformedPendingIdentity.discard#2": {
+    "member": "delete",
+    "digest": "118dd1b7b478ae90b1770ebc95f5e20b49a0d07a0f486366cd3121453f55e841",
+    "classifications": []
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.retryPendingEncryptionIdentity#1": {
+    "member": "_commitPendingEncryptionIdentity",
+    "digest": "896c7838183d6b9b62107bef01a335d01c8e6e6bd14e876cf147e7f476069226",
+    "classifications": []
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.storeEncryptionIdentity#1": {
+    "member": "_commitPendingEncryptionIdentity",
+    "digest": "fbe9a291a0d33acacf2dbf518f24fc37b5a44fb178ed3bcfd616145420a2c8d9",
+    "classifications": []
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.storeEncryptionIdentity#2": {
+    "member": "_write",
+    "digest": "4d278daf80bd486a18d94f394df984902ea05f56f7f4352cad44682018512d01",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/encryption_identity_store.dart#EncryptionIdentityStore.storeEncryptionIdentity#3": {
+    "member": "_commitPendingEncryptionIdentity",
+    "digest": "99396cfc7239985d43fbac5312bd9eb4f5ae1c1f9dcf001d74d88468af0f04b3",
+    "classifications": []
+  }
+}

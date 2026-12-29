@@ -1,0 +1,23 @@
+{
+  "lib/features/byoc/data/secure_byoc_model_access_store.dart#SecureByocModelAccessStore.deleteKey#1": {
+    "member": "delete",
+    "digest": "93eef5e93ad515accb339a187825b02f8cebf8d03f7cbafb600f51b1e48dc3de",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/byoc/data/secure_byoc_model_access_store.dart#SecureByocModelAccessStore.save#1": {
+    "member": "write",
+    "digest": "0c7b76ef082bde3ce6be6f3c520d40f252618ad917b91a75cfe3d10b0cf3dc3a",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/byoc/data/secure_byoc_model_access_store.dart#SecureByocModelAccessStore.saveKey#1": {
+    "member": "write",
+    "digest": "7cc6be959b6ddaeb1e61aedddbb82223048c960bca7570f0fea6643be8b85f5f",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

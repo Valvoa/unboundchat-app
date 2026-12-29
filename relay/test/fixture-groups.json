@@ -1,0 +1,160 @@
+[
+  {
+    "suite": "media-lifecycle",
+    "selectors": [
+      "test/media-lifecycle.test.ts",
+      "test/media-lifecycle-journal.test.ts",
+      "test/media-lifecycle-streams.test.ts",
+      "test/media-lifecycle-controls.test.ts"
+    ],
+    "registrations": [
+      "29988f475ff6ea1e932e90144058306414291579c612cbb2648f6668cf51ee9b",
+      "d13b8f1e4ee1be848e1cab4c1f2d20fe1125147ce1d4b382b06f55e7612ece6e",
+      "bc86c73c17c364b9500555ac09e2e825ca9164eb1761c0a5438fca58f5e307c0",
+      "ee4a9e5c68540cd2ce722a98f4e65c705ae3a8a36e27dc6a6606f6e8f2ecf87d",
+      "8ac0f1905e5ca9b6bf29dbebcb35a56c5ff0e37a54edb329e225162ec9e1710f",
+      "d45764e1ca6129f2aefcfaa948e57fc008cae98616843bcd342fc360833a3e63",
+      "a9acdca5bbf7b887fc5b9c7c8b690d0237e3fc628997e50d67dfe6f37ceb14a5",
+      "cc15513124c104b22aca4f3703721f0e9e1fd6d0a344ab0ff7daeba118523ed5",
+      "2d90e631e04978c1aa9be041f993a50ed4ce2d730a53b8e6bc3a2b99e9266f6b",
+      "88e1b513ca12f549e16971900464f36542d00cb2f1042673b4788939326df442",
+      "21b7d5eb455609664646c8ff21e0d6205fbcb38d719e0c3ac0dbf62e58a4f246",
+      "e1b8d2035a4ec90d4ca6822f584d70d9a8053827cdd8a1c009555a891ac3ae5e",
+      "19fcdeb5d6b44cf26a971131665418050e31466e5572f31022787d138aee5636",
+      "103fcb40f5e2cb68487b29750813f52fa9620bf152c506def8a223fc10fd8339",
+      "26f1237ccb40fe689416c2821a510ea5f3cb5a1c1cee3afd8aa09098f8097250",
+      "e7c6c2dd2e3cab5f0a538777ed907155b7c670265caefe6a2a132234c5392b2f",
+      "1630cae694d79a7f5fc215fb9db58fa1de4aa208222f92f0a665263abfdf99ba",
+      "ac1d13117a31f2b96dee3059c6cec06dd246181c2f9dc54a88ca66eb23a65a74",
+      "6ae2e0bc042c948aa18c16d36f8d372067af19ab0dd04922f2256ab4cb10e5eb",
+      "0dc48fbcb5891115bd5568a821d6a29931307c47b54f783231be65575f8c890c",
+      "cfd277eaf5a69ea44c81407b9c0a7426e3757fad61a676f96784fcaa0fed180a",
+      "364f3f4b82c3e9cba61ee5f5b75364d87b257629f035047b920b79e44c6887c6",
+      "66ec528c19e0aaae8aed2adcf118d71913f4ea1ceb0bdce11356666ed2f4386e",
+      "4e5e48465ddfd6be41b580d07cace6529b02d1755a4976738c16dbc201208bbf",
+      "3ebcc15d4022c8872f521ae3f9877c6d8619fc9c472e6aced35911f7feaccc14",
+      "cd0d29be1c77053bb9be1689f66406e9bd42dca61023a189b71e34e1e5e1c1e4",
+      "5ad28bf9835c9c11185242e33bd6db72ef1340a8efbcefd41b73d32f29ba9373",
+      "64cf305c31f11ec2764c02a697c4d4abb5bf2abb2255b4ab966de847303fb3f1",
+      "ce202d4eecdf4591f6c0552092eabc7ff361a1650afa11dfe1d58610625e405e",
+      "a84b852608caf87dcbe1701d9d0de6831442ccd5f09273f0344349f60617b6dd",
+      "4dd658be21be4218c22b33e52662ae157e5327a34f9d4abe6f5b6134b503ad88",
+      "650a3d009969ef2b742be5cdf45bb20ee6dfe06e729befbfbbc8c0c65270e1ef",
+      "e1cd9abfc5d84ce7dc65132e110fd1ad45d96ce23b84f062241ab43641eb8b75",
+      "f13e532aa59d3abf143f1e788fea9ff8f3eae015edd7ceb6ba10f621398d30e1",
+      "583a229425798fad811390397e89500fd23182539ad0c25396ae08346ef3e162",
+      "4a0627fabb9c06abf9c67258c3516836ab8461115929e1a3fc379ddceb3ee665",
+      "e8cc1b79ade750c8f13bb3c2e0c295ab09e387b8d1f55710a17430032452a2b5",
+      "167e4a92979242f0abb27e4939eeae3d1becf85082e6340f376bcc7460c82176",
+      "b02db6b60c47f013d379d78239a82af489de712f4144512d409c66ebe3055943",
+      "ada8852cc2458081911684a6424547324821ace91c6fb25519b67f7377d3ede6",
+      "07aa4555d7c14ed1a964a7054506b5023f9d0f9d000abd7bbb499540ab427e82",
+      "c591eaccd6a3f7da1e02e1b33832c07f8b49b8571de2795990b2afc1af9d68a6",
+      "6aa05c779d8b88127e95d3693e36fd0f8104d393f106efda706e50e11e616680",
+      "71856855379c7b5eb29d5f4246edd43012c931d2693d8e7096fbbf5da5cedae7",
+      "080b2efa1d2d2e74b940a7b7726d724f480acdabb006f531e05db0c8d02b6cb6",
+      "582f52511798decc1276f7b82ed0f5279fb6b09c97f9c2bd544a4d7aa49a2ec6",
+      "4dcc548200ae03779a75600393d2896831190ac255aee80ff28dd1230b697dc1",
+      "05f29400ccd1adcf1380741692f30b70a801542d280ed3fbb6501b82c00aa678",
+      "2abd634cdae1c61023d1d857d299f61d53a8d56696c973c5a2d48c75d0f12def",
+      "00f20da4409a658e4c27e8e1c763d1394bca2e1cf0ffb5eb29b8a11e23887cd2",
+      "80ae2ef6b631d83cbe11a36d0b1786ca3904a584a7943a7bc56d863d2a46219c"
+    ]
+  },
+  {
+    "suite": "media-protocol",
+    "selectors": [
+      "test/media-protocol.test.ts",
+      "test/media-protocol-ack.test.ts",
+      "test/media-protocol-download.test.ts"
+    ],
+    "registrations": [
+      "f0899814f13eb3ef76ad384475f52ccdec674560de1679297410e26a5954fd18",
+      "9b9cc37018aa5c91dda778cc2c21bf4af464a9fb6974de4274550b1bd3b53e63",
+      "1aeb44a4f1f15082a31ca1111817114f07e2ef0f1750d73feef2ff960412b169",
+      "ad912ae973ac2cc8760d3d448a9e73107d46f0e9b2d5544a2783ce91073a41af",
+      "b2bc78c410ac8f75adc8b24218969652cf36b3a9ee7d021f78f5c0b540148f81",
+      "705a990e7bbee6b9825ac815c4bd68d1334864a90ba760b8924348f0a0520b08",
+      "dac0b9b9a5b7c5d182b76290176cb0d42100276201364af8f429a0e2263955ad",
+      "769a622355d6a4af4043d046a7ca51baaca6045592799eca0e8a45b0c96c5979",
+      "fafd73b66baa7ce37be26431f4b93accf99d85f7131e1da3d3e2a424e9dfa4ff",
+      "8089d857cb4e464d772587c2a542f38110d5a6622fcd9b1c4f8bccf7aef7d70a",
+      "776cf898b2ecf5f5bf9bfac78600f5e841f4c10db0b69e328166ba88d2a0eb3e",
+      "b17a65ed82ac68fb76ed8322f88e28b4cc79cca391d1cb810ec4852c1a6a1c61",
+      "f3ebe4776460b877a58ed00789f1389f433bae7aadd8b0a9d4d641dc768ba7d3",
+      "d206f21a0ba3426b0b6c6f681f5ac4c82942b5a4c3a6b11af89417803915f870",
+      "307eb80b926f9e085dc91c7333edcb9d2e2855a17e33e820082008561c6214b1",
+      "e0399e05a671f27056f7748cf10a70f329f026e6445bc171b4a09b8569517dcc",
+      "a2f2ab33b90d5edcb70bb9691357f6c7dc2e51f2e79781665b649e9bf0a6531e",
+      "262561e0c4ea269912e7dcaf574477a60d7143c206dc92260a29678f7c85aec9",
+      "c1a450900aaa871c6451c22554f8bb615bcac6b3e64283cd0dcc9901a7b5634f",
+      "f8ac68a6b0aee84b40e612f635af27f035b01edd5a6f3d7eef69e522b6e624e0",
+      "f970fe657cb3ef2eb1c7e2db73199f6fdfe1d4c600348dc0853d1066a7e6b044"
+    ]
+  },
+  {
+    "suite": "legacy-operations-port",
+    "selectors": [
+
+      "test/hermes-operations-legacy-port.test.ts"
+    ],
+    "registrations": [
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+      "ba2433f07ec84f0fcb898310bb4b71f794f1bb130c681c9840be6f8630447683"
+
+
+    ]
+  },
+  {
+    "suite": "retention-invariants",
+    "selectors": [
+      "test/retention-invariants.test.ts",
+      "test/retention-invariants-active.test.ts",
+      "test/retention-invariants-prompt.test.ts",
+      "test/retention-invariants-global.test.ts",
+      "test/retention-invariants-bytes.test.ts"
+    ],
+    "registrations": [
+      "b0d1ab152a1eb3b2ec33d1c419fb9f52d50a98adfe642807a9eca52e9620adc4",
+      "7ad4d5b815a25ea45525c255de64205ce0ea0f46afe3bd15d7f3c23b56739c26",
+      "07fce99eb1b8f5c1b82c1a32f6db53309e6f91c52ccc2f09c473edc5686484b7"
+    ],
+    "source": "test/retention-invariant-walk.ts",
+    "sourceSha256": "db43c515e11d1f93550452d9f05955001ee28670f5aa91b00c833bfb8ad6ea44",
+    "parts": [
+      "premigration",
+      "active",
+      "prompt",
+      "global",
+      "bytes"
+    ]
+  }
+]

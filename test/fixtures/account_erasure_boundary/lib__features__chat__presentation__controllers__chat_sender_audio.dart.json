@@ -1,0 +1,9 @@
+{
+  "lib/features/chat/presentation/controllers/chat_sender_audio.dart#_ChatSenderAudio._sendAudio#1": {
+    "member": "send",
+    "digest": "478f0cdca7da932afc00238d28c74c0dc0a9ed3a17a1d7c457e912dc94a41ec1",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

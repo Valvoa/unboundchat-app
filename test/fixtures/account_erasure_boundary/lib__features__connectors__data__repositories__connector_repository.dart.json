@@ -1,0 +1,56 @@
+{
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl._storeCursorToken#1": {
+    "member": "delete",
+    "digest": "45b1cd524bf29c851cd5a041b953c5a406e38a0cf2b13d4bb5afec6a40510bef",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl._storeCursorToken#2": {
+    "member": "save",
+    "digest": "451954ee2ba71fb6817d684698ed37073cdc6460196e553fe1de14f64061afe8",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.deleteCursor#1": {
+    "member": "delete",
+    "digest": "df575e1c880d5fefae0b984743e60e097d7fede5c41c03f05d5b9c21d4c4e558",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.disconnectAccount#1": {
+    "member": "deleteAccountSecrets",
+    "digest": "d2fc9da9f99d0e454a899f1832af765181fa694d7c3f18d4135bb269511e0aec",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.disconnectAccountByUuid#1": {
+    "member": "disconnectAccount",
+    "digest": "f483e2864fc3f1a02acdbe3b23b5523fb28acb7fc86d78174177bd26f1e1ce03",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.updateCursorStatus#1": {
+    "member": "updateCursorStatus",
+    "digest": "068a2343ad26b54fb08b05a5a7900af74f6ff41d78a5cce3eb78035db70bf2d0",
+    "classifications": [
+      "opaque key: parameter",
+      "opaque key: parameter",
+      "opaque key: parameter",
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.updateSnippet#1": {
+    "member": "updateItemSnippet",
+    "digest": "71d699c2c82d11b543011c45271afd76a4c33563fa374f3bd45ff5035ad90f34",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.upsertCursor#1": {
+    "member": "_storeCursorToken",
+    "digest": "38509ceccc2ba10f4531bdb70cb9f81ec88a94de6da359e30d1ddc29daa1cf76",
+    "classifications": []
+  },
+  "lib/features/connectors/data/repositories/connector_repository.dart#ConnectorRepositoryImpl.upsertCursor#2": {
+    "member": "upsertCursor",
+    "digest": "353c50707c73acd0df4ad269799e4ec26fe6fa6a0145497b6aff11e49414120c",
+    "classifications": [
+      "opaque key: parameter",
+      "opaque key: parameter",
+      "opaque key: parameter"
+    ]
+  }
+}

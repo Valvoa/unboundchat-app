@@ -1,0 +1,92 @@
+{
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._cancelActiveSession#1": {
+    "member": "_cancelSession",
+    "digest": "0d6eb7e2568894fc200884f244d8e08414d2156ba9b45854cc3291610f4aac61",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._cancelOwnedStartup#1": {
+    "member": "_cancelActiveSession",
+    "digest": "228e36f17c2a50462820e1fe771aa76f3335a376b90727dae81078665a7a7277",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._cancelSession#1": {
+    "member": "persistPartialImages",
+    "digest": "1f50b907f043fd58b4df58fde3d73cda4206673d7b56bacb52ad5d729552fb54",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._cancelSession#2": {
+    "member": "_settleCancelledMessage",
+    "digest": "c652a56bce82de56f5851f4992036b57f9fded8ae7f038eab8adeebe77792008",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._settleCancelledMessage#1": {
+    "member": "settleCapturedCosts",
+    "digest": "669f379417acaf0cbc0111445be67b37579dec14ca15ec5e1e84afbfe8593281",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#1": {
+    "member": "_cancelActiveSession",
+    "digest": "98c6d36d0a062136efa0f980718ff3384ba2f43bb71984e640f3b3c922c6d570",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#2": {
+    "member": "_cancelActiveSession",
+    "digest": "98c6d36d0a062136efa0f980718ff3384ba2f43bb71984e640f3b3c922c6d570",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#3": {
+    "member": "cancelSession",
+    "digest": "fef53edb92b7c58276cae11c7a29ad4f51f6d782cce4102c8a90ccc00990cbaf",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#4": {
+    "member": "createInitialStream",
+    "digest": "fd8945f5e919dc23ae3542b417cc891fc3a2b070f59dc1e456bdf5fb44d1d9b8",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#5": {
+    "member": "_cancelActiveSession",
+    "digest": "98c6d36d0a062136efa0f980718ff3384ba2f43bb71984e640f3b3c922c6d570",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#6": {
+    "member": "attachChunkListener",
+    "digest": "f3d102395a7d53917e824ed96d6ec635f68b1908aa127197c4098f4e40c44b52",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService._startStreamingOwned#7": {
+    "member": "_cancelActiveSession",
+    "digest": "98c6d36d0a062136efa0f980718ff3384ba2f43bb71984e640f3b3c922c6d570",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.cancelAllSessionsAndWait#1": {
+    "member": "cancelSession",
+    "digest": "4923f720b9b34fa18d3877d2e5ed1568f414abe23d465e99166855e1822cac89",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.cancelSession#1": {
+    "member": "_cancelOwnedStartup",
+    "digest": "589ed04ec6c18f9a86bc7284a6a5192fca94c4ad1bc8bf7aa5082085f8e13af2",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.cancelSession#2": {
+    "member": "_cancelActiveSession",
+    "digest": "bb21b7863d5eadd375d080f322fdc9f5eeb80d42192759d3e7e43b3a8bc10841",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.dispose#1": {
+    "member": "_cancelActiveSession",
+    "digest": "120407069fd7a5bffd01ef41dd2105c92d68fc31a7407c318f385c56179f33d4",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.startStreaming#1": {
+    "member": "_cancelOwnedStartup",
+    "digest": "14c9031dc7aa21b570f989609981ee4d63028c7a7a05ba83059a99672e9a1ca8",
+    "classifications": []
+  },
+  "lib/services/chat/chat_streaming_service.dart#ChatStreamingService.startStreaming#2": {
+    "member": "_startStreamingOwned",
+    "digest": "78eefd37aadbc8fd541c5c6eb1d96acdcc02319d2f8fcf47b261a3e5f64c9386",
+    "classifications": []
+  }
+}

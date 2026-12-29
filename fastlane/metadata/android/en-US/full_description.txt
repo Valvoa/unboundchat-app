@@ -1,0 +1,33 @@
+UnboundChat is a private app for talking to your own AI agent. Your agent runs on your own server — Hermes or OpenClaw. We never host your agent.
+
+YOUR AGENT, IN YOUR POCKET
+• Chats, files, photos and notifications from your agent, on your phone.
+• Approve or decline your agent's requests with one tap.
+• Each agent conversation is its own chat. Search, rename and favourite them.
+• Several devices on one agent: in Encrypted mode, add a new phone with a short code.
+
+TWO WAYS TO CONNECT — YOU CHOOSE
+• Encrypted mode: run one install command on your agent's server. It installs Unbound Connector. Your messages are end-to-end encrypted between your devices and your server. Our servers only pass on encrypted data and cannot read it.
+• Simple mode (Hermes only): nothing to install. Messages pass through the UnboundChat server, which can technically read them. The app always shows which mode an agent uses.
+
+NO SERVER YET?
+Set one up from the app on your own Hetzner or DigitalOcean account. The cloud provider bills you directly. The app pairs the new server for you in Encrypted mode and checks that your chosen AI model answers. Your cloud token stays on your phone. Note: the cloud provider can access servers that run on its platform.
+
+NO ACCOUNT NEEDED
+Connecting your own agent does not need an UnboundChat account. An account is needed for optional sync of ordinary chats across devices. It can be fully anonymous: a recovery phrase, no email.
+
+OR JUST CHAT WITH YOUR OWN KEY
+Use your own OpenRouter, OpenAI or Google API key to chat with hundreds of models. Text, images, audio, PDFs and documents. Folders, search, custom system prompts, export to PDF, Markdown, JSON or text.
+
+PRIVACY, PLAINLY
+• Your chats are stored on your device.
+• API keys are kept in your phone's protected storage.
+• No ads. We do not sell your data.
+• Optional remote error reports contain codes and counts, never your messages. Remote diagnostics are off by default in this build; the Sentry SDK is absent.
+• Optional encrypted sync for ordinary chats: encrypted on your device before upload.
+• Delete your account in the app or at unboundchat.net/account-deletion.
+
+Privacy policy: unboundchat.net/privacy
+
+THIS ANDROID BUILD
+Google Play Services, Firebase, Google Sign-In, Play Billing, RevenueCat and Sentry SDKs are absent. Notifications use UnifiedPush and need a compatible distributor app, such as ntfy. Google Play in-app purchases and updates are unavailable. Your AI provider can process the messages you send to it. Encrypted mode protects transport between your devices and your agent server; it does not hide messages from your agent or its AI provider.

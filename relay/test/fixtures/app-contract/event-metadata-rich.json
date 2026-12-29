@@ -1,0 +1,21 @@
+{
+  "keys": [
+    "version",
+    "contentKind",
+    "textFormat",
+    "replyToMessageId",
+    "reactions"
+  ],
+  "sample": {
+    "version": 2,
+    "contentKind": "text",
+    "textFormat": "markdown",
+    "replyToMessageId": null,
+    "reactions": [
+      {
+        "actor": "hermes",
+        "emoji": "👍"
+      }
+    ]
+  }
+}

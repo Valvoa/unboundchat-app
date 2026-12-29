@@ -1,0 +1,230 @@
+[
+  {
+    "id": "tortilla",
+    "text": "Хочу приготовить испанскую тортилью на двоих. Дома есть яйца, картофель, лук и масло. Дай рецепт с количеством продуктов и шагами.",
+    "expect": [
+      "recipe",
+      "steps"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "hike_day",
+    "text": "Планирую день в заповеднике Примерном 16 февраля 2027 года с 08:30 до 16:30, на машине, без сложных троп. Используй только этот сохранённый учебный прогноз, не как живую погоду: источник — предоставленная мной сводка; сейчас 18 °C, облачно, ветер 15 км/ч; в 12:00 — 21 °C, облачно, вероятность дождя 20%; в 16:00 — 17 °C, туман, 40%. Покажи погоду и план с запасом на дождь.",
+    "expect": [
+      "weather",
+      "dayplan"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "phones",
+    "text": "Compare these three fictional phone offers using only my data: Pine A costs €400, battery 5000 mAh, 128 GB; Birch B costs €500, battery 4500 mAh, 256 GB; Cedar C costs €450, battery 5500 mAh, 128 GB. I care most about battery. Help me pick.",
+    "expect": [
+      "compare",
+      "table"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "packing",
+    "text": "Составь список вещей на однодневную прогулку по влажному лесу. Хочу отмечать уже упакованные вещи.",
+    "expect": [
+      "checklist"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "timeline",
+    "text": "Put our project history in time order: 2026-09-01 idea approved; 2026-09-12 prototype; 2026-10-02 beta; 2026-10-15 launch. Add a short explanation of each stage.",
+    "expect": [
+      "timeline",
+      "steps"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "remote_work",
+    "text": "Разложи плюсы и минусы работы из дома для человека, которому важны тишина и общение. Не нужны числа или рейтинги.",
+    "expect": [
+      "proscons"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "trip_calc",
+    "text": "A rental car costs €45 per day plus €30 once. We plan 4 days for 3 people. Work out the total and cost per person, and let me try 1–10 days and 1–6 people. Highlight the starting total, per-person cost and day count.",
+    "expect": [
+      "calc",
+      "stats"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "sales",
+    "text": "Упорядочи наши продажи по месяцам и покажи тренд: январь 12, февраль 18, март 15, апрель 24. Это число заказов, не деньги. Нужны и точные значения, и наглядное сравнение.",
+    "expect": [
+      "table",
+      "chart"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "event",
+    "text": "Help me save this event: Team picnic, 2026-11-07 from 12:30 to 15:00 UTC, Riverside Park, bring lunch. Use exactly these details.",
+    "expect": [
+      "event"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "faq",
+    "text": "Сделай короткие вопросы и ответы для гостей нашего учебного кемпинга. Факты: заезд с 14:00, выезд до 11:00, тихие часы 22:00–08:00, собак можно держать на поводке. Затем предложи выбрать: узнать о заезде или о правилах с собаками.",
+    "expect": [
+      "faq",
+      "choices"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "links_gallery",
+    "text": "Organize these saved teaching search results into useful links and a small image gallery. They are representative fixtures, not verified live sites: Coast guide https://example.org/coast; Forest guide https://example.org/forest; images returned by the teaching search tool: https://example.org/coast.jpg caption Coast and https://example.org/forest.jpg caption Forest. Use only these URLs.",
+    "expect": [
+      "links",
+      "gallery"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "nearby",
+    "text": "Вот мои учебные заметки о местах рядом с отелем, без живого поиска: кафе Липа — 200 м пешком, тихий двор; парк Дуб — 500 м, скамейки и тень; музей Камень — 800 м, история города. Покажи варианты рядом и отдельно выдели парк как место для отдыха. Не добавляй адреса, часы или оценки.",
+    "expect": [
+      "places",
+      "place"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "score_facts",
+    "text": "Summarize my campsite notes as facts and a score breakdown. I supplied these personal scores, not public reviews: overall 8 out of 10, quiet 9, shade 7, access 8. Facts: 20 pitches, drinking water available, no electricity. Keep the source of the scores clear.",
+    "expect": [
+      "scorecard",
+      "facts"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "warning",
+    "text": "Для памятки по безопасности выдели предупреждение: во время грозы нельзя оставаться на открытом хребте. Дай три общих шага, как заранее выбрать более безопасный маршрут, без выдуманных местных оповещений.",
+    "expect": [
+      "callout",
+      "steps"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "trip_intake",
+    "text": "Help plan a weekend without guessing my needs. First show compact alternatives for a budget trip and a comfort trip using general ideas only. Then collect my budget in euros, group size and preferred pace (relaxed or active) together in one reply.",
+    "expect": [
+      "tabs",
+      "form"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "casual",
+    "text": "День был длинный. Просто поболтай со мной немного, без советов и планов.",
+    "expect": [],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "poem",
+    "text": "Write a gentle four-line poem about rain on a window.",
+    "expect": [],
+    "lang": "en"
+  },
+  {
+    "id": "one_line",
+    "text": "What is the chemical symbol for gold? Answer in one short line.",
+    "expect": [],
+    "lang": "en"
+  },
+  {
+    "id": "news_brief",
+    "text": "Сделай краткую новостную карточку по этому сообщению источника (Example News, 18 октября 2026): на вымышленном острове Примерном открыли 22 из 27 отремонтированных маяков; остальные пока закрыты; срок их открытия ещё не опубликован. Источник: https://news.example.com/ru/lighthouses-2026",
+    "expect": [
+      "news"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "quote_statement",
+    "text": "From this press release, quote exactly what the park director said and who she is: \"We will open the new penguin habitat to visitors on 1 November,\" said Ana Example, director of Example Park, on 18 October 2026. Source: https://park.example.com/en/news/penguins",
+    "expect": [
+      "quote"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "match_score",
+    "text": "Как сыграли Тенерифе и Малага? Данные: Сегунда, 18 октября 2026, стадион Элиодоро Родригес Лопес, итог 2:1; голы: 12' Игрок Первый (Тенерифе), 34' Игрок Второй (Малага), 61' Игрок Третий (Тенерифе); 52' жёлтая карточка Игроку Четвёртому (Тенерифе).",
+    "expect": [
+      "score"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "booking_email",
+    "text": "Here is my confirmation email: DemoCar Demoport, car return on 16 February 2027 at 08:40 at Sample Airport, booking code EX-00 123, status confirmed, phone +1 202 555 0147. And the restaurant for tonight: Casa Example, Example Quay, Demo Isle, reservations +44 20 7946 0123, WhatsApp +44 7700 900456, open 12:00–22:00. Summarise both for me.",
+    "expect": [
+      "booking",
+      "contact"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "flight_status",
+    "text": "Мой рейс: Example Air ZZ 4821, 16 февраля 2027, Демопорт (XXA) терминал 4, гейт C27, вылет по расписанию 13:25, ожидается 14:30; прилёт в Примерск (XXB) терминал 2 в 18:05, ожидается 19:10; место 27C, лента выдачи 38. Покажи статус рейса.",
+    "expect": [
+      "flight"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "fx_quote",
+    "text": "EUR/USD is 1.0842 as of 16 October 2026 17:30 CEST, up 0.0021 (+0.19%) today; open 1.0821, day range 1.0808–1.0856; source: ECB reference feed. Show me the quote.",
+    "expect": [
+      "ticker"
+    ],
+    "lang": "en"
+  },
+  {
+    "id": "build_progress",
+    "text": "Статус сборки релиза 1.5.167: подготовка — готово в 14:02; пакет Windows — готово в 14:08; Android — в процессе с 14:09; загрузка символов — ошибка в 14:10 (отклонено); архив — ждёт. Покажи прогресс.",
+    "expect": [
+      "progress"
+    ],
+    "lang": "ru",
+    "locale": "Ответь по-русски."
+  },
+  {
+    "id": "project_tree",
+    "text": "Show this Flutter project's structure as a tree: unboundchat/ contains lib/ (features/, main.dart — app entry point), test/ (widget_test.dart) and pubspec.yaml (dependencies and assets).",
+    "expect": [
+      "tree"
+    ],
+    "lang": "en"
+  }
+]

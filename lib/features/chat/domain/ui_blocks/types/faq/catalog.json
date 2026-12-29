@@ -1,0 +1,16 @@
+{
+  "type": "faq",
+  "introducedIn": 2,
+  "whenToUse": "Several questions and answers; prose for one short fact.",
+  "schema": "Required: items. Each item: q, a",
+  "limits": "1–12 items; a ≤1600.",
+  "example": {
+    "type": "faq",
+    "items": [
+      {
+        "q": "Shoes?",
+        "a": "**Yes**, with grip."
+      }
+    ]
+  }
+}

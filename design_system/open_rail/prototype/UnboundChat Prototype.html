@@ -1,0 +1,99 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-accent="deep-navy">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>UnboundChat · Open Rail prototype</title>
+<link rel="stylesheet" href="_ds/unboundchat-9c7ac8b4-4a2f-423e-8063-0e15a24e3a35/styles.css">
+<link rel="stylesheet" href="proto/app.css">
+<link rel="stylesheet" href="proto/app2.css">
+<link rel="stylesheet" href="proto/app3.css">
+<style>
+html,body{margin:0;height:100%;background:#06070a;overflow:hidden}
+a{color:var(--ub-accent-ink)}a:hover{color:var(--ub-accent)}
+#root{height:100%}
+::view-transition-old(root){animation:none}
+::view-transition-new(root){animation:vtReveal .7s cubic-bezier(.2,.7,.2,1)}
+@keyframes vtReveal{from{clip-path:circle(0 at var(--vtx,50%) var(--vty,50%))}to{clip-path:circle(160vmax at var(--vtx,50%) var(--vty,50%))}}
+@keyframes mRun{to{left:calc(100% - 8px)}}
+@keyframes lgHop2{40%{transform:translateY(-18px) rotate(-3deg)}}
+.u-eq{display:inline-flex;align-items:flex-end;gap:2px;width:14px;height:14px}.u-eq i{flex:1;background:currentColor;border-radius:1px;animation:eq .8s ease-in-out infinite}.u-eq i:nth-child(2){animation-delay:-.3s}.u-eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{0%,100%{height:30%}50%{height:100%}}
+.v-root{height:100%;display:flex;flex-direction:column;background:radial-gradient(1200px 700px at 85% -10%,color-mix(in srgb,var(--ub-accent) 10%,transparent),transparent 60%),#06070a;color:var(--ub-text-primary);font-family:var(--ub-font-sans);position:relative}
+.v-bar{flex:none;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:10px 16px;border-bottom:1px solid var(--ub-border-subtle);background:color-mix(in srgb,#0b0d10 80%,transparent);backdrop-filter:blur(12px);position:relative;z-index:10}
+.v-brand{display:flex;align-items:center;gap:10px;font-size:14px;white-space:nowrap}
+.v-dim{color:var(--ub-text-tertiary);font-size:12px}
+.v-seg{display:flex;gap:2px;padding:3px;border-radius:12px;background:var(--ub-surface);box-shadow:inset 0 0 0 1px var(--ub-border-subtle)}
+.v-seg button,.v-btn,.v-sel{font:inherit;font-size:12.5px;color:var(--ub-text-secondary);background:none;border:0;cursor:pointer;display:inline-flex;align-items:center;gap:6px;padding:7px 10px;border-radius:9px;white-space:nowrap;transition:background-color .12s,color .12s}
+.v-seg button:hover,.v-btn:hover{color:var(--ub-text-primary);background:var(--ub-surface-raised)}
+.v-seg button.on,.v-btn.on{background:var(--ub-accent-container);color:var(--ub-accent-ink);box-shadow:inset 0 0 0 1px var(--ub-accent-border)}
+.v-btn{background:var(--ub-surface);box-shadow:inset 0 0 0 1px var(--ub-border-subtle)}
+.v-btn.icon{padding:7px}
+.v-btn.sm{padding:4px 8px;font-size:11.5px}
+.v-sel{background:var(--ub-surface);box-shadow:inset 0 0 0 1px var(--ub-border-subtle);padding:7px 8px}
+.v-sel option{background:#181a20}
+.v-tools{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-inline-start:auto}
+.v-div{width:1px;height:22px;background:var(--ub-border-subtle);margin:0 4px}
+.v-count{font-family:var(--ub-font-mono);font-size:10px;opacity:.8}
+.v-acc{display:flex;gap:4px;padding:4px 6px;border-radius:10px;background:var(--ub-surface);box-shadow:inset 0 0 0 1px var(--ub-border-subtle)}
+.v-acc button{width:16px;height:16px;border-radius:50%;border:0;background:var(--c);cursor:pointer;transition:transform .2s cubic-bezier(.34,1.56,.64,1),box-shadow .2s}
+.v-acc button:hover{transform:scale(1.2)}
+.v-acc button.on{box-shadow:0 0 0 2px #0b0d10,0 0 0 3.5px var(--c)}
+@media (max-width:1100px){.v-seg button span{display:none}}
+.v-stage{flex:1;min-height:0;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.v-frames{display:flex;gap:32px;align-items:flex-start}
+.v-fwrap{position:relative;transition:width .6s cubic-bezier(.2,.7,.2,1),height .6s cubic-bezier(.2,.7,.2,1)}
+.v-frame{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:52px;background:#010203;box-shadow:0 0 0 1px #2a2d33,0 40px 90px -30px rgb(0 0 0/.9);box-sizing:border-box;transition:width .6s cubic-bezier(.2,.7,.2,1),height .6s cubic-bezier(.2,.7,.2,1)}
+.v-frame.fold{border-radius:36px}
+.v-frame.tablet{border-radius:40px}
+.v-frame.phone.ios{border-radius:58px}
+.v-frame.desktop{border-radius:12px;background:none;box-shadow:0 0 0 1px #2a2d33,0 40px 100px -30px rgb(0 0 0/.9)}
+.v-screen{position:relative;overflow:hidden;border-radius:40px;transition:width .6s cubic-bezier(.2,.7,.2,1),height .6s cubic-bezier(.2,.7,.2,1)}
+.v-frame.ios .v-screen{border-radius:46px}
+.v-frame.fold .v-screen{border-radius:24px}
+.v-frame.tablet .v-screen{border-radius:28px}
+.v-frame.desktop .v-screen{border-radius:12px}
+.v-handle{position:absolute;top:50%;right:-22px;width:16px;height:80px;margin-top:-40px;cursor:ew-resize;display:grid;place-items:center;touch-action:none}
+.v-handle i{width:5px;height:56px;border-radius:3px;background:var(--ub-border-strong);transition:background-color .12s}
+.v-handle:hover i{background:var(--ub-accent)}
+.v-cap{position:absolute;left:0;right:0;bottom:-28px;text-align:center;font-family:var(--ub-font-mono);font-size:11px;color:var(--ub-text-tertiary);white-space:nowrap}
+.v-drawer{position:absolute;right:12px;top:68px;bottom:12px;width:340px;max-width:calc(100% - 24px);z-index:20;display:flex;flex-direction:column;background:color-mix(in srgb,#121419 92%,transparent);backdrop-filter:blur(18px);border:1px solid var(--ub-border-strong);border-radius:18px;box-shadow:0 30px 80px -20px rgb(0 0 0/.8);animation:dlgIn .22s cubic-bezier(.2,.7,.2,1)}
+.v-dh{display:flex;align-items:center;gap:10px;padding:14px 14px 10px 16px}
+.v-prog{height:3px;margin:0 16px 10px;border-radius:2px;background:var(--ub-surface-raised);overflow:hidden}.v-prog i{display:block;height:100%;background:var(--ub-accent);transition:width .6s}
+.v-search{margin:0 12px 8px;padding:9px 12px;border-radius:10px;border:1px solid var(--ub-border-subtle);background:var(--ub-surface);color:var(--ub-text-primary);font:inherit;font-size:13px;outline:0}
+.v-search:focus{border-color:var(--ub-accent)}
+.v-list{flex:1;overflow-y:auto;overflow-x:hidden;padding:0 8px 12px;scrollbar-width:thin}
+.v-gh{font-family:var(--ub-font-mono);font-size:10px;font-weight:700;letter-spacing:.88px;text-transform:uppercase;color:var(--ub-text-tertiary);padding:14px 8px 6px}
+.v-item{display:flex;align-items:center;gap:10px;width:100%;padding:8px;border-radius:8px;border:0;background:none;color:var(--ub-text-primary);font:inherit;font-size:13px;cursor:pointer;text-align:start}
+.v-item:hover{background:var(--ub-surface)}
+.v-item i{width:6px;height:6px;border-radius:2px;background:var(--ub-success);flex:none}
+.v-item.next{color:var(--ub-text-tertiary)}.v-item.next i{background:var(--ub-text-disabled)}
+.v-item em{margin-inline-start:auto;font-style:normal;font-family:var(--ub-font-mono);font-size:10px;color:var(--ub-text-disabled)}
+.v-mo{padding:12px;margin:0 4px 8px;border-radius:12px;background:var(--ub-surface);box-shadow:inset 0 0 0 1px var(--ub-border-subtle)}
+.v-mo b{font-size:13.5px}.v-mo p{margin:6px 0 0;font-size:12.5px;line-height:1.5;color:var(--ub-text-secondary)}
+.v-mo code{display:block;margin-top:8px;font-family:var(--ub-font-mono);font-size:10.5px;color:var(--ub-accent-ink)}
+.v-mo.found{box-shadow:inset 0 0 0 1px var(--ub-accent-border)}
+.v-mo.found>div>svg{color:var(--ub-success)}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" fill="#0b0d10"/><path d="M52 34H36c-4 0-7 3-7 8v18c0 4 3 7 7 7h3v8l8-8h16c4 0 7-3 7-7v-8" fill="none" stroke="#54dfff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><rect x="58" y="38" width="8" height="8" rx="1" fill="#5ce8ff"/><rect x="68" y="30" width="6" height="6" rx="1" fill="#87f7ff"/><rect x="72" y="22" width="4" height="4" fill="#9cffff"/></svg></template>
+<script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script src="_ds/unboundchat-9c7ac8b4-4a2f-423e-8063-0e15a24e3a35/_ds_bundle.js"></script>
+<script type="text/babel" src="proto/core.jsx"></script>
+<script type="text/babel" src="proto/data.jsx"></script>
+<script type="text/babel" src="proto/chat.jsx"></script>
+<script type="text/babel" src="proto/screens1.jsx"></script>
+<script type="text/babel" src="proto/settings2a.jsx"></script>
+<script type="text/babel" src="proto/settings2b.jsx"></script>
+<script type="text/babel" src="proto/agent3.jsx"></script>
+<script type="text/babel" src="proto/misc3.jsx"></script>
+<script type="text/babel" src="proto/app.jsx"></script>
+<script type="text/babel" src="proto/viewer.jsx"></script>
+</body>
+</html>

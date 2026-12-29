@@ -1,0 +1,16 @@
+{
+  "type": "quote",
+  "introducedIn": 3,
+  "whenToUse": "Exact attributed words; never paraphrase.",
+  "schema": "Required: text, author",
+  "limits": "text ≤600, author ≤80, role ≤120, source ≤160; date YYYY-MM-DD or timestamp. If author is unknown, quote in prose instead.",
+  "example": {
+    "type": "quote",
+    "text": "We will open on 1 November.",
+    "author": "Ana García",
+    "role": "Park director",
+    "source": "Press release",
+    "url": "https://example.org/news",
+    "date": "2026-10-18"
+  }
+}

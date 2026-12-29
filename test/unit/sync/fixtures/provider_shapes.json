@@ -1,0 +1,26 @@
+{
+  "source": {
+    "horizon": "supabase/migrations/20260724140000_sync_change_seq_v2.sql get_sync_change_horizon RETURNS TABLE; lib/services/sync/sync_pipeline/pull_pipeline.dart _negotiateV2Horizon",
+    "conversation": "lib/services/sync/sync_pipeline/pull_pipeline.dart conversation select and test/helpers/fake_supabase_adapter.dart projection",
+    "error": "supabase/migrations/20260922100000_sync_conflict_non_retryable_sqlstate.sql missing base_revision"
+  },
+  "horizon": {
+    "protocol_version": "int",
+    "committed_head": "int",
+    "backfill_head": "int"
+  },
+  "conversation": {
+    "sync_id": "String",
+    "encrypted_data": "String",
+    "nonce": "String",
+    "revision": "int",
+    "is_deleted": "bool",
+    "updated_at": "utcTimestamp",
+    "change_seq": "int"
+  },
+  "base_revision_error": {
+    "code": "PT409",
+    "message": "SYNC_BASE_REVISION_REQUIRED",
+    "details": "table=sync_conversations stored_revision=1"
+  }
+}

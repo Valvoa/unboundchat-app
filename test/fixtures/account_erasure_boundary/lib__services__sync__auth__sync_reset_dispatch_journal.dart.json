@@ -1,0 +1,12 @@
+{
+  "lib/services/sync/auth/sync_reset_dispatch_journal.dart#SyncResetDispatchJournal.clear#1": {
+    "member": "delete",
+    "digest": "041d7b48246170d5f03704534d793b6c800daef41a8153e14156e096fd55fb2b",
+    "classifications": []
+  },
+  "lib/services/sync/auth/sync_reset_dispatch_journal.dart#SyncResetDispatchJournal.write#1": {
+    "member": "write",
+    "digest": "1ab4a0eec3fcd7e4aeb8f7ce375063e30c9383980b7d4072fb841345d399a928",
+    "classifications": []
+  }
+}

@@ -1,0 +1,77 @@
+// SPDX-License-Identifier: MIT
+{
+  "$schema": "../node_modules/wrangler/config-schema.json",
+  "name": "unboundchat-hermes-relay-stock-test",
+  "main": "stock-harness.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "vars": {
+    "CLOUD_PLAN_ENFORCEMENT": "off",
+    "HERMES_APNS_ENABLED": "false",
+    "APNS_ENVIRONMENT": "",
+    "APNS_TOPIC": "",
+    "SUPABASE_URL": "https://supabase.invalid",
+    "SUPABASE_PUBLISHABLE_KEY": "fake-stock-test-publishable-key",
+    "RELAY_DATA_KEYS": "{\"1\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+    "RELAY_DATA_KEY_VERSION": "1",
+    "RELAY_OPERATIONAL_KEY_VERSION": "1",
+    "FCM_CREDENTIAL_REVISION": "1",
+    "RELAY_ENROLLMENT_SIGNING_KEYS": "{\"1\":\"AQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQE\"}",
+    "RELAY_ENROLLMENT_SIGNING_KEY_VERSION": "1",
+    "RELAY_GATEWAY_ID_KEYS": "{\"1\":\"AgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgI\"}",
+    "RELAY_GATEWAY_ID_KEY_VERSION": "1",
+    "RELAY_INTERNAL_PROOF_KEYS": "{\"1\":\"AwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwM\"}",
+    "RELAY_INTERNAL_PROOF_KEY_VERSION": "1",
+    "RELAY_INVENTORY_BASELINE_ID": "synthetic-test-fresh-namespace-v1",
+    "RELAY_OPERATIONAL_KEYS": "{\"1\":\"AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA\"}",
+    "RELAY_DELETION_TOKEN": "fake-stock-test-relay-deletion-token",
+    "RELAY_INTERNAL_KEY": "fake-stock-internal-key-that-is-at-least-32-bytes",
+    "RELAY_FINGERPRINT_KEYS": "{\"1\":\"BAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQEBAQ\"}",
+    "RELAY_FINGERPRINT_KEY_VERSION": "1",
+    "RELAY_ABUSE_KEY": "fake-stock-abuse-key-that-is-at-least-32-bytes",
+    "RELAY_TEST_MODE": "true",
+    "HERMES_PRIVATE_MEDIA_ENABLED": "true",
+    "HERMES_MEDIA_SELF_SERVE_ADMISSION": "false",
+    "HERMES_MEDIA_QUALIFICATION_ID": "synthetic-workerd-r2-v1",
+    "HERMES_MEDIA_PUBLIC_ORIGIN": "https://relay.test"
+  },
+  "r2_buckets": [
+    { "binding": "HERMES_MEDIA_BUCKET", "bucket_name": "synthetic-stock-media" }
+  ],
+  "durable_objects": {
+    "bindings": [
+      { "name": "APNS_PROVIDER_CREDENTIALS", "class_name": "ApnsProviderCredentials" },
+      {
+        "name": "ENROLLMENT_TOKEN",
+        "class_name": "EnrollmentToken"
+      },
+      {
+        "name": "GATEWAY_RELAY",
+        "class_name": "GatewayRelay"
+      },
+      {
+        "name": "RELAY_ACCOUNT",
+        "class_name": "RelayAccount"
+      },
+      {
+        "name": "GATEWAY_DIRECTORY",
+        "class_name": "GatewayDirectory"
+      },
+      {
+        "name": "ABUSE_GUARD",
+        "class_name": "AbuseGuard"
+      }
+    ]
+  },
+  "migrations": [
+    {
+      "tag": "v1",
+      "new_sqlite_classes": ["EnrollmentToken", "GatewayRelay"]
+    },
+    {
+      "tag": "v2",
+      "new_sqlite_classes": ["RelayAccount", "GatewayDirectory", "AbuseGuard"]
+    },
+    { "tag": "v3", "new_sqlite_classes": ["ApnsProviderCredentials"] }
+  ]
+}

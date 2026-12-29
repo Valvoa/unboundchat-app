@@ -1,0 +1,12 @@
+{
+  "lib/services/backup/backup_scheduler.dart#DesktopBackupScheduler.checkAndExecutePendingBackup#1": {
+    "member": "executeDesktopCompatibility",
+    "digest": "a1aef596f25719b89f90202e658b7618ff4a0ad80daec86f55d663134f577b9b",
+    "classifications": []
+  },
+  "lib/services/backup/backup_scheduler.dart#MobileBackupScheduler.checkAndExecutePendingBackup#1": {
+    "member": "executeMobileCompatibility",
+    "digest": "18ce6a32353c06dde2510341503bd4a50b3dd7c03f9ae8d39ccbe07eb320bd48",
+    "classifications": []
+  }
+}

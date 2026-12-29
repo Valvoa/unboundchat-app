@@ -1,0 +1,8 @@
+{
+  "keys": [
+    "error"
+  ],
+  "sample": {
+    "error": "topology_changed"
+  }
+}

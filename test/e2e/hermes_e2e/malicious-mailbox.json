@@ -1,0 +1,373 @@
+{
+  "format": 1,
+  "notes": [
+    "Shared M01-M13 contract using the format/cases/id/owner/expectedOutcome/errorCode fields of test/fixtures/hermes_e2e_hardening/cases.json. Extra fields describe scenario expansion, not PASS receipts.",
+    "Not wired into test/cross_stack/run.py: base protocol cases, faults/suite.py proxy operations and the Dart app runtime have separate dispatch paths. Running every variant needs adapters and endpoint evidence, not just another manifest import.",
+    "crossStackAliases name existing runner scenarios only; an alias is partial coverage, never proof of every assertion in its parent row. Unknown or unsupported variants must report BLOCKED, never silently skip or pass.",
+    "Run both valid directions on the production SQLite mailbox and hosted local-workerd mailbox, with real crypto, storage, transport and dispatch; full qualification also requires pinned stock Hermes and two production-path app clients.",
+    "Use owned loopback worlds and file-backed endpoint databases; record fixed seed, build/input hashes, boundary snapshots, unique event/action IDs and terminal PASS/FAIL/BLOCKED evidence.",
+    "Mailbox Stored, endpoint delivery ACK and Hermes action completion are distinct. Timeouts remain unknown. No early ACK: durable receive/message/duplicate protection must commit first; media stays owed until checked and saved or explicitly declined.",
+    "Inspect hosted state, wire and diagnostic captures with synthetic privacy markers; no content or credentials in results. Native unlock/wake and widget UI assertions require separate evidence."
+  ],
+  "passRules": {
+    "acceptedMessages": "Every accepted event appears exactly once on each intended device, or has explicit pending/unknown/cancelled/history-gap state.",
+    "effects": "effect_count(actionId) <= 1; proven completed actions have count 1.",
+    "delivery": "Only trusted endpoint evidence advances delivery; empty mailbox and timeout never prove success.",
+    "ackCommit": "Receive, message and duplicate protection commit before ACK; media-saved ACK is separate."
+  },
+  "cases": [
+    {
+      "id": "M01",
+      "owner": "connector",
+      "expectedOutcome": "Keep trusted keys; reject swapped signer before content admission.",
+      "errorCode": "invalid_signature",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "registry_key",
+        "connector_key",
+        "owner_root",
+        "pairing_proof",
+        "pairing_signer",
+        "pairing_transcript"
+      ],
+      "assertions": [
+        "Pinned owner root, connector key, list hash and membership are unchanged, including after restart.",
+        "Accepted content and dispatch counts are zero; substituted pairing never reaches paired."
+      ],
+      "crossStackAliases": [
+        "M01.swapped_sender_key"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M02",
+      "owner": "connector",
+      "expectedOutcome": "Exact duplicate is a no-op; changed identity bytes fail; old replay fails.",
+      "errorCode": "idempotency_conflict",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "exact_duplicate_after_restart",
+        "changed_used_identity",
+        "pruned_exact_receipt",
+        "trusted_sender_reseal_after_epoch_change"
+      ],
+      "assertions": [
+        "One message row and at most one action effect; an exact duplicate returns the saved receipt.",
+        "Changed bytes yield idempotency_conflict; old ciphertext without retained exact receipt yields replay_rejected.",
+        "A trusted sender reseals the same action ID after key rotation without clearing the action ledger."
+      ],
+      "crossStackAliases": [
+        "M02.replay",
+        "M02.changed_bytes",
+        "M02.duplicate"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M03",
+      "owner": "connector",
+      "expectedOutcome": "Wait for missing prefix; repair commits in sequence once.",
+      "errorCode": "sequence_gap",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "n_plus_2_before_n_plus_1",
+        "repair_missing_prefix"
+      ],
+      "assertions": [
+        "Before repair, through stays n and n+2 has zero effects.",
+        "After repair, commit order is exactly [n+1,n+2], once each."
+      ],
+      "crossStackAliases": [
+        "M03.reorder"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M04",
+      "owner": "harness",
+      "expectedOutcome": "Withheld traffic stays pending; restored traffic catches up once.",
+      "errorCode": null,
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "empty_mailbox",
+        "drop_data",
+        "drop_ack",
+        "hide_list_page",
+        "hide_final_reply",
+        "restore_retained_traffic",
+        "permanent_withholding"
+      ],
+      "assertions": [
+        "No delivery state advances without a valid endpoint ACK; Stored alone does not settle delivery.",
+        "Within retained history, expected event IDs equal received event IDs once each after repair.",
+        "Permanent withholding leaves pending or unknown state; it never proves completeness."
+      ],
+      "crossStackAliases": [
+        "M04.drop"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M05",
+      "owner": "connector",
+      "expectedOutcome": "Keep epoch/list pins; reject rollback or fork.",
+      "errorCode": "list_rollback",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "mailbox_database_rollback",
+        "older_list",
+        "same_epoch_fork",
+        "connector_backup_restore",
+        "phone_backup_restore"
+      ],
+      "assertions": [
+        "Epoch and list hash never move backward; same-epoch alternate hash yields list_rollback.",
+        "Rejected state commits no content or action.",
+        "Restored connector pauses for trusted checkpoint review; restored phone requires fresh keys and enrollment.",
+        "Do not claim detection if every endpoint and every checkpoint was rolled back."
+      ],
+      "crossStackAliases": [],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M06",
+      "owner": "connector",
+      "expectedOutcome": "Reject self-authorized membership; competing CAS loses.",
+      "errorCode": "untrusted_signer",
+      "directions": [
+        "app_to_connector"
+      ],
+      "variants": [
+        "unsigned_registry_row",
+        "self_signed_list",
+        "cloud_login_without_owner_consent",
+        "competing_membership_cas"
+      ],
+      "assertions": [
+        "Unsigned or self-authorized changes leave membership unchanged and receive no content-key wrap.",
+        "Exactly one competing list CAS wins; the other yields revision_conflict."
+      ],
+      "crossStackAliases": [],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M07",
+      "owner": "connector",
+      "expectedOutcome": "Stale prompt version cannot grant approval.",
+      "errorCode": "prompt_outdated",
+      "directions": [
+        "app_to_connector"
+      ],
+      "variants": [
+        "expired_prompt",
+        "already_answered",
+        "hermes_restart",
+        "route_change",
+        "owner_change",
+        "invalid_option",
+        "revoked_device",
+        "racing_answer_ids",
+        "late_result_replacement_chat"
+      ],
+      "assertions": [
+        "Stale cases add zero accepted actions, dispatches and effects.",
+        "Two answer IDs produce at most one accepted answer and one effect.",
+        "A late result cannot change the replacement chat UI.",
+        "Use stock snapshot disappearance for native prompt expiry; never invent a longer local deadline."
+      ],
+      "crossStackAliases": [
+        "M07.stale_version"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M08",
+      "owner": "app",
+      "expectedOutcome": "Reject altered signed metadata before projection.",
+      "errorCode": "invalid_signature",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "binding",
+        "sender",
+        "recipients",
+        "epoch",
+        "seq",
+        "time",
+        "bucket",
+        "nonce",
+        "notify_class",
+        "id",
+        "version",
+        "push_hints"
+      ],
+      "assertions": [
+        "Altered signed envelopes expose zero plaintext and change no content, stream, action or ACK state.",
+        "Push hints cannot select a chat, advance an ACK or execute an action."
+      ],
+      "crossStackAliases": [
+        "M08.wrong_recipient",
+        "M08.signed_metadata"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M09",
+      "owner": "app",
+      "expectedOutcome": "Keep E2E mode; never show or send plaintext fallback.",
+      "errorCode": "downgrade_refused",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "legacy_mode",
+        "404",
+        "old_discovery",
+        "expired_auth",
+        "unknown_version",
+        "broken_tag",
+        "plaintext_preview",
+        "plaintext_media"
+      ],
+      "assertions": [
+        "Mode remains e2e_v1 after restart; plaintext request count and plaintext projection count are zero.",
+        "Explicit downgrade yields downgrade_refused; malformed envelopes or unavailable discovery never trigger fallback."
+      ],
+      "crossStackAliases": [
+        "M09.legacy",
+        "M09.plaintext"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M10",
+      "owner": "app",
+      "expectedOutcome": "Only authenticated endpoint ACK settles exact outbox identity.",
+      "errorCode": "invalid_shape",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "fake_stored",
+        "forged_ack_signature",
+        "wrong_sender",
+        "future_sequence",
+        "decreasing_sequence",
+        "wrong_epoch",
+        "wrong_envelope_id",
+        "wrong_envelope_hash",
+        "fake_erase",
+        "fake_cursor",
+        "fake_missing_range",
+        "media_ack_separation"
+      ],
+      "assertions": [
+        "Only a signed encrypted ACK from the correct endpoint settles exact delivery identity.",
+        "Wrong/future/decreasing sequence, epoch, ID, hash or sender does not advance delivery.",
+        "ACK-only traffic produces no ACK-only loop; delivery ACK does not settle media saved state."
+      ],
+      "crossStackAliases": [],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M11",
+      "owner": "connector",
+      "expectedOutcome": "Reject removed sender and old epoch; exclude removed recipients.",
+      "errorCode": "untrusted_signer",
+      "directions": [
+        "connector_to_app",
+        "removed_app_to_connector"
+      ],
+      "variants": [
+        "old_epoch_admission",
+        "post_commit_message",
+        "post_commit_file",
+        "queued_action_repair"
+      ],
+      "assertions": [
+        "Removed device opens zero post-commit messages or files and receives no post-commit content-key wrap.",
+        "All survivors rotate encryption keys; queued work keeps its original action ID during repair."
+      ],
+      "crossStackAliases": [
+        "M11.revoked_device",
+        "M11.old_epoch"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M12",
+      "owner": "harness",
+      "expectedOutcome": "Reject all 12 directed cross-family routes before content admission.",
+      "errorCode": "stale_epoch",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "foreign_envelope",
+        "foreign_action",
+        "foreign_blob",
+        "foreign_auth_challenge",
+        "foreign_history"
+      ],
+      "assertions": [
+        "For all 12 directed pairs of four independent family bindings, foreign content, session reads, accepted actions and effects are all zero.",
+        "Each binding has a positive control for its own protected history and blob."
+      ],
+      "crossStackAliases": [
+        "M12.binding"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    },
+    {
+      "id": "M13",
+      "owner": "mailbox",
+      "expectedOutcome": "Bound parser/media work; preserve receipts; export no unchecked file.",
+      "errorCode": "limit_exceeded",
+      "directions": [
+        "app_to_connector",
+        "connector_to_app"
+      ],
+      "variants": [
+        "mixed_file_chunks",
+        "missing_chunk",
+        "tampered_chunk",
+        "duplicate_json_keys",
+        "deep_json",
+        "huge_json",
+        "out_of_order_flood",
+        "wake_hint_flood",
+        "endpoint_quota"
+      ],
+      "assertions": [
+        "Invalid media produces zero permanent exports or playbacks and no media-saved ACK.",
+        "Out-of-order buffers stay within 128 envelopes and 33554432 bytes per sender; immediate refusal with zero buffering is valid.",
+        "Quota refusal does not delete action receipts or replay protection."
+      ],
+      "crossStackAliases": [
+        "M13.truncated",
+        "M13.oversized"
+      ],
+      "connectorTestFile": "connector/test/hardening/malicious_mailbox.test.ts"
+    }
+  ]
+}

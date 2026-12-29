@@ -1,0 +1,28 @@
+{
+  "type": "chart",
+  "introducedIn": 1,
+  "whenToUse": "Numeric trends; table for exact rows.",
+  "schema": "Required: kind, labels, series. Each series: name, values",
+  "limits": "kind bar|line|area|pie; 1–50 labels, 1–4 series; values match labels. Pie: 1 series, ≤8 labels, values≥0, total>0. stacked only bar/area. For line/pie omit stacked entirely, even false; unit ≤8.",
+  "example": {
+    "type": "chart",
+    "kind": "bar",
+    "labels": [
+      "Mon",
+      "Tue"
+    ],
+    "series": [
+      {
+        "name": "Visits",
+        "values": [
+          12,
+          18
+        ]
+      }
+    ],
+    "unit": "visits",
+    "stacked": false
+  },
+  "legacyRelayLine": "{\"type\":\"chart\",\"kind\":\"bar|line|area|pie\",\"labels\":[\"Jan\",\"Feb\"],\"series\":[{\"name\":\"Sales\",\"values\":[3,5]}],\"unit\":\"€\"}. Max 4 series, 50 labels, one value per label; pie: one series, max 8 labels.",
+  "legacyAppLine": "{\"type\":\"chart\",\"kind\":\"bar|line|area|pie\",\"labels\":[\"Jan\",\"Feb\"],\"series\":[{\"name\":\"Sales\",\"values\":[3,5]}],\"unit\":\"€\"}. Max 4 series and 50 labels; every series has one value per label; pie uses one series and at most 8 labels."
+}

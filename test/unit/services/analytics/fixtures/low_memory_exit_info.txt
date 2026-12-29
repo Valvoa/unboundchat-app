@@ -1,0 +1,73 @@
+ACTIVITY MANAGER PROCESS EXIT INFO (dumpsys activity exit-info)
+Last Timestamp of Persistence Into Persistent Storage: 2026-07-08 16:24:37.283
+  package: com.marko.unboundchat
+    Historical Process Exit for uid=10123
+        ApplicationExitInfo #0:
+          timestamp=2026-07-08 16:53:08.897 pid=8000 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=133MB description=null state=72 bytes trace=null
+        ApplicationExitInfo #1:
+          timestamp=2026-07-08 16:30:50.337 pid=7750 realUid=99011 packageUid=10123 definingUid=10045 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=13 (OTHER KILLS BY SYSTEM) subreason=17 (ISOLATED NOT NEEDED) status=0
+          importance=300 pss=0.00 rss=187MB description=isolated not needed state=empty trace=null
+        ApplicationExitInfo #2:
+          timestamp=2026-07-08 16:30:50.336 pid=7500 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=8 (PERMISSION CHANGE) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=493MB description=schedule_exact_alarm revoked state=72 bytes trace=null
+        ApplicationExitInfo #3:
+          timestamp=2026-07-08 16:04:25.093 pid=7250 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=24 (KILL BACKGROUND) status=0
+          importance=400 pss=0.00 rss=0.00 description=kill background state=empty trace=null
+        ApplicationExitInfo #4:
+          timestamp=2026-07-08 16:03:46.644 pid=7000 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=24 (KILL BACKGROUND) status=0
+          importance=400 pss=0.00 rss=0.00 description=kill background state=empty trace=null
+        ApplicationExitInfo #5:
+          timestamp=2026-07-08 16:01:24.090 pid=3500 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #6:
+          timestamp=2026-07-08 15:54:49.965 pid=3000 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=16 (PACKAGE UPDATED) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to installPackageLI state=empty trace=null
+        ApplicationExitInfo #7:
+          timestamp=2026-07-07 19:42:33.632 pid=6500 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=279MB description=stop com.marko.unboundchat due to from pid 6750 state=empty trace=null
+        ApplicationExitInfo #8:
+          timestamp=2026-07-07 19:40:20.048 pid=6000 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to from pid 6250 state=empty trace=null
+        ApplicationExitInfo #9:
+          timestamp=2026-07-07 19:40:14.794 pid=5750 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to clear data state=empty trace=null
+        ApplicationExitInfo #10:
+          timestamp=2026-07-07 19:39:57.034 pid=5250 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to from pid 5500 state=empty trace=null
+        ApplicationExitInfo #11:
+          timestamp=2026-07-07 19:39:54.803 pid=5000 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to clear data state=empty trace=null
+        ApplicationExitInfo #12:
+          timestamp=2026-07-07 19:39:36.926 pid=4500 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to from pid 4750 state=empty trace=null
+        ApplicationExitInfo #13:
+          timestamp=2026-07-07 19:39:35.646 pid=4250 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to clear data state=empty trace=null
+        ApplicationExitInfo #14:
+          timestamp=2026-07-07 19:39:17.907 pid=3750 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to from pid 4000 state=empty trace=null
+        ApplicationExitInfo #15:
+          timestamp=2026-07-07 19:39:17.371 pid=3250 realUid=10123 packageUid=10123 definingUid=10123 user=0
+          process=com.marko.unboundchat reason=10 (USER REQUESTED) subreason=21 (FORCE STOP) status=0
+          importance=100 pss=0.00 rss=0.00 description=stop com.marko.unboundchat due to clear data state=empty trace=null
+    Historical Process Exit for uid=99012
+        ApplicationExitInfo #0:
+          timestamp=2026-07-08 16:53:08.892 pid=8250 realUid=99012 packageUid=10123 definingUid=10045 user=0
+          process=com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0 reason=3 (LOW_MEMORY) subreason=0 (UNKNOWN) status=0
+          importance=400 pss=0.00 rss=20MB description=null state=empty trace=null

@@ -1,0 +1,7 @@
+{
+  "lib/services/notifications/android_notification_action_tokens.dart#prepareAgentPermissionNotificationActions#1": {
+    "member": "invokeMethod",
+    "digest": "be9a24b09318d0bb01443027a612a5b8b46259170277c5d449232ecb3748fbc2",
+    "classifications": []
+  }
+}

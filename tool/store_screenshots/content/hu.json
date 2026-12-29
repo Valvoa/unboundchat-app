@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Saját AI-ügynök egy valódi alkalmazásban",
+    "Az UnboundChat szerverei nem tudják elolvasni a csevegéseidet.",
+    "Hermes vagy OpenClaw csatlakoztatása",
+    "Eszközök hozzáadása QR-kóddal",
+    "Minden eszköz áttekintése és kezelése",
+    "Vagy csevegés több száz modellel",
+    "Válaszok ellenőrizhető forrásokkal",
+    "Fájlok, képek és hang egy csevegésben"
+  ],
+  "featureHeadline": "Saját AI-ügynök",
+  "agentName": "Hermes · otthoni szerver",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex telefonja",
+  "laptopName": "Alex laptopja",
+  "representative": "Szemléltető demóadatok",
+  "chatTitle": "Egy nap Lisszabonban",
+  "chatPrompt": "Tervezz egy nyugodt napot Lisszabonban.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Egy nap Lisszabonban\", \"items\": [{\"title\": \"09:00 · Indulás Alfamából\"}, {\"title\": \"11:00 · A folyó mentén\", \"detail\": \"Sétálj el a Praça do Comércio térre.\"}, {\"title\": \"13:00 · Ebéd Baixában\"}, {\"title\": \"16:00 · Naplemente a kilátónál\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Miért ültetnek fákat a városok?",
+  "researchPrompt": "Hogyan segítenek a fák hűteni a városokat?",
+  "researchAnswer": "## Hűvösebb város, természetesen\n\nA fák az árnyékukkal és a leveleikből elpárologtatott vízzel hűtik az utcákat.\n\n**A lényeg:** óvjuk a kifejlett fákat, és ültessünk a gyalogos útvonalak mentén. Az eredmény az éghajlattól, a fafajoktól és az utcák kialakításától függ.",
+  "mediaTitle": "Ötletek a hétvégére",
+  "mediaPrompt": "Rendszerezd nekem ezeket a fájlokat.",
+  "mediaAnswer": "A kép, a csomaglista és a hangjegyzet egy helyen van. Állítsunk össze egy tervet.",
+  "documentName": "Csomaglista.pdf",
+  "imageName": "UnboundChat-logó.png",
+  "voiceName": "Utazási ötletek.m4a",
+  "modelVariant": "Érvelés",
+  "topics": [
+    "Egy nap Lisszabonban",
+    "Heti étrend",
+    "Egy bizonytalanul működő teszt javítása",
+    "Egy alváskutatás összefoglalása",
+    "Kerttervezés",
+    "Olvasmánylista",
+    "Vonattal Bécsbe",
+    "Ötletek erkélykerthez",
+    "Az aszinkron függvények megértése",
+    "Szezonális étrend",
+    "Múzeumi jegyzetek",
+    "Kutatás: tiszta energia",
+    "Egy csendes sétaútvonal",
+    "Új nyelv tanulása",
+    "Egy Python-szkript átnézése",
+    "Egy hét egyszerű ebédekkel",
+    "Elektromos kerékpárok összehasonlítása",
+    "Jegyzetek egy nyilvános előadásról",
+    "Portói városkalauz",
+    "Kovászindítás",
+    "Lista rendezése Dartban",
+    "Kutatás: óceáni áramlatok",
+    "Családi piknik tervezése",
+    "Könyvtári olvasási terv",
+    "Lencseleves receptje",
+    "Útmutató a helyi túrákhoz"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Fák és növényzet",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Az árnyék és az evapotranszspiráció segít hűteni a levegőt."
+    },
+    {
+      "title": "Városi zöldterületek",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "A zöldterületek hozzájárulnak az egészséges városi környezethez."
+    },
+    {
+      "title": "Városok és éghajlat",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "A városi alkalmazkodás része a zöldinfrastruktúra."
+    }
+  ],
+  "workPcName": "Alex munkahelyi gépe",
+  "projectNames": [
+    "Portugáliai utazás",
+    "Otthoni dolgozószoba"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Egy napom van Lisszabonban. Hol kezdjem?",
+      "answer": "Kezdd Alfamában: csendes utcák, csempés házak és egy kávé. Utána kövesd a folyót a központ felé."
+    },
+    {
+      "prompt": "Végig lehet menni gyalog?",
+      "answer": "Igen. A dombokhoz válassz kényelmes cipőt, és hagyj időt a megállókra. A délutáni program maradjon rugalmas."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Egy hétvégi kirándulásra készülök.",
+      "answer": "Tartsd az útvonalat, a csomaglistát és a gyors ötleteket ebben a csevegésben, hogy könnyen megtaláld őket."
+    },
+    {
+      "prompt": "Mi kerüljön a csomaglistámra?",
+      "answer": "Kezdd az úti okmányokkal, kényelmes, réteges öltözettel és egy töltővel. Tegyél mellé kulacsot és az időjáráshoz szükséges dolgokat."
+    },
+    {
+      "prompt": "Küldök pár jegyzetet a telefonomról.",
+      "answer": "Küldd ide a képet, a dokumentumot és a hangjegyzetet. Együtt átnézheted őket, amikor készen állsz a tervezésre."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "A városi hőmérsékletekről olvasok. Mit érdemes összehasonlítani?",
+      "answer": "Figyeld az árnyékot, a burkolatok anyagát és a helyi időjárást. Az azonos napszakban mért értékeket könnyebb összehasonlítani."
+    },
+    {
+      "prompt": "Mitől hasznos egy városrész terve?",
+      "answer": "A gyalogos útvonalak és a forgalmas közterek élvezzenek elsőbbséget. Hasonlíts össze több megközelítést, és ellenőrizd mindegyik bizonyítékait."
+    }
+  ],
+  "researchAgentName": "Hermes · kutatószerver",
+  "writingAgentName": "Hermes · írószerver"
+}

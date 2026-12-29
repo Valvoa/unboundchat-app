@@ -1,0 +1,142 @@
+{
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._dropDeletedConversation#1": {
+    "member": "settleCapturedCosts",
+    "digest": "3ad1e706348c3334e7959b9dc0374c8257edb64fe8311ffd3635295a86ed075c",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishAfterRepetitionCutoff#1": {
+    "member": "handleStreamDone",
+    "digest": "257c74a73fa6ebd1f71df55c118c4e7f7808c13882e2139ff395aff45ac33aa7",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishStream#1": {
+    "member": "_persist",
+    "digest": "76255156023f71dacd4e916773d7b0b88f18fed8ebe745480c8038ddfbe5b150",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishStream#2": {
+    "member": "_persist",
+    "digest": "c23b5cca9d5c7d2f284b4df168404d300b714c721be0dba57686d11703a96f52",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishStream#3": {
+    "member": "persistPartialImages",
+    "digest": "51cf0c4a1cea54c3cd8c0dc9e621404a25d2a0f7c2f93a419945dffd0bf602c8",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishStream#4": {
+    "member": "_persist",
+    "digest": "2929b282cbf0e6d9f2be4f8a26166d2047a14ae7d372c0070802adde8d2e0dd7",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._finishStream#5": {
+    "member": "settleCapturedCosts",
+    "digest": "caa2131a4e4bdcbb21337ad8a2f6b801ea8aea99ee1b54e3f10e1048b64c1b73",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._handleChunk#1": {
+    "member": "_reserveCapturedCosts",
+    "digest": "fc9a4959c965bc2ebb5d4dca2de9eceef50f77d6ae5954ae3c76236ab8868334",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._persist#1": {
+    "member": "_dropDeletedConversation",
+    "digest": "3fd00b68bcc72483542f2469939a75f22911b5f6576b8a6f4af6df3534c8e512",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._persistPartialImages#1": {
+    "member": "_dropDeletedConversation",
+    "digest": "eb779fe2b895ba1e5c359dda7dacca7ff7f356f966464660d94a5654c3ff23cb",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator._persistPartialImages#2": {
+    "member": "_persist",
+    "digest": "eb69d698907645f37eee648107fe7467dff3b76226f9c332495f73c6c6410e65",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#1": {
+    "member": "_installBatchTimer",
+    "digest": "11e1cc54736bd815ce845c2543979ce8205e5481ac42aadd3dfb6ad2b72c2a42",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#2": {
+    "member": "_handleChunk",
+    "digest": "25702862d12b9ce7d7570c8f1d1017e1ebd92a92c5e780c0e4e0b4042c1e3548",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#3": {
+    "member": "_finishAfterRepetitionCutoff",
+    "digest": "06e10098351e9f20b6de07ec1adb3b6a7675fe8961cb3ac55e47094010173ba5",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#4": {
+    "member": "_flushContent",
+    "digest": "ed8065176324ecabff1dbaaafe942be76a0821e1847c16dea6769f74439d405e",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#5": {
+    "member": "persistPartialImages",
+    "digest": "b56c51d158ff3c25e2d6a161308df9a72838b23549389b255b7b130a1535141e",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#6": {
+    "member": "_persist",
+    "digest": "9ed09aefeba642bdbeab5252a72920781995ac28fa0261c5f7dac426fb77e1ba",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#7": {
+    "member": "_persist",
+    "digest": "bcaeb88e13c172ece370b18fa2f33fa4d9ca2ecbab557b6898894d36171ed657",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#8": {
+    "member": "settleCapturedCosts",
+    "digest": "104d9685ecbc3d677e1290c6db5f6f563e0b43ef744b97e1050779d940c95527",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.attachChunkListener#9": {
+    "member": "handleStreamDone",
+    "digest": "3b7de6e2886a2d9a8a3b8754bc8b0072f187db3c7ba419e026ed689ebd799f92",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#1": {
+    "member": "_persist",
+    "digest": "a77ae529ad2830faa0bf7faf99eb263554e25c6b0d163cd1c6bb23ec999a1c23",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#2": {
+    "member": "_persist",
+    "digest": "77ea404a5f7e23385c6ed87af71e3eb69186062fe81ca2fc68237941bb94e2bd",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#3": {
+    "member": "_finishIfNextPaidTurnBlocked",
+    "digest": "8014227791a8b65fafa2dfba2964c6cc6046b2816112b949203ff8c1b10c7526",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#4": {
+    "member": "_persist",
+    "digest": "8acbf6c5fd04cdf81a71f2fe483cae624bcc4399a18762e94e7ef7274f83c5cb",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#5": {
+    "member": "_startNextIteration",
+    "digest": "cfb99bb720c7f9c4dc6f320cb6d7b89b1fa498383164a4a3ec3dfde8a64383cc",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#6": {
+    "member": "_persist",
+    "digest": "3d8b7eca389222a2a2b0373cd4280bab236a787f302142878fe8bf8f3e712ac6",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.handleStreamDone#7": {
+    "member": "_finishStream",
+    "digest": "8c538532b2a1b6ab17458c8ad05f054b0acd63043245b8965f03f0912535a157",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator.dart#StreamingOrchestrator.persistPartialImages#1": {
+    "member": "_persistPartialImages",
+    "digest": "eb263827d32415e0978c705b212385dbd291010307dd9156bb7c6813d02739b1",
+    "classifications": []
+  }
+}

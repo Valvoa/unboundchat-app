@@ -1,0 +1,69 @@
+{
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService._acquireKeys#1": {
+    "member": "_persistKeys",
+    "digest": "979c0826b2ddb6761cff2af8e966ea01453a4bb865e981d6eda356bab680e832",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService._clearPersistedKey#1": {
+    "member": "delete",
+    "digest": "5e5ab3a802c006cae949c94fbe37f36afebcc66e2266ea867dccd117babea6bc",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.clearKey#1": {
+    "member": "delete",
+    "digest": "3a56d3689b926348d3664450ff29b8710ad335bee60819ca6354d861ed2121ed",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.initializeNewPassphrase#1": {
+    "member": "_acquireKeys",
+    "digest": "ff514922215a29736458c63679c2fa04e6808845b6687f04c1964265253a4980",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.initializeWithPassphrase#1": {
+    "member": "_acquireKeys",
+    "digest": "29df86dd5430666c10394b1eb96e1b379098231e5a7f39d5133a0c2421a9d745",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.persistVerifiedKeys#1": {
+    "member": "_persistVerifiedKeys",
+    "digest": "c7f9c415158202f55e0f8f39eb05bb51ada06e48b3cbf9174710fc5f2cea83d9",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.retireLegacyKey#1": {
+    "member": "write",
+    "digest": "777a5ce725e4bcdc7a34bac53f7883f0cf1df62b8d7b215c6d3c8d2e8e867940",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.retireLegacyKey#2": {
+    "member": "write",
+    "digest": "c7150b0476556a28b0fb5ff0bb6a1ec66c299fdc12489d89b1dde2a26edb7680",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.retireLegacyKey#3": {
+    "member": "write",
+    "digest": "c09d3f17fc44f56354e9f1d3fad5d917738d8f90f3590210d0c21e70d2854cf5",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.retireLegacyKey#4": {
+    "member": "delete",
+    "digest": "96ea64a304a8f354b9ea0970dcc4f2db9ddd7ab56984baee84555c7218b9f387",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.retireLegacyKey#5": {
+    "member": "delete",
+    "digest": "f0af83aa329191627a966d38c56fd121e2c070cbe06327ed8f8df3aaf30f55ba",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.stageCandidateWithPassphrase#1": {
+    "member": "_acquireKeys",
+    "digest": "21740bab73520cc2db84d6a11aae5ec6724561d7b84aaba197d1cf9675305004",
+    "classifications": []
+  },
+  "lib/services/sync/sync_encryption_service.dart#SyncEncryptionService.tryRestoreKey#1": {
+    "member": "_persistKeys",
+    "digest": "4921e55532d95a383f82457c62dcb49f5fdca9eb53dec962980b19517b526ffa",
+    "classifications": []
+  }
+}

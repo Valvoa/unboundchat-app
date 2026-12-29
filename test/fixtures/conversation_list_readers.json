@@ -1,0 +1,150 @@
+{
+  "lib/features/chat/data/conversation_list_projection.dart#ConversationListProjection.watch:conversationListQuerySql[hideEmptyAgentChats=hideEmptyAgentChats]": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#_watchConversationList:projection.watch[hideEmptyAgentChats=hideEmptyAgentChats]": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#archivedConversationListItemsProvider:_watchConversationList[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#conversationListItemsProvider:_watchConversationList[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#conversationListSearchProvider:_watchConversationList[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#filteredConversationListItemsProvider:_watchConversationList[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/data/providers/conversation_list_provider.dart#visibleConversationListItemsProvider:_watchConversationList[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/desktop/chat_sidebar.dart#ChatSidebar.build:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/desktop/chat_sidebar.dart#ChatSidebar.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/desktop/chat_sidebar_rail.dart#ChatSidebarRail.build:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/desktop/chat_sidebar_rail.dart#ChatSidebarRail.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#bookmarkedConversationsProvider:watchBookmarkedConversations[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Shared bookmark metadata feed; no visible screen consumes this provider."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#liveConversationProvider:watchConversation[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Single-record admission and live metadata must retain empty chats."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#conversationsByFolderProvider:watchConversationsByFolder[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Legacy shared folder feed; no visible screen consumes this provider."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#conversationsByProjectProvider:watchConversationsByProject[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Shared project list opts into D1; currently no screen consumer in lib."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#conversationsProvider:watchAllConversations[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping and metadata retain empty agent rows; visible lists use the projection."
+  },
+  "lib/features/chat/presentation/providers/chat_providers.dart#conversationsWithoutFolderProvider:watchConversationsWithoutFolder[hideEmptyAgentChats=default]": {
+    "mode": "unfiltered",
+    "reason": "Legacy shared unfiled feed; no visible screen consumes this provider."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#ConversationListBusy.begin:conversationListViewProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#_portItemsProvider:watchItems": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#_visiblePortItemsProvider:watchVisibleItems": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#conversationListItemProvider:conversationListViewProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#conversationListSendBlockedProvider:conversationListViewProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#conversationListViewProvider:_portItemsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#conversationListViewProvider:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#visibleConversationListViewProvider:_visiblePortItemsProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/providers/conversation_list_ports.dart#visibleConversationListViewProvider:conversationListViewProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_port_bindings.dart#BoundConversationListPort.watchItems:conversationListItemsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/providers/conversation_port_bindings.dart#BoundConversationListPort.watchVisibleItems:visibleConversationListItemsProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/screens/conversations_list_screen.dart#_ConversationsListScreenState.build:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/chat/presentation/screens/conversations_list_screen.dart#_ConversationsListScreenState.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/screens/search_screen.dart#_ArchivedLabel.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/chat/presentation/widgets/agent_chats_filter_widgets.dart#AgentChatsSettingsRow.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "The management action counts the same D1-visible, non-archived rows as the agent filter."
+  },
+  "lib/features/chat/presentation/screens/search_screen.dart#_SearchScreenState._performSearch:watchVisibleItems": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/projects/presentation/providers/runtime_project_providers.dart#runtimeProjectChatsProvider:watchConversationsByProject[hideEmptyAgentChats=true]": {
+    "mode": "filtered",
+    "reason": "Runtime Project Chats tab is visible; its rows also supply subtitle, header and delete-dialog counts."
+  },
+  "lib/features/projects/presentation/screens/runtime_projects_screen.dart#_FolderMergeNotice.build:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  },
+  "lib/features/projects/presentation/screens/runtime_projects_screen.dart#_FolderMergeNotice.build:visibleConversationListViewProvider": {
+    "mode": "filtered",
+    "reason": "Visible list or search uses D1."
+  },
+  "lib/features/projects/presentation/widgets/runtime_project_chats_tab.dart#_AddChatsSheetState.build:conversationsProvider": {
+    "mode": "unfiltered",
+    "reason": "Bookkeeping or metadata feed retains all rows; visible surfaces opt in separately."
+  }
+}

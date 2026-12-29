@@ -1,0 +1,42 @@
+{
+  "lib/core/local_data/local_data_identity.dart#LocalDataIdentityNotifier.activate#1": {
+    "member": "write",
+    "digest": "48cab798aeadf3c06987871287f6c2795dec585b5b4d8900e88828f799cd8534",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#LocalDataIdentityNotifier.activate#2": {
+    "member": "write",
+    "digest": "48cab798aeadf3c06987871287f6c2795dec585b5b4d8900e88828f799cd8534",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#LocalDataIdentityNotifier.initializeFromRestoredSession#1": {
+    "member": "activate",
+    "digest": "269c9d606da93312a807aead7410d7dd7061eafb12b703d2e89ec8fe5d2f8bd4",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#SecureStorageLocalDataAccountErasureIntentPersistence.clear#1": {
+    "member": "delete",
+    "digest": "aff3e7ac933f6882041bbbc22e6a76e77c47e1c3fad4a5dc3567b3208f742578",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#SecureStorageLocalDataAccountErasureIntentPersistence.create#1": {
+    "member": "write",
+    "digest": "263b536683478420d8d7801a1fa5c6558b973b4813efc0f894a42cb7721d56e0",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#SecureStorageLocalDataIdentityPersistence.read#1": {
+    "member": "write",
+    "digest": "78e5a821f6257bcdcffca53e8b7f72563d64a7d7924b767dbea5ab77491801ef",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#SecureStorageLocalDataIdentityPersistence.write#1": {
+    "member": "delete",
+    "digest": "b80f6cd375f6be387e59ea399a71bc4888842d272d11d70906f48a885553796b",
+    "classifications": []
+  },
+  "lib/core/local_data/local_data_identity.dart#SecureStorageLocalDataIdentityPersistence.write#2": {
+    "member": "write",
+    "digest": "dbdc87f25b77282496ac83a30c43dd1a044fbbdf4c6511639a62a6d6110e5c6c",
+    "classifications": []
+  }
+}

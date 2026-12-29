@@ -1,0 +1,14 @@
+name: unbound_platform
+description: UnboundChat Play SDK adapters.
+version: 0.1.0
+publish_to: none
+environment:
+  sdk: ^3.9.0
+dependencies:
+  platform_api:
+    path: ../platform_api
+  flutter:
+    sdk: flutter
+  sentry_flutter: ^9.25.0
+  purchases_flutter: ^10.4.2
+  google_sign_in: ^7.0.0

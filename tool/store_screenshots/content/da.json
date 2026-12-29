@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Din egen AI-agent i en app",
+    "UnboundChats servere kan ikke læse dine chats.",
+    "Tilslut Hermes eller OpenClaw",
+    "Tilføj enheder med en QR-kode",
+    "Se og styr alle enheder",
+    "Eller chat med hundredvis af modeller",
+    "Svar med kilder, du kan tjekke",
+    "Filer, billeder og lyd i chatten"
+  ],
+  "featureHeadline": "Din egen AI-agent",
+  "agentName": "Hermes · hjemmeserver",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alex’ telefon",
+  "laptopName": "Alex’ bærbare computer",
+  "representative": "Illustrative demodata",
+  "chatTitle": "En dag i Lissabon",
+  "chatPrompt": "Planlæg en afslappet dag i Lissabon.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"En dag i Lissabon\", \"items\": [{\"title\": \"09.00 · Start i Alfama\"}, {\"title\": \"11.00 · Langs floden\", \"detail\": \"Gå til Praça do Comércio.\"}, {\"title\": \"13.00 · Frokost i Baixa\"}, {\"title\": \"16.00 · Solnedgang ved udsigtspunktet\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Hvorfor byer planter træer",
+  "researchPrompt": "Hvordan hjælper træer med at køle byer ned?",
+  "researchAnswer": "## En køligere by, helt naturligt\n\nTræer køler gaderne med skygge og vand, som bladene afgiver.\n\n**Kort fortalt:** beskyt store, gamle træer, og plant langs gangruter. Effekten afhænger af klima, træarter og gadernes udformning.",
+  "mediaTitle": "Idéer til weekenden",
+  "mediaPrompt": "Organisér disse filer for mig.",
+  "mediaAnswer": "Dit billede, din pakkeliste og din talebesked er samlet her. Lad os lægge en plan.",
+  "documentName": "Pakkeliste.pdf",
+  "imageName": "UnboundChat-logo.png",
+  "voiceName": "Turidéer.m4a",
+  "modelVariant": "Ræsonnering",
+  "topics": [
+    "En dag i Lissabon",
+    "Ugens madplan",
+    "Ret en ustabil test",
+    "Opsummér et søvnstudie",
+    "Planlæg en have",
+    "Læseliste",
+    "En togrejse til Wien",
+    "Idéer til en altanhave",
+    "Forstå asynkrone funktioner",
+    "En madplan efter årstiden",
+    "Museumsnoter",
+    "Research: ren energi",
+    "En rolig gåtur",
+    "Lær et nyt sprog",
+    "Gennemgang af et Python-script",
+    "En uge med nemme frokoster",
+    "Sammenligning af elcykler",
+    "Noter fra et offentligt foredrag",
+    "En byguide til Porto",
+    "En surdejsstarter",
+    "Sortering af en liste i Dart",
+    "Research: havstrømme",
+    "Planlægning af en familiepicnic",
+    "En læseplan til biblioteket",
+    "En opskrift på linsesuppe",
+    "En guide til lokale vandreture"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Træer og vegetation",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Skygge og evapotranspiration hjælper med at køle luften."
+    },
+    {
+      "title": "Grønne områder i byer",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Grønne områder bidrager til et sundt bymiljø."
+    },
+    {
+      "title": "Byer og klima",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Grøn infrastruktur er en del af byernes klimatilpasning."
+    }
+  ],
+  "workPcName": "Alex’ arbejdscomputer",
+  "projectNames": [
+    "Rejse til Portugal",
+    "Hjemmekontor"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Jeg har én dag i Lissabon. Hvor skal jeg starte?",
+      "answer": "Start i Alfama med rolige gader, flisebeklædte huse og en kop kaffe. Følg derefter floden mod centrum."
+    },
+    {
+      "prompt": "Kan jeg gå hele vejen?",
+      "answer": "Ja. Tag behagelige sko på til bakkerne, og giv dig tid til pauser. Hold eftermiddagen åben."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Jeg er ved at gøre klar til en weekendtur.",
+      "answer": "Gem ruten, pakkelisten og de hurtige idéer i denne chat, så de er nemme at finde."
+    },
+    {
+      "prompt": "Hvad skal der stå på min pakkeliste?",
+      "answer": "Start med rejsedokumenter, behageligt tøj i flere lag og en oplader. Tilføj en vandflaske og det, vejret kræver."
+    },
+    {
+      "prompt": "Jeg sender et par noter fra min telefon.",
+      "answer": "Send billedet, dokumentet og talebeskeden her. Så kan du gennemgå dem samlet, når du er klar til at lægge en plan."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Jeg læser om temperaturer i byer. Hvad skal jeg sammenligne?",
+      "answer": "Se på skygge, overfladematerialer og lokalt vejr. Målinger fra samme tidspunkt på dagen er lettere at sammenligne."
+    },
+    {
+      "prompt": "Hvad gør en plan for et kvarter nyttig?",
+      "answer": "Prioritér gangruter og travle offentlige områder. Sammenlign flere tilgange, og tjek dokumentationen for hver af dem."
+    }
+  ],
+  "researchAgentName": "Hermes · researchserver",
+  "writingAgentName": "Hermes · skriveserver"
+}

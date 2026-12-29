@@ -1,0 +1,32 @@
+{
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger._loadJournal#1": {
+    "member": "read",
+    "digest": "450b3f70621161387675a27184eee5054e24821dfb577118f8dc9dcebc64049e",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger._persist#1": {
+    "member": "replace",
+    "digest": "2779710b3a310253af5b9d8e1da2eae83b69025f9856d1113afdee2272195747",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger.dispatch#1": {
+    "member": "_persist",
+    "digest": "a015c3b932eb4aa1c602cbef035b7305c18dec58e9d4cfb2dc3d45ea0225d3a3",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger.flush#1": {
+    "member": "_loadJournal",
+    "digest": "0f8d4bd9525e827cd05b7ec6f133aa7f5f534fba4fdc4a216824a1c178a938cd",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger.flush#2": {
+    "member": "_persist",
+    "digest": "c98dd6eabab47dd269917b1da15a1270360d3f2f4b0d480a3373459ebbb22061",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_ledger.dart#CostReservationLedger.initialize#1": {
+    "member": "_loadJournal",
+    "digest": "9588353ef75805bb97dff7ebb174f07f244f8e5f937392207b0b51fbbad0fb66",
+    "classifications": []
+  }
+}

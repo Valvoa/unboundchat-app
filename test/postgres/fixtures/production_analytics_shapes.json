@@ -1,0 +1,4578 @@
+{
+  "app_logs_shapes": [
+    {
+      "event": "agent.browser_erase_cleared.ok",
+      "lvl": "info",
+      "keyset": "ageBucket:string,attemptCount:string,engine:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_erase_pending.observed",
+      "lvl": "info",
+      "keyset": "engine:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_live_control.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_native_call.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,nativeCause:string,operation:string,operationRef:string,platformCode:string,reason:string,sessionRef:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_native_call.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationRef:string,reason:string,sessionRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_startup.degraded",
+      "lvl": "warning",
+      "keyset": "causeKind:string,causeType:string,errorCode:string,platformCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_startup.degraded",
+      "lvl": "warning",
+      "keyset": "causeKind:string,causeType:string,errorCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.browser_startup.timed_out",
+      "lvl": "warning",
+      "keyset": "causeKind:string,causeType:string,errorCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.capability_execution.blocked",
+      "lvl": "warning",
+      "keyset": "attempt:string,durationMs:string,errorCode:string,name:string,origin:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.capability_execution.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,durationMs:string,errorCode:string,name:string,origin:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.capability_execution.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,durationMs:string,errorCode:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.capability_execution.failed",
+      "lvl": "error",
+      "keyset": "durationMs:string,failureType:string,name:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.capability_execution.timed_out",
+      "lvl": "warning",
+      "keyset": "attempt:string,durationMs:string,errorCode:string,name:string,origin:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.code_sandbox_run.timed_out",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.context_compaction.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.cost_attribution.degraded",
+      "lvl": "warning",
+      "keyset": "generation:string,runId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.generation_cost_poll.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.generation_cost_poll.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.generation_cost_poll.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.generation_cost_poll.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.generation_cost_poll.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "failureType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,phase:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.failed",
+      "lvl": "error",
+      "keyset": "failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.failed",
+      "lvl": "error",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.orchestrator_run.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.run_notification_initialization.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,entityKind:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.run_notification_initialization.failed",
+      "lvl": "error",
+      "keyset": "entityKind:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.run_notification_initialization.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_activity_resume.blocked",
+      "lvl": "warning",
+      "keyset": "status:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_composer_resend.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_composer_send.blocked",
+      "lvl": "warning",
+      "keyset": "hasCommand:string,route:string,status:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_cron_fire.cancelled",
+      "lvl": "warning",
+      "keyset": "conversationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_cron_platform.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_cron_tick.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,phase:string,reason:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_cron_tick.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.blocked",
+      "lvl": "warning",
+      "keyset": "jobId:string,kind:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.cancelled",
+      "lvl": "warning",
+      "keyset": "actions:string,elapsedMs:string,inputBudgetExhausted:string,jobId:string,kind:string,reason:string,stopReason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.cancelled",
+      "lvl": "warning",
+      "keyset": "actions:string,inputBudgetExhausted:string,jobId:string,kind:string,stopReason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.cancelled",
+      "lvl": "warning",
+      "keyset": "jobId:string,kind:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.failed",
+      "lvl": "error",
+      "keyset": "actions:string,elapsedMs:string,errorCode:string,inputBudgetExhausted:string,jobId:string,kind:string,reason:string,stopReason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.failed",
+      "lvl": "error",
+      "keyset": "actions:string,inputBudgetExhausted:string,jobId:string,kind:string,stopReason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_learning_job.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,jobId:string,kind:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_legacy_migration.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,step:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_legacy_migration.failed",
+      "lvl": "error",
+      "keyset": "phase:string,step:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_legacy_migration.failed",
+      "lvl": "error",
+      "keyset": "step:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_observation.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_serialization.degraded",
+      "lvl": "warning",
+      "keyset": "repair:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_session_pairing.degraded",
+      "lvl": "warning",
+      "keyset": "missingCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_session_pairing.degraded",
+      "lvl": "warning",
+      "keyset": "repair:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_session_write.failed",
+      "lvl": "error",
+      "keyset": "errorRuntimeType:string,phase:string,recordCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_workspace_preview.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.runtime_workspace_preview.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_arguments.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,missingRequired:string,offendingPath:string,rawLength:string,rootType:string,shape0:string,shape1:string,shape2:string,shapeTruncated:string,tool:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_arguments.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,missingRequired:string,offendingPath:string,rawLength:string,rootType:string,shape0:string,shape1:string,shapeTruncated:string,tool:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_arguments.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,missingRequired:string,offendingPath:string,rawLength:string,rootType:string,shape0:string,shapeTruncated:string,tool:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_fault.failed",
+      "lvl": "error",
+      "keyset": "count:string,droppedByQuota:string,durationMs:string,firstAt:string,lastAt:string,model:string,origin:string,provider:string,reason:string,recoveredCount:string,stage:string,tool:string,toolCount:string,unknownEffectCount:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_fault.failed",
+      "lvl": "error",
+      "keyset": "count:string,droppedByQuota:string,durationMs:string,firstAt:string,lastAt:string,model:string,origin:string,provider:string,reason:string,recoveredCount:string,stage:string,tool:string,unknownEffectCount:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.tool_fault.failed",
+      "lvl": "error",
+      "keyset": "count:string,droppedByQuota:string,durationMs:string,firstAt:string,lastAt:string,model:string,recoveredCount:string,stage:string,tool:string,unknownEffectCount:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.turn_cost_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,runId:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "agent.turn_cost_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,runId:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.analytics_enabled.emitted",
+      "lvl": "info",
+      "keyset": "legacyEvent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.async_operation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "lvl": "warning",
+      "keyset": "generationIdPresent:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "lvl": "warning",
+      "keyset": "provider:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "lvl": "warning",
+      "keyset": "provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "lvl": "warning",
+      "keyset": "provider:string,reason:string,trail:string,usagePresent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_recording.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.cost_settlement.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.engagement_rpc.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.engagement_rpc.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "analytics.log_buffer_drain.observed",
+      "lvl": "info",
+      "keyset": "drained:string,droppedByAge:string,droppedByQuota:string,duplicated:string,stillPending:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.blocked",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.blocked",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,dioType:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,statusCode:string,trail:string,transportPhase:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,dioType:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string,transportPhase:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,dioType:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,statusCode:string,trail:string,transportPhase:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,dioType:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,stage:string,state:string,statusCode:string,trail:string,transportPhase:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,side:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,side:string,stage:string,state:string,trail:string,waitingFor:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.timed_out",
+      "lvl": "warning",
+      "keyset": "count:string,dioType:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string,transportPhase:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.timed_out",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,enabled:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.add_code.timed_out",
+      "lvl": "warning",
+      "keyset": "count:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,side:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.blocked",
+      "lvl": "warning",
+      "keyset": "command:string,connectorCode:string,count:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.blocked",
+      "lvl": "warning",
+      "keyset": "command:string,connectorCode:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.blocked",
+      "lvl": "warning",
+      "keyset": "command:string,connectorCode:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.degraded",
+      "lvl": "warning",
+      "keyset": "decodeStage:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.failed",
+      "lvl": "error",
+      "keyset": "command:string,connectorCode:string,count:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.failed",
+      "lvl": "error",
+      "keyset": "command:string,connectorCode:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.failed",
+      "lvl": "error",
+      "keyset": "decodeStage:string,durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.failed",
+      "lvl": "error",
+      "keyset": "durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.timed_out",
+      "lvl": "warning",
+      "keyset": "durationMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_credentials.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_notification_route.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,failureClass:string,httpStatus:string,lifecycleState:string,reason:string,relayCode:string,requestStage:string,socketFault:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_profile.degraded",
+      "lvl": "warning",
+      "keyset": "connectorCode:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,requestId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_profile.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.agent_profile.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_admission.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,errorCode:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,mailboxOperation:string,operation:string,operationId:string,reason:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,mailboxOperation:string,operation:string,reason:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mailboxOperation:string,operation:string,reason:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mailboxOperation:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,operation:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "clockOffsetSeconds:string,clockSkewBucket:string,clockSource:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,pollFailures:string,proofValiditySeconds:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "clockOffsetSeconds:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,pollFailures:string,proofValiditySeconds:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "clockOffsetSeconds:string,errorCode:string,errorRuntimeType:string,operation:string,proofValiditySeconds:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.boot_mailbox.failed",
+      "lvl": "error",
+      "keyset": "clockOffsetSeconds:string,errorCode:string,errorRuntimeType:string,operation:string,proofValiditySeconds:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.connectivity_offline.degraded",
+      "lvl": "warning",
+      "keyset": "durationMs:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.device_profiles.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_binding_removal.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_native_wake.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,reason:string,timestampMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_native_wake.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,reason:string,timestampMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_push.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_push.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.e2e_push.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_add_authority.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_add_authority.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,gateway:string,operation:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,mode:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "connectorCode:string,errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,gateway:string,reason:string,retryAfterMs:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,relayCode:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,stage:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "budgetMs:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "budgetMs:string,elapsedMs:string,errorCode:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "budgetMs:string,elapsedMs:string,operation:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,relayError:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,relayError:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "clockOffsetSeconds:string,clockSkewBucket:string,clockSource:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,pollFailures:string,proofValiditySeconds:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "clockOffsetSeconds:string,errorCode:string,errorRuntimeType:string,operation:string,proofValiditySeconds:string,relayError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "clockOffsetSeconds:string,errorCode:string,errorRuntimeType:string,operation:string,proofValiditySeconds:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,relayError:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,relayError:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_connect.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_desktop_notification.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "closeCode:string,closeExpected:string,detachReason:string,errorCode:string,failureClass:string,httpStatus:string,lifecycleState:string,operation:string,provider:string,relayCode:string,requestStage:string,socketFault:string,socketRef:string,statusCount:string,trail:string,upMs:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "closeCode:string,detachReason:string,errorCode:string,failureClass:string,httpStatus:string,lifecycleState:string,operation:string,provider:string,relayCode:string,requestStage:string,socketFault:string,socketRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,failureCategory:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "lvl": "warning",
+      "keyset": "operation:string,provider:string,statusCount:string,trail:string,upMs:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "durationMs:string,errorCode:string,errorRuntimeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,gatewayCount:string,operation:string,outcome:string,problem:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gatewayCount:string,operation:string,problem:string,reason:string,requestStage:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gatewayCount:string,operation:string,problem:string,reason:string,requestStage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gatewayCount:string,operation:string,problem:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_management.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gatewayCount:string,operation:string,problem:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.cancelled",
+      "lvl": "warning",
+      "keyset": "clockSkewBucket:string,clockSource:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,mode:string,operation:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "clockSkewBucket:string,clockSource:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,pollFailures:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "clockSkewBucket:string,clockSource:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,failureCategory:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,pollFailures:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.timed_out",
+      "lvl": "warning",
+      "keyset": "clockSkewBucket:string,clockSource:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,pollFailures:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.timed_out",
+      "lvl": "warning",
+      "keyset": "clockSkewBucket:string,clockSource:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_pairing.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_preview_outcome.degraded",
+      "lvl": "warning",
+      "keyset": "outcome:string,reason:string,timestampMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_preview_outcome.failed",
+      "lvl": "error",
+      "keyset": "outcome:string,reason:string,timestampMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_preview_outcome.timed_out",
+      "lvl": "warning",
+      "keyset": "outcome:string,reason:string,timestampMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_preview.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_push.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,gatewayRef:string,operation:string,reason:string,revision:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_relay_reachability.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,downMs:string,failureCount:string,operation:string,provider:string,suppressedCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_relay_reachability.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,downMs:string,failureCount:string,operation:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_root_bootstrap.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,gatewayId:string,qualifiedRootAvailable:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.hermes_startup.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.http_request.timed_out",
+      "lvl": "warning",
+      "keyset": "dioType:string,errorCode:string,phase:string,provider:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.http_request.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,endpointId:string,errorCode:string,errorRuntimeType:string,operation:string,provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.mcp_connection_test.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.blocked",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,reason:string,retryable:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.cancelled",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,backoffMs:string,dioType:string,errorCode:string,modelId:string,operation:string,provider:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,blobAction:string,errorCode:string,failureSubtype:string,httpStatus:string,operation:string,phase:string,provider:string,retriable:string,retryDelayMs:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,blobAction:string,errorCode:string,failureSubtype:string,operation:string,phase:string,provider:string,retriable:string,retryDelayMs:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,failureSubtype:string,operation:string,phase:string,provider:string,retriable:string,retryDelayMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,rateLimited:string,reason:string,retryDelayMs:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,rateLimited:string,reason:string,retryDelayMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,rateLimited:string,retryDelayMs:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,rateLimited:string,retryDelayMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,reason:string,retryAllowed:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,phase:string,provider:string,providerCode:string,retryAllowed:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,host:string,method:string,operation:string,path:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,host:string,method:string,operation:string,path:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,errorCode:string,operation:string,provider:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "dioType:string,errorCode:string,operation:string,provider:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,operation:string,provider:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,operation:string,provider:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,operation:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.degraded",
+      "lvl": "warning",
+      "keyset": "operation:string,phase:string,trail:string,trimmedCharacters:string,trimmedMessages:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,blobAction:string,errorCode:string,failureSubtype:string,operation:string,provider:string,retriable:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,dioType:string,errorCode:string,modelId:string,operation:string,provider:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,dioType:string,errorCode:string,modelId:string,operation:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,errorCode:string,modelId:string,operation:string,provider:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,failureSubtype:string,operation:string,provider:string,retriable:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,reason:string,retryable:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,reason:string,retryable:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,retryable:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,retryable:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,origin:string,problem:string,providerCode:string,reason:string,resourceCreated:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,problem:string,reason:string,relayError:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,problem:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,relayError:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,httpStatusClass:string,mode:string,operation:string,origin:string,problem:string,reason:string,resourceCreated:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,problem:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,relayError:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,httpStatus:string,httpStatusClass:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "causeType:string,errorCode:string,errorRuntimeType:string,mode:string,operation:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,elapsedMs:string,host:string,method:string,operation:string,path:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,elapsedMs:string,host:string,method:string,operation:string,path:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,errorCode:string,errorRuntimeType:string,operation:string,provider:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,errorCode:string,errorRuntimeType:string,operation:string,provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,errorCode:string,modelId:string,operation:string,provider:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "dioType:string,errorCode:string,operation:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,modelId:string,operation:string,provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,modelId:string,operation:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.timed_out",
+      "lvl": "warning",
+      "keyset": "attempt:string,operation:string,provider:string,providerCode:string,reason:string,retryable:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.timed_out",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.provider.timed_out",
+      "lvl": "warning",
+      "keyset": "dioType:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,host:string,method:string,operation:string,path:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "api.zdr_catalog.timed_out",
+      "lvl": "warning",
+      "keyset": "dioType:string,errorCode:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "app.app_started.emitted",
+      "lvl": "info",
+      "keyset": "legacyEvent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "app.flutter_error.emitted",
+      "lvl": "fatal",
+      "keyset": "legacyEvent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "app.zone_error.emitted",
+      "lvl": "fatal",
+      "keyset": "legacyEvent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.account_recovery.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string,wordCount:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.anonymous_account_creation.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.anonymous_account_creation.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.chatgpt_operation.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.chatgpt_operation.failed",
+      "lvl": "error",
+      "keyset": "errorRuntimeType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.email_authentication.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.email_authentication.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.email_authentication.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_admission.degraded",
+      "lvl": "warning",
+      "keyset": "admissionStage:string,causeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_admission.timed_out",
+      "lvl": "warning",
+      "keyset": "causeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_retry.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,retryAfterSeconds:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_status.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_status.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_status.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.free_tier_status.timed_out",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.cancelled",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.failed",
+      "lvl": "error",
+      "keyset": "failureType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.google_sign_in.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.recovery_phrase_account_lookup.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.session_recovery.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "auth.sign_out.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.async_operation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.create.failed",
+      "lvl": "error",
+      "keyset": "backupErrorType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.create.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.last_backup.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.pick_backup_file.failed",
+      "lvl": "error",
+      "keyset": "backupErrorType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.provider_auth.blocked",
+      "lvl": "warning",
+      "keyset": "provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.provider_sign_in.cancelled",
+      "lvl": "warning",
+      "keyset": "provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "backup.scheduled_result.degraded",
+      "lvl": "warning",
+      "keyset": "entityKind:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.agent_creation.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,gatewayId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.api_request.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,provider:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.api_request.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.attachment_action.cancelled",
+      "lvl": "warning",
+      "keyset": "action:string,count:string,elapsed:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.audio_send.blocked",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.block_validation.degraded",
+      "lvl": "warning",
+      "keyset": "blockType:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.conversation_delete.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.cost_settlement.blocked",
+      "lvl": "warning",
+      "keyset": "chunkCount:string,messageId:string,phase:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.cost_settlement.degraded",
+      "lvl": "warning",
+      "keyset": "generationId:string,phase:string,trail:string,usagePresent:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.credential.blocked",
+      "lvl": "warning",
+      "keyset": "provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.empty_response.degraded",
+      "lvl": "warning",
+      "keyset": "chunkCount:string,conversationId:string,finishReason:string,hasGenerationId:string,hasTokenUsage:string,messageId:string,modelId:string,toolIterations:string,trail:string,webSearchUsed:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.generation_cost_fetch.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.generation_cost_fetch.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.hermes_delivery.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.hermes_prompt_answer.blocked",
+      "lvl": "warning",
+      "keyset": "attempt:string,durationMs:string,errorCode:string,errorRuntimeType:string,prompt:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.hermes_send.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.hermes_transcript.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.hermes_transcript.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.image_render.degraded",
+      "lvl": "warning",
+      "keyset": "entityKind:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.open_frame.cancelled",
+      "lvl": "warning",
+      "keyset": "destination:string,elapsedMs:string,engine:string,firstMessageCount:string,phase:string,trail:string,transitionId:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,surface:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,phase:string,surface:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_settlement.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_stop.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,hasAudio:string,hasAudioHandler:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.recording_stop.failed",
+      "lvl": "error",
+      "keyset": "hasAudio:string,hasAudioHandler:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.send_message.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.send_message.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.send_message.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.stream_duration.failed",
+      "lvl": "error",
+      "keyset": "conversationId:string,elapsedMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.stream_status.failed",
+      "lvl": "error",
+      "keyset": "conversationId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.streaming_message_reconciliation.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "lvl": "warning",
+      "keyset": "errorRuntimeType:string,phase:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "lvl": "warning",
+      "keyset": "errorRuntimeType:string,phase:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "lvl": "warning",
+      "keyset": "errorRuntimeType:string,phase:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "lvl": "warning",
+      "keyset": "errorRuntimeType:string,phase:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.transcription.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "chat.transcription.failed",
+      "lvl": "error",
+      "keyset": "errorRuntimeType:string,providerCode:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "lvl": "error",
+      "keyset": "cachedCount:string,elapsedMs:string,endpointId:string,errorCode:string,errorRuntimeType:string,provider:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "lvl": "error",
+      "keyset": "cachedCount:string,elapsedMs:string,endpointId:string,errorCode:string,errorRuntimeType:string,provider:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,provider:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "lvl": "error",
+      "keyset": "errorRuntimeType:string,provider:string,providerCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "cachedCount:string,elapsedMs:string,endpointId:string,errorCode:string,errorRuntimeType:string,provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "cachedCount:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,provider:string,providerCode:string,reason:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "cachedCount:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,provider:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,phase:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,provider:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.engine_catalog_load.cancelled",
+      "lvl": "warning",
+      "keyset": "attemptId:string,elapsedMs:string,generationId:string,reason:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.engine_catalog_load.degraded",
+      "lvl": "warning",
+      "keyset": "attemptId:string,count:string,elapsedMs:string,encryptedCount:string,errorCode:string,errorRuntimeType:string,generationId:string,legacyCount:string,reason:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.engine_catalog_load.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.engine_catalog_load.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.engine_catalog_load.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.icon_classifier_fallback.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.list_load.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.list_load.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.picker_load.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.recent_load.degraded",
+      "lvl": "warning",
+      "keyset": "errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "model.selection_resolution.degraded",
+      "lvl": "warning",
+      "keyset": "candidateCount:string,modelId:string,trail:string,zdrEnabled:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.battery_info_update.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.cancelled",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,budgetMs:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.cancelled",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.cancelled",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.cancelled",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.degraded",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,settingsType:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.degraded",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.degraded",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.degraded",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.degraded",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,serverCode:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,operation:string,settingsType:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,connectorCode:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,connectorCode:string,elapsedMs:string,errorCode:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,connectorCode:string,elapsedMs:string,operation:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,count:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,reason:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,elapsedMs:string,errorCode:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,budgetMs:string,elapsedMs:string,operation:string,requestId:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,mode:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,gateway:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,relayError:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,relayError:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,serverCode:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,gateway:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,providerCode:string,statusCode:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,providerCode:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,status:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "action:string,boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,provider:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,source:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,stage:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,step:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.error_throttle.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.frame_jank.degraded",
+      "lvl": "warning",
+      "keyset": "asyncWaitMs:string,droppedSpanCount:string,frameEndUs:string,frameStartUs:string,queryWaitMs:string,topRouteKind:string,uiWork1:string,uiWork1Ms:string,uiWork1Rows:string,uiWork2:string,uiWork2Ms:string,uiWork2Rows:string,uiWork3:string,uiWork3Ms:string,uiWorkCount:string,uiWorkKinds:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.frame_jank.degraded",
+      "lvl": "warning",
+      "keyset": "budgetRatio:string,buildMs:string,rasterMs:string,refreshHz:string,topRouteKind:string,totalMs:string,uiWork1:string,uiWork1Ms:string,uiWork2:string,uiWork2Ms:string,uiWork3:string,uiWork3Ms:string,uiWork4:string,uiWork4Ms:string,uiWorkCount:string,uiWorkKinds:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.frame_jank.degraded",
+      "lvl": "warning",
+      "keyset": "budgetRatio:string,buildMs:string,rasterMs:string,refreshHz:string,totalMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.frame_jank.degraded",
+      "lvl": "warning",
+      "keyset": "budgetRatio:string,buildMs:string,rasterMs:string,totalMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.startup_step.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,step:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.startup.observed",
+      "lvl": "info",
+      "keyset": "authCallbacksMs:string,authRestoreMs:string,desktopServicesMs:string,engagementAnalyticsMs:string,firstFrameMs:string,independentServicesMs:string,localDataRecoveryMs:string,loggerAdmissionMs:string,loggerKeyringMs:string,loggerMs:string,loggerPreferencesMs:string,loggerProvidersMs:string,loggerRetiredHomeMs:string,totalMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "performance.startup.observed",
+      "lvl": "info",
+      "keyset": "desktopServicesMs:string,engagementAnalyticsMs:string,independentServicesMs:string,loggerMs:string,totalMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.api_key_validate.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,provider:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.api_key_validate.degraded",
+      "lvl": "warning",
+      "keyset": "provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.api_key_validate.failed",
+      "lvl": "error",
+      "keyset": "failureKind:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.app_lock_biometric.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.app_lock_unlock.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.budget_balance.degraded",
+      "lvl": "warning",
+      "keyset": "providerCode:string,state:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.budget_balance.degraded",
+      "lvl": "warning",
+      "keyset": "providerCode:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.budget_totals.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.budget_totals.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.legacy_guest_workspace_detection.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.pending_anonymous_setup.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.pending_anonymous_setup.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.pending_anonymous_setup.failed",
+      "lvl": "error",
+      "keyset": "state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.snapshot.observed",
+      "lvl": "info",
+      "keyset": "agentNotificationsEnabled:string,agentSemanticMemoryEnabled:string,analyticsEnabled:string,appLockEnabled:string,appLockMode:string,backupConfigured:string,dynamicColorEnabled:string,lockOnBackground:string,plan:string,scheduledBackupEnabled:string,syncEnabled:string,themeMode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.snapshot.observed",
+      "lvl": "info",
+      "keyset": "autonomy:string,conversationId:string,entityKind:string,privateChat:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.snapshot.observed",
+      "lvl": "info",
+      "keyset": "autonomy:string,entityKind:string,phase:string,runId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.snapshot.observed",
+      "lvl": "info",
+      "keyset": "backgroundLearningEnabled:string,curatorLlmPassEnabled:string,entityKind:string,memoryEnabled:string,phase:string,trail:string,userProfileEnabled:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.snapshot.observed",
+      "lvl": "info",
+      "keyset": "lockDelaySeconds:string,lockOnBackground:string,mode:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.update_check.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.update_check.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.update_check.degraded",
+      "lvl": "warning",
+      "keyset": "operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "settings.update_check.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.download.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,operationId:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.file_picker.degraded",
+      "lvl": "warning",
+      "keyset": "code:string,mode:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.file_validation.blocked",
+      "lvl": "warning",
+      "keyset": "byteCount:string,fileType:string,maxBytes:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.hermes_media.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.log_cleanup.degraded",
+      "lvl": "warning",
+      "keyset": "ageMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.schema_migration.observed",
+      "lvl": "info",
+      "keyset": "elapsedMs:string,from:string,to:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "storage.secure_storage_read.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,operation:string,slotKind:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.cache_mutation.blocked",
+      "lvl": "warning",
+      "keyset": "phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.cache_mutation.cancelled",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.cache_mutation.failed",
+      "lvl": "error",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.checkout_identity.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.cloud_refresh.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.cloud_refresh.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.customer_info_refresh.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,providerCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.customer_info_refresh.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,providerCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.customer_info_refresh.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.desktop_entitlement.failed",
+      "lvl": "error",
+      "keyset": "statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_list.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "budget:string,eventId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,ownershipFailure:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "ownershipFailure:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_registration.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_session_probe.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_session_probe.degraded",
+      "lvl": "warning",
+      "keyset": "stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.device_touch.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.link_subscription.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.link_subscription.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.offerings_load.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.offerings_load.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.offerings_load.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.offerings_load.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.offerings_load.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.purchase.cancelled",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.purchase.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,identityChanged:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.purchase.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.realtime.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.realtime.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.restore_purchases.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.restore_purchases.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.revenuecat_initialize.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.server_refresh.failed",
+      "lvl": "error",
+      "keyset": "boundedEvent:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.server_refresh.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.server_refresh.failed",
+      "lvl": "error",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.server_refresh.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string,triggerCount:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.blocked",
+      "lvl": "warning",
+      "keyset": "phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.cancelled",
+      "lvl": "warning",
+      "keyset": "cacheStep:string,disposed:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.failed",
+      "lvl": "error",
+      "keyset": "cacheStep:string,disposed:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.failed",
+      "lvl": "error",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "subscription.sync.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,phase:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_cycle.blocked",
+      "lvl": "warning",
+      "keyset": "batteryLevel:string,batterySaver:string,reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_cycle.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,entityRef:string,errorCode:string,failureSubtype:string,retriable:string,runRef:string,socketFault:string,sourceFailureRef:string,step:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_cycle.degraded",
+      "lvl": "warning",
+      "keyset": "completed:string,errorCode:string,errorRuntimeType:string,failed:string,held:string,reason:string,runRef:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_cycle.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,runRef:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_cycle.degraded",
+      "lvl": "warning",
+      "keyset": "runRef:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_download.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,errorCode:string,failureSubtype:string,retriable:string,runRef:string,socketFault:string,sourceFailureRef:string,stage:string,store:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_download.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,errorCode:string,failureSubtype:string,retriable:string,runRef:string,socketFault:string,sourceFailureRef:string,stage:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_download.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,retriable:string,runRef:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_orphan_cleanup.degraded",
+      "lvl": "warning",
+      "keyset": "runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_orphan_cleanup.degraded",
+      "lvl": "warning",
+      "keyset": "runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_sync.failed",
+      "lvl": "error",
+      "keyset": "completed:string,elapsedMs:string,errorCode:string,failed:string,operation:string,stage:string,status:string,total:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.attachment_sync.failed",
+      "lvl": "error",
+      "keyset": "completed:string,elapsedMs:string,failed:string,operation:string,stage:string,status:string,total:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_observation.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_session.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_session.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_session.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_session.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,scope:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.auth_token_refresh.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,flow:string,operationId:string,providerCode:string,reason:string,stage:string,statusCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,flow:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.blocked",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,kind:string,operationId:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,flow:string,operationId:string,providerCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.cancelled",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,flow:string,operationId:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.cancelled",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,flow:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,failureType:string,flow:string,operationId:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,failureType:string,flow:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,kind:string,operationId:string,outcome:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,failureType:string,flow:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,failureType:string,flow:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "failureType:string,flow:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.failed",
+      "lvl": "error",
+      "keyset": "flow:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operationId:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.authentication.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,operationId:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.blocked",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "operation:string,ownershipFailure:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.failed",
+      "lvl": "error",
+      "keyset": "operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cloud_account.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,operationId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.connector_metadata_job.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,itemCount:string,itemKind:string,metadataSyncType:string,pageCount:string,provider:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.blocked",
+      "lvl": "warning",
+      "keyset": "hasError:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.blocked",
+      "lvl": "warning",
+      "keyset": "hasError:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,runId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "attachMs:string,blobAction:string,enginePhase:string,errorCode:string,errorRuntimeType:string,failureSubtype:string,reason:string,retriable:string,retryState:string,runRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "attachMs:string,blobAction:string,enginePhase:string,errorCode:string,failureSubtype:string,retriable:string,retryState:string,runRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "attachMs:string,conflicts:string,deferredDependencies:string,elapsedMs:string,healed:string,localChanges:string,pulled:string,pullMs:string,pushed:string,pushMs:string,quarantined:string,releasedAttachmentHolds:string,remaining:string,reminderRetries:string,runRef:string,serverCleanup:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "attachMs:string,conflicts:string,deferredDependencies:string,elapsedMs:string,healed:string,localChanges:string,pulled:string,pullMs:string,pushed:string,pushMs:string,quarantined:string,remaining:string,reminderRetries:string,runRef:string,serverCleanup:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,errorCode:string,errorRuntimeType:string,pulledCount:string,pushedCount:string,reason:string,settingsType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,errorCode:string,errorRuntimeType:string,reason:string,settingsType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "hasError:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.degraded",
+      "lvl": "warning",
+      "keyset": "pulledCount:string,pushedCount:string,quarantinedCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "attachMs:string,blobAction:string,enginePhase:string,errorCode:string,errorRuntimeType:string,failureSubtype:string,reason:string,retriable:string,retryState:string,runRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "attachMs:string,blobAction:string,enginePhase:string,errorCode:string,failureSubtype:string,retriable:string,retryState:string,runRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "attachMs:string,enginePhase:string,errorCode:string,errorRuntimeType:string,reason:string,retryState:string,runRef:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "attachMs:string,enginePhase:string,errorCode:string,retryState:string,runRef:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,runRef:string,serverCode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "entityType:string,errorCode:string,errorRuntimeType:string,reason:string,settingsType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "failureSubtype:string,retriable:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.failed",
+      "lvl": "error",
+      "keyset": "runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,runId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.cycle.timed_out",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,reason:string,timedOut:string,trail:string,trigger:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.decryption_attempt.degraded",
+      "lvl": "warning",
+      "keyset": "stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.encryption_identity.failed",
+      "lvl": "error",
+      "keyset": "ownershipFailure:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.encryption_identity.failed",
+      "lvl": "error",
+      "keyset": "stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.encryption_identity.failed",
+      "lvl": "error",
+      "keyset": "step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.engine_activity.degraded",
+      "lvl": "warning",
+      "keyset": "backoffMs:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.engine_activity.degraded",
+      "lvl": "warning",
+      "keyset": "failureCount:string,hasReason:string,previousState:string,state:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.entity_pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.entity_pull.failed",
+      "lvl": "error",
+      "keyset": "entityType:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.footer_status_reported.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.header_status_reported.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_background_send.timed_out",
+      "lvl": "warning",
+      "keyset": "durationMs:string,errorCode:string,errorRuntimeType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_outbox_foreground.blocked",
+      "lvl": "warning",
+      "keyset": "count:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_outbox.cancelled",
+      "lvl": "warning",
+      "keyset": "attempt:string,clientMessageId:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,failureCategory:string,gatewayId:string,kind:string,messageId:string,name:string,origin:string,outcome:string,protocolVersion:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_outbox.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,clientMessageId:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,failureCategory:string,gatewayId:string,kind:string,messageId:string,name:string,origin:string,outcome:string,protocolVersion:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_outbox.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,clientMessageId:string,elapsedMs:string,errorCode:string,failureClass:string,gatewayId:string,httpStatus:string,kind:string,lifecycleState:string,messageId:string,outcome:string,protocolVersion:string,reason:string,relayCode:string,requestStage:string,socketFault:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,delayMs:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,downMs:string,errorCode:string,failureCategory:string,failureClass:string,failureCount:string,httpStatus:string,lifecycleState:string,name:string,origin:string,relayCode:string,requestStage:string,retryDelayMs:string,socketFault:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,failureClass:string,httpStatus:string,lifecycleState:string,name:string,origin:string,relayCode:string,requestStage:string,retryAfterMs:string,retryDelayMs:string,socketFault:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,failureClass:string,httpStatus:string,lifecycleState:string,name:string,origin:string,relayCode:string,requestStage:string,socketFault:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,lifecycleState:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,name:string,origin:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.failed",
+      "lvl": "error",
+      "keyset": "attempt:string,errorCode:string,failureCategory:string,failureClass:string,httpStatus:string,lifecycleState:string,name:string,origin:string,relayCode:string,requestStage:string,socketFault:string,trail:string,willRetry:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.hermes_session.timed_out",
+      "lvl": "warning",
+      "keyset": "errorCode:string,failureCategory:string,failureClass:string,httpStatus:string,lifecycleState:string,name:string,origin:string,relayCode:string,requestStage:string,socketFault:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.local_orphan_cleanup.failed",
+      "lvl": "error",
+      "keyset": "runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.parent_resolution.degraded",
+      "lvl": "warning",
+      "keyset": "disposition:string,entityRef:string,entityType:string,parentRef:string,reason:string,relation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.parent_resolution.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,matchedBy:string,phase:string,reason:string,relation:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.parent_resolution.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,parentRef:string,reason:string,relation:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.passphrase_authentication.blocked",
+      "lvl": "warning",
+      "keyset": "method:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.post_sync_callback.degraded",
+      "lvl": "warning",
+      "keyset": "apiKeyOutcome:string,errorCode:string,errorRuntimeType:string,reason:string,retryState:string,runRef:string,settingsPulled:string,settingsPushed:string,source:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.preference_pull.failed",
+      "lvl": "error",
+      "keyset": "duration:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.preference_push.failed",
+      "lvl": "error",
+      "keyset": "duration:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.profile_last_sync.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.progress_guard.degraded",
+      "lvl": "warning",
+      "keyset": "completed:string,phase:string,total:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,entityType:string,reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entity:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,errorCode:string,errorRuntimeType:string,phase:string,reason:string,runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,errorCode:string,errorRuntimeType:string,reason:string,runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,errorCode:string,reason:string,syncRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,reason:string,syncRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,settingsType:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,elapsedMs:string,entityType:string,operation:string,settingsType:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.pull.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,elapsedMs:string,entityType:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.blocked",
+      "lvl": "warning",
+      "keyset": "hasError:string,mode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.blocked",
+      "lvl": "warning",
+      "keyset": "hasError:string,mode:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.degraded",
+      "lvl": "warning",
+      "keyset": "batch:string,pushed:string,runRef:string,skipped:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.degraded",
+      "lvl": "warning",
+      "keyset": "count:string,reason:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,failedCount:string,heldCount:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_batch.degraded",
+      "lvl": "warning",
+      "keyset": "hasError:string,mode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_item.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,entityType:string,errorCode:string,failureSubtype:string,reason:string,retriable:string,rowRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_item.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,reason:string,rowRef:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_item.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,errorCode:string,failureSubtype:string,reason:string,retriable:string,rowRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push_item.degraded",
+      "lvl": "warning",
+      "keyset": "entityType:string,reason:string,rowRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.blocked",
+      "lvl": "warning",
+      "keyset": "apiKeyBlockedReason:string,entityType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,entityType:string,reason:string,settingsType:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.degraded",
+      "lvl": "warning",
+      "keyset": "deferredDependencies:string,localChanges:string,mode:string,pushedCount:string,remainingCount:string,reminderRetries:string,runId:string,serverCleanup:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.degraded",
+      "lvl": "warning",
+      "keyset": "deferredDependencies:string,localChanges:string,mode:string,pushedCount:string,remainingCount:string,reminderRetries:string,runRef:string,serverCleanup:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.degraded",
+      "lvl": "warning",
+      "keyset": "entity:string,runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.failed",
+      "lvl": "error",
+      "keyset": "blobAction:string,errorCode:string,failureSubtype:string,mode:string,retriable:string,runRef:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.failed",
+      "lvl": "error",
+      "keyset": "entity:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.failed",
+      "lvl": "error",
+      "keyset": "failureSubtype:string,mode:string,retriable:string,runId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.timed_out",
+      "lvl": "warning",
+      "keyset": "boundedEvent:string,budget:string,elapsedMs:string,entityType:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.push.timed_out",
+      "lvl": "warning",
+      "keyset": "budget:string,elapsedMs:string,entityType:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.queue_access.failed",
+      "lvl": "error",
+      "keyset": "action:string,errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.queue_access.failed",
+      "lvl": "error",
+      "keyset": "action:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.queue_item.degraded",
+      "lvl": "warning",
+      "keyset": "queueRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.read_status.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,ownershipFailure:string,reason:string,rowRef:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.read_status.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,ownershipFailure:string,rowRef:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.read_status.degraded",
+      "lvl": "warning",
+      "keyset": "rowRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_auth_refresh.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_channel.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_reconnect.degraded",
+      "lvl": "warning",
+      "keyset": "attempt:string,reason:string,retryDelay:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.blocked",
+      "lvl": "warning",
+      "keyset": "accountState:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.degraded",
+      "lvl": "warning",
+      "keyset": "retryDelay:string,status:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.failed",
+      "lvl": "error",
+      "keyset": "budget:string,eventId:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operationId:string,reason:string,stage:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_subscribe.timed_out",
+      "lvl": "warning",
+      "keyset": "retryDelay:string,status:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_update.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,providerCode:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_update.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,errorRuntimeType:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.realtime_update.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.remote_blob.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,errorCode:string,failureSubtype:string,httpStatus:string,retriable:string,retryState:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.remote_blob.degraded",
+      "lvl": "warning",
+      "keyset": "blobAction:string,errorCode:string,failureSubtype:string,retriable:string,retryState:string,socketFault:string,sourceFailureRef:string,syncPhase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.remote_count.degraded",
+      "lvl": "warning",
+      "keyset": "entity:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.remote_count.degraded",
+      "lvl": "warning",
+      "keyset": "runRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.remote_wipe.failed",
+      "lvl": "error",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.scheduler_lifecycle.degraded",
+      "lvl": "warning",
+      "keyset": "entityKind:string,failureClass:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.scheduler_lifecycle.failed",
+      "lvl": "error",
+      "keyset": "entityKind:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.server_ack.degraded",
+      "lvl": "warning",
+      "keyset": "entityRef:string,entityType:string,table:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.sidebar_status_reported.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.status.degraded",
+      "lvl": "warning",
+      "keyset": "errorCode:string,reason:string,sourceFailureRef:string,state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.version.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,requestRef:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.version.degraded",
+      "lvl": "warning",
+      "keyset": "runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.version.failed",
+      "lvl": "error",
+      "keyset": "runRef:string,step:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "sync.version.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "tools.url_fetch.degraded",
+      "lvl": "warning",
+      "keyset": "failureType:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "tools.url_fetch.degraded",
+      "lvl": "warning",
+      "keyset": "failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "tools.url_fetch.timed_out",
+      "lvl": "warning",
+      "keyset": "failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.cloud_speech_generate.degraded",
+      "lvl": "warning",
+      "keyset": "modelId:string,phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.deep_link_receive.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,phase:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.deep_link_receive.failed",
+      "lvl": "error",
+      "keyset": "failureType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.diagram_processing.degraded",
+      "lvl": "warning",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.framework_error.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.guarded_action.failed",
+      "lvl": "error",
+      "keyset": "errorCode:string,errorRuntimeType:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_attachment.cancelled",
+      "lvl": "warning",
+      "keyset": "acceptedCount:string,elapsedMs:string,operation:string,reason:string,rejectedCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_chat_action.cancelled",
+      "lvl": "warning",
+      "keyset": "acceptedCount:string,elapsedMs:string,operation:string,platform:string,rejectedCount:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_chat_action.degraded",
+      "lvl": "warning",
+      "keyset": "conversationId:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_chat_action.degraded",
+      "lvl": "warning",
+      "keyset": "elapsedMs:string,errorCode:string,failureCategory:string,operation:string,platform:string,result:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_chat_action.failed",
+      "lvl": "error",
+      "keyset": "conversationId:string,elapsedMs:string,errorCode:string,errorRuntimeType:string,operation:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.hermes_chat_action.failed",
+      "lvl": "error",
+      "keyset": "elapsedMs:string,errorCode:string,errorRuntimeType:string,failureCategory:string,name:string,operation:string,origin:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.image_render.degraded",
+      "lvl": "warning",
+      "keyset": "entityKind:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.manual_pair_paste.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.notification_open.degraded",
+      "lvl": "warning",
+      "keyset": "conversationId:string,errorCode:string,errorRuntimeType:string,messageId:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.notification_permission.blocked",
+      "lvl": "warning",
+      "keyset": "state:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.onboarding_choice.cancelled",
+      "lvl": "warning",
+      "keyset": "choice:string,elapsedMs:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.pending_identity_action.cancelled",
+      "lvl": "warning",
+      "keyset": "errorCode:string,operation:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.privacy_setting.blocked",
+      "lvl": "warning",
+      "keyset": "reason:string,setting:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.recording_stop.degraded",
+      "lvl": "warning",
+      "keyset": "phase:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.recovery_clipboard_expiry.degraded",
+      "lvl": "warning",
+      "keyset": "reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.render_section.degraded",
+      "lvl": "warning",
+      "keyset": "entityKind:string,errorCode:string,errorRuntimeType:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.update_check.failed",
+      "lvl": "error",
+      "keyset": "manifestCode:string,operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.update_check.failed",
+      "lvl": "error",
+      "keyset": "operation:string,timedOut:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.update_check.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.window_state.degraded",
+      "lvl": "warning",
+      "keyset": "action:string,fallback:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.window_state.degraded",
+      "lvl": "warning",
+      "keyset": "fallback:string,reason:string,trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": "ui.zone_error.failed",
+      "lvl": "error",
+      "keyset": "trail:string",
+      "fields_type": "object"
+    },
+    {
+      "event": null,
+      "lvl": "error",
+      "keyset": null,
+      "fields_type": null
+    },
+    {
+      "event": null,
+      "lvl": "info",
+      "keyset": null,
+      "fields_type": null
+    },
+    {
+      "event": null,
+      "lvl": "warning",
+      "keyset": null,
+      "fields_type": null
+    }
+  ],
+  "app_logs_vocab_values": [
+    {
+      "event": "agent.runtime_composer_send.blocked",
+      "k": "route",
+      "v": "v2_agent"
+    },
+    {
+      "event": "agent.runtime_composer_send.blocked",
+      "k": "route",
+      "v": "v2_plain"
+    },
+    {
+      "event": "agent.runtime_composer_send.blocked",
+      "k": "route",
+      "v": "v2_resume"
+    },
+    {
+      "event": "agent.tool_fault.failed",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "agent.tool_fault.failed",
+      "k": "provider",
+      "v": "selfhosted"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "k": "provider",
+      "v": "google"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "k": "provider",
+      "v": "open_ai"
+    },
+    {
+      "event": "analytics.cost_recording.blocked",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "api.hermes_live_socket.degraded",
+      "k": "provider",
+      "v": "hermes"
+    },
+    {
+      "event": "api.hermes_relay_reachability.degraded",
+      "k": "provider",
+      "v": "hermes"
+    },
+    {
+      "event": "api.http_request.timed_out",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "api.http_request.timed_out",
+      "k": "provider",
+      "v": "self_hosted"
+    },
+    {
+      "event": "api.provider.blocked",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "api.provider.degraded",
+      "k": "provider",
+      "v": "gemini"
+    },
+    {
+      "event": "api.provider.degraded",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "api.provider.degraded",
+      "k": "provider",
+      "v": "s3"
+    },
+    {
+      "event": "api.provider.degraded",
+      "k": "provider",
+      "v": "self_hosted"
+    },
+    {
+      "event": "api.provider.failed",
+      "k": "provider",
+      "v": "gemini"
+    },
+    {
+      "event": "api.provider.failed",
+      "k": "provider",
+      "v": "openai"
+    },
+    {
+      "event": "api.provider.failed",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "api.provider.failed",
+      "k": "provider",
+      "v": "s3"
+    },
+    {
+      "event": "api.provider.failed",
+      "k": "provider",
+      "v": "self_hosted"
+    },
+    {
+      "event": "api.provider.timed_out",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "api.zdr_catalog.timed_out",
+      "k": "provider",
+      "v": "openrouter"
+    },
+    {
+      "event": "backup.provider_auth.blocked",
+      "k": "provider",
+      "v": "google_drive"
+    },
+    {
+      "event": "backup.provider_sign_in.cancelled",
+      "k": "provider",
+      "v": "google_drive"
+    },
+    {
+      "event": "chat.api_request.failed",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "chat.cost_settlement.blocked",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "chat.credential.blocked",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "chat.title_generation.degraded",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "k": "provider",
+      "v": "google"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "model.catalog_provider.failed",
+      "k": "provider",
+      "v": "self_hosted"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "k": "provider",
+      "v": "open_ai"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "model.catalog_provider.timed_out",
+      "k": "provider",
+      "v": "self_hosted"
+    },
+    {
+      "event": "performance.bounded_operation.timed_out",
+      "k": "provider",
+      "v": "open_ai"
+    },
+    {
+      "event": "settings.api_key_validate.degraded",
+      "k": "provider",
+      "v": "open_ai"
+    },
+    {
+      "event": "settings.api_key_validate.degraded",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "settings.api_key_validate.failed",
+      "k": "provider",
+      "v": "open_router"
+    },
+    {
+      "event": "sync.connector_metadata_job.degraded",
+      "k": "provider",
+      "v": "gmail"
+    },
+    {
+      "event": "sync.connector_metadata_job.degraded",
+      "k": "provider",
+      "v": "google_drive"
+    }
+  ],
+  "milestone_shapes": [
+    {
+      "milestone": "api_key_added",
+      "platform": "android",
+      "keyset": "provider:string",
+      "extra_type": "object"
+    },
+    {
+      "milestone": "api_key_added",
+      "platform": "linux",
+      "keyset": "provider:string",
+      "extra_type": "object"
+    },
+    {
+      "milestone": "api_key_added",
+      "platform": "windows",
+      "keyset": "provider:string",
+      "extra_type": "object"
+    },
+    {
+      "milestone": "first_conversation",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "first_conversation",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "first_conversation",
+      "platform": "windows",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "first_message",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "first_message",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "first_message",
+      "platform": "windows",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_first_message",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_first_message",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_pair_started",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_pair_started",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_paired",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "hermes_paired",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "install",
+      "platform": "android",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "install",
+      "platform": "linux",
+      "keyset": null,
+      "extra_type": null
+    },
+    {
+      "milestone": "install",
+      "platform": "windows",
+      "keyset": null,
+      "extra_type": null
+    }
+  ],
+  "milestone_extra_values": [
+    {
+      "milestone": "api_key_added",
+      "k": "provider",
+      "val": "google"
+    },
+    {
+      "milestone": "api_key_added",
+      "k": "provider",
+      "val": "openAi"
+    },
+    {
+      "milestone": "api_key_added",
+      "k": "provider",
+      "val": "openRouter"
+    }
+  ],
+  "feature_names": [
+    {
+      "feature_name": "agent_mode"
+    },
+    {
+      "feature_name": "backup_create"
+    },
+    {
+      "feature_name": "chat_export"
+    },
+    {
+      "feature_name": "hermes_message"
+    },
+    {
+      "feature_name": "image_attachment"
+    },
+    {
+      "feature_name": "sync_enable"
+    },
+    {
+      "feature_name": "voice_input"
+    },
+    {
+      "feature_name": "voice_output"
+    },
+    {
+      "feature_name": "web_search"
+    }
+  ]
+}

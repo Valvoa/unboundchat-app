@@ -1,0 +1,314 @@
+{
+  "public_test_material": true,
+  "seeds": {
+    "connector_sign": "0101010101010101010101010101010101010101010101010101010101010101",
+    "phone_sign": "0303030303030303030303030303030303030303030303030303030303030303",
+    "phone_enc": "0404040404040404040404040404040404040404040404040404040404040404",
+    "stream_key": "0505050505050505050505050505050505050505050505050505050505050505",
+    "ephemeral": "0606060606060606060606060606060606060606060606060606060606060606"
+  },
+  "context": {
+    "binding": "gw-desktop-vector",
+    "membership_epoch": 7,
+    "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+    "connector": {
+      "id": "11111111111111111111111111111111",
+      "key_id": "12121212121212121212121212121212",
+      "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+      "enc_key": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59"
+    },
+    "phone": {
+      "id": "21212121212121212121212121212121",
+      "key_id": "22222222222222222222222222222222",
+      "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+      "enc_key": "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b"
+    },
+    "session_epoch": 9,
+    "now": 1800000000000
+  },
+  "setup": {
+    "body": {
+      "v": 1,
+      "extension": "desktop_stream_v1",
+      "binding": "gw-desktop-vector",
+      "connector": "11111111111111111111111111111111",
+      "phone": "21212121212121212121212121212121",
+      "key_id": "22222222222222222222222222222222",
+      "membership_epoch": 7,
+      "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+      "session_epoch": 9,
+      "stream_id": "41414141414141414141414141414141",
+      "issued": 1800000000000,
+      "expires": 1800000600000,
+      "mode": "watch",
+      "clipboard": false
+    },
+    "wrap": {
+      "enc": "f5b2d6e60f9477e310c2982daaa6c9136c108a1777c5947e448fa37d68174557",
+      "ct": "e576c21d9b95d8ae738764f2e304dfbeb7801908cfe17d66ab74173e254a7989fb35c515f818d4572d55bcb1929db7d2"
+    },
+    "signature": "2739c13123206517f4358e799dda46ecbeefede142fc563c727f4bb40cbb75cdd78691e1a8707ffb68ab547d655beec5f72a82bde569c5b51c4be5d6b18ee607"
+  },
+  "setup_hash": "e3670f96a1005556865b7725ca7be04cf0dbf173994927f7bf7e466698212895",
+  "ack": {
+    "setup_hash": "e3670f96a1005556865b7725ca7be04cf0dbf173994927f7bf7e466698212895",
+    "signature": "4ce52cc71cfa8de601f767bee6ba7e1f2642852d48fdcf392062911248b0f2ab340d1f9fe09b2288071ba370fa0cc0f4e7e3061db9288930193663bfa0afea09"
+  },
+  "directions": [
+    {
+      "direction": "connector_to_phone",
+      "key": "bacbc3bc281113bf5c5b3d3123c2819859374dc73c6c057a0b417ca159133172",
+      "base_nonce": "deb58c9c4b657ebc58521b0f",
+      "first_nonce": "deb58c9c4b657ebc58521b0e"
+    },
+    {
+      "direction": "phone_to_connector",
+      "key": "618f2f4dad6e620369cc3051fbb653308f137deea080df360be06380805ba47d",
+      "base_nonce": "4a1af0b125cee222ee7150d0",
+      "first_nonce": "4a1af0b125cee222ee7150d1"
+    }
+  ],
+  "frames": [
+    {
+      "plain": "524642203030332e3030380a",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      }
+    },
+    {
+      "plain": "0101",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 2,
+          "type": "rfb",
+          "length": 2
+        },
+        "ciphertext": "59fe672d24161f5cbd7ed87517e639f584de"
+      }
+    },
+    {
+      "plain": "0401000000000041",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "phone_to_connector",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 8
+        },
+        "ciphertext": "f3c89ab719825af1d023929ce3dd766559fa7dd4d8557045"
+      }
+    }
+  ],
+  "negatives": [
+    {
+      "name": "replay",
+      "accept_first": true,
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "replay_rejected"
+    },
+    {
+      "name": "gap",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 2,
+          "type": "rfb",
+          "length": 2
+        },
+        "ciphertext": "59fe672d24161f5cbd7ed87517e639f584de"
+      },
+      "error": "sequence_gap"
+    },
+    {
+      "name": "old_epoch",
+      "context": {
+        "binding": "gw-desktop-vector",
+        "membership_epoch": 7,
+        "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+        "connector": {
+          "id": "11111111111111111111111111111111",
+          "key_id": "12121212121212121212121212121212",
+          "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc_key": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59"
+        },
+        "phone": {
+          "id": "21212121212121212121212121212121",
+          "key_id": "22222222222222222222222222222222",
+          "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+          "enc_key": "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b"
+        },
+        "session_epoch": 10,
+        "now": 1800000000000
+      },
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "stale_epoch"
+    },
+    {
+      "name": "old_membership",
+      "context": {
+        "binding": "gw-desktop-vector",
+        "membership_epoch": 8,
+        "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+        "connector": {
+          "id": "11111111111111111111111111111111",
+          "key_id": "12121212121212121212121212121212",
+          "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc_key": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59"
+        },
+        "phone": {
+          "id": "21212121212121212121212121212121",
+          "key_id": "22222222222222222222222222222222",
+          "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+          "enc_key": "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b"
+        },
+        "session_epoch": 9,
+        "now": 1800000000000
+      },
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "stale_epoch"
+    },
+    {
+      "name": "wrong_phone",
+      "context": {
+        "binding": "gw-desktop-vector",
+        "membership_epoch": 7,
+        "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+        "connector": {
+          "id": "11111111111111111111111111111111",
+          "key_id": "12121212121212121212121212121212",
+          "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc_key": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59"
+        },
+        "phone": {
+          "id": "51515151515151515151515151515151",
+          "key_id": "22222222222222222222222222222222",
+          "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+          "enc_key": "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b"
+        },
+        "session_epoch": 9,
+        "now": 1800000000000
+      },
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "wrong_phone"
+    },
+    {
+      "name": "wrong_direction",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "phone_to_connector",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 8
+        },
+        "ciphertext": "f3c89ab719825af1d023929ce3dd766559fa7dd4d8557045"
+      },
+      "error": "wrong_direction"
+    },
+    {
+      "name": "tag",
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "097bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "invalid_frame"
+    },
+    {
+      "name": "expiry",
+      "context": {
+        "binding": "gw-desktop-vector",
+        "membership_epoch": 7,
+        "list_hash": "3131313131313131313131313131313131313131313131313131313131313131",
+        "connector": {
+          "id": "11111111111111111111111111111111",
+          "key_id": "12121212121212121212121212121212",
+          "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+          "enc_key": "ce8d3ad1ccb633ec7b70c17814a5c76ecd029685050d344745ba05870e587d59"
+        },
+        "phone": {
+          "id": "21212121212121212121212121212121",
+          "key_id": "22222222222222222222222222222222",
+          "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+          "enc_key": "ac01b2209e86354fb853237b5de0f4fab13c7fcbf433a61c019369617fecf10b"
+        },
+        "session_epoch": 9,
+        "now": 1800000600000
+      },
+      "frame": {
+        "header": {
+          "v": 1,
+          "stream_id": "41414141414141414141414141414141",
+          "direction": "connector_to_phone",
+          "sequence": 1,
+          "type": "rfb",
+          "length": 12
+        },
+        "ciphertext": "c97bbabaa4177f73662971de0cfb667ad9c23b1a83b246f8a9c72bbf"
+      },
+      "error": "stream_expired"
+    }
+  ]
+}

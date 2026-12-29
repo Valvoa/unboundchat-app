@@ -1,0 +1,14 @@
+{
+  "lib/services/platform/render_mode_channel.dart#RenderModeChannel._read#1": {
+    "member": "invokeMethod",
+    "digest": "8dab4e016c745fb5d4ab67eb218012af553cd3c2ab6a9119b9e780a5ff83ba55",
+    "classifications": []
+  },
+  "lib/services/platform/render_mode_channel.dart#RenderModeChannel.write#1": {
+    "member": "invokeMethod",
+    "digest": "660cc1b07f87b474879bb5fa07a6dd76e68cae819bd966c4aec70ff13676d795",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

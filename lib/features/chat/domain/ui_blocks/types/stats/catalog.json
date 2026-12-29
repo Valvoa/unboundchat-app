@@ -1,0 +1,19 @@
+{
+  "type": "stats",
+  "introducedIn": 1,
+  "whenToUse": "Headline numbers; facts for specifications.",
+  "schema": "Required: items. Each item: label, value",
+  "limits": "1–4 items; value is a string, even for a number.",
+  "example": {
+    "type": "stats",
+    "items": [
+      {
+        "label": "Time",
+        "value": "2 h",
+        "note": "Each way"
+      }
+    ]
+  },
+  "legacyRelayLine": "{\"type\":\"stats\",\"items\":[{\"label\":\"…\",\"value\":\"…\",\"note\":\"…\"}]}. Max 4 items.",
+  "legacyAppLine": "{\"type\":\"stats\",\"items\":[{\"label\":\"…\",\"value\":\"…\",\"note\":\"…\"}]}. Max 4 items."
+}

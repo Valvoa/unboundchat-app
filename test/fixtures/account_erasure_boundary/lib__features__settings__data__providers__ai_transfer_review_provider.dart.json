@@ -1,0 +1,12 @@
+{
+  "lib/features/settings/data/providers/ai_transfer_review_provider.dart#AiTransferPermissionSession.revoke#1": {
+    "member": "revoke",
+    "digest": "f84a2ed81103971d21701f4923c26cf72f28911f9dd0640b5ebeab251c5ceba0",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/ai_transfer_review_provider.dart#AiTransferReviewPlan.approve#1": {
+    "member": "approve",
+    "digest": "cec0e2d6328d3605df7f3d5ffae22562804f39292578afea2e88da3b7ec7f430",
+    "classifications": []
+  }
+}

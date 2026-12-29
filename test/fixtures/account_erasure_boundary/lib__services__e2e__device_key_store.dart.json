@@ -1,0 +1,31 @@
+{
+  "lib/services/e2e/device_key_store.dart#DeviceKeyStore._read#1": {
+    "member": "_write",
+    "digest": "2ce26f48c5475adfe1c8ba2d66c97108cdaf60e2de6e2f11b75e1c76ee66e173",
+    "classifications": []
+  },
+  "lib/services/e2e/device_key_store.dart#DeviceKeyStore._write#1": {
+    "member": "write",
+    "digest": "ca58e98223acacc9341225b35e2c7aa251c94ed5953a0986300988959758229f",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/e2e/device_key_store.dart#DeviceKeyStore.loadOrCreate#1": {
+    "member": "_write",
+    "digest": "20c539ed4248834a1c09312fd6728e8407c805dbb7cde0e9f6025a98d0ee3183",
+    "classifications": []
+  },
+  "lib/services/e2e/device_key_store.dart#DeviceKeyStore.rotateEncryptionKey#1": {
+    "member": "_write",
+    "digest": "aa2c622090d6aaa6ff910172c0fdf32dce1ce2de0e2764074da9d43b31378bfe",
+    "classifications": []
+  },
+  "lib/services/e2e/device_key_store.dart#DeviceKeyStore.wipe#1": {
+    "member": "delete",
+    "digest": "49db9895a74ca70015c3fa1736ce9725234b0b29ceb03e63738557d00dc38413",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

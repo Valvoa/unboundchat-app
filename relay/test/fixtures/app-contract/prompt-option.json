@@ -1,0 +1,12 @@
+{
+  "keys": [
+    "id",
+    "label",
+    "style"
+  ],
+  "sample": {
+    "id": "once",
+    "label": "Allow Once",
+    "style": "primary"
+  }
+}

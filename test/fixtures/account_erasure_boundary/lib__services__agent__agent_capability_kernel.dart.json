@@ -1,0 +1,16 @@
+{
+  "lib/services/agent/agent_capability_kernel.dart#AgentCapabilityKernel._execute#1": {
+    "member": "execute",
+    "digest": "24ed7c564186fcb2ad6aed7dc5743ca4cc63d237d214953bab451cf9367fd7da",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/agent_capability_kernel.dart#AgentCapabilityKernel.execute#1": {
+    "member": "_execute",
+    "digest": "5f2f2d339984eedace0cf0944201522002c8e3a42750bfcdd0a28493bfb5eb59",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

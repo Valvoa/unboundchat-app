@@ -1,0 +1,17 @@
+{
+  "type": "event",
+  "introducedIn": 2,
+  "whenToUse": "One calendar occasion; dayplan for stops, timeline for milestones.",
+  "schema": "Required: title, start",
+  "limits": "end>start; one moment: start alone. allDay still needs timestamps, exclusive end on a later day. notes ≤2000.",
+  "example": {
+    "type": "event",
+    "title": "Walk",
+    "start": "2026-10-20T10:00:00+01:00",
+    "end": "2026-10-20T11:00:00+01:00",
+    "allDay": false,
+    "location": "La Laguna",
+    "notes": "Bring water.",
+    "url": "https://example.org/walk"
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.allowsTransfer#1": {
+    "member": "list",
+    "digest": "a00d7864b68d019a567e2a0955affaadea5c0de124866bea28c33b7a46303766",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.approve#1": {
+    "member": "grant",
+    "digest": "255f4d271bcf080b9ac290b616b58afe674b6d3d0ebcfa1da395d8d4751ba13f",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.grantInstanceId#1": {
+    "member": "grantInstanceId",
+    "digest": "4febd36aeebff83cca6a9e9eb7b68d88a58889ddf8f4f402028f12daabf34590",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.isAllowed#1": {
+    "member": "contains",
+    "digest": "9a25580a3dc0854e929f3865a380c60638b44eb61578606e86b39482120dfee0",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.revoke#1": {
+    "member": "revoke",
+    "digest": "a1ab06edaf2ed119f3d1349f93031fd3dda0d77e906710912db7f7d5b7f966ae",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent.dart#AiTransferConsentService.savedScopes#1": {
+    "member": "list",
+    "digest": "05f6bcb1ffdc69dc3b4f43929dc947a23fa92dc10a2cb99d5b246f8e02b5d605",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

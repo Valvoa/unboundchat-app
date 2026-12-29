@@ -1,0 +1,29 @@
+{
+  "type": "ticker",
+  "introducedIn": 3,
+  "whenToUse": "Clearly labelled user-supplied or tool-returned quote snapshots; use ticker, not facts/stats.",
+  "schema": "Required: symbol, name, price, currency, asOf. Optional stats: each label, value",
+  "limits": "symbol ≤16, name/asOf ≤80, currency ≤8 (ISO 4217 or unit); asOf timestamp. range 1D|5D|1M|6M|1Y|5Y|MAX; series ≤240 numbers, stats ≤8 (label ≤80, value ≤120), source ≤60. Preserve the supplied time and source; label user-supplied data in prose; never label supplied/historic numbers as live. Never invent prices/changes/history/source. No portfolio advice.",
+  "example": {
+    "type": "ticker",
+    "symbol": "EUR/USD",
+    "name": "Euro / Dollar",
+    "price": 1.0842,
+    "currency": "USD",
+    "change": 0.0021,
+    "changePct": 0.19,
+    "asOf": "2026-10-16T17:30:00+02:00",
+    "source": "Sample feed",
+    "range": "1D",
+    "series": [
+      1.0821,
+      1.0842
+    ],
+    "stats": [
+      {
+        "label": "Open",
+        "value": "1.0821"
+      }
+    ]
+  }
+}

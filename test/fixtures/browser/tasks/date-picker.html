@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>date-picker</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','date-picker');</script>
+<label>Native date<input id="date" type="date" min="2026-10-01" max="2026-10-31" required onchange="record('date',this.value)"></label><button onclick="document.querySelector('#calendar').hidden=false">Open calendar</button><div id="calendar" role="dialog" aria-label="October 2026" hidden><button onclick="record('customDate','2026-10-08');this.parentElement.hidden=true">8 October 2026</button></div>

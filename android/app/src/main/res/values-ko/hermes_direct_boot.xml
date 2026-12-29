@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="hermes_direct_boot_new_message">새 메시지</string>
+    <string name="hermes_direct_boot_channel_name">Hermes 메시지</string>
+    <string name="hermes_direct_boot_channel_description">Hermes 에이전트가 보낸 메시지</string>
+</resources>

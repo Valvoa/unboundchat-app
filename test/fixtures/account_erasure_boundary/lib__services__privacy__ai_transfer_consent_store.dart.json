@@ -1,0 +1,121 @@
+{
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore._read#1": {
+    "member": "_write",
+    "digest": "25b94cab6a2f86444fbab397747f4109e56f5f6ac186df1c046e3f1df800c0bb",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore._write#1": {
+    "member": "delete",
+    "digest": "bd319b46a7b8a3079924a66de69743d37781ba4720d5bc0d6ff4db39a791d80f",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore._write#2": {
+    "member": "write",
+    "digest": "df619ac6bec4aeebb111aab95f9888b8fd2b494dd854a0b8f6750a8b3b35adc0",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore._write#3": {
+    "member": "_read",
+    "digest": "b2337cdea24b85efc83c7e4a0b23b1cadcc86bf9e7a7d2b77069df951fa81e7c",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.contains#1": {
+    "member": "_read",
+    "digest": "a3a4e279dc8ee890cec274e1bb170f103f8d200abd405b9c7213eefd1b0adb55",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.eraseAccount#1": {
+    "member": "revoke",
+    "digest": "f03b07baa89b17606f0483caeaf8c536404bf9a6f668695001a417fff204f28f",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.grant#1": {
+    "member": "_read",
+    "digest": "7febbebeec679aaedf5e031e18b44c00b46b4961c1b7069f4f5487a9f87226c4",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.grant#2": {
+    "member": "_write",
+    "digest": "2fc572b2eccb2b9abfb048370e0d898b93ad4f5a5c299ce7096a7a34ce553ece",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.grant#3": {
+    "member": "_write",
+    "digest": "b1b84e6701c49f2a89241188519070b12bbd678f0df1d3fa6cd71aab18affc36",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.grantInstanceId#1": {
+    "member": "_read",
+    "digest": "abdf20afcb4860bc4ec498ef57cf7c3c464b855ff413dd44736507ce68f0d8ee",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.list#1": {
+    "member": "_read",
+    "digest": "77cdffd081ba07cb537db86a8224a1cc1f3d3302dfe28af9d1c6c7a67166f6d1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.purgeLegacyHermes#1": {
+    "member": "_read",
+    "digest": "3edd9d715087706ceaef1a5822a411ded58077b4c669fa0e657b90da711b7437",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.purgeLegacyHermes#2": {
+    "member": "_write",
+    "digest": "9390f97cb650c20012ace3d8e9fe4dc97c08a7d1ffada1785b8faae0d830e0d1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.revoke#1": {
+    "member": "_read",
+    "digest": "21f6552ab98c133409768e5312b575e7920ecef5b96c4bb1e496d70165bb0566",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AiTransferConsentStore.revoke#2": {
+    "member": "_write",
+    "digest": "0d734385944b52279137f01a3d627c7256274cdf4a69fd7c29331bbc8af17357",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AppleAiTransferConsentPersistence.delete#1": {
+    "member": "delete",
+    "digest": "86c10c74380bd7b77801789e554f783140dc16ba5acfcc0b083c7285d7748027",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/privacy/ai_transfer_consent_store.dart#AppleAiTransferConsentPersistence.write#1": {
+    "member": "write",
+    "digest": "7eaa74fc4fdd65effa2d6f15cb8e00e43376685ee521f768e3e52c80671002fa",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

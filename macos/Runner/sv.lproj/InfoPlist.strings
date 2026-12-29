@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat använder din mikrofon för att spela in röstmeddelanden. Du kan till exempel spela in en muntlig fråga som transkriberas för ett samtal med AI.";

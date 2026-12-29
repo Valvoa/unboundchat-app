@@ -1,0 +1,12 @@
+{
+  "lib/features/self_hosted/data/providers/self_hosted_providers.dart#SelfHostedEndpointsNotifier.addEndpoint#1": {
+    "member": "addEndpoint",
+    "digest": "e89916d68d8a1fea5decac0ef6fd8a8dc36a092c42e05c0293076fe3012602bd",
+    "classifications": []
+  },
+  "lib/features/self_hosted/data/providers/self_hosted_providers.dart#SelfHostedEndpointsNotifier.updateEndpoint#1": {
+    "member": "updateEndpoint",
+    "digest": "adf1a5c232d53d9b868b9c541c3f22c32a44d4af965379105a271ef067454875",
+    "classifications": []
+  }
+}

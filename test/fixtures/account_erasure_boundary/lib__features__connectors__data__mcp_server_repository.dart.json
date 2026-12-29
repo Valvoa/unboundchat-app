@@ -1,0 +1,16 @@
+{
+  "lib/features/connectors/data/mcp_server_repository.dart#McpServerRepository.addServer#1": {
+    "member": "write",
+    "digest": "e007276ee9528064e4c0db91592a46e90579bda0ad559e190954c377e59a6c2e",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/features/connectors/data/mcp_server_repository.dart#McpServerRepository.deleteServer#1": {
+    "member": "delete",
+    "digest": "877f9ccffe1a5bf2e153aeb6512ae47388e2ebfc61543b1f312531ec617a61b9",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

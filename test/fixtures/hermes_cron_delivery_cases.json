@@ -1,0 +1,162 @@
+[
+  {
+    "name": "full",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "CRLF",
+    "content": "Cronjob Response: Daily\r\n(job_id: abc)\r\n-------------\r\n\r\nHello\r\n\r\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 57
+    }
+  },
+  {
+    "name": "first chunk",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "last chunk",
+    "content": "Hello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": null,
+      "body": "Hello",
+      "bodyStart": 0
+    }
+  },
+  {
+    "name": "mismatched footer",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Other\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Other\").",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "complex name",
+    "content": "Cronjob Response: Новости → Hermes (\"news\") 😀\n(job_id: abc)\n-------------\n\n📰 News\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Новости → Hermes (\"news\") 😀\").",
+    "expected": {
+      "jobName": "Новости → Hermes (\"news\") 😀",
+      "jobId": "abc",
+      "body": "📰 News",
+      "bodyStart": 76
+    }
+  },
+  {
+    "name": "empty body",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\n\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "empty first chunk",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\n",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "empty last chunk",
+    "content": "\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": null,
+      "body": "",
+      "bodyStart": 0
+    }
+  },
+  {
+    "name": "middle lookalike",
+    "content": "Before\nCronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").\nAfter",
+    "expected": null
+  },
+  {
+    "name": "missing id",
+    "content": "Cronjob Response: Daily\n-------------\n\nHello",
+    "expected": null
+  },
+  {
+    "name": "trailing footer whitespace",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\"). \t\r\n",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "header line spaces",
+    "content": "Cronjob Response: Daily  \r\n(job_id: abc) \t\r\n------------- \r\n \r\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 63
+    }
+  },
+  {
+    "name": "empty name",
+    "content": "Cronjob Response:  \n(job_id: abc)\n-------------\n\nHello",
+    "expected": null
+  },
+  {
+    "name": "bad id",
+    "content": "Cronjob Response: Daily\n(job_id: a)b)\n-------------\n\nHello",
+    "expected": null
+  },
+  {
+    "name": "leading whitespace",
+    "content": " Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello",
+    "expected": null
+  },
+  {
+    "name": "body spaces preserved",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\n  Hello  \n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "  Hello  ",
+      "bodyStart": 53
+    }
+  },
+  {
+    "name": "footer not at end",
+    "content": "Hello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\"). suffix",
+    "expected": null
+  },
+  {
+    "name": "Unicode trailing whitespace",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nHello\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\"). ﻿",
+    "expected": {
+      "jobName": "Daily",
+      "jobId": "abc",
+      "body": "Hello",
+      "bodyStart": 53
+    }
+  }
+]

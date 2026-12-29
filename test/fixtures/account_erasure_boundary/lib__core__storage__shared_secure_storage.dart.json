@@ -1,0 +1,21 @@
+{
+  "lib/core/storage/shared_secure_storage.dart#SharedSecureStorage.delete#1": {
+    "member": "delete",
+    "digest": "1a7482036e228ca343c9e1249b0bf11b10570206b8fcdbcebb59c44069711cb9",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/storage/shared_secure_storage.dart#SharedSecureStorage.deleteAll#1": {
+    "member": "deleteAll",
+    "digest": "cc066fff3d6c8552c074044f7e3795a92abbbe58ed6b329848b17f3d409d624f",
+    "classifications": []
+  },
+  "lib/core/storage/shared_secure_storage.dart#SharedSecureStorage.write#1": {
+    "member": "write",
+    "digest": "d3e6cbf16e23cbf3b06a144b6aa3bef317dd419421eae3115a15a28f08b2f945",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

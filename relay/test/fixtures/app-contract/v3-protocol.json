@@ -1,0 +1,24 @@
+{
+  "keys": [
+    "protocolVersion",
+    "capabilities",
+    "actions",
+    "eventTypes"
+  ],
+  "sample": {
+    "protocolVersion": 3,
+    "capabilities": [
+      "typed_text_actions",
+      "typed_text_events",
+      "history_gaps",
+      "conversation_threads"
+    ],
+    "actions": [
+      "send_text"
+    ],
+    "eventTypes": [
+      "message_created",
+      "message_edited"
+    ]
+  }
+}

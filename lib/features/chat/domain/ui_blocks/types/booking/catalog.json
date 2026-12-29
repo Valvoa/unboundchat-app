@@ -1,0 +1,23 @@
+{
+  "type": "booking",
+  "introducedIn": 3,
+  "whenToUse": "Sourced reservation/ticket; flight for airport legs, event for an occasion.",
+  "schema": "Required: kind, title",
+  "limits": "kind hotel|restaurant|car|flight|train|bus|ferry|activity|event|other; status confirmed|pending|cancelled|unknown (default unknown, hidden). title ≤120, code/price ≤40, notes/address ≤400, provider ≤80; guests integer 1–99. Only hotel permits date-only start/end. end needs start, same precision, later instant; one moment: start alone, never copy to end.",
+  "example": {
+    "type": "booking",
+    "kind": "restaurant",
+    "title": "Lunch",
+    "status": "pending",
+    "code": "R42",
+    "start": "2027-02-15T13:45:00+01:00",
+    "end": "2027-02-15T15:15:00+01:00",
+    "guests": 2,
+    "address": "Demo Isle",
+    "phone": "+1 202 555 0147",
+    "url": "https://example.org",
+    "price": "€40",
+    "notes": "**Terrace** requested.",
+    "provider": "Restaurant"
+  }
+}

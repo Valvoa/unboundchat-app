@@ -1,0 +1,12 @@
+{
+  "lib/services/clipboard/recovery_clipboard_platform.dart#RecoveryClipboardPlatformBackend.writeOwnedText#1": {
+    "member": "invokeMethod",
+    "digest": "6b429a4272c13df1124d668dfd0ab5b5f5aaf510bc70e1eff73ee822339d753b",
+    "classifications": []
+  },
+  "lib/services/clipboard/recovery_clipboard_platform.dart#RecoveryClipboardPlatformBackend.writeOwnedText#2": {
+    "member": "invokeMethod",
+    "digest": "8fd433231a5784e19e2e74782cc1a8db7c0e8ff33aff93543b71a548ed3262d3",
+    "classifications": []
+  }
+}

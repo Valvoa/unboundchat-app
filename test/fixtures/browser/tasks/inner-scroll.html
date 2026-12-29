@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>inner-scroll</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap;overflow-wrap:anywhere}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','inner-scroll');</script>
+<h1>Inner list</h1><div id="list" aria-label="Scrollable items" style="width:280px;height:180px;overflow:auto"><div style="width:700px" id="items"></div></div><script>
+for(let i=1;i<=30;i++){const p=document.createElement('p');p.textContent='Item '+i;p.style.height='38px';document.querySelector('#items').append(p);}document.querySelector('#list').addEventListener('scroll',e=>{record('scrollTop',e.target.scrollTop);record('scrollLeft',e.target.scrollLeft);record('end',e.target.scrollTop+e.target.clientHeight>=e.target.scrollHeight-1);});
+</script>

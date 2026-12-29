@@ -1,0 +1,13 @@
+/* SPDX-License-Identifier: MIT */
+/* Document defaults, mirroring ThemeData in lib/core/config/theme.dart:
+ * the canvas behind every route and Inter body text (bodyMedium) in
+ * textPrimary. Tokens only - values live in tokens/. */
+html {
+  background: var(--ub-canvas);
+  color: var(--ub-text-primary);
+  font-family: var(--ub-font-sans);
+  font-size: 14px;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}

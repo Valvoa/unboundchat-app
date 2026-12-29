@@ -1,0 +1,12 @@
+{
+  "lib/services/sync/settings_sync_service.dart#SettingsSyncService._pushSettings#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "545fdaa26fd3108102fa5b972d6f3424db741875ed47666e64c3fc5a68e1f800",
+    "classifications": []
+  },
+  "lib/services/sync/settings_sync_service.dart#SettingsSyncService.incrementSyncVersionForSettings#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "3772bf6f355e8d9e674ee1662afaed8a3ebe9769f778d3421961813e0b833539",
+    "classifications": []
+  }
+}

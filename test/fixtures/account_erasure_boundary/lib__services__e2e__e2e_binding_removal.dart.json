@@ -1,0 +1,27 @@
+{
+  "lib/services/e2e/e2e_binding_removal.dart#E2eBindingRemoval._remove#1": {
+    "member": "removeBinding",
+    "digest": "9ee2be7bcf53567b6820705b6f103e271ea58487251761a96d1df6258e53f78a",
+    "classifications": []
+  },
+  "lib/services/e2e/e2e_binding_removal.dart#E2eBindingRemoval._remove#2": {
+    "member": "removeBinding",
+    "digest": "9ee2be7bcf53567b6820705b6f103e271ea58487251761a96d1df6258e53f78a",
+    "classifications": []
+  },
+  "lib/services/e2e/e2e_binding_removal.dart#E2eBindingRemoval.removeBinding#1": {
+    "member": "_remove",
+    "digest": "f99a6b2ec15bc22d9a62e4640ea01a0b05bc457e1b8643531fd4e3819a6e4d44",
+    "classifications": []
+  },
+  "lib/services/e2e/e2e_binding_removal.dart#E2eBindingRemoval.removeHostedBinding#1": {
+    "member": "_remove",
+    "digest": "adcba2a3d05050105adb5e518f7b6540d454395d15f90945b73b54dc6a1b3b99",
+    "classifications": []
+  },
+  "lib/services/e2e/e2e_binding_removal.dart#E2eBindingRemoval.resumePending#1": {
+    "member": "removeHostedBinding",
+    "digest": "24ed7bbb8ea3e68552605fd491aa6acd3c6c299e8b2169558ba37285388f1619",
+    "classifications": []
+  }
+}

@@ -1,0 +1,14 @@
+# Only final data, calibration and measurement artifacts belong in version control.
+/*
+!/.gitignore
+!/acceptable_icons.json
+!/benchmark.json
+!/round5_baseline_benchmark.json
+!/round5_parity.json
+!/calibration.json
+!/counts.json
+!/evaluation.json
+!/frozen_holdout.json
+!/luna_test_hashes.json
+!/manifest.json
+!/titles.jsonl.gz

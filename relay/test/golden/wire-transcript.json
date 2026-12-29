@@ -1,0 +1,307 @@
+[
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/v1/relay/enrollment-tokens",
+    "body": {}
+  },
+  {
+    "direction": "relay → client",
+    "status": 201,
+    "body": {
+      "enrollmentToken": "<enrollmentToken:2>",
+      "expiresAt": "<expiresAt>"
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/relay/enroll",
+    "body": {
+      "enrollmentToken": "<enrollmentToken:2>",
+      "gatewayId": "gw-golden-transcript"
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 200,
+    "body": {
+      "gatewayId": "<gatewayId:3>",
+      "secret": "<secret:4>",
+      "deliveryKey": "<deliveryKey:5>",
+      "tenant": "<tenant:6>"
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/v1/relay/gateways/<gatewayId:3>/channels",
+    "body": {
+      "displayName": "Golden"
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 201,
+    "body": {
+      "gatewayId": "<gatewayId:3>",
+      "channelId": "<channelId:7>",
+      "displayName": "Golden",
+      "archived": false,
+      "home": true,
+      "createdAt": "<createdAt>"
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/v1/relay/gateways/<gatewayId:3>/devices",
+    "body": {
+      "deviceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa"
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 201,
+    "body": {
+      "deviceId": "aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+      "createdAt": "<createdAt>"
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "GET",
+    "path": "/v1/relay/gateways/<gatewayId:3>/live?deviceId=aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa",
+    "upgrade": "websocket"
+  },
+  {
+    "direction": "relay → client",
+    "status": 101
+  },
+  {
+    "direction": "hermes → relay",
+    "method": "GET",
+    "path": "/relay",
+    "upgrade": "websocket"
+  },
+  {
+    "direction": "relay → hermes",
+    "status": 101
+  },
+  {
+    "direction": "hermes → relay",
+    "frame": {
+      "type": "hello",
+      "platform": "relay",
+      "botId": ""
+    }
+  },
+  {
+    "direction": "relay → hermes",
+    "frame": {
+      "type": "descriptor",
+      "descriptor": {
+        "contract_version": 1,
+        "platform": "relay",
+        "label": "UnboundChat",
+        "max_message_length": 4096,
+        "supports_draft_streaming": false,
+        "supports_edit": true,
+        "supports_threads": true,
+        "markdown_dialect": "markdown",
+        "len_unit": "chars",
+        "pii_safe": false,
+        "supported_ops": [
+          "send",
+          "edit",
+          "typing",
+          "react",
+          "follow_up",
+          "get_chat_info",
+          "prompt",
+          "thread_create",
+          "thread_rename"
+        ],
+        "platform_hint": "You are talking to the user through UnboundChat, a private messenger app. Your messages render as Markdown: headings, bold, italic, strikethrough, links, inline code, fenced code blocks (with a copy button), tables, bullet, numbered and task lists, blockquotes and horizontal rules. For math use \\( … \\) or $…$ inline and \\[ … \\] for display. Dollar math cannot have a space just after the opening $ or before the closing $, the closing $ cannot be followed by a digit, and it cannot cross a line; currency such as $5 and $10 stays plain text. Inline <u>, <sub>, <sup> and <mark> tags work. Collapsible sections work: <details><summary>Title</summary>, a blank line, the content, a blank line, </details>. Use them for long background, sources or step-by-step detail. Images referenced by URL, Mermaid and SVG are not rendered, so send pictures and files as attachments. One message holds at most 4096 characters; for feeds and digests send one item per message. Buttons: end a message with a fenced code block whose language is buttons, containing a JSON array of rows, each row an array of buttons, e.g. [[{\"text\":\"👍 Useful\",\"send\":\"/feedback like 42\",\"silent\":true},{\"text\":\"Open\",\"url\":\"https://example.com\"}]]. A send button sends its text back to you as the user's reply to that message (a slash command runs your command, plain text starts a normal turn). \"silent\": true (slash commands only) hides that reply and just marks the button as pressed. A url button opens the link. Use at most 4 buttons per row and 16 in total, with labels up to 64 characters. The user must confirm buttons that send built-in Hermes commands.",
+        "supports_block_formatting": true
+      }
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/v1/relay/gateways/<gatewayId:3>/messages",
+    "body": {
+      "channelId": "<channelId:7>",
+      "clientMessageId": "golden-user",
+      "text": "Golden question"
+    }
+  },
+  {
+    "direction": "relay → app",
+    "frame": {
+      "type": "event",
+      "event": {
+        "eventId": "<eventId:8>",
+        "sequence": 1,
+        "createdAt": "<createdAt>",
+        "type": "message_created",
+        "direction": "app_to_hermes",
+        "gatewayId": "<gatewayId:3>",
+        "channelId": "<channelId:7>",
+        "messageId": "golden-user",
+        "content": "Golden question"
+      }
+    }
+  },
+  {
+    "direction": "relay → hermes",
+    "frame": {
+      "type": "inbound",
+      "event": {
+        "text": "Golden question",
+        "message_type": "text",
+        "message_id": "golden-user",
+        "source": {
+          "platform": "relay",
+          "chat_id": "<channelId:7>",
+          "chat_type": "group",
+          "chat_name": "Golden",
+          "user_id": "<user_id:9>",
+          "user_name": "Owner",
+          "message_id": "golden-user",
+          "thread_id": null,
+          "chat_topic": null
+        }
+      },
+      "bufferId": "<bufferId:10>"
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 201,
+    "body": {
+      "gatewayId": "<gatewayId:3>",
+      "channelId": "<channelId:7>",
+      "messageId": "golden-user",
+      "bufferId": "<bufferId:10>",
+      "eventId": "<eventId:8>",
+      "sequence": 1
+    }
+  },
+  {
+    "direction": "hermes → relay",
+    "frame": {
+      "type": "inbound_ack",
+      "bufferId": "<bufferId:10>"
+    }
+  },
+  {
+    "direction": "hermes → relay",
+    "frame": {
+      "type": "outbound",
+      "requestId": "golden-outbound",
+      "action": {
+        "op": "send",
+        "chat_id": "<channelId:7>",
+        "message_id": "golden-answer",
+        "content": "Golden answer"
+      }
+    }
+  },
+  {
+    "direction": "relay → app",
+    "frame": {
+      "type": "event",
+      "event": {
+        "eventId": "<eventId:11>",
+        "sequence": 2,
+        "createdAt": "<createdAt>",
+        "type": "message_created",
+        "direction": "hermes_to_app",
+        "gatewayId": "<gatewayId:3>",
+        "channelId": "<channelId:7>",
+        "messageId": "golden-answer",
+        "content": "Golden answer"
+      }
+    }
+  },
+  {
+    "direction": "relay → hermes",
+    "frame": {
+      "type": "outbound_result",
+      "requestId": "golden-outbound",
+      "result": {
+        "success": true,
+        "message_id": "golden-answer"
+      }
+    }
+  },
+  {
+    "direction": "client → relay",
+    "method": "POST",
+    "path": "/v1/relay/gateways/<gatewayId:3>/devices/aaaaaaaa-aaaa-4aaa-8aaa-aaaaaaaaaaaa/ack",
+    "body": {
+      "throughCursor": 2
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 200,
+    "body": {
+      "throughCursor": 2
+    }
+  },
+  {
+    "direction": "hermes → relay",
+    "method": "POST",
+    "path": "/relay/media",
+    "mime": "application/pdf",
+    "filename": "golden.pdf",
+    "body": "Golden media bytes"
+  },
+  {
+    "direction": "relay → hermes",
+    "status": 201,
+    "body": {
+      "id": "<id:12>",
+      "size": 18
+    }
+  },
+  {
+    "direction": "hermes → relay",
+    "method": "GET",
+    "path": "/relay/media/<id:12>"
+  },
+  {
+    "direction": "relay → hermes",
+    "status": 200,
+    "mime": "application/pdf",
+    "disposition": "attachment; filename=\"attachment.pdf\"",
+    "body": "Golden media bytes"
+  },
+  {
+    "direction": "client → relay",
+    "method": "DELETE",
+    "path": "/v1/relay/gateways/<gatewayId:3>"
+  },
+  {
+    "direction": "relay → hermes",
+    "close": {
+      "code": 4401,
+      "reason": "unauthorized"
+    }
+  },
+  {
+    "direction": "relay → app",
+    "close": {
+      "code": 4401,
+      "reason": "unauthorized"
+    }
+  },
+  {
+    "direction": "relay → client",
+    "status": 204,
+    "body": null
+  }
+]

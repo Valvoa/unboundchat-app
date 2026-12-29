@@ -1,0 +1,22 @@
+{
+  "keys": [
+    "gateways",
+    "complete"
+  ],
+  "sample": {
+    "gateways": [
+      {
+        "gatewayId": "gw-contract",
+        "state": "active",
+        "connected": false,
+        "createdAt": 1700000000000,
+        "channelCount": 0,
+        "deviceCount": 0,
+        "queuedMessageCount": 0,
+        "undeliveredEventCount": 0,
+        "undeliveredBytes": 0
+      }
+    ],
+    "complete": false
+  }
+}

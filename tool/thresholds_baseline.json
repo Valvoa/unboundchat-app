@@ -1,0 +1,853 @@
+{
+  "debugPrintCount": {
+    "baseline": 0,
+    "_comment": "Phase 1 complete. Only files in LogCallExemptPatterns may use debugPrint(); everything else routes through AppLogger."
+  },
+  "rawPrintCount": {
+    "baseline": 0,
+    "_comment": "All production print() calls live in backup_scheduler.dart, which is exempted via LogCallExemptPatterns (WorkManager isolate)."
+  },
+  "silentCatchCount": {
+    "baseline": 53,
+    "_history": "2026-09-28 (Open Rail W2b #968, chatapp-bpya.10): 57 -> 56; the L2 scroll-controller rewrite removed the wildcard catch around the jump-to-latest animateTo (the animation now runs on a guarded, attached controller). Lowered in the follow-up L12 PR because #968 did not carry it. 2026-09-20 (chatapp-8vn9.32, API-key sync rotation/deletion): 58 -> 57; the key-sync reconciliation rewrite removed one wildcard catch (it now records the conflict/rollback state instead of swallowing the failure). Next Level Program P76 (2026-07-10): baseline reset from the aspirational 0 to the measured reality so the gate blocks NEW regressions instead of being permanently red (it was red so long that CI carried continue-on-error and the metric grew unnoticed from ~69 to 87). RATCHET RULE: this number may only move DOWN. P78 (sync_auth_service 38, secure_storage_service 21) and P79 (sync_queue_manager 19, google_drive_provider 18) burn it down; each remediation PR must lower this baseline to the new measured value. 2026-07-11 agent-family silent-catch sweep: 87 -> 37. 2026-07-23 measured-reality reset 37 -> 61 (P76 precedent): the gate was skipped across the migration-firefight landings (PRs #184-#218) and the metric grew unnoticed. chatapp bead (chatapp-vlxv) tracks the sweep back down; RATCHET RULE unchanged \u2014 from this reset the number may only move DOWN. 2026-07-27 silent-failure sweep (chatapp-qjvq) 61 -> 60: contact_developer_sheet._submit swallowed a failed support submission with no log at all, so a bug report that never arrived left no trace it had been attempted. 2026-07-30 Batch 5 (chatapp-pyrp.4c) 60 -> 59: database.dart:1072, the catch-all guarding restore-candidate validation, became a logged catch that records which check failed and the sanitized root cause, so a rejected backup no longer hides its reason behind a fixed user-facing string. 2026-08-06 (chatapp-q6om) 59 -> 58: database.dart validateRestoreCandidate\u2019s catch-all became a logged catch when the validation moved off the root isolate, so an unexpected open or validation failure now records which check failed and the sanitized root cause instead of being swallowed. 2026-09-28 R10 cutover: retired agent planner, chat tool bridge, nested web search and related tests removed their counted sites; ratchet lowered to the measured value. 2026-09-29 Task 7 (P29 jump-to-message): 56 -> 55; the catch (_) around ChatScrollController._scrollToItem is gone. Message navigation moved to MessageStartScroll, and the restored response-start scroll checks attachment synchronously in the same frame callback, so nothing can detach between the check and the call. No catch was added. Re-measured with dart run tool/check_thresholds.dart --detail. 2026-10-01 audit recovery batch (chatapp-2h35.2.1/.2.4): 55 -> 54; restore-stage directory deletion now reports a registered cleanup-degraded event and propagates refusal instead of silently swallowing failure. The named catch is observably handled; no site was moved into unhandledCatchCount. Measured with dart run tool/check_thresholds.dart --detail. 2026-10-02 audit Google connector ownership batch (chatapp-2h35.7.13/.7.19/.7.25): 54 -> 53. Persisted malformed granted-scope JSON is now parsed under a specific FormatException catch and emits the registered categorical authConnectorActionFailed event; the input is never logged. Initial combined fast check measured53, and source repair makes the narrowed error observably handled rather than laundering it into unhandledCatchCount."
+  },
+  "documentedSilentCatchCount": {
+    "baseline": 6,
+    "_history": "2026-07-28: initial measured surface of wildcard catches exempted by an empty_catches marker. The marker records lint intent but adds no runtime visibility. This metric is the exact complement of silentCatchCount within literal wildcard catches, so adding or removing the marker moves a site between the two ratchets without changing their sum; wildcard binders remain excluded from unhandledCatchCount. Lowered 102 -> 101 at the Batch 4 close: PR #384 (chatapp-tzt6) upgraded image_saver_service's marker-exempt gallery-cleanup catch to a logged path-free warning. Lowered 101 -> 100 in Batch 5 (chatapp-pyrp.4b): openai_service's marker-exempt SSE chunk catch, which skipped a malformed streaming chunk in silence, now emits a registered api.provider.degraded event naming the model and classification so a partially-lost stream is visible. 2026-07-31: 100 -> 98 at the Batch 7 close; two marker-exempt catches became structured handling during the pyrp.7 conversion lanes and the drop is pinned here per the baseline protocol. 2026-07-31: 98 -> 10 at the Batch 8 close (chatapp-4pdk, PRs #440-#443): an approved per-site audit classified all 98; 57 became structured conversions, 11 narrowed to specific exception types, 8 rethrow to existing handlers, 12 deleted via non-throwing APIs. The 10 that remain marked are the audit's justified non-throwing boundaries (AppLogger re-entrancy guards and shutdown flushes, Sentry teardown, system-tray teardown, and peers) where a throw would let diagnostics failures affect application control flow. silentCatchCount and unhandledCatchCount were unchanged throughout - no site was laundered between counters. 2026-09-28 R10 cutover: retired agent planner, chat tool bridge, nested web search and related tests removed their counted sites; ratchet lowered to the measured value. 2026-09-28 R10 bridge trim: removing the unused legacy tool pre-pass and loop guard lowered this metric again."
+  },
+  "largeFileCount": {
+    "baseline": 7,
+    "_history": "Phase 12 target: 0; Phase 10/11 reduce this incrementally. Session 9 (Phase 10) decomposed sync_service.dart into lib/services/sync/sync_pipeline/* \u2014 drops it below the 1,500-line threshold and ratchets this floor from 8 to 7. Session 10 (Phase 11) decomposed chat_streaming_service.dart and openrouter_service.dart into focused modules under lib/services/chat/streaming/ and lib/services/api/openrouter/ \u2014 both files leave the list and ratchet this floor from 7 to 5. Session 11b extracted ChatSender from chat_screen.dart; chat_sender at ~1,850 lines takes chat_screen's slot \u2014 net unchanged at 5. Session 12 (Phase 12.2) decomposed message_bubble.dart \u2192 4. Session 13 (Phase 12.3) decomposed settings_screen.dart \u2192 3. Session 14 (Phase 12.4) decomposed sync_settings_screen.dart \u2192 2. Session 15 (Phase 12.5) decomposed conversations_list_screen.dart into 7 focused widgets under lib/features/chat/presentation/widgets/ (ConversationsFilter, ConversationRow, FilterRow widgets, ConversationsPageHead, ConversationsUserFooter, ApiKeyRequiredSheet, conversation_actions) \u2014 drops it under 1,500 lines \u2192 1. Session 11c decomposed chat_sender.dart into AttachmentEncoder + DeepResearchCoordinator under lib/features/chat/presentation/controllers/ \u2014 drops chat_sender under 1,500 lines \u2192 0. Stage C decomposition is fully complete: Release gate cleanup re-split later regressions in chat_sender, backup_settings_screen, attachment_sync_service, and pull_pipeline. no file in lib/ exceeds 1,500 lines (bip39_wordlist excluded as data). Any regression past 1,500 lines will be surfaced here. Next Level Program P76 (2026-07-10): baseline reset 0 \u2192 11 (measured). The agent subsystem regrew god-files while the gate was non-blocking (agent_capability_kernel 11,033 lines, agent_orchestrator_service 4,977, timeline/artifact widgets 3k+). RATCHET RULE: may only move DOWN. P82/P83 (kernel), P84 (orchestrator), P87 (widgets) burn it down; each decomposition PR must lower this baseline to the new measured value. P87 (2026-07-10): agent_run_timeline (3,313 -> 592) and agent_artifact_browser_sheet (3,011 -> 421) split into part files under run_timeline/ and artifact_browser/ -> 11 -> 9. P82 (2026-07-10): agent_capability_kernel (11,033 -> 654 entry + 16 part files under capabilities/, all <= 1,219) -> 9 -> 8. 2026-07-23 measured-reality reset 8 -> 13 (P76 precedent): five files crossed 1,500 lines during the migration-firefight landings (PRs #184-#218) while the gate was skipped. chatapp bead tracks decomposition (chatapp-vlxv); from this reset the number may only move DOWN. 2026-07-28 MEASUREMENT CORRECTION 13 -> 18 (chatapp-vgpn). This is NOT a regression and NOT a loosening: no file grew. The metric was computed with Measure-Object -Line, which silently discards blank lines, so every file was measured by its non-blank line count and five genuinely oversized files were invisible to the gate. With real line counting they appear: sync_service.dart 1599; push_pipeline.dart 1528; agent_table_transform.dart 1527; sync_queue_manager.dart 1509; app_logger.dart 1503. 18 is the first honest measurement of this metric. From here it may only move DOWN; chatapp-8aml (which measured 18 independently and was correct) closes with this change. 2026-07-28 Batch 1 close: 18 -> 17. PR #316 extracted the byte-exact line format and its round-trip parsers out of app_logger.dart (1,503 lines) into a part file behind a pinned round-trip golden, dropping it below the 1,500-line threshold. Earned by that PR; landed here per the program's baseline protocol, which keeps baseline edits out of feature branches so parallel workers never conflict on this file. 2026-07-31 measurement-policy correction (chatapp-pyrp.7, PR 7.6): the LogEvents registry facade is exempt from this ceiling \u2014 it is a pure mechanical index (one alias line per event) that cannot be split (a class body cannot span part files) and whose length tracks registry completeness, not complexity. The exemption is narrow (that one path, this metric only) and guarded by log_events_facade_purity_test, which fails if anything but alias/import/values lines appears there; the two selector helpers that HAD lived in the facade were moved to log_event_selectors.dart in the same PR. 2026-09-20 foreground backup engine extraction (chatapp-8vn9.35): 17 -> 16. Capture/upload and mechanical restore parts remove backup_service.dart from the oversized eligible files; every new production helper stays below 1,500 newline-terminated lines. Measured using the existing generated-file and logging-facade exclusions. 19 (chatapp-8vn9.43): moved the audio-send command from ChatSender to the same-library chat_sender_audio.dart part, retaining the public instance forwarder. measureLargeFiles measured 17 -> 16 oversized lib files; parent and audio part are both below 1,500 lines. 2026-09-20: both the backup engine split (#757) and the ChatSender audio split (#747) landed; combined floor 17 -> 15. 2026-09-26 (chatapp-15hp/chatapp-nfer): 15 -> 14. Moved independent backup screen controls into backup_settings_controls.dart; both files are below 1,500 lines. Agent Mode next-level (2026-09-27, chatapp-wrwm): browser agent v2 (#937) deleted the 2,610-line v1 lib/services/agent/browser/agent_browser_capabilities.dart, and the live-view lane split the grown browser session service and WebView engine into part files, so neither returns to the list \u2192 13. 2026-09-28 R10 cutover: retired agent planner, chat tool bridge, nested web search and related tests removed their counted sites; ratchet lowered to the measured value. 2026-09-28 R10 bridge trim: removing the unused legacy tool pre-pass and loop guard lowered this metric again. 2026-10-14 chatapp-ebo4: extracted independent pull entity methods and conversation/agent-memory push methods into same-library parts while fixing read-only rebasing. Both pipeline entry files and every new part are below 1,500 lines; the unchanged counter measures two fewer oversized files. 2026-10-19 syncatt: extracted attachment download inventory, publication and retry handling into same-library parts; the unchanged file-size counter measures one fewer oversized file."
+  },
+  "statefulSingletonCount": {
+    "baseline": 3,
+    "_history": "Phase 9 (Session 8) is done. Floor is 3: the AppLogger / NetworkSimulator / RemoteCleanupTracker exempt list. Every other stateful service in lib/services has been converted to a Riverpod provider. The regex below was extended in this session to also catch the static final TYPE _?instance = ... form (audio_cue_service, network_simulator, remote_cleanup_tracker shape) that the previous pattern missed. Without the extension the floor would read as 1 (app_logger only), under-reporting the actual singleton surface."
+  },
+  "l10nTodoCount": {
+    "baseline": 0,
+    "_comment": "Phase 2 complete \u2014 l10n is at 100% across all 31 locales."
+  },
+  "logEventRegistryViolations": {
+    "baseline": 0,
+    "_history": "2026-07-27: hard privacy rule; LogEvent declarations remain source-visible, valid, and unique."
+  },
+  "logFieldLiteralViolations": {
+    "baseline": 0,
+    "_history": "2026-07-27: hard privacy rule; structured field literals use validated keys and typed LogValue constructors."
+  },
+  "errorCodeRegistryViolations": {
+    "baseline": 0,
+    "_history": "2026-07-29: new metric, born at 0 (chatapp-pyrp.3a, PR for the Batch 3 error taxonomy). Hard rule, not a ratchet: AppErrorCode/ApiErrorCode values must be plain source string literals matching ^[a-z][a-z0-9_]{0,63}$ and unique across both registries. The literal property is the whole point -- it is what survives --obfuscate, which renames TimeoutException->Fb, DioException->sW, SocketException->Nr and HttpException->fp on the measured 1.5.82 map (chatapp-3qfm). A computed or runtimeType-derived code would be meaningless in the field."
+  },
+  "legacyStructuredEmitterCalls": {
+    "baseline": 0,
+    "_history": "2026-07-27: measured before the structured-logging sweep; ratchet may only decrease. Lowered 41 -> 0 at the Batch 3 close of the hardening program. The drop was earned by PR #340 (chatapp-5ahj), which migrated all 41 legacy structured emitter calls to AppLogger.event on top of the pinned byte-exact round-trip golden from PR #316; it is landed here rather than in that PR per the program's baseline protocol, which keeps baseline edits out of feature branches so parallel workers never conflict on this file. Re-measured 0 against master 9e66476b before pinning. At 0 this metric behaves as a hard rule: any new legacy emitter call is a code problem, never a baseline problem."
+  },
+  "legacyLogCallCount": {
+    "baseline": 0,
+    "_history": "2026-07-31: metric born at the start of Batch 7 (chatapp-pyrp.7, the prose-to-structured conversion). Counts every prose AppLogger call (debug/info/warning/error on an AppLogger receiver) in lib/; AppLogger.event with a registry LogEvent is the replacement. Born at measured reality 1878 \u2014 the bead's 1,672 figure had drifted upward with every batch. Ratchet: may only move DOWN; each conversion PR earns a drop and the pin lands with it. 2026-07-31 MEASUREMENT CORRECTION 1878 -> 1969 (same day as birth): the receiver-only predicate missed 39 prose calls inside app_logger.dart (unqualified/this) and 52 external call sites of the legacy wrapper emitters (backupStage, syncOperation, apiError, ...). These are all retirement surface for chatapp-pyrp.7. proseInterpolationRisk deliberately keeps its original population; its own correction is separate work. 2026-07-31: 1969 -> 1968, earned by chatapp-4og: the clearState silent-catch warning was removed when the failure became a propagated sanitized response. 2026-07-31: 1968 -> 1967, earned by chatapp-bp6: the engagement-analytics silent milestone path lost its legacy prose call in the circuit-breaker rework. 2026-07-31: 1967 -> 1965, earned by chatapp-c0wn: two debug prose sites in revenuecat_service became the structured identity_lookup.degraded event. 2026-07-31: 1965 -> 1729, earned by PR 7.1a: all 236 sync_pipeline sites converted to registry events. 2026-07-31: 1729 -> 1472, earned by PR 7.2: all 257 backup+subscription sites converted to registry events. 2026-07-31: 1472 -> 1213, earned by PR 7.3: all 259 chat services+features sites converted (247) or deleted as pure chatter (12, each justified in the PR). 2026-07-31: 1213 -> 928, earned by PR 7.1b: all 285 sync-core sites converted (261) or deleted as debug chatter (24, enumerated in the PR). 2026-07-31: 928 -> 775, earned by PR 7.5: all 153 settings/features/core sites converted, zero deletions. 2026-07-31: 775 -> 593, earned by PR 7.4: all 182 api/debug_control/system_tray/voice sites converted. 2026-07-31: 593 -> 384, earned by PR 7.1c: all 209 sync-root remainder sites converted, zero deletions. 2026-07-31: 384 -> 121, earned by PR 7.6: all 263 services-tail sites converted, zero deletions; structured agent-session projection landed first. 2026-07-31: 121 -> 0 at the close of chatapp-pyrp.7 (PR 7.7): the final 121 sites (lib root, shared, logger internals) converted and the 18 legacy wrapper emitters deleted; logSessionSummary reclassified as a structured emitter. Born 1,878 (corrected 1,969) six PRs and one day earlier. At 0 this metric behaves as a hard rule: any new prose AppLogger call is a code problem, never a baseline problem."
+  },
+  "proseInterpolationRisk": {
+    "baseline": 0,
+    "_history": "2026-07-27: measured privacy-risk surface in interpolated AppLogger prose; ratchet may only decrease. Lowered 372 -> 370 by the Wave 3 widget sweep: agent_memories_screen_body interpolated a raw memory UUID into a log line, now LogValue.ref(LogRef.uuid(...)). Lowered 370 -> 369 at the Batch 2 close of the hardening program (PRs #324-#336): the visible-error sweep replaced raw exception rendering with localized copy plus registered structured events across chat, auth, backup, restore, sync, store and settings surfaces. 2026-07-31: 369 -> 368, earned by chatapp-bp6: an interpolated engagement warning became a structured degraded event. 2026-07-31: 368 -> 343, earned by PR 7.1a: interpolated sync_pipeline prose became typed LogValue fields. 2026-07-31: 343 -> 291, earned by PR 7.2: interpolated backup+subscription prose became typed LogValue fields. 2026-07-31: 291 -> 226, earned by PR 7.3: interpolated chat prose became typed LogValue fields. 2026-07-31: 226 -> 162, earned by PR 7.1b: interpolated sync-core prose became typed LogValue fields. 2026-07-31: 162 -> 117, earned by PR 7.5: interpolated settings/features/core prose became typed LogValue fields. 2026-07-31: 117 -> 85, earned by PR 7.4. 2026-07-31: 85 -> 63, earned by PR 7.1c. 2026-07-31: 63 -> 8, earned by PR 7.6. 2026-07-31: 8 -> 0 at the close of chatapp-pyrp.7 (PR 7.7). Born at 372 on 2026-07-27. At 0 this metric behaves as a hard rule."
+  },
+  "unhandledCatchCount": {
+    "baseline": 116,
+    "_history": "2026-07-27: measured named-binder and binder-less on-clause silent-failure surface; wildcard catch (_) clauses belong exclusively to silentCatchCount; ratchet may only decrease. Lowered 197 -> 195 by the Wave 3 screen sweep (sync_conflicts_screen._loadConflicts and search_screen._performSearch, whose catches cleared a spinner without logging or telling the user). Lowered 195 -> 175 by the P0 settings-path sweep: 20 catches in system_prompt_provider, backup_provider, api_key_repository_impl and update_provider wrote errors into an AsyncValue.error that no widget watched, so saving a custom system prompt could lose the user's authored text with no message at all. Lowered 175 -> 172 at the Batch 2 close of the hardening program (PRs #324-#336): the visible-error sweep replaced raw exception rendering with localized copy plus registered structured events across chat, auth, backup, restore, sync, store and settings surfaces. Lowered 172 -> 171 at the Batch 3 close (PR #363, chatapp-j457): getConflictCount no longer swallows database failures and returns 0. Lowered 171 -> 170 at the Batch 4 close (PR #379, chatapp-rmeg PR A): the database rollback catch captures and reports its cause instead of discarding it. 2026-07-31: 170 -> 168, earned by chatapp-bp6: two engagement-analytics catches became classified permission handling. 2026-07-31: 168 -> 167, earned by chatapp-c0wn: the swallow-to-null identity catch became classified tri-state handling. 2026-07-31: 167 -> 164, earned by PR 7.4: three api catches became classified structured handling. 2026-08-02: 164 -> 160 (chatapp-rzhx.14), earned by PR #469: the four hand-rolled SSE parser catches in sse_parser.dart and audio_speech.dart disappeared when all four parsers collapsed onto one shared decoder. 2026-08-31 housekeeping (chatapp-smbj.3): 160 -> 158; deleting the orphaned openai_realtime_service removed its two named-binder catches, so the mirror ratchets down with the canonical baseline. 2026-09-08 audit image hardening (chatapp-rzhx.36): 158 -> 157; fullscreen viewing no longer has an inline decode catch. The shared checked loader throws typed failures which the viewer and saving paths surface. 2026-09-20 chatapp-8vn9.56: 157 -> 156; pin the measured reduction from the account-switch write-fence and extracted cost-writer work. Verified with tool/check_log_hygiene.dart; no logging hard-rule metric increased. 2026-09-20 chatapp-8vn9.13 Part 1 round 2: 156 -> 155; pin the measured reduction from the permission-wait lifecycle changes, on top of #758's existing 156 baseline. Wait watcher errors now reach the awaited completion. Verified with dart run tool/check_thresholds.dart --detail; no measurement rule changed. Lowered 155 -> 153 on 2026-09-23 when #821 (HomeShellGate.dispose StateError now logged) landed on top of #764 (permission wait listener catch removed); each had lowered it by one independently. Lowered 153 -> 151 on 2026-09-24 after the takeover-leftovers batch landed: #856 (attachment sync storage-usage errors now log, ownership errors rethrow) and #861 (orphan-cleanup ownership errors propagate). Verified with dart run tool/check_thresholds.dart --detail on master. 2026-09-27 Agent Mode next-level stack (chatapp-wrwm, #930 onward): 151 -> 147; the stacked lanes removed four unhandled catches before MCP, and MCP's seven new catches record safe structured outcomes or show settings feedback, so it adds none. Verified with dart run tool/check_log_hygiene.dart --detail. 2026-09-28 R10 cutover: retired agent planner, chat tool bridge, nested web search and related tests removed their counted sites; ratchet lowered to the measured value. 2026-09-28 R10 bridge trim: removing the unused legacy tool pre-pass and loop guard lowered this metric again. 2026-09-29 chatapp-mtjg lock fallback: AppLockService._loadSettings now logs availability-check failures with a structured event instead of swallowing them; ratchet follows the measured drop. 2026-10-01 whole-codebase audit Batch2: 124 -> 122, pin the measured current source after exact reminder failure-reporting review. The baseline lagged the already-measured 122 sites at the first audit batch tree; new reminder catches report through _reportNativeRetry or the owning eraseActiveAccountData hook, with precise exemptions naming those reporters. No counting rule, failure visibility or existing catch classification was weakened. 2026-10-02 composed audit B4/B5 acceptance: 122 -> 121, measured with dart run tool/check_thresholds.dart --detail. New workspace comparison admission refusals now emit a registered neutral unavailable event, while runtime/provider/speech errors retain sanitized owner reporting or typed propagation. All wildcard catches added by this batch have actual sanitized diagnostics or propagated known refusal; no counting rule or exemption was weakened. Original red checks are retained; 580 affected/architecture cases and full analysis pass. 2026-10-02 audit owned auth and Google scope decoding (chatapp-2h35.1.17/.1.18/.7.25): 121 -> 120, measured by the combined fix-forward fast gate. The malformed granted-scope catch now emits a registered categorical event; existing callback reporters and propagated caller outcomes are precisely documented, with unused markers removed. No scanner logic changed and no failure was hidden. 2026-10-23 Log fixes round 2 (lane/log-fixes-1023): 120 -> 119; pins the measured reduction earned by the round-1 log fixes. Verified with dart run tool/check_thresholds.dart; no scanner rule or exemption changed. 2026-11-13 (chatapp-2rxke/chatapp-8js6h, PDF preview on pdfrx): 119 -> 117; master already measured 118 (one point of unclaimed slack), and removing the export Roboto/Helvetica fallback catch (export_service, printing's PdfGoogleFonts) took it to 117; the printing raster catch carried a hygiene marker and was never counted. Measured with dart run tool/check_thresholds.dart --detail; no scanner rule or exemption changed. 2026-11-15 shared entity pull extraction: pin the measured 116 sites (previous floor 117); entity failure reporting and ownership propagation are preserved, with no scanner or exemption change."
+  },
+  "silentErrorBranchCount": {
+    "baseline": 7,
+    "_history": "2026-10-21: new AST metric, born at the measured 228 sites in the untouched starting lib snapshot. Counts async error callbacks/builders, stream/future handlers and snapshot.hasError branches independently of catch clauses. Unknown tear-offs stay counted; only proved local reporters, the tested shared UI failure reporter, known propagation APIs and the existing shared logged error widget satisfy it. Immediately lowered 228 -> 212 by logging the chat entry, Hermes transcript/delivery, streaming answer, sync conflict/queue, backup destination, subscription device, Home startup/settings and agent run detail/timeline error paths, plus Hermes setup clipboard failures. Duplicate backup label handlers now share one logged snapshot. No catch counting rule or existing baseline changed. This metric may only decrease. 2026-10-21 silent-services: 212 -> 79; all 133 listed service/shared-provider branches now emit typed content-free events before fallback, cleanup, or propagation. Async owner failures retain their original error and lifetime; timeouts use a separate outcome. No scanner rule or ignore marker was added. 2026-10-21 silent-ui (integrated with silent-services in 1.5.173): 79 -> 7; features, shared widgets, core and the home shell gate now log typed content-free events on every listed error branch. The seven left report through helpers or callbacks the AST cannot prove; one Hermes setup-copy branch carries a documented ignore marker naming its reporter."
+  },
+  "unusedLogHygieneExemptions": {
+    "baseline": 0,
+    "why": "2026-09-22 (chatapp-gqrl/chatapp-fq2m): new metric. Counts `// log-hygiene: ignore <reason>` markers on a named-binder catch whose body already logs, rethrows, throws (including `Error.throwWithStackTrace`) or renders a degraded state, so the marker suppresses nothing the gate would otherwise report. Born at measured 24 and immediately lowered 24 -> 9 by chatapp-fq2m, which deleted the fifteen inert markers in attachment_sync_remote_maintenance.dart (9), sync_auth_service.dart (5) and attachment_sync_service.dart (1, only provably inert once Error.throwWithStackTrace counted as propagation). The remaining nine inert markers (chat_sender.dart, hermes_chat_input_media.dart, ai_transfer_review.dart, linux_speech_dispatcher.dart) were deleted in the same PR, so the metric starts pinned at 0; markers that the gate still needs (three conditional-rethrow catches in linux_speech_dispatcher.dart and the revoke catch in ai_transfer_review.dart) were kept. Like every ratchet here it may only decrease, so a NEW inert marker fails the gate today."
+  },
+  "scaffoldMessengerDirectCalls": {
+    "baseline": 5,
+    "_history": "2026-07-30: metric born at the Batch 4 close after chatapp-rfox parts 1+2 and the tzt6 follow-up (#382, #385, #386) consolidated the direct ScaffoldMessenger.of() call sites onto AppFeedback (180+ measured on 2026-07-28). The five remaining sites are deliberate progress/countdown surfaces outside AppFeedback's contract, documented on the rfox bead. May only decrease."
+  },
+  "coverageGlobalPercent": {
+    "baseline": 62,
+    "_history": "The cleanup audit recorded in the private cleanup plan (you-are-auditing-the-floating-lightning.md) flagged the missing coverage gate as Should-fix Session 2. The floor is the gate's initial pin; future sessions ratchet it upward as new tests land. Floor formulas: Global floor = floor(measured) - 1pp slack; per-file = floor(measured) - 2pp slack. The 2pp per-file slack is the normal churn budget: adding a feature with average coverage typically drops the file by ~1pp; one such churn event fits under the floor without forcing a re-write. Ratchet cadence: Sessions 11-16 each test one subsystem and lift global by 3-6pp; tighten per-file floors as each subsystem closes. Session 18 is the final push to \u226560% global. Session 19 ratchets the global floor to its final tight value (measured-1pp post-Session-18), closing the loop. Measured at session start (worktree compressed-wiggling-leaf): Global non-generated 28.22% (11,869 / 42,061 lines); Generated (excluded) 3.92% (1,978 / 50,520 lines). 2026-08-01 MEASUREMENT CORRECTION 27 -> 62: the global denominator now inventories every non-generated lib Dart file, making 30 files and ~9,526 estimated uncovered executable lines newly visible. The old denominator excluded files no test imports because they had no LCOV record. Against the provided clean-master LCOV, record-only coverage was 68%; the honest inventory denominator measures 63% (73,496 / 116,287), so the corrected floor is measured minus 1pp."
+  },
+  "coverageGeneratedLines": {
+    "informational": true,
+    "_comment": "Informational only \u2014 shows how many lines the generation regex is dropping. If this number grows surprisingly the regex may need a new entry. No threshold; never gates the build."
+  },
+  "coverageAbsentFileCount": {
+    "informational": true,
+    "_comment": "Informational only \u2014 counts non-generated lib files absent from LCOV. Their estimated executable lines remain global misses; this row never gates the build."
+  },
+  "coveragePerFile": {
+    "baseline": 0,
+    "_comment": "Per-file roll-up. Every tracked file is checked against its individual floor; the metric reports the number below floor. 2026-09-19 (chatapp-8vn9.47): the `lib/services/subscription/trial_service.dart` floor entry was removed with the file itself; the legacy Supabase trial reader was superseded by RevenueCat (chatapp-eyk2) and had no remaining reference in lib, test or tool.",
+    "files": {
+      "lib/services/sync/ciphertext_migration_coordinator.dart": {
+        "floor": 74,
+        "_comment": "Inherits the SyncService floor for the extracted ciphertext migration bodies."
+      },
+      "lib/services/sync/sync_service.dart": {
+        "floor": 74,
+        "_comment": "76.53% \u2014 Phase 10 decomposition left this small and well-tested."
+      },
+      "lib/services/sync/auth/session_token_controller.dart": {
+        "floor": 41,
+        "_comment": "Inherits the SyncAuthService floor for extracted token and revocation recovery; the facade retains its floor."
+      },
+      "lib/services/sync/auth/device_session_monitor.dart": {
+        "floor": 41,
+        "_comment": "Inherits the SyncAuthService floor for the extracted device session monitor; the facade retains its existing floor."
+      },
+      "lib/services/sync/auth/sync_preferences.dart": {
+        "floor": 41,
+        "_comment": "Inherits the SyncAuthService floor for the extracted sync preferences; the facade retains its existing floor."
+      },
+      "lib/services/sync/auth/decryption_lockout.dart": {
+        "floor": 41,
+        "_comment": "Inherits the SyncAuthService floor for the extracted decryption lockout; the facade retains its existing floor."
+      },
+      "lib/services/sync/auth/encryption_identity_store.dart": {
+        "floor": 41,
+        "_comment": "Inherits the SyncAuthService floor for the extracted encryption identity store; the facade retains its existing floor."
+      },
+      "lib/services/sync/auth/sync_sign_in_service.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for extracted email, Google and Apple account entry."
+      },
+      "lib/services/sync/sync_auth_browser.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for extracted browser acknowledgement."
+      },
+      "lib/services/sync/auth/ciphertext_migration_gate.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for extracted ciphertext admission and migration leases."
+      },
+      "lib/services/sync/auth/auth_departure_service.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for extracted auth departure preparation and durable session removal."
+      },
+      "lib/services/sync/auth/account_deletion_service.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for durable account deletion and local cutover orchestration."
+      },
+      "lib/services/sync/auth/cloud_account_state_service.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for reset generation, cloud account classification and wiped-account handling."
+      },
+      "lib/services/sync/auth/remote_data_wiper.dart": {
+        "floor": 41,
+        "_comment": "Inherits the facade floor for remote wipe and durable blob cleanup."
+      },
+      "lib/services/sync/sync_auth_service.dart": {
+        "floor": 41,
+        "_comment": "43.69% \u2014 extracted from sync_service in Phase 10."
+      },
+      "lib/services/chat/chat_streaming_service.dart": {
+        "floor": 32,
+        "_comment": "34.77% \u2014 Session 6 (chat_streaming \u2264500) will push this up."
+      },
+      "lib/services/chat/streaming/streaming_orchestrator.dart": {
+        "floor": 53,
+        "_comment": "55.53% \u2014 Phase 11 decomposition target."
+      },
+      "lib/services/sync/attachment_sync_service.dart": {
+        "floor": 59,
+        "_comment": "75.27% \u2014 release gate cleanup covered parent-fetch and recovery paths."
+      },
+      "lib/services/sync/attachment_sync_remote_maintenance.dart": {
+        "floor": 64,
+        "_comment": "66.79% \u2014 split from attachment_sync_service; keep extracted code gated."
+      },
+      "lib/services/sync/settings_sync_service.dart": {
+        "floor": 38,
+        "_comment": "40.43% \u2014 partial coverage; Session 14 follow-up."
+      },
+      "lib/services/backup/backup_service.dart": {
+        "floor": 46,
+        "_comment": "48.58% \u2014 Session 4 (backup delete-after-upload) touches this."
+      },
+      "lib/services/api/openrouter/openrouter_client.dart": {
+        "floor": 47,
+        "_comment": "49.78% \u2014 Session 7 (openrouter_client \u2264500) will push this up."
+      },
+      "lib/core/database/migrations/migration_steps.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 the migration dispatcher is high-blast-radius upgrade infrastructure."
+      },
+      "lib/core/database/migrations/migration_v02.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v03.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v04.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v05.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v06.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v07.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v08.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v09.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v10.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v11.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v12.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v13.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v14.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v15.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v16.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v17.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v18.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v19.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v20.dart": {
+        "floor": 78,
+        "_comment": "80.00% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v21.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v22.dart": {
+        "floor": 92,
+        "_comment": "94.12% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v23.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v24.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v25.dart": {
+        "floor": 38,
+        "_comment": "40.00% \u2014 weak migration coverage is pinned for Phase 6."
+      },
+      "lib/core/database/migrations/migration_v26.dart": {
+        "floor": 56,
+        "_comment": "58.33% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v27.dart": {
+        "floor": 64,
+        "_comment": "66.67% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v28.dart": {
+        "floor": 58,
+        "_comment": "60.00% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v29.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v30.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v31.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v32.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v33.dart": {
+        "floor": 81,
+        "_comment": "83.33% \u2014 partial migration coverage must not silently disappear."
+      },
+      "lib/core/database/migrations/migration_v34.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v35.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v36.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v37.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v38.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v39.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v40.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v41.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/core/database/migrations/migration_v42.dart": {
+        "floor": 98,
+        "_comment": "100.00% \u2014 migration ladder steps must stay regression-visible."
+      },
+      "lib/services/sync/sync_scheduler.dart": {
+        "floor": 20,
+        "_comment": "22.16% \u2014 scheduling failures have broad sync impact."
+      },
+      "lib/services/subscription/revenuecat_service.dart": {
+        "floor": 65,
+        "_comment": "67.59% \u2014 entitlement handling is revenue-critical."
+      },
+      "lib/services/cost/cost_reservation_ledger.dart": {
+        "floor": 82,
+        "_comment": "84.42% \u2014 reservation accounting protects cost correctness."
+      },
+      "lib/services/security/app_lock_service.dart": {
+        "floor": 73,
+        "_comment": "75.89% \u2014 lock enforcement protects local privacy."
+      },
+      "lib/services/backup/cloud_providers/s3_backup_provider.dart": {
+        "floor": 56,
+        "_comment": "58.44% \u2014 remote backup integrity is high-blast-radius."
+      },
+      "lib/services/backup/cloud_providers/network_share_provider.dart": {
+        "floor": 4,
+        "_comment": "6.28% \u2014 weak remote-share coverage is pinned for Phase 6."
+      },
+      "lib/services/backup/cloud_providers/google_drive_provider.dart": {
+        "floor": 66,
+        "_comment": "68.96% \u2014 cloud backup integrity is high-blast-radius."
+      },
+      "lib/services/backup/cloud_providers/local_file_provider.dart": {
+        "floor": 18,
+        "_comment": "20.00% \u2014 weak local-backup coverage is pinned for Phase 6."
+      }
+    }
+  },
+  "sizePolicy": {
+    "_comment": "Measured with dart run tool/check_thresholds.dart --write-size-baseline. Handwritten lib/ only; generated *.g.dart, *.freezed.dart and lib/l10n/app_localizations*.dart excluded, including generated parts. Per-path maxima: physical library/file lines, body span including braces, declared public members (fields individually, constructors, accessors, methods), explicit implemented interfaces, same-library extension parts. Only over-limit metrics receive ceilings; unbaselined metrics use 2000/120/40/8/0/1500. EncryptionIdentityStore extraction: the unchanged _commitPendingEncryptionIdentity body inherits its measured 131-line ceiling from SyncAuthService; the facade library/file ceilings decrease to their measured sizes. SS2 pure move: realtime_sync_trigger.dart inherits the existing 165-line realtime pull body; sync_service.dart library/file ceilings decrease from 2404 to 2242, with its unchanged 684-line maximum body. SyncSignInService extraction: the unchanged Apple sign-in body inherits the facade ceiling; facade file/library/body and extension-part ceilings decrease to measured values. CiphertextMigrationGate extraction: facade library/file ceilings decrease by the extracted admission and migration bodies; moved bodies fit the default function ceiling. CloudAccountStateService extraction lowers the facade library/file ceilings; moved functions fit the default body ceiling. Existing ceilings report only by default (blockExistingSizeCeilings=false), including growth beyond ceilings. Interface-typed Hermes conversation wiring: forwarders become inherited mixin members; remove redundant private forwarding hops and lower the repository library and extension-part ceilings. HermesOutboxStore extraction: the unchanged delivery projection carries its 271-line body ceiling to the store path; the repository library now fits the default library ceiling. RATCHET RULE: ceilings may only move DOWN after initial measurement; do not rerun this initialization command to accept growth.",
+    "libraryExemptions": {
+      "lib/services/logging/log_events.dart": "Mechanical event data catalog; aliases and values, not library logic."
+    },
+    "paths": {
+      "lib/app.dart": {"bodyLines":222},
+      "lib/core/config/app_chroma.dart": {"bodyLines":122,"publicMembers":48},
+      "lib/core/config/app_icons.dart": {"publicMembers":290},
+      "lib/core/config/backend_build_profile.dart": {"bodyLines":196,"publicMembers":49},
+      "lib/core/config/motion.dart": {"publicMembers":98},
+      "lib/core/config/theme.dart": {"bodyLines":420},
+      "lib/core/config/typography.dart": {"publicMembers":48},
+      "lib/core/database/database.dart": {"libraryLines":2879,"bodyLines":176,"publicMembers":59,"fileLines":2879},
+      "lib/core/database/local_file_cleanup.dart": {"bodyLines":148},
+      "lib/core/database/migrations/migration_steps.dart": {"bodyLines":543},
+      "lib/core/database/migrations/migration_v17.dart": {"bodyLines":251},
+      "lib/core/errors/exceptions.dart": {"publicMembers":819},
+      "lib/core/local_data/local_data_partition_controller.dart": {"bodyLines":248},
+      "lib/core/local_data/local_data_set_aside.dart": {"bodyLines":164},
+      "lib/core/navigation/app_router.dart": {"bodyLines":280},
+      "lib/core/scenario_keys.dart": {"publicMembers":196},
+      "lib/core/widgets/interactive.dart": {"bodyLines":215},
+      "lib/features/agent/data/providers/agent_artifacts_provider.dart": {"bodyLines":131,"fileLines":1923},
+      "lib/features/agent/data/providers/agent_runtime_provider.dart": {"bodyLines":340},
+      "lib/features/agent/data/repositories/agent_memory_repository.dart": {"bodyLines":136,"extensionParts":1},
+      "lib/features/agent/data/repositories/agent_memory_store_repository.dart": {"bodyLines":174},
+      "lib/features/agent/data/repositories/agent_run_repository.dart": {"publicMembers":52,"extensionParts":2},
+      "lib/features/agent/domain/agent_capability_audit.dart": {"bodyLines":179},
+      "lib/features/agent/domain/memory_store/memory_store.dart": {"bodyLines":146},
+      "lib/features/agent/domain/skills/skill_batch_planner.dart": {"bodyLines":216},
+      "lib/features/agent/presentation/hub/runtime_hub_keys.dart": {"publicMembers":47},
+      "lib/features/agent/presentation/hub/runtime_hub_memory_tab.dart": {"bodyLines":127},
+      "lib/features/agent/presentation/hub/runtime_hub_skill_detail.dart": {"bodyLines":163},
+      "lib/features/agent/presentation/hub/runtime_hub_skills_tab.dart": {"bodyLines":144},
+      "lib/features/agent/presentation/settings/runtime_agent_settings_screen.dart": {"bodyLines":148},
+      "lib/features/agent/presentation/widgets/agent_artifact_browser_sheet.dart": {"libraryLines":3705,"bodyLines":140},
+      "lib/features/agent/presentation/widgets/agent_autonomy_sheet.dart": {"bodyLines":129},
+      "lib/features/agent/presentation/widgets/agent_run_post_mortem_card.dart": {"bodyLines":153},
+      "lib/features/agent/presentation/widgets/agent_run_timeline.dart": {"libraryLines":5675,"bodyLines":277},
+      "lib/features/agent/presentation/widgets/artifact_browser/artifact_draft_editors.dart": {"bodyLines":225},
+      "lib/features/agent/presentation/widgets/artifact_browser/artifact_preview_sheet.dart": {"bodyLines":202},
+      "lib/features/agent/presentation/widgets/browser_live/agent_browser_live_panel.dart": {"bodyLines":135},
+      "lib/features/agent/presentation/widgets/browser_live/agent_browser_live_tile.dart": {"bodyLines":138},
+      "lib/features/agent/presentation/widgets/run_timeline/timeline_action_rows.dart": {"bodyLines":262},
+      "lib/features/agent/presentation/widgets/run_timeline/timeline_step_list.dart": {"bodyLines":130},
+      "lib/features/agent/presentation/widgets/run_timeline/timeline_step_rows.dart": {"bodyLines":206},
+      "lib/features/agent/presentation/widgets/runtime_v2/runtime_activity_feed.dart": {"bodyLines":146},
+      "lib/features/agent/presentation/widgets/runtime_v2/runtime_activity_labels.dart": {"bodyLines":143},
+      "lib/features/agent/presentation/widgets/runtime_v2/runtime_activity_section.dart": {"bodyLines":162},
+      "lib/features/agent/presentation/widgets/runtime_v2/runtime_learning_receipts.dart": {"bodyLines":131},
+      "lib/features/agent/presentation/widgets/runtime_v2/runtime_run_detail.dart": {"bodyLines":163},
+      "lib/features/agent/presentation/widgets/workspace_run_revisions.dart": {"bodyLines":146},
+      "lib/features/byoc/data/byoc_setup_controller.dart": {"publicMembers":50},
+      "lib/features/byoc/data/model_access_delivery.dart": {"bodyLines":154},
+      "lib/features/byoc/presentation/byoc_setup_screen.dart": {"bodyLines":281},
+      "lib/features/chat/data/conversation_list_projection.dart": {"bodyLines":287},
+      "lib/features/chat/data/conversation_store_watch.dart": {"bodyLines":136},
+      "lib/features/chat/data/providers/conversation_list_provider.dart": {"bodyLines":229},
+      "lib/features/chat/data/repositories/message_repository_impl.dart": {"publicMembers":46,"extensionParts":1},
+      "lib/features/chat/domain/hermes_tool_activity.dart": {"bodyLines":195},
+      "lib/features/chat/domain/repositories/message_repository.dart": {"publicMembers":45},
+      "lib/features/chat/presentation/controllers/chat_sender.dart": {"libraryLines":3607,"bodyLines":725,"extensionParts":4},
+      "lib/features/chat/presentation/controllers/chat_sender_audio.dart": {"bodyLines":1074},
+      "lib/features/chat/presentation/controllers/chat_sender_consent.dart": {"bodyLines":257},
+      "lib/features/chat/presentation/controllers/chat_sender_runtime_v2.dart": {"bodyLines":138},
+      "lib/features/chat/presentation/desktop/chat_sidebar.dart": {"bodyLines":140},
+      "lib/features/chat/presentation/native_controls/hermes_native_control_dialog.dart": {"bodyLines":123},
+      "lib/features/chat/presentation/native_controls/hermes_native_controls_controller.dart": {"bodyLines":129},
+      "lib/features/chat/presentation/providers/conversation_port_bindings.dart": {"bodyLines":149},
+      "lib/features/chat/presentation/screens/chat_screen.dart": {"libraryLines":4384,"bodyLines":244,"extensionParts":8},
+      "lib/features/chat/presentation/screens/chat_screen_hermes_native_controls.dart": {"bodyLines":141},
+      "lib/features/chat/presentation/screens/chat_screen_surfaces.dart": {"bodyLines":412},
+      "lib/features/chat/presentation/screens/conversations_list_screen.dart": {"bodyLines":224},
+      "lib/features/chat/presentation/widgets/attachments_grid.dart": {"bodyLines":288},
+      "lib/features/chat/presentation/widgets/audio_message_player.dart": {"bodyLines":144},
+      "lib/features/chat/presentation/widgets/bubbles/image_bubble.dart": {"bodyLines":168},
+      "lib/features/chat/presentation/widgets/bubbles/message_actions.dart": {"bodyLines":161},
+      "lib/features/chat/presentation/widgets/bubbles/shared_code_block.dart": {"bodyLines":200},
+      "lib/features/chat/presentation/widgets/bubbles/text_bubble.dart": {"bodyLines":299,"extensionParts":1},
+      "lib/features/chat/presentation/widgets/chat_agent_run_card.dart": {"bodyLines":244},
+      "lib/features/chat/presentation/widgets/chat_app_bar.dart": {"bodyLines":277},
+      "lib/features/chat/presentation/widgets/chat_empty_state.dart": {"bodyLines":255},
+      "lib/features/chat/presentation/widgets/chat_input.dart": {"bodyLines":133},
+      "lib/features/chat/presentation/widgets/chat_input/composer_pills.dart": {"bodyLines":168},
+      "lib/features/chat/presentation/widgets/chat_message_list.dart": {"bodyLines":242},
+      "lib/features/chat/presentation/widgets/conversation_list_item_row.dart": {"bodyLines":228},
+      "lib/features/chat/presentation/widgets/conversation_tech_info_sheet.dart": {"bodyLines":232},
+      "lib/features/chat/presentation/widgets/diagram_block.dart": {"bodyLines":153},
+      "lib/features/chat/presentation/widgets/hermes_chat_header.dart": {"bodyLines":228},
+      "lib/features/chat/presentation/widgets/hermes_chat_input.dart": {"libraryLines":2680,"bodyLines":239},
+      "lib/features/chat/presentation/widgets/hermes_chat_input_long_text.dart": {"bodyLines":135},
+      "lib/features/chat/presentation/widgets/hermes_chat_input_media.dart": {"bodyLines":195},
+      "lib/features/chat/presentation/widgets/hermes_delivery_status.dart": {"bodyLines":161},
+      "lib/features/chat/presentation/widgets/hermes_message_bubble.dart": {"bodyLines":310},
+      "lib/features/chat/presentation/widgets/hermes_message_history.dart": {"bodyLines":273},
+      "lib/features/chat/presentation/widgets/hermes_prompt_card.dart": {"bodyLines":449},
+      "lib/features/chat/presentation/widgets/lightweight_markdown.dart": {"bodyLines":124},
+      "lib/features/chat/presentation/widgets/markdown_answer_table.dart": {"bodyLines":138},
+      "lib/features/chat/presentation/widgets/message_bubble.dart": {"bodyLines":498},
+      "lib/features/chat/presentation/widgets/research_progress_section.dart": {"bodyLines":272},
+      "lib/features/chat/presentation/widgets/runtime_v2_streaming_answer.dart": {"bodyLines":132},
+      "lib/features/chat/presentation/widgets/search_image_gallery.dart": {"bodyLines":144},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/booking/ui_booking.dart": {"bodyLines":151},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/chart/ui_chart.dart": {"bodyLines":154},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/chart/ui_chart_painter.dart": {"bodyLines":123},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/compare/ui_compare.dart": {"bodyLines":131},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/contact/ui_contact.dart": {"bodyLines":148},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/dayplan/ui_dayplan.dart": {"bodyLines":153},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/event/ui_event.dart": {"bodyLines":142},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/flight/ui_flight.dart": {"bodyLines":136},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/form/ui_form.dart": {"bodyLines":132},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/places/ui_places.dart": {"bodyLines":124},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/score/ui_score.dart": {"bodyLines":125},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/table/ui_table.dart": {"bodyLines":219},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/timeline/ui_timeline.dart": {"bodyLines":134},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/tree/ui_tree.dart": {"bodyLines":152},
+      "lib/features/chat/presentation/widgets/ui_blocks/types/weather/ui_weather.dart": {"bodyLines":200},
+      "lib/features/connectors/data/content/connector_content_fetch_service.dart": {"bodyLines":123},
+      "lib/features/connectors/data/google/google_connector_client_factory.dart": {"bodyLines":169,"extensionParts":1},
+      "lib/features/connectors/data/google/google_connector_desktop_ownership.dart": {"bodyLines":156},
+      "lib/features/connectors/data/google/google_connector_drive_write_client.dart": {"bodyLines":121},
+      "lib/features/connectors/data/google/google_desktop_oauth.dart": {"bodyLines":176},
+      "lib/features/connectors/data/repositories/connector_metadata_repository.dart": {"bodyLines":131},
+      "lib/features/connectors/data/sync/connector_metadata_sync_scheduler.dart": {"bodyLines":328},
+      "lib/features/desktop_takeover/presentation/desktop_viewer_screen.dart": {"bodyLines":130},
+      "lib/features/desktop_takeover/presentation/desktop_web_view.dart": {"bodyLines":136},
+      "lib/features/e2e/application/manual_pairing_controller.dart": {"bodyLines":227},
+      "lib/features/e2e/data/add_code_provider.dart": {"bodyLines":219},
+      "lib/features/e2e/data/agent_profile_provider.dart": {"bodyLines":167},
+      "lib/features/e2e/data/e2e_pairing_provider.dart": {"bodyLines":152},
+      "lib/features/e2e/data/e2e_runtime_provider.dart": {"bodyLines":167},
+      "lib/features/e2e/data/manual_pairing_provider.dart": {"bodyLines":131},
+      "lib/features/e2e/presentation/add_code_page.dart": {"bodyLines":200},
+      "lib/features/e2e/presentation/add_code_screen.dart": {"bodyLines":213},
+      "lib/features/e2e/presentation/pairing_screen.dart": {"bodyLines":202},
+      "lib/features/hermes/store/hermes_conversation_store.dart": {"bodyLines":158},
+      "lib/features/hermes/store/hermes_e2e_store.dart": {"bodyLines":195},
+      "lib/features/hermes/store/hermes_media_store.dart": {"bodyLines":207},
+      "lib/features/hermes/drift_hermes_messenger_repository.dart": {"publicMembers":96,"interfaces":17,"extensionParts":10},
+      "lib/features/hermes/store/hermes_outbox_store.dart": {"bodyLines":271},
+      "lib/features/hermes/store/src/hermes_recovery_store.dart": {"bodyLines":138},
+      "lib/features/hermes/store/hermes_inbound_store.dart": {"bodyLines":147},
+      "lib/features/hermes/store/hermes_interactive_store.dart": {"bodyLines":130},
+      "lib/features/hermes/store/src/hermes_rich_message_projection_store.dart": {"bodyLines":136},
+      "lib/features/hermes/store/hermes_topology_store.dart": {"bodyLines":154},
+      "lib/features/hermes/hermes_management_controller.dart": {"bodyLines":167},
+      "lib/features/hermes/hermes_management_visibility.dart": {"bodyLines":167},
+      "lib/features/hermes/hermes_send_provider.dart": {"bodyLines":174},
+      "lib/features/hermes/presentation/screens/hermes_management_screen.dart": {"bodyLines":332},
+      "lib/features/hermes/presentation/screens/hermes_model_add_page.dart": {"bodyLines":171},
+      "lib/features/hermes/presentation/widgets/hermes_gateway_section.dart": {"bodyLines":191},
+      "lib/features/hermes/presentation/widgets/hermes_history_offer.dart": {"bodyLines":172},
+      "lib/features/models/data/repositories/model_repository.dart": {"bodyLines":431},
+      "lib/features/models/presentation/screens/model_selection_screen.dart": {"bodyLines":174},
+      "lib/features/models/presentation/widgets/model_row.dart": {"bodyLines":131},
+      "lib/features/models/presentation/widgets/model_settings_sheet.dart": {"bodyLines":366},
+      "lib/features/onboarding/presentation/screens/onboarding_screen.dart": {"bodyLines":301},
+      "lib/features/onboarding/presentation/widgets/onboarding_pages.dart": {"bodyLines":142},
+      "lib/features/projects/data/repositories/project_file_snapshot.dart": {"bodyLines":163},
+      "lib/features/projects/data/repositories/project_repository.dart": {"libraryLines":2074,"publicMembers":42,"extensionParts":2},
+      "lib/features/projects/presentation/widgets/project_picker_sheet.dart": {"bodyLines":173},
+      "lib/features/projects/presentation/widgets/runtime_project_chats_tab.dart": {"bodyLines":121},
+      "lib/features/revisions/data/providers/revision_compare_provider.dart": {"extensionParts":1},
+      "lib/features/revisions/presentation/widgets/revision_compare_sheet.dart": {"bodyLines":137},
+      "lib/features/self_hosted/presentation/screens/edit_endpoint_screen.dart": {"bodyLines":320},
+      "lib/features/settings/data/providers/settings_sync_controller.dart": {"publicMembers":64},
+      "lib/features/settings/data/repositories/system_prompt_repository.dart": {"extensionParts":1},
+      "lib/features/settings/data/repositories/system_prompt_sync_document.dart": {"bodyLines":200},
+      "lib/features/settings/presentation/providers/backup_provider.dart": {"bodyLines":198},
+      "lib/features/settings/presentation/screens/anon_account_setup_screen.dart": {"bodyLines":236},
+      "lib/features/settings/presentation/screens/app_lock_settings_screen.dart": {"bodyLines":159},
+      "lib/features/settings/presentation/screens/auth_method_screen.dart": {"bodyLines":127},
+      "lib/features/settings/presentation/screens/backup_remote_config_dialogs.dart": {"bodyLines":180},
+      "lib/features/settings/presentation/screens/backup_remote_destination_widgets.dart": {"bodyLines":241},
+      "lib/features/settings/presentation/screens/backup_settings_controls.dart": {"bodyLines":140},
+      "lib/features/settings/presentation/screens/backup_settings_screen.dart": {"libraryLines":2254,"bodyLines":315},
+      "lib/features/settings/presentation/screens/chatgpt_subscription_screen.dart": {"bodyLines":133},
+      "lib/features/settings/presentation/screens/email_auth_screen.dart": {"bodyLines":233},
+      "lib/features/settings/presentation/screens/google_connector_settings_screen.dart": {"bodyLines":143},
+      "lib/features/settings/presentation/screens/lock_screen.dart": {"bodyLines":200},
+      "lib/features/settings/presentation/screens/log_settings_screen.dart": {"bodyLines":221},
+      "lib/features/settings/presentation/screens/mcp_servers_settings_screen.dart": {"bodyLines":262},
+      "lib/features/settings/presentation/screens/password_recovery_screen.dart": {"bodyLines":148},
+      "lib/features/settings/presentation/screens/restore_screen.dart": {"bodyLines":166},
+      "lib/features/settings/presentation/screens/set_pin_screen.dart": {"bodyLines":155},
+      "lib/features/settings/presentation/screens/stats_screen.dart": {"bodyLines":252},
+      "lib/features/settings/presentation/screens/sync_settings_screen.dart": {"bodyLines":364},
+      "lib/features/settings/presentation/screens/system_prompts_screen_body.dart": {"bodyLines":182},
+      "lib/features/settings/presentation/widgets/budget_settings_sheet.dart": {"bodyLines":313},
+      "lib/features/settings/presentation/widgets/helper_model_picker_sheet.dart": {"bodyLines":188},
+      "lib/features/settings/presentation/widgets/legacy_guest_workspace_offer.dart": {"bodyLines":180},
+      "lib/features/settings/presentation/widgets/recovery_phrase_confirm_dialog.dart": {"bodyLines":125},
+      "lib/features/settings/presentation/widgets/settings_profile_card.dart": {"bodyLines":161},
+      "lib/features/settings/presentation/widgets/sync_passphrase_dialog.dart": {"bodyLines":240},
+      "lib/features/settings/presentation/widgets/sync_sections/sync_options_section.dart": {"bodyLines":143},
+      "lib/features/settings/presentation/widgets/sync_sections/sync_status_header.dart": {"bodyLines":306},
+      "lib/features/settings/presentation/widgets/system_prompt_editor_dialog.dart": {"bodyLines":214},
+      "lib/features/settings/presentation/widgets/update_dialog.dart": {"bodyLines":296},
+      "lib/features/ssh/data/ssh_control_service.dart": {"bodyLines":136},
+      "lib/features/ssh/presentation/ssh_targets_screen.dart": {"bodyLines":162},
+      "lib/features/subscription/presentation/screens/subscription_screen.dart": {"bodyLines":131},
+      "lib/features/subscription/presentation/widgets/upgrade_prompt_sections.dart": {"bodyLines":125},
+      "lib/features/support/presentation/widgets/contact_developer_sheet.dart": {"bodyLines":296},
+      "lib/features/tasks/data/tasks_repository.dart": {"bodyLines":225,"extensionParts":1},
+      "lib/features/tasks/presentation/screens/tasks_screen.dart": {"bodyLines":150},
+      "lib/features/tasks/presentation/widgets/task_editor_sheet.dart": {"bodyLines":192},
+      "lib/features/workspace/data/drift_workspace_file_store.dart": {"libraryLines":2850,"bodyLines":183,"interfaces":12,"extensionParts":3},
+      "lib/features/workspace/data/workspace_reads.dart": {"bodyLines":183},
+      "lib/features/workspace/data/workspace_owned_publication.dart": {"bodyLines":171},
+      "lib/features/workspace/data/workspace_search.dart": {"bodyLines":274},
+      "lib/features/workspace/data/workspace_storage_paths.dart": {"extensionParts":1},
+      "lib/features/workspace/presentation/screens/workspace_file_viewer_screen.dart": {"bodyLines":123},
+      "lib/features/workspace/presentation/widgets/csv_table_view.dart": {"bodyLines":159},
+      "lib/features/workspace/presentation/widgets/workspace_browser_view.dart": {"bodyLines":152},
+      "lib/home_shell_gate.dart": {"bodyLines":233},
+      "lib/main.dart": {"bodyLines":548},
+      "lib/services/agent/agent_capability_kernel.dart": {"libraryLines":13413,"bodyLines":494},
+      "lib/services/agent/agent_orchestrator_service.dart": {"libraryLines":4573,"bodyLines":151,"extensionParts":4},
+      "lib/services/agent/agent_permission_service.dart": {"bodyLines":235},
+      "lib/services/agent/agent_run_lifecycle.dart": {"publicMembers":46},
+      "lib/services/agent/agent_table_transform.dart": {"bodyLines":144,"fileLines":1581},
+      "lib/services/agent/browser/agent_browser_profile_manager.dart": {"bodyLines":123},
+      "lib/services/agent/browser/agent_browser_session_service.dart": {"libraryLines":3787,"publicMembers":44,"extensionParts":2},
+      "lib/services/agent/browser/agent_browser_v2_capabilities.dart": {"libraryLines":2527,"bodyLines":405,"extensionParts":2},
+      "lib/services/agent/browser/browser_cdp_observations.dart": {"bodyLines":306},
+      "lib/services/agent/browser/browser_page_extras.dart": {"bodyLines":122},
+      "lib/services/agent/browser/browser_upload_transport.dart": {"bodyLines":122},
+      "lib/services/agent/browser/in_app_webview_agent_dispatch.dart": {"bodyLines":132},
+      "lib/services/agent/browser/in_app_webview_browser_session_engine.dart": {"libraryLines":4872,"bodyLines":282,"interfaces":14},
+      "lib/services/agent/browser/in_app_webview_engine_session.dart": {"publicMembers":77},
+      "lib/services/agent/browser/in_app_webview_profile_live_plumbing.dart": {"bodyLines":230},
+      "lib/services/agent/browser/playwright_browser_process.dart": {"libraryLines":2420,"bodyLines":123},
+      "lib/services/agent/browser/playwright_browser_process_owner.dart": {"bodyLines":223},
+      "lib/services/agent/browser/playwright_browser_session_engine.dart": {"publicMembers":52,"interfaces":13},
+      "lib/services/agent/browser/webview2_browser_actions.dart": {"bodyLines":195},
+      "lib/services/agent/capabilities/connector_metadata_capabilities.dart": {"bodyLines":228},
+      "lib/services/agent/capabilities/mcp_capabilities.dart": {"bodyLines":131},
+      "lib/services/agent/capabilities/media_capabilities.dart": {"bodyLines":155},
+      "lib/services/agent/capabilities/project_capabilities.dart": {"bodyLines":143},
+      "lib/services/agent/capabilities/ssh_capabilities.dart": {"bodyLines":323},
+      "lib/services/agent/capabilities/workspace_table_capabilities.dart": {"bodyLines":209},
+      "lib/services/agent/code/playwright_code_sandbox.dart": {"bodyLines":189},
+      "lib/services/agent/code/webview_code_sandbox.dart": {"bodyLines":203},
+      "lib/services/agent/orchestrator/cost_recording.dart": {"bodyLines":234},
+      "lib/services/agent/orchestrator/permission_wait_deadline.dart": {"bodyLines":364},
+      "lib/services/agent/orchestrator/runtime_v2_bridge.dart": {"bodyLines":126},
+      "lib/services/agent/orchestrator/turn_loop.dart": {"bodyLines":267},
+      "lib/services/agent/runtime/code/code_rpc_bridge.dart": {"bodyLines":389},
+      "lib/services/agent/runtime/compression/compaction_source_evidence.dart": {"bodyLines":224},
+      "lib/services/agent/runtime/compression/context_compressor.dart": {"bodyLines":385},
+      "lib/services/agent/runtime/delegation/delegation_runner.dart": {"bodyLines":415},
+      "lib/services/agent/runtime/facade/agent_runtime_facade_impl.dart": {"libraryLines":2815,"bodyLines":444,"publicMembers":42,"extensionParts":5},
+      "lib/services/agent/runtime/facade/runtime_turn_follow.dart": {"bodyLines":596},
+      "lib/services/agent/runtime/facade/runtime_turn_ownership.dart": {"bodyLines":124},
+      "lib/services/agent/runtime/facade/runtime_turn_watchdog.dart": {"bodyLines":125},
+      "lib/services/agent/runtime/facade/turn_bootstrap.dart": {"bodyLines":193},
+      "lib/services/agent/runtime/learning/learning_coordinator_impl.dart": {"bodyLines":174,"extensionParts":1},
+      "lib/services/agent/runtime/learning/review_fork_runner.dart": {"bodyLines":192},
+      "lib/services/agent/runtime/loop/model_call_runner.dart": {"bodyLines":543},
+      "lib/services/agent/runtime/loop/native_discovery_batch_executor.dart": {"bodyLines":284},
+      "lib/services/agent/runtime/loop/public_file_result_projection.dart": {"bodyLines":177},
+      "lib/services/agent/runtime/loop/tool_dispatcher.dart": {"bodyLines":153},
+      "lib/services/agent/runtime/loop/tool_round_executor.dart": {"bodyLines":320},
+      "lib/services/agent/runtime/loop/turn_loop.dart": {"bodyLines":899},
+      "lib/services/agent/runtime/loop/turn_resume.dart": {"bodyLines":252},
+      "lib/services/agent/runtime/migration/runtime_v2_data_migrator.dart": {"bodyLines":299},
+      "lib/services/agent/runtime/prompts/browser_guidance.dart": {"bodyLines":157},
+      "lib/services/agent/runtime/prompts/hermes_compaction_texts.dart": {"bodyLines":156},
+      "lib/services/agent/runtime/prompts/hermes_prompt_texts.dart": {"bodyLines":123},
+      "lib/services/agent/runtime/provider/model_attempt_stream.dart": {"bodyLines":155},
+      "lib/services/agent/runtime/schedule/schedule_engine.dart": {"bodyLines":322},
+      "lib/services/agent/runtime/schedule/schedule_provider.dart": {"bodyLines":237},
+      "lib/services/agent/runtime/session/drift_session_store.dart": {"extensionParts":3},
+      "lib/services/agent/runtime/skills/skill_import_worker.dart": {"bodyLines":133},
+      "lib/services/agent/runtime/skills/skill_tools.dart": {"bodyLines":146},
+      "lib/services/agent/runtime/skills/skill_zip_preflight.dart": {"bodyLines":173},
+      "lib/services/agent/runtime/tool_schemas/core_tool_schemas.dart": {"bodyLines":129},
+      "lib/services/agent/runtime/tools/audio/audio_frames.dart": {"bodyLines":123},
+      "lib/services/agent/runtime/tools/audio/audio_transcription_service.dart": {"bodyLines":186},
+      "lib/services/agent/runtime/tools/browser/browser_kernel_reads.dart": {"bodyLines":288},
+      "lib/services/agent/runtime/tools/files/file_capabilities.dart": {"bodyLines":324},
+      "lib/services/agent/runtime/tools/files/pdf_read_executor.dart": {"bodyLines":141},
+      "lib/services/agent/runtime/tools/media/document_tool_family.dart": {"bodyLines":153},
+      "lib/services/agent/runtime/tools/media/vision_executor.dart": {"bodyLines":192},
+      "lib/services/agent/runtime/tools/native_tool_call_admission.dart": {"bodyLines":154},
+      "lib/services/agent/runtime/tools/remote/mcp_connector_tool_family.dart": {"bodyLines":202},
+      "lib/services/agent/runtime/tools/tool_registry_impl.dart": {"bodyLines":150},
+      "lib/services/agent/runtime/tools/web/web_extract_executor.dart": {"bodyLines":346},
+      "lib/services/agent/runtime/web/native_web_search.dart": {"bodyLines":286},
+      "lib/services/agent/runtime/web/web_extractor.dart": {"bodyLines":613},
+      "lib/services/agent/trace/agent_fault_classifier.dart": {"bodyLines":180},
+      "lib/services/agent/trace/agent_tool_fault.dart": {"publicMembers":45},
+      "lib/services/analytics/analytics_service.dart": {"libraryLines":2191,"bodyLines":166,"extensionParts":5},
+      "lib/services/analytics/sentry_service.dart": {"bodyLines":121,"extensionParts":1},
+      "lib/services/anon_auth/bip39_wordlist.dart": {"libraryLines":2052,"fileLines":2052},
+      "lib/services/api/codex_service.dart": {"bodyLines":303},
+      "lib/services/api/gemini_service.dart": {"bodyLines":204},
+      "lib/services/api/openai_service.dart": {"bodyLines":191},
+      "lib/services/api/openrouter/audio_speech.dart": {"bodyLines":283},
+      "lib/services/api/openrouter/openrouter_client.dart": {"bodyLines":206,"extensionParts":1},
+      "lib/services/api/openrouter/openrouter_consent_routes.dart": {"bodyLines":186},
+      "lib/services/api/openrouter/openrouter_errors.dart": {"bodyLines":248},
+      "lib/services/api/openrouter/openrouter_response_decoder.dart": {"bodyLines":367},
+      "lib/services/api/self_hosted_service.dart": {"bodyLines":265},
+      "lib/services/background/hermes_background_send_provider.dart": {"bodyLines":175},
+      "lib/services/backup/backup_crypto_worker.dart": {"bodyLines":138},
+      "lib/services/backup/backup_disk_archive.dart": {"bodyLines":148},
+      "lib/services/backup/backup_encryption_service.dart": {"extensionParts":2},
+      "lib/services/backup/backup_file_service.dart": {"libraryLines":2304,"bodyLines":196,"extensionParts":1},
+      "lib/services/backup/backup_job_capture.dart": {"bodyLines":477},
+      "lib/services/backup/backup_job_engine.dart": {"libraryLines":4063,"extensionParts":5},
+      "lib/services/backup/backup_job_legacy_sources.dart": {"bodyLines":124},
+      "lib/services/backup/backup_job_scheduled.dart": {"bodyLines":443},
+      "lib/services/backup/backup_job_upload.dart": {"bodyLines":200},
+      "lib/services/backup/backup_job_workspace_capture.dart": {"bodyLines":133},
+      "lib/services/backup/backup_scheduler_isolate.dart": {"bodyLines":126},
+      "lib/services/backup/backup_service.dart": {"libraryLines":4420,"bodyLines":126,"extensionParts":5},
+      "lib/services/backup/backup_service_database_install.dart": {"bodyLines":230},
+      "lib/services/backup/backup_service_restore_payload.dart": {"bodyLines":506},
+      "lib/services/backup/backup_service_restore_transaction.dart": {"bodyLines":201},
+      "lib/services/backup/backup_service_workspace_restore.dart": {"bodyLines":125},
+      "lib/services/backup/cloud_providers/google_drive_provider.dart": {"bodyLines":150},
+      "lib/services/byoc/boot_pairing_coordinator.dart": {"bodyLines":158},
+      "lib/services/byoc/cloud_init_renderer.dart": {"bodyLines":149},
+      "lib/services/chat/chat_message_history_builder.dart": {"bodyLines":275},
+      "lib/services/chat/chat_streaming_service.dart": {"libraryLines":2785,"bodyLines":457,"extensionParts":3},
+      "lib/services/chat/chat_streaming_service_cost.dart": {"bodyLines":191},
+      "lib/services/chat/chat_streaming_service_retry.dart": {"bodyLines":162},
+      "lib/services/chat/chat_streaming_session.dart": {"publicMembers":100},
+      "lib/services/chat/streaming/streaming_orchestrator.dart": {"libraryLines":2836,"bodyLines":262,"extensionParts":6},
+      "lib/services/chat/streaming/streaming_orchestrator_cost.dart": {"bodyLines":213},
+      "lib/services/chat/streaming/streaming_orchestrator_initial_stream.dart": {"bodyLines":277},
+      "lib/services/chat/streaming/streaming_orchestrator_settlement.dart": {"bodyLines":121},
+      "lib/services/chat/title_generation_service.dart": {"bodyLines":310},
+      "lib/services/cost/generation_cost_recorder.dart": {"extensionParts":1},
+      "lib/services/diagram/diagram_render_service.dart": {"bodyLines":123},
+      "lib/services/document/agent_document_service.dart": {"libraryLines":4395,"extensionParts":1,"fileLines":1542},
+      "lib/services/document/xlsx_write.dart": {"bodyLines":167},
+      "lib/services/e2e/add_code_joiner.dart": {"libraryLines":2120,"bodyLines":245,"extensionParts":3},
+      "lib/services/e2e/add_code_joiner_rejection.dart": {"bodyLines":140},
+      "lib/services/e2e/add_code_owner.dart": {"bodyLines":212,"extensionParts":1},
+      "lib/services/e2e/add_code_session.dart": {"bodyLines":137},
+      "lib/services/e2e/add_code_survivor.dart": {"bodyLines":165},
+      "lib/services/e2e/device_key_headless.dart": {"bodyLines":183},
+      "lib/services/e2e/e2e_binding_removal.dart": {"bodyLines":245},
+      "lib/services/e2e/e2e_binding_removal_mailbox.dart": {"bodyLines":168},
+      "lib/services/e2e/e2e_binding_removal_provider.dart": {"bodyLines":166},
+      "lib/services/e2e/e2e_departure.dart": {"bodyLines":150},
+      "lib/services/e2e/protocol/protocol_client.dart": {"bodyLines":221},
+      "lib/services/e2e/protocol/recovery.dart": {"bodyLines":165},
+      "lib/services/e2e/protocol/secure_protocol_store.dart": {"bodyLines":134},
+      "lib/services/e2e/protocol/trusted_add_auto_adapter.dart": {"bodyLines":125},
+      "lib/services/e2e/protocol/trusted_add_auto_shapes.dart": {"bodyLines":185},
+      "lib/services/e2e/trusted_add_auto_evidence_session.dart": {"bodyLines":225},
+      "lib/services/e2e/trusted_add_auto_joiner.dart": {"bodyLines":215,"extensionParts":1},
+      "lib/services/e2e/trusted_add_auto_owner.dart": {"bodyLines":198,"extensionParts":1},
+      "lib/services/e2e/trusted_add_auto_session.dart": {"bodyLines":123,"extensionParts":4},
+      "lib/services/export/agent_log_export.dart": {"bodyLines":166},
+      "lib/services/export/agent_log_export_reconstruct.dart": {"bodyLines":208},
+      "lib/services/export/agent_log_export_source.dart": {"bodyLines":259},
+      "lib/services/file/docx_text_extractor.dart": {"bodyLines":191},
+      "lib/services/file/download_destination_service.dart": {"bodyLines":172},
+      "lib/services/hermes/desktop/hermes_desktop_notification_provider.dart": {"bodyLines":121},
+      "lib/services/hermes/desktop/hermes_desktop_notifications.dart": {"bodyLines":132},
+      "lib/services/hermes/desktop/hermes_desktop_reply_source.dart": {"bodyLines":140},
+      "lib/services/hermes/hermes_agent_credentials_wire.dart": {"bodyLines":153},
+      "lib/services/hermes/hermes_e2e_devices.dart": {"bodyLines":348},
+      "lib/services/hermes/hermes_e2e_gateway.dart": {"libraryLines":2668,"bodyLines":200,"extensionParts":3},
+      "lib/services/hermes/hermes_e2e_gateway_add_code.dart": {"bodyLines":156},
+      "lib/services/hermes/hermes_e2e_gateway_request.dart": {"bodyLines":323},
+      "lib/services/hermes/hermes_e2e_payload.dart": {"bodyLines":392},
+      "lib/services/hermes/hermes_e2e_runtime.dart": {"libraryLines":2779,"bodyLines":263,"extensionParts":9},
+      "lib/services/hermes/src/hermes_e2e_interaction_coordinator.dart": {"bodyLines":147},
+      "lib/services/hermes/hermes_e2e_runtime_membership.dart": {"bodyLines":193},
+      "lib/services/hermes/src/hermes_e2e_membership_coordinator.dart": {"bodyLines":124},
+      "lib/services/hermes/hermes_e2e_runtime_mutations.dart": {"bodyLines":123},
+      "lib/services/hermes/hermes_media_picker.dart": {"bodyLines":143},
+      "lib/services/hermes/hermes_media_vault.dart": {"libraryLines":2353},
+      "lib/services/hermes/hermes_push_coordinator.dart": {"bodyLines":149},
+      "lib/services/hermes/hermes_relay_client.dart": {"libraryLines":3064},
+      "lib/services/hermes/hermes_relay_media_session.dart": {"bodyLines":333},
+      "lib/services/hermes/relay_session/src/hermes_outbox_pump.dart": {"bodyLines":321},
+      "lib/services/hermes/hermes_relay_protocol_v3.dart": {"bodyLines":171},
+      "lib/services/hermes/hermes_relay_providers.dart": {"bodyLines":184},
+      "lib/services/hermes/hermes_relay_recovery.dart": {"bodyLines":175},
+      "lib/services/hermes/hermes_relay_session.dart": {"libraryLines":5265,"extensionParts":8},
+      "lib/services/hermes/relay_session/src/gateway_session.dart": {"publicMembers":61},
+      "lib/services/hermes/relay_session/src/hermes_topology_scheduler.dart": {"bodyLines":328},
+      "lib/services/hermes/hermes_relay_wire.dart": {"bodyLines":124},
+      "lib/services/hermes/hermes_voice_recorder.dart": {"bodyLines":145},
+      "lib/services/icon_classifier/hermes_icon_backfill.dart": {"bodyLines":151},
+      "lib/services/icon_classifier/hermes_title_icons.dart": {"extensionParts":1},
+      "lib/services/icon_classifier/icon_model.dart": {"bodyLines":137},
+      "lib/services/local_data/legacy_guest_runtime_data.dart": {"bodyLines":191},
+      "lib/services/local_data/legacy_guest_workspace_service.dart": {"libraryLines":4628,"bodyLines":392,"extensionParts":1,"fileLines":3920},
+      "lib/services/local_data/riverpod_local_data_partition_hooks.dart": {"bodyLines":146},
+      "lib/services/logging/app_logger.dart": {"libraryLines":2638,"bodyLines":142},
+      "lib/services/logging/failure_diagnosis.dart": {"bodyLines":126},
+      "lib/services/logging/failure_diagnostics.dart": {"bodyLines":171},
+      "lib/services/logging/log_events.dart": {"publicMembers":2072},
+      "lib/services/logging/log_fields.dart": {"bodyLines":179},
+      "lib/services/storage/private_files/private_file_locator.dart": {"bodyLines":159},
+      "lib/services/storage/private_files/private_file_manifest.dart": {"libraryLines":6713,"extensionParts":6},
+      "lib/services/storage/private_files/private_file_migration.dart": {"bodyLines":122},
+      "lib/services/storage/private_files/private_file_reads.dart": {"bodyLines":129},
+      "lib/services/storage/private_files/private_file_retirement.dart": {"bodyLines":131},
+      "lib/services/storage/private_files/private_file_store_impl.dart": {"libraryLines":2397,"extensionParts":5},
+      "lib/services/storage/private_files/private_file_workspace_publication.dart": {"bodyLines":311},
+      "lib/services/storage/private_files/private_file_workspace_snapshot.dart": {"bodyLines":171},
+      "lib/services/storage/secure_storage_service.dart": {"libraryLines":2046,"publicMembers":55,"extensionParts":2},
+      "lib/services/storage/secure_supabase_auth_storage.dart": {"extensionParts":1},
+      "lib/services/subscription/revenuecat_service.dart": {"publicMembers":59},
+      "lib/services/subscription/subscription_providers.dart": {"bodyLines":158},
+      "lib/services/subscription/subscription_status.dart": {"bodyLines":150,"publicMembers":69},
+      "lib/services/subscription/subscription_sync_service.dart": {"bodyLines":214},
+      "lib/services/sync/api_key_sync_reconciliation.dart": {"bodyLines":233},
+      "lib/services/sync/api_key_sync_service.dart": {"extensionParts":1},
+      "lib/services/sync/attachment_sync_download_batch.dart": {"bodyLines":465},
+      "lib/services/sync/attachment_sync_download_io.dart": {"bodyLines":257},
+      "lib/services/sync/attachment_sync_remote_maintenance.dart": {"bodyLines":179},
+      "lib/services/sync/attachment_sync_service.dart": {"libraryLines":4790,"bodyLines":303,"extensionParts":6},
+      "lib/services/sync/conversation_preference_sync.dart": {"bodyLines":131},
+      "lib/services/sync/queue/initial_sync_enqueuer.dart": {"bodyLines":177},
+      "lib/services/sync/runtime_v2_sync_ciphertext.dart": {"bodyLines":159},
+      "lib/services/sync/runtime_v2_sync_graph.dart": {"bodyLines":133},
+      "lib/services/sync/runtime_v2_sync_pull.dart": {"bodyLines":302},
+      "lib/services/sync/realtime_sync_trigger.dart": {"bodyLines":165},
+      "lib/services/sync/runtime_v2_sync_push.dart": {"bodyLines":273},
+      "lib/services/sync/runtime_v2_sync_push_queue.dart": {"bodyLines":121},
+      "lib/services/sync/runtime_v2_sync_service.dart": {"libraryLines":3848,"extensionParts":12},
+      "lib/services/sync/settings_sync_service.dart": {"bodyLines":260,"extensionParts":2},
+      "lib/services/sync/sync_auth_failure.dart": {"bodyLines":136},
+      "lib/services/sync/auth/encryption_identity_store.dart": {"bodyLines":131},
+      "lib/services/sync/auth/account_deletion_service.dart": {"bodyLines":166},
+      "lib/services/sync/auth/remote_data_wiper.dart": {"bodyLines":137},
+      "lib/services/sync/sync_auth_service.dart": {"libraryLines":3279,"bodyLines":124,"publicMembers":75,"extensionParts":2,"fileLines":2364},
+      "lib/services/sync/sync_conflict_handler.dart": {"bodyLines":180},
+      "lib/services/sync/sync_encryption_service.dart": {"publicMembers":42},
+      "lib/services/sync/sync_generation_reconciliation.dart": {"bodyLines":140},
+      "lib/services/sync/sync_loopback_auth_callback.dart": {"bodyLines":121},
+      "lib/services/sync/sync_owned_auth_callbacks.dart": {"bodyLines":213},
+      "lib/services/sync/auth/sync_sign_in_service.dart": {"bodyLines":220},
+      "lib/services/sync/sync_pipeline/attachment_sync_orchestrator.dart": {"bodyLines":210},
+      "lib/services/sync/sync_pipeline/local_row_applier.dart": {"bodyLines":152},
+      "lib/services/sync/sync_pipeline/post_sync_hooks.dart": {"bodyLines":212},
+      "lib/services/sync/sync_pipeline/pull_pipeline.dart": {"libraryLines":2506,"bodyLines":331,"extensionParts":3},
+      "lib/services/sync/sync_pipeline/pull_pipeline_agent_memories.dart": {"bodyLines":401},
+      "lib/services/sync/sync_pipeline/pull_pipeline_agent_runs.dart": {"bodyLines":480},
+      "lib/services/sync/sync_pipeline/pull_pipeline_conversations.dart": {"bodyLines":589},
+      "lib/services/sync/sync_pipeline/pull_pipeline_folders.dart": {"bodyLines":140},
+      "lib/services/sync/sync_pipeline/pull_pipeline_messages.dart": {"bodyLines":552},
+      "lib/services/sync/sync_pipeline/pull_pipeline_orphan_cleanup.dart": {"bodyLines":153},
+      "lib/services/sync/sync_pipeline/pull_pipeline_tool_data.dart": {"bodyLines":307},
+      "lib/services/sync/sync_pipeline/push_pipeline.dart": {"libraryLines":2337,"bodyLines":653,"extensionParts":6},
+      "lib/services/sync/sync_pipeline/push_pipeline_agent_memories.dart": {"bodyLines":178},
+      "lib/services/sync/sync_pipeline/push_pipeline_agent_runs.dart": {"bodyLines":132},
+      "lib/services/sync/sync_pipeline/push_pipeline_conversations.dart": {"bodyLines":233},
+      "lib/services/sync/sync_pipeline/read_status_sync.dart": {"bodyLines":251},
+      "lib/services/sync/sync_pipeline/realtime_subscription.dart": {"bodyLines":324},
+      "lib/services/sync/sync_queue_manager.dart": {"bodyLines":135,"publicMembers":44,"extensionParts":1,"fileLines":1596},
+      "lib/services/sync/sync_scheduler.dart": {"bodyLines":233},
+      "lib/services/sync/sync_service.dart": {"bodyLines":272,"fileLines":1844},
+      "lib/services/update/app_update_service.dart": {"bodyLines":270},
+      "lib/services/voice/cloud_tts_service.dart": {"bodyLines":230,"extensionParts":1},
+      "lib/services/voice/linux_speech_dispatcher.dart": {"extensionParts":1},
+      "lib/shared/widgets/account_gate_sheet.dart": {"bodyLines":147},
+      "lib/shared/widgets/app_feedback.dart": {"bodyLines":122},
+      "lib/shared/widgets/cloud_account_card.dart": {"bodyLines":141},
+      "lib/shared/widgets/composer/hold_to_record_control.dart": {"bodyLines":144},
+      "lib/shared/widgets/composer/media_file_card.dart": {"bodyLines":136},
+      "lib/shared/widgets/open_rail/kit/cta_button.dart": {"bodyLines":192},
+      "lib/shared/widgets/open_rail/kit/key_field.dart": {"bodyLines":174},
+      "lib/shared/widgets/permission_request_card.dart": {"bodyLines":168},
+      "lib/shared/widgets/upgrade_prompt_sheet.dart": {"bodyLines":165}
+    }
+  }
+}

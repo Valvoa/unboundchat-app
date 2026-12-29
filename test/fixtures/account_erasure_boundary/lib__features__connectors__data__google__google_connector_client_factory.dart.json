@@ -1,0 +1,12 @@
+{
+  "lib/features/connectors/data/google/google_connector_client_factory.dart#GoogleConnectorClientFactory._desktop#1": {
+    "member": "_persistDesktopRefresh",
+    "digest": "8f5609c94fab4b7093058f395117e6fa075d2301e4a09e7b3f8d2519af763c80",
+    "classifications": []
+  },
+  "lib/features/connectors/data/google/google_connector_client_factory.dart#_CalendarScopeReadback.run#1": {
+    "member": "removeRefusedGoogleCalendarScopes",
+    "digest": "9faf163c328b623f7d96e293c631427ee114546e0b2c74fca5fbe39e53083d45",
+    "classifications": []
+  }
+}

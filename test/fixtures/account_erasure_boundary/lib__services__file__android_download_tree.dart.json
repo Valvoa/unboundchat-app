@@ -1,0 +1,17 @@
+{
+  "lib/services/file/android_download_tree.dart#AndroidDownloadTree.choose#1": {
+    "member": "invokeMethod",
+    "digest": "b3e5d40eb6c9173a0756c97aebabb598fe5318f0b2538f7e787be65adecd5b35",
+    "classifications": []
+  },
+  "lib/services/file/android_download_tree.dart#AndroidDownloadTree.showUnavailableNotice#1": {
+    "member": "invokeMethod",
+    "digest": "547f9b4712367d06d4bfa68b11754a5c4a4aed386cc737b5cf56a124469846fb",
+    "classifications": []
+  },
+  "lib/services/file/android_download_tree.dart#AndroidDownloadTree.write#1": {
+    "member": "invokeMethod",
+    "digest": "a4ddbec63d54fe0be6a9bf76111f76d4c736f712a4009429e75891941cf5a088",
+    "classifications": []
+  }
+}

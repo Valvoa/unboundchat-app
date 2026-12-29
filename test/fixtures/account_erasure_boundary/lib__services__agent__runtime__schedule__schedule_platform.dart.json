@@ -1,0 +1,29 @@
+{
+  "lib/services/agent/runtime/schedule/schedule_platform.dart#SchedulePlatform.register#1": {
+    "member": "invokeMapMethod",
+    "digest": "f498f2d9a85e26eb6b6d87d75d791f4205606c27948270374082479e68407ddc",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/agent/runtime/schedule/schedule_platform.dart#SchedulePlatform.register#2": {
+    "member": "invokeMethod",
+    "digest": "9cdd97c26298331259e149893257ebbf83c6021a21e7122ca9bd7de326acebe9",
+    "classifications": []
+  },
+  "lib/services/agent/runtime/schedule/schedule_platform.dart#SchedulePlatform.register#3": {
+    "member": "invokeMethod",
+    "digest": "179a5447883bffe30cab1cb9a36b89f8b630d995225c5419e6296a70037d9777",
+    "classifications": []
+  },
+  "lib/services/agent/runtime/schedule/schedule_platform.dart#SchedulePlatform.timeZone#1": {
+    "member": "invokeMethod",
+    "digest": "cee0eb0c26651cafa995f9d3566becbe91709d4223072d4ae6849c1e3cbc3aeb",
+    "classifications": []
+  },
+  "lib/services/agent/runtime/schedule/schedule_platform.dart#SchedulePlatform.unregister#1": {
+    "member": "invokeMethod",
+    "digest": "504b5e2463b0aa99fd6ecf3940ce0d78156d95a28b1b9333b03288d154deccad",
+    "classifications": []
+  }
+}

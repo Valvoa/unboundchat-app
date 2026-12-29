@@ -1,0 +1,66 @@
+{
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager._createAndPersistKey#1": {
+    "member": "write",
+    "digest": "9aa0deb57460fa6b79b8da89931efd3b34c633d83e9fe89452df6e01f11c9578",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager.deleteKey#1": {
+    "member": "delete",
+    "digest": "bd16a20065b0cd55557411dabd56903a42f5f0df8f5740291ec80b94f0941b30",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager.prepare#1": {
+    "member": "_createAndPersistKey",
+    "digest": "37dd30f07ec6d4f44dea8f29f9d3cff6c0a4148ab57c2f9dcf5027487f1d8716",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager.prepare#2": {
+    "member": "_createAndPersistKey",
+    "digest": "37dd30f07ec6d4f44dea8f29f9d3cff6c0a4148ab57c2f9dcf5027487f1d8716",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager.setAsideMalformedKey#1": {
+    "member": "writeSetAside",
+    "digest": "185b2275fda5c7eaf4de0be0dde7b61f9a70890d731b6cd1afd4b1a099751400",
+    "classifications": [
+      "opaque key: parameter",
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#DatabaseEncryptionManager.setAsideMalformedKey#2": {
+    "member": "delete",
+    "digest": "8d236a820ff193cfa4f2c7b4ea36ab7548d4cb83c03a011c9ae1e026653f57e3",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#SecureDatabaseEncryptionKeyStore.delete#1": {
+    "member": "delete",
+    "digest": "a2ae5635ea7e4b2c44e29f616b95be4e59c86bbf15179692e04fe357339cf995",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#SecureDatabaseEncryptionKeyStore.write#1": {
+    "member": "write",
+    "digest": "9c28af350ffdb07496638ceff7c83f0c25c886bf380dd076dca197300d41e1fb",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/core/database/database_encryption.dart#SecureDatabaseEncryptionKeyStore.writeSetAside#1": {
+    "member": "write",
+    "digest": "9fa436ad0a8b3fc508d6484f4bf48afa080c3c44f668d9a9488fb548a84e846f",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

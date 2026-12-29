@@ -1,0 +1,16 @@
+# Ubuntu 24.04+ requires an explicit user-namespace allowance for Chromium.
+# This exact executable is installed root-owned by the UnboundChat package.
+# Chromium's own namespace/seccomp sandbox remains enabled.
+abi <abi/4.0>,
+include <tunables/global>
+
+profile unboundchat-browser /opt/unboundchat/data/browser/chromium/chrome-headless-shell-linux64/chrome-headless-shell flags=(unconfined) {
+  userns,
+  include if exists <local/unboundchat-browser>
+}
+
+# The root-owned launcher creates only the helper's private mount namespace;
+# its exec'd Node process then mounts bounded temporary download storage.
+profile unboundchat-browser-owner /opt/unboundchat/data/browser/launch.sh flags=(unconfined) {
+  userns,
+}

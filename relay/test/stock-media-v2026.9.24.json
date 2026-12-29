@@ -1,0 +1,112 @@
+{
+  "tag": "v2026.9.24",
+  "sourceSha256": {
+    "adapter": "4a4fd4b9af38cae6e20c9525e94f358a72dcb510874aaa4e3a9622fb531934e3",
+    "media": "eab73484e82241509fdcf9630c166f2364d99218e5eb59061f332624e288e4c7",
+    "cron": "d6844f6a8d241708d3b64a7a226150807579ed8e067ee1e6cd2746886b54c99f"
+  },
+  "cacheState": {
+    "user": {
+      "CHAT": "OWNER"
+    },
+    "chatType": {
+      "CHAT": "dm"
+    },
+    "scope": {},
+    "profile": {}
+  },
+  "captures": [
+    {
+      "caller": "cron",
+      "filename": "review.pdf",
+      "bytes": [
+        115,
+        116,
+        111,
+        99,
+        107,
+        32,
+        100,
+        111,
+        99,
+        117,
+        109,
+        101,
+        110,
+        116,
+        32,
+        98,
+        121,
+        116,
+        101,
+        115,
+        10
+      ],
+      "uploadHeaders": {
+        "user-agent": "HermesAgent-Relay/1.0 (+https://github.com/NousResearch/hermes-agent)",
+        "content-type": "application/pdf",
+        "x-media-filename": "review.pdf"
+      },
+      "action": {
+        "op": "send_media",
+        "chat_id": "CHAT",
+        "media_kind": "document",
+        "source_url": "https://relay.test/relay/media/MEDIA",
+        "content": "",
+        "reply_to": null,
+        "metadata": {
+          "notify": true,
+          "_relay_logical_platform": "relay",
+          "user_id": "OWNER"
+        },
+        "filename": "review.pdf"
+      }
+    },
+    {
+      "caller": "cron",
+      "filename": "Тест документа.txt",
+      "bytes": [
+        115,
+        116,
+        111,
+        99,
+        107,
+        32,
+        100,
+        111,
+        99,
+        117,
+        109,
+        101,
+        110,
+        116,
+        32,
+        98,
+        121,
+        116,
+        101,
+        115,
+        10
+      ],
+      "uploadHeaders": {
+        "user-agent": "HermesAgent-Relay/1.0 (+https://github.com/NousResearch/hermes-agent)",
+        "content-type": "text/plain",
+        "x-media-filename": "Тест документа.txt"
+      },
+      "action": {
+        "op": "send_media",
+        "chat_id": "CHAT",
+        "media_kind": "document",
+        "source_url": "https://relay.test/relay/media/MEDIA",
+        "content": "",
+        "reply_to": null,
+        "metadata": {
+          "notify": true,
+          "_relay_logical_platform": "relay",
+          "user_id": "OWNER"
+        },
+        "filename": "Тест документа.txt"
+      }
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "keys": [
+    "version",
+    "type"
+  ],
+  "sample": {
+    "version": 2,
+    "type": "transient_status_reset"
+  }
+}

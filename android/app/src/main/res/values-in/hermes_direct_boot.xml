@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="hermes_direct_boot_new_message">Pesan baru</string>
+    <string name="hermes_direct_boot_channel_name">Pesan Hermes</string>
+    <string name="hermes_direct_boot_channel_description">Pesan dari agen Hermes Anda</string>
+</resources>

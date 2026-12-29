@@ -1,0 +1,102 @@
+{
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._put#1": {
+    "member": "plan",
+    "digest": "7bcc38f8b4166223c3d42cd179fd60b88975ab0d6afc40d1f1cee953d59e351e",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._put#2": {
+    "member": "finish",
+    "digest": "a903b114803b8d568afcea437442b6cd0d96e613f861bc119a0c2eb7a8a82f04",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._put#3": {
+    "member": "finishAbort",
+    "digest": "38f161929862de33b36cc9758f88bd0d2f1974d36c1172616737935c8a7c0e23",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#1": {
+    "member": "_cleanupRetiredObjects",
+    "digest": "390fe7c31ad4903e054c1d976aab25f294abf10d8d7f59886058e511415e9429",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#10": {
+    "member": "finish",
+    "digest": "e8339baa63be0a7f85e881448d225754e34a811cade060c08897fb88d82a43fd",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#2": {
+    "member": "_recoverLegacyGroup",
+    "digest": "f783a64455bd8015cae7d3546e405de792412130c21d131731a178320dea8b7d",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#3": {
+    "member": "_recoverPrepared",
+    "digest": "fbc7b7a2ea3c06520ff9e8189c7d9d4b3d9ed0a9ca6ebdd140bff77a73096cf8",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#4": {
+    "member": "_retireWorkspace",
+    "digest": "44b0d98dc33daa397162b9ee4c9f65c4c8ffc7b6aa1136dd9157c0da062859dd",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#5": {
+    "member": "_cleanupRetiredObjects",
+    "digest": "390fe7c31ad4903e054c1d976aab25f294abf10d8d7f59886058e511415e9429",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#6": {
+    "member": "finishAbort",
+    "digest": "4328a6159c17abb6d792ad560231440152f97a8cab98d3f8bed5c18883baf574",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#7": {
+    "member": "finish",
+    "digest": "e8339baa63be0a7f85e881448d225754e34a811cade060c08897fb88d82a43fd",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#8": {
+    "member": "finish",
+    "digest": "e8339baa63be0a7f85e881448d225754e34a811cade060c08897fb88d82a43fd",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recover#9": {
+    "member": "finishAbort",
+    "digest": "4328a6159c17abb6d792ad560231440152f97a8cab98d3f8bed5c18883baf574",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recoverLegacyGroup#1": {
+    "member": "finishLegacyGroup",
+    "digest": "802b8c5f4334f9352a69c89f64c78057510c8e06a41dccebe4bb2fad91f083ff",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recoverLegacyGroup#2": {
+    "member": "_retireLegacyGroupSource",
+    "digest": "afb7102be20b98834cc58cb08112cfd15b89a0e6c1998d533765f1696e58fa11",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._recoverLegacyGroup#3": {
+    "member": "publishAndRetireLegacyGroup",
+    "digest": "f69ae38bca7dfb4075dc08cefd5f9c68b6e39c57fd61d3f80f683cfee0102266",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore._retireLegacyGroupSource#1": {
+    "member": "finishLegacyGroup",
+    "digest": "b6b7bf644b75288367f60759fad1430f9b8a8e04aead9a7387ef8b57bf3667d6",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore.prepareVerifiedGroupObject#1": {
+    "member": "_put",
+    "digest": "37a7543861c738e708aa18b581fbe81337b40ee45e13f7c90ff1ff87f4da0a8c",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore.publishAndRetireLegacyGroup#1": {
+    "member": "_retireLegacyGroupSource",
+    "digest": "d9e00f81227546d526fba2d21f84f9205d1f7d83fb44c38c547c5c48f3392161",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_store_impl.dart#ManifestPrivateFileStore.put#1": {
+    "member": "_put",
+    "digest": "a8274afbba7615f4f40e2d03367c1811a06101b9e5483beefe9f7ebe6a804403",
+    "classifications": []
+  }
+}

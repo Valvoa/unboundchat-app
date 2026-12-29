@@ -1,0 +1,297 @@
+[
+  {
+    "name": "valid rows",
+    "content": "Story\n\n```buttons\n[[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Open\", \"url\": \"https://example.com\"}]]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": true,
+            "row": 0,
+            "column": 0
+          }
+        ],
+        [
+          {
+            "text": "Open",
+            "send": null,
+            "url": "https://example.com",
+            "silent": false,
+            "row": 1,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "flat array",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Open\", \"url\": \"https://example.com\"}]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": true,
+            "row": 0,
+            "column": 0
+          },
+          {
+            "text": "Open",
+            "send": null,
+            "url": "https://example.com",
+            "silent": false,
+            "row": 0,
+            "column": 1
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "trailing whitespace",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```\n \t\n",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": true,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "nonfinal block",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```\nMore",
+    "expected": null
+  },
+  {
+    "name": "invalid JSON",
+    "content": "Story\n```buttons\n{\n```",
+    "expected": null
+  },
+  {
+    "name": "row limit",
+    "content": "Story\n\n```buttons\n[[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]]\n```",
+    "expected": null
+  },
+  {
+    "name": "row count",
+    "content": "Story\n\n```buttons\n[[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]]\n```",
+    "expected": null
+  },
+  {
+    "name": "total limit",
+    "content": "Story\n\n```buttons\n[[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}], [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, {\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]]\n```",
+    "expected": null
+  },
+  {
+    "name": "empty row",
+    "content": "Story\n\n```buttons\n[[]]\n```",
+    "expected": null
+  },
+  {
+    "name": "empty array",
+    "content": "Story\n\n```buttons\n[]\n```",
+    "expected": null
+  },
+  {
+    "name": "non-http",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Open\", \"url\": \"file:///etc/a\"}]\n```",
+    "expected": null
+  },
+  {
+    "name": "both",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true, \"url\": \"https://example.com\"}]\n```",
+    "expected": null
+  },
+  {
+    "name": "null url",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true, \"url\": null}]\n```",
+    "expected": null
+  },
+  {
+    "name": "label limit",
+    "content": "Story\n\n```buttons\n[{\"text\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"send\": \"/feedback like\", \"silent\": true}]\n```",
+    "expected": null
+  },
+  {
+    "name": "label newline",
+    "content": "Story\n\n```buttons\n[{\"text\": \"x\\ny\", \"send\": \"/feedback like\", \"silent\": true}]\n```",
+    "expected": null
+  },
+  {
+    "name": "send limit",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\", \"silent\": true}]\n```",
+    "expected": null
+  },
+  {
+    "name": "missing action",
+    "content": "Story\n\n```buttons\n[{\"text\": \"No\"}]\n```",
+    "expected": null
+  },
+  {
+    "name": "mixed rows",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}, [{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]]\n```",
+    "expected": null
+  },
+  {
+    "name": "silent non-command",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"Hello\", \"silent\": true}]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "Hello",
+            "url": null,
+            "silent": false,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "silent builtin",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/APPROVE once\", \"silent\": true}]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/APPROVE once",
+            "url": null,
+            "silent": false,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "silent multiline",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback\\nlike\", \"silent\": true}]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback\nlike",
+            "url": null,
+            "silent": false,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "silent not boolean",
+    "content": "Story\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": \"true\"}]\n```",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": false,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "tilde fence",
+    "content": "Story\n\n~~~buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n~~~",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": true,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  },
+  {
+    "name": "streaming open",
+    "content": "Story\n```buttons\n[{",
+    "expected": {
+      "body": "Story",
+      "rows": []
+    }
+  },
+  {
+    "name": "streaming empty fence",
+    "content": "Story\n```buttons",
+    "expected": {
+      "body": "Story",
+      "rows": []
+    }
+  },
+  {
+    "name": "lookalike inline",
+    "content": "Story ```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```",
+    "expected": null
+  },
+  {
+    "name": "lookalike inside code",
+    "content": "````markdown\nStory\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```\n````",
+    "expected": null
+  },
+  {
+    "name": "ordinary code block",
+    "content": "Story\n```json\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```",
+    "expected": null
+  },
+  {
+    "name": "cron wrapped",
+    "content": "Cronjob Response: Daily\n(job_id: abc)\n-------------\n\nStory\n\n```buttons\n[{\"text\": \"Like\", \"send\": \"/feedback like\", \"silent\": true}]\n```\n\nTo stop or manage this job, send me a new message (e.g. \"stop reminder Daily\").",
+    "expected": {
+      "body": "Story",
+      "rows": [
+        [
+          {
+            "text": "Like",
+            "send": "/feedback like",
+            "url": null,
+            "silent": true,
+            "row": 0,
+            "column": 0
+          }
+        ]
+      ]
+    }
+  }
+]

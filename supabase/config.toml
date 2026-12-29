@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: MIT
+# Hosted Auth URL configuration is managed in the Supabase dashboard, not here.
+# Do not add [auth]: config push defaults can disable anonymous-account login
+# by changing mailer_autoconfirm, which must be true only for accounts with 12 words (see the architecture page). Without them, leave email confirmation on.
+# Password recovery deployment requirements (Authentication > URL Configuration):
+#   Site URL: https://<your site>/auth-callback/
+#   Add Redirect URLs (preserve existing OAuth/admin entries):
+#     https://<your site>/auth-callback/
+#     https://<your site>/auth-callback/**
+# The wildcard admits the per-request ?state= value bound to the local PKCE
+# journal. A missing allowlist entry makes Auth fall back to Site URL, losing
+# that binding; localhost is never a production recovery destination.
+# Authentication > Email Templates > Reset Password: the link must use
+# {{ .ConfirmationURL }}, preserving the request's redirect_to and PKCE flow.
+# Deploy website/ first and run its verify:production command: /auth-callback/
+# must serve the handoff with its no-store/no-referrer policy. Recovery uses this
+# durable HTTPS handoff on every native platform, then unboundchat://auth-callback;
+# unlike desktop Google sign-in, email recovery must survive a closed app and
+# cannot depend on a temporary loopback port. The requesting device owns PKCE.
+# These comments do not apply hosted settings. After you apply
+# them, separately verify a fresh, single-use link on the requesting device;
+# an old otp_expired error alone does not establish that fresh tokens are bad.
+
+# The deletion capability must remain resumable after Auth removes the user;
+# the handler therefore owns exact JWT/capability/admin-AAL verification.
+[functions.delete-user]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# User-scoped endpoints require both gateway validation and in-handler lookup.
+[functions.sync-blob-storage]
+verify_jwt = true
+import_map = "./functions/deno.json"
+
+[functions.sync-subscription]
+verify_jwt = true
+import_map = "./functions/deno.json"
+
+# RevenueCat cannot present a Supabase JWT; the handler requires its bearer
+# secret plus a raw-body HMAC before accepting an event.
+[functions.revenuecat-webhook]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Released clients authenticate with an allowlisted legacy anon/publishable key
+# rather than a user JWT; the handler enforces that custom admission boundary.
+[functions.free-tier-proxy]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# No app login: the handler verifies single-use Ed25519 device challenges.
+# Its webhook subroute requires the RC bearer AND raw-body HMAC.
+[functions.cloud-grants]
+verify_jwt = false
+import_map = "./functions/deno.json"
+
+# Cron dispatcher authenticates with its own narrow bearer secret in-handler.
+[functions.failure-alert-dispatch]
+verify_jwt = false
+import_map = "./functions/deno.json"

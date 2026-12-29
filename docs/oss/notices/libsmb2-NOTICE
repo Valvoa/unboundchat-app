@@ -1,0 +1,37 @@
+libsmb2 (native SMB client library used by the Dart package dart_smb2 0.1.2)
+
+This notice is independent of this project's own license and of the Chromium
+notices. Chromium does not supply libsmb2.
+
+Component: libsmb2, native release libsmb2-r7, used by the platform recipes of
+dart_smb2 0.1.2:
+https://github.com/ales-drnz/dart_smb2/releases/tag/libsmb2-r7
+Copyright: Ronnie Sahlberg <ronniesahlberg@gmail.com> and the libsmb2
+contributors, as stated in the headers of the corresponding source files.
+License: GNU Lesser General Public License version 2.1 or (at your option) any
+later version (LGPL-2.1-or-later).
+
+Corresponding source, patched build and build instructions:
+https://github.com/ales-drnz/libsmb2-scripts/tree/e1a2134c47cf83f36b7882b11cbc7001979905b5
+These scripts pin upstream libsmb2:
+https://github.com/sahlberg/libsmb2/tree/595d128b4d11a88a335eee961689a157e4f76cd3
+
+Full license text: the exported file
+tool/linux/chromium-notices/THIRD_PARTY_NOTICES.txt contains the complete,
+unmodified GNU LGPL 2.1 text, identical to upstream LICENCE-LGPL-2.1.txt. It is
+the block from "GNU LESSER GENERAL PUBLIC LICENSE / Version 2.1, February 1999"
+to "That's all there is to it!" (26,530 bytes, SHA-256
+dc626520dcd53a22f727af3ee42c770e56c97a64fe3adb063799d8ab032fe551). That file
+is referenced here only as a copy of the license text.
+
+DCE/RPC: include/dcerpc/dcerpc.h at the pinned upstream revision carries a
+separate BSD-2-Clause notice, Copyright (C) 2018 by Ronnie Sahlberg. It is
+reproduced unchanged in docs/oss/notices/libsmb2-dcerpc-LICENSE.
+
+Dart wrapper: dart_smb2 0.1.2 itself is licensed separately under
+BSD-3-Clause. Its own license text and attribution apply to the wrapper only.
+Any notices published with the libsmb2-scripts build also apply.
+
+This records the license of the source named above. It does not certify that
+any future binary release was built from that source or meets the LGPL duties;
+each binary release must be checked on its own.

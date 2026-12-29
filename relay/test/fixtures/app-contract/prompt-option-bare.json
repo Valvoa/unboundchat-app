@@ -1,0 +1,10 @@
+{
+  "keys": [
+    "id",
+    "label"
+  ],
+  "sample": {
+    "id": "c0",
+    "label": "Synthetic choice"
+  }
+}

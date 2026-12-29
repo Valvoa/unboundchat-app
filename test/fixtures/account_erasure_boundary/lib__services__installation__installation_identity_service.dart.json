@@ -1,0 +1,14 @@
+{
+  "lib/services/installation/installation_identity_service.dart#InstallationIdentityService._loadOrCreate#1": {
+    "member": "write",
+    "digest": "3b7e1e81790386cf5ea7775ca74778a989bcf42fea30f18255f4a51f469f159c",
+    "classifications": []
+  },
+  "lib/services/installation/installation_identity_service.dart#_SecureInstallationIdentityStore.write#1": {
+    "member": "write",
+    "digest": "b2147037626372031ed18423d556218e765ffcf2087c303ef626bb310757a2f9",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

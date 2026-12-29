@@ -1,0 +1,50 @@
+{
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileOneTask#1": {
+    "member": "cancelUnrestricted",
+    "digest": "3d658d43078de80ee51dc0029059c8a91cfe6f53430eb75e21fc3b6fd1f346d4",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileOneTask#2": {
+    "member": "cancelUnrestricted",
+    "digest": "75a6b860c5645017df1a125c161c81deaf0690cca5a6a09a7fd071d992152ab3",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileOneTask#3": {
+    "member": "scheduleTask",
+    "digest": "c6006ee43b14bf723af5209a656206d1e9de5bd93f9bd409b774d42804db17e4",
+    "classifications": []
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileOneTask#4": {
+    "member": "cancelUnrestricted",
+    "digest": "3d658d43078de80ee51dc0029059c8a91cfe6f53430eb75e21fc3b6fd1f346d4",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileOneTask#5": {
+    "member": "cancelUnrestricted",
+    "digest": "3d658d43078de80ee51dc0029059c8a91cfe6f53430eb75e21fc3b6fd1f346d4",
+    "classifications": [
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileReminderCohort#1": {
+    "member": "_reconcileTask",
+    "digest": "8c4a680156523079fd8719c69b1a58e635d764a0e4d89e62afe274c2a35aceba",
+    "classifications": []
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileReminderCohort#2": {
+    "member": "_reconcileTask",
+    "digest": "0c6ac8a08b9fc59942526b83ae36a68737427dd6ce791e125ea49129e3d726a3",
+    "classifications": []
+  },
+  "lib/features/tasks/data/tasks_reminder_reconciliation.dart#_TasksReminderOwnership._reconcileTask#1": {
+    "member": "_reconcileOneTask",
+    "digest": "b9e814a12255717c0f17ac65a8269204f47f48111e8ffc6eb8d08a3b124d9bef",
+    "classifications": []
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Votre agent IA, une vraie appli",
+    "Les serveurs d’UnboundChat ne peuvent pas lire vos discussions.",
+    "Connectez Hermes ou OpenClaw",
+    "Ajoutez vos appareils par code QR",
+    "Gardez le contrôle de chaque appareil",
+    "Discutez avec des centaines de modèles",
+    "Des réponses aux sources vérifiables",
+    "Fichiers, images et voix par chat"
+  ],
+  "featureHeadline": "Votre propre agent IA",
+  "agentName": "Hermes · serveur à domicile",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Téléphone d’Alex",
+  "laptopName": "Portable d’Alex",
+  "representative": "Données de démonstration",
+  "chatTitle": "Une journée à Lisbonne",
+  "chatPrompt": "Prépare une journée tranquille à Lisbonne.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Une journée à Lisbonne\", \"items\": [{\"title\": \"09:00 · Départ dans l’Alfama\"}, {\"title\": \"11:00 · Au bord du fleuve\", \"detail\": \"Rejoins la Praça do Comércio à pied.\"}, {\"title\": \"13:00 · Déjeuner dans la Baixa\"}, {\"title\": \"16:00 · Coucher de soleil au belvédère\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Pourquoi les villes plantent des arbres",
+  "researchPrompt": "Comment les arbres rafraîchissent-ils les villes ?",
+  "researchAnswer": "## Une ville plus fraîche, naturellement\n\nLes arbres rafraîchissent les rues grâce à leur ombre et à l’eau libérée par leurs feuilles.\n\n**À retenir :** protéger les arbres adultes et en planter le long des parcours piétons. Les résultats dépendent du climat, des essences et de l’aménagement des rues.",
+  "mediaTitle": "Idées pour le week-end",
+  "mediaPrompt": "Organise ces fichiers pour moi.",
+  "mediaAnswer": "Ton image, ta liste de bagages et ta note vocale sont réunies ici. Préparons un programme.",
+  "documentName": "Liste de bagages.pdf",
+  "imageName": "Logo UnboundChat.png",
+  "voiceName": "Idées de voyage.m4a",
+  "modelVariant": "Raisonnement",
+  "topics": [
+    "Une journée à Lisbonne",
+    "Menus de la semaine",
+    "Corriger un test instable",
+    "Résumer une étude sur le sommeil",
+    "Concevoir un jardin",
+    "Liste de lectures",
+    "Un voyage en train à Vienne",
+    "Idées pour un jardin de balcon",
+    "Comprendre les fonctions asynchrones",
+    "Des menus de saison",
+    "Notes de musée",
+    "Recherche : énergie propre",
+    "Un itinéraire de promenade tranquille",
+    "Apprendre une nouvelle langue",
+    "Relire un script Python",
+    "Une semaine de déjeuners faciles",
+    "Comparer des vélos électriques",
+    "Notes d’une conférence publique",
+    "Un guide de Porto",
+    "Un levain maison",
+    "Trier une liste en Dart",
+    "Recherche : courants océaniques",
+    "Préparer un pique-nique en famille",
+    "Un programme de lecture à la bibliothèque",
+    "Une recette de soupe de lentilles",
+    "Un guide des randonnées locales"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Arbres et végétation",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "L’ombre et l’évapotranspiration contribuent à rafraîchir l’air."
+    },
+    {
+      "title": "Espaces verts urbains",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Les espaces verts favorisent un environnement urbain sain."
+    },
+    {
+      "title": "Villes et climat",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "L’adaptation des villes passe notamment par les infrastructures vertes."
+    }
+  ],
+  "workPcName": "PC professionnel d’Alex",
+  "projectNames": [
+    "Voyage au Portugal",
+    "Bureau à la maison"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "J’ai une journée à Lisbonne. Par où commencer ?",
+      "answer": "Commence par l’Alfama : des ruelles calmes, des maisons couvertes d’azulejos et un café. Puis longe le fleuve vers le centre."
+    },
+    {
+      "prompt": "Est-ce que je peux tout faire à pied ?",
+      "answer": "Oui. Prévois des chaussures confortables pour les côtes et du temps pour les pauses. Garde de la souplesse pour l’après-midi."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Je prépare une escapade pour le week-end.",
+      "answer": "Garde ton itinéraire, ta liste de bagages et tes idées dans ce chat pour les retrouver facilement."
+    },
+    {
+      "prompt": "Que mettre sur ma liste de bagages ?",
+      "answer": "Commence par les documents de voyage, des vêtements confortables à superposer et un chargeur. Ajoute une gourde et le nécessaire selon la météo."
+    },
+    {
+      "prompt": "Je vais envoyer quelques notes depuis mon téléphone.",
+      "answer": "Envoie l’image, le document et la note vocale ici. Tu pourras les consulter ensemble au moment de préparer ton programme."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Je lis des articles sur les températures en ville. Que comparer ?",
+      "answer": "Regarde l’ombre, les matériaux des surfaces et la météo locale. Des mesures prises à la même heure sont plus faciles à comparer."
+    },
+    {
+      "prompt": "Qu’est-ce qui rend un projet de quartier utile ?",
+      "answer": "Donne la priorité aux parcours piétons et aux espaces publics fréquentés. Compare plusieurs approches et vérifie les données qui étayent chacune."
+    }
+  ],
+  "researchAgentName": "Hermes · serveur de recherche",
+  "writingAgentName": "Hermes · serveur de rédaction"
+}

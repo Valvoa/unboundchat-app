@@ -1,0 +1,157 @@
+{
+  "formatVersion": 1,
+  "status": "BUILD_ONLY_NO_PLATFORM_ACTIVATION",
+  "quickjsVersion": "2026-06-04",
+  "archiveURL": "https://bellard.org/quickjs/quickjs-2026-06-04.tar.xz",
+  "archiveSHA256": "b376e839b322978313d929fd20663b11ba58b75df5a46c126dd19ea2fa70ad2a",
+  "coreSources": [
+    "quickjs.c",
+    "dtoa.c",
+    "libregexp.c",
+    "libunicode.c",
+    "cutils.c"
+  ],
+  "vendorDirectory": "vendor/quickjs-2026-06-04",
+  "files": {
+    "quickjs.c": {
+      "bytes": 2020354,
+      "sha256": "a00762d2eee42316cecbc9c15efc4549b715ec500461845cd91b2a6c38190d08"
+    },
+    "dtoa.c": {
+      "bytes": 44875,
+      "sha256": "af5abd68fa9806d1a19bdd5f2daef00d5fd0990ae56311382dfed4700343f074"
+    },
+    "libregexp.c": {
+      "bytes": 113209,
+      "sha256": "fdfcf86167029ab2c39c35730d4ae6875b7bbeb9406a0fcc886de4e9b1f5e2ac"
+    },
+    "libunicode.c": {
+      "bytes": 63617,
+      "sha256": "26203ae888c0582e7d0e2113f13db0c9b39dc7b0b3836d68fa308c54f7a0898c"
+    },
+    "cutils.c": {
+      "bytes": 17798,
+      "sha256": "b73a403a59da30726257ddbdf5e399298941c1def997782ee0d4d33f796a80a2"
+    },
+    "cutils.h": {
+      "bytes": 11162,
+      "sha256": "d2da6d06a75b9e6c116c82b7a41df6bcc170c8b1779f374fa953ecf688eda647"
+    },
+    "list.h": {
+      "bytes": 3089,
+      "sha256": "181c6b25d9d0e4853315d36a6e6fab3b2c3554271693d898a439384ba0f67c2b"
+    },
+    "quickjs.h": {
+      "bytes": 47259,
+      "sha256": "2165f47772af9faee1798999a599fa9de850d1bf0259502dade1c25d4a588316"
+    },
+    "libregexp.h": {
+      "bytes": 2737,
+      "sha256": "f5c5ef1899f224dcc718422a22c789ef9d8b5b837b622818fcfaf681ae793446"
+    },
+    "libunicode.h": {
+      "bytes": 5979,
+      "sha256": "ce310152bc80d7415dcb657e23abd9a40bf83e393c0d05d325dae384bb01d259"
+    },
+    "dtoa.h": {
+      "bytes": 3306,
+      "sha256": "462070f7678a894b9f3612422f280f4dce412eb360a5cc585a513f407fc23114"
+    },
+    "quickjs-atom.h": {
+      "bytes": 8295,
+      "sha256": "342194359417664e652f54e7d682ee2ef91dd982e91f74decbde992a2c848236"
+    },
+    "quickjs-opcode.h": {
+      "bytes": 15801,
+      "sha256": "a9c60a8c9366820733d9d2acbb805f48b2e9e2778df526e6bcb845fdb6b47834"
+    },
+    "libregexp-opcode.h": {
+      "bytes": 2887,
+      "sha256": "2a98d646089f3a72f25480116297c5fdb5b28fd9f815447273951f4ade4a115e"
+    },
+    "libunicode-table.h": {
+      "bytes": 252492,
+      "sha256": "cf782bc7a07549e976f606bd3cb8555858482b279574554dcb8d46412986006c"
+    },
+    "LICENSE": {
+      "bytes": 1130,
+      "sha256": "598fd7fc928e4350abce36e337ba5a1346923c5c692f5be92c3d8e29ddd7c18d"
+    },
+    "VERSION": {
+      "bytes": 11,
+      "sha256": "234057c4079458cba9862d4bbb6f8a059ac2e4a194947673da0ad38ca16a37fd"
+    }
+  },
+  "licenses": [
+    "vendor/quickjs-2026-06-04/LICENSE"
+  ],
+  "publicContractUnchanged": true,
+  "ownedBuildInputs": {
+    "owned_runtime.c": "016d015e91850c1eb754df453a5b70ec9cf30bb1afd560248de39b310040ddd5",
+    "asyncify_control.js": "91c5fad51c42a9bc9f3fe98058cab0fe4ecb3ba7ee41d8e573f25b34a18b48d4",
+    "build.py": "af7cd754d03057d04816552f7b2a0f9026450e2747f3e5b80d56cc354e46ef52",
+    "toolchain_manifest.json": "29a5d8fd4875738ec56faee30d0b011b640d1b66ecf79a382fbb80ddc35d49e5",
+    "test_build_contract.py": "ee3b24d7af95f43cdc4ea4f2fe8b0355c697e83ceae68153294431c032631b31",
+    "test_owned_runtime.mjs": "eeccfba4b94a4c2107128cabfb94d3d731c3421c1c6c3f090e0e218a499869e7",
+    "guest_abi.js": "d5f57aa0d52ba22ee96093cbf4f810117cb397ba38be1b73d1e7ced96b1a0291",
+    "guest_streams.js": "7e79f0b331ab261e61cb333cf8d9e38bd52a0b6ac6d8a7624fa2f495f5bb065c",
+    "guest_pdf_host.js": "0e72b3289041ab702e12a30a5e18136e1af57deb1b4d4dfc0a7f2349021a07fe",
+    "guest_module_bootstrap.js": "0f8d7e6988f71ff66125f3be2c1e36a24a98dc72998f6e271d77f28b93705837",
+    "test_guest_parity.mjs": "c6a8d63133f32f6667bfc7239c668253fed9fe2570ac90decdf3fe97c502f0e2",
+    "guest_parity_corpus.json": "8d2a65f4e2c9f66fb89116636ffbf46c3ac9feda2f134e39a4ce4a97f2c7b545",
+    "owned_worker_adapter.mjs": "80ec3c6194d461f70af17d3943f537653a1874948f83cb6af16c6a78f3e4da81",
+    "test_owned_worker_adapter.mjs": "7b553b2907bca5326cdc8684aa1411f5ff090e8bda0a59bbc9932b9675989fb9"
+  },
+  "sourceSlice": "Pinned17 upstream core; existing build-only foundation and optional guest-only parity sources. No default factory, app assets, dependency, schema, or public limit changes.",
+  "guestRegistry": [
+    {
+      "name": "guest_streams.js",
+      "path": "guest_streams.js",
+      "bytes": 18009,
+      "sha256": "7e79f0b331ab261e61cb333cf8d9e38bd52a0b6ac6d8a7624fa2f495f5bb065c"
+    },
+    {
+      "name": "guest_abi.js",
+      "path": "guest_abi.js",
+      "bytes": 7997,
+      "sha256": "d5f57aa0d52ba22ee96093cbf4f810117cb397ba38be1b73d1e7ced96b1a0291"
+    },
+    {
+      "name": "guest_pdf_host.js",
+      "path": "guest_pdf_host.js",
+      "bytes": 7434,
+      "sha256": "0e72b3289041ab702e12a30a5e18136e1af57deb1b4d4dfc0a7f2349021a07fe"
+    },
+    {
+      "name": "guest_module_bootstrap.js",
+      "path": "guest_module_bootstrap.js",
+      "bytes": 1819,
+      "sha256": "0f8d7e6988f71ff66125f3be2c1e36a24a98dc72998f6e271d77f28b93705837"
+    },
+    {
+      "name": "pdf.mjs",
+      "path": "../../../assets/agent_code/pdf.mjs",
+      "bytes": 810118,
+      "sha256": "43c67d941a73a2d65be72c97f5e68d9a7963df53b219cc1c0aa85f2b8bd1c9bd"
+    },
+    {
+      "name": "pdf.worker.mjs",
+      "path": "../../../assets/agent_code/pdf.worker.mjs",
+      "bytes": 2186232,
+      "sha256": "08ee175af31a8537ee0ddee910717db78c6751e2016c4ddc3f033d5047ed5aa0"
+    },
+    {
+      "name": "xlsx.full.min.js",
+      "path": "../../../assets/agent_code/xlsx.full.min.js",
+      "bytes": 951904,
+      "sha256": "cc015130aa8521e7f088f88898eba949ccdcbfb38df0bd129b44b7273c3a6f41"
+    },
+    {
+      "name": "stdlib.js",
+      "path": "../../../assets/agent_code/stdlib.js",
+      "bytes": 2234,
+      "sha256": "f5b26b4937e1e260c444bb395e5f31d5fdf01f623f0b713618bb95c0eb187371"
+    }
+  ],
+  "guestProfileDigest": "37176bbf8d957652e22bdfe0525fdd9859d12d1e78b18e2d1e368d3fac589be6"
+}

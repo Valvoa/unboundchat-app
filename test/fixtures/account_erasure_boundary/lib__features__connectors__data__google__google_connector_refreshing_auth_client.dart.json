@@ -1,0 +1,16 @@
+{
+  "lib/features/connectors/data/google/google_connector_refreshing_auth_client.dart#GoogleConnectorRefreshingAuthClient.send#1": {
+    "member": "send",
+    "digest": "3507f0fc0ef557a9eb65988dd90de0dd878c2b33712344f65d941f318e047297",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_refreshing_auth_client.dart#GoogleConnectorRefreshingAuthClient.send#2": {
+    "member": "send",
+    "digest": "3507f0fc0ef557a9eb65988dd90de0dd878c2b33712344f65d941f318e047297",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

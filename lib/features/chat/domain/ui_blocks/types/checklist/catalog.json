@@ -1,0 +1,21 @@
+{
+  "type": "checklist",
+  "introducedIn": 2,
+  "whenToUse": "Independent to-dos; steps when order matters.",
+  "schema": "Required: items or groups. Each group: items. Each item: text",
+  "limits": "1–40 total items: flat items OR groups, never both; each group ≥1 item, name optional. checked boolean.",
+  "example": {
+    "type": "checklist",
+    "groups": [
+      {
+        "name": "Bag",
+        "items": [
+          {
+            "text": "Water",
+            "checked": true
+          }
+        ]
+      }
+    ]
+  }
+}

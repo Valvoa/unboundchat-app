@@ -1,0 +1,22 @@
+{
+  "tools": {
+    "runtime-x86_64": {
+      "project": "AppImage/type2-runtime",
+      "release": "continuous",
+      "url": "https://github.com/AppImage/type2-runtime/releases/download/continuous/runtime-x86_64",
+      "sha256": "617aa77314d57c8b8e4fae9c3f0b35af7b30d5529cb69e98f64f92510ed98a46"
+    },
+    "appimagetool-x86_64.AppImage": {
+      "project": "AppImage/appimagetool",
+      "commit": "4919cc4757a72de48c9fa4f36c04b288610ec21c",
+      "release": "17 commits after 1.9.1",
+      "run_id": 41347898042,
+      "artifact_id": 13100410737,
+      "artifact_name": "appimagetool-x86_64.build",
+      "url": "https://api.github.com/repos/AppImage/appimagetool/actions/artifacts/13100410737/zip",
+      "sha256": "62aebc77c2149e96b593b94da9bbd1881e0984a56399ff6d7a03b7ddd7c9ce68",
+      "size": 15137272,
+      "provenance_limit": "after 30. 1. 2027. (artifact expiry 2027-01-30T20:38:31Z) these bytes can no longer be checked against upstream"
+    }
+  }
+}

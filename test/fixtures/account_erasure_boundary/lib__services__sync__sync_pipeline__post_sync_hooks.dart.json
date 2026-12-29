@@ -1,0 +1,7 @@
+{
+  "lib/services/sync/sync_pipeline/post_sync_hooks.dart#PostSyncHooks._recordWorkspaceOwnership#1": {
+    "member": "writeWorkspaceOwnerInstallSecret",
+    "digest": "b3967b0f5c9532730ef52058c9d828739d056c62f83f4291815b5fcd717843b0",
+    "classifications": []
+  }
+}

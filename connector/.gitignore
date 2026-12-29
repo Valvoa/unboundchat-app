@@ -1,0 +1,12 @@
+node_modules/
+dist/
+*.sqlite
+*.sqlite-*
+
+# Test runs create per-test scratch dirs with throwaway TLS keys.
+test/**/.scratch/
+
+# Interrupted test runs can leave scratch dirs in the tree; never commit them.
+test/**/.credentials-*/
+test/**/.runtime-update-*/
+test/**/.c-*/

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "status": "PREPARED_UNRUN_NOT_NATIVE_PLATFORM_PROOF",
+  "originalLimits": {"codeUtf16": 40000, "inputFiles": 10, "inputBytes": 20971520, "outputFiles": 10, "outputBytes": 10485760, "rpcConsoleUtf8": 5000000, "plainConsoleUtf8": 32768, "resultUtf8": 32768},
+  "cases": [
+    {"name": "original CSV/math/date helpers", "stdlib": true, "code": "const rows=UnboundCode.parseCsv('name,value\\n\\\"a,b\\\",7\\n');return {rows,csv:UnboundCode.writeCsv(rows),sum:UnboundCode.sum([2,3]),mean:UnboundCode.mean([2,4]),date:UnboundCode.excelDate(2).toISOString()};", "expected": {"rows": [["name","value"],["a,b","7"]], "csv": "name,value\n\"a,b\",7\n", "sum": 5, "mean": 3, "date": "1900-01-01T00:00:00.000Z"}},
+    {"name": "strict Unicode decoder and streaming continuation", "code": "const dec=new TextDecoder('utf-8',{fatal:true});const a=dec.decode(new Uint8Array([240,159]),{stream:true});const b=dec.decode(new Uint8Array([146,169]));let refused=false;try{dec.decode(new Uint8Array([192,175]));}catch{refused=true;}return {a,b,refused,utf16:new TextDecoder('utf-16be',{fatal:true}).decode(new Uint8Array([0,65,0,66])),bytes:[...new TextEncoder().encode('Ž💩')],base64:btoa(atob('AAH/'))};", "expected": {"a":"", "b":"💩", "refused":true, "utf16":"AB", "bytes":[197,189,240,159,146,169], "base64":"AAH/"}},
+    {"name": "console levels and original unserializable fallback", "code": "const circle={};circle.self=circle;console.log('a',2);console.info(undefined);console.warn(circle);console.error('d');return 42;", "expected":42, "console":[{"level":"log","text":"a 2"},{"level":"info","text":"undefined"},{"level":"warn","text":"[unserializable]"},{"level":"error","text":"d"}]},
+    {"name": "result exactly at UTF8 limit", "code": "return 'x'.repeat(32766);", "resultLength":32766},
+    {"name": "result exceeds original UTF8 limit", "code": "return 'x'.repeat(32767);", "expected":"[truncated: result exceeded 32 KB]"},
+    {"name": "RPC ub output refusal", "code": "ub.writeFile('a.txt','secret');", "errorMessage":"Use tools.write_file in execute_code"},
+    {"name": "no DOM/network/native/WASM authority", "code": "return ['window','document','fetch','XMLHttpRequest','Worker','WebAssembly','Module','__ub_rpc','__ub_clock','__ub_detach','__ub_timer_count','__ub_begin_user'].map(name=>[name,typeof globalThis[name]]);", "expected":[["window","undefined"],["document","undefined"],["fetch","undefined"],["XMLHttpRequest","undefined"],["Worker","undefined"],["WebAssembly","undefined"],["Module","undefined"],["__ub_rpc","undefined"],["__ub_clock","undefined"],["__ub_detach","undefined"],["__ub_timer_count","undefined"],["__ub_begin_user","undefined"]]},
+    {"name": "module imports sealed even when previously cached", "code": "let refused=false;try{await import('guest_streams.js');}catch{refused=true;}return refused;", "expected":true}
+  ],
+  "limitations": ["PDF text/data and existing shipped skill corpus only; no DOM/canvas/XFA rendering claim.", "Node Worker termination is not Android/iOS/macOS/Windows native retirement.", "New source and artifacts require separate actual compiler/Node/SDK qualification."]
+}

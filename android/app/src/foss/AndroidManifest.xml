@@ -1,0 +1,16 @@
+<!-- SPDX-License-Identifier: MIT -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <application>
+        <service android:name="org.unifiedpush.flutter.connector.UnifiedPushService" tools:node="remove" />
+        <service android:name="com.marko.unboundchat.hermes.HermesUnifiedPushService" android:exported="false">
+            <intent-filter><action android:name="org.unifiedpush.android.connector.PUSH_EVENT" /></intent-filter>
+        </service>
+        <activity android:name="com.marko.unboundchat.hermes.HermesDistributorPicker"
+            android:exported="false" android:excludeFromRecents="true"
+            android:theme="@android:style/Theme.DeviceDefault.Dialog.NoActionBar" />
+        <!-- image_picker declares this optional Play module installer. -->
+        <service android:name="com.google.android.gms.metadata.ModuleDependencies"
+            tools:node="remove" />
+    </application>
+</manifest>

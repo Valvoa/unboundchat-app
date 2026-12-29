@@ -1,0 +1,47 @@
+{
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._autoPromptForPassphrase#1": {
+    "member": "_showPassphraseDialog",
+    "digest": "ca63865aa99a68806c8981122de9d7f89477640eb0d28707dbdd95ea69b30ef7",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._autoPromptForPassphrase#2": {
+    "member": "_showPassphraseDialog",
+    "digest": "ca63865aa99a68806c8981122de9d7f89477640eb0d28707dbdd95ea69b30ef7",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._autoPromptForPassphrase#3": {
+    "member": "_showPassphraseDialog",
+    "digest": "ca63865aa99a68806c8981122de9d7f89477640eb0d28707dbdd95ea69b30ef7",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._autoPromptForPassphrase#4": {
+    "member": "_showPassphraseDialog",
+    "digest": "5a9da045322520aa3e7e39abffb5f20d873ce08d0d25d0913e47b19904a88f4d",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._handleForgotPassphrase#1": {
+    "member": "_showPassphraseDialog",
+    "digest": "f7e86684d1fb5f9bcc23564fcbabd8c1209ceb351cfbb3874b452b18b42956f2",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showChangePassphraseDialog#1": {
+    "member": "_handleForgotPassphrase",
+    "digest": "897391e2cb6efb89134236046cb6167d841786adf7bb53c88fe4fae69361505a",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#1": {
+    "member": "_handleForgotPassphrase",
+    "digest": "8ceaad06526ab6c8b98bfd0ae2222df2275159f89d526cf289ab2dd1d869e72d",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#2": {
+    "member": "_showPassphraseDialog",
+    "digest": "c23dae148b79243a0c12005dd9fa1525b0d822534dd0e119f3a3ff5ebe16f84e",
+    "classifications": []
+  },
+  "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#3": {
+    "member": "_applyPassphrase",
+    "digest": "63952fcf27021de5efd04940293c4e8cf76d4ad845367afcf368a026601b8325",
+    "classifications": []
+  }
+}

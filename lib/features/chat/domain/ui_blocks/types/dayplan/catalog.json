@@ -1,0 +1,36 @@
+{
+  "type": "dayplan",
+  "introducedIn": 2,
+  "whenToUse": "One day’s timed stops; timeline for milestones, event for one occasion.",
+  "schema": "Required: items. Each item: time, title. Optional legs: each non-null leg needs mode, duration",
+  "limits": "1–15 items; detail ≤400. date YYYY-MM-DD local day; time H:mm/HH:mm or start–end. legs[i] follows items[i]; ≤items.length-1, null skips. mode walk|car|bus|train|boat|bike. place: place fields/rules. Distinguish planned times/estimated travel from sourced hours/fares.",
+  "example": {
+    "type": "dayplan",
+    "date": "2026-10-24",
+    "duration": "7 h",
+    "items": [
+      {
+        "time": "09:00",
+        "title": "Breakfast",
+        "detail": "Walk after.",
+        "place": {
+          "name": "La Laguna",
+          "lat": 28.487,
+          "lng": -16.315
+        },
+        "cost": "€12"
+      },
+      {
+        "time": "10:30",
+        "title": "Anaga"
+      }
+    ],
+    "legs": [
+      {
+        "mode": "car",
+        "duration": "35 min",
+        "note": "TF-12"
+      }
+    ]
+  }
+}

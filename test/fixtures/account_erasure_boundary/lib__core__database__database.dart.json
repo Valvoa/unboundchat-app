@@ -1,0 +1,44 @@
+{
+  "lib/core/database/database.dart#AppDatabase.createAtRestRecoverySnapshot#1": {
+    "member": "createEncryptedConsistentSnapshot",
+    "digest": "cfa823b13c8e4265a5baa200142687bf272f5becf6a4e412c858840f51d301e6",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/core/database/database.dart#AppDatabase.createEncryptedConsistentSnapshot#1": {
+    "member": "prepare",
+    "digest": "eef09015d565b4f96e33843398a4c6689528a042008cc14b09630a449dad796e",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database.dart#AppDatabase.deleteEncryptionKey#1": {
+    "member": "deleteKey",
+    "digest": "f32bb55b7af98a433c2f3fd07188eefe0bf6b6cfb7af23a5daaa99aad1920b81",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database.dart#AppDatabase.new#1": {
+    "member": "_openConnection",
+    "digest": "ce8133de873b7c7eadd1b86997361a6d21b864bc480880e44d3550f3553568a2",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/core/database/database.dart#_openConnection#1": {
+    "member": "prepare",
+    "digest": "8f128fc304d4a15f7993fc5d99f73f6dd92c5ed64d33739808ccfd8962d8da96",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/core/database/database.dart#_openConnection#2": {
+    "member": "prepare",
+    "digest": "670893f4c97ba1fe87da8b5199735d712cab02766dcf189105a3bd29231e02dd",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

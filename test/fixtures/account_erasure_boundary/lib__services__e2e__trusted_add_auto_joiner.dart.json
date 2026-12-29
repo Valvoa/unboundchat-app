@@ -1,0 +1,7 @@
+{
+  "lib/services/e2e/trusted_add_auto_joiner.dart#TrustedAddAutoJoiner._install#1": {
+    "member": "replaceRetiredForAddCode",
+    "digest": "6028012d08fd03a17b4a3b4efc8203fdf41e308f5015c69066604917160f4a21",
+    "classifications": []
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "lib/services/api/codex_auth_service.dart#CodexAuthService.finishLogin#1": {
+    "member": "writeCodexCredentials",
+    "digest": "dc3091be7e7c1b2441001137422de37f2a258c5a9016771dd868829d8d56b5ec",
+    "classifications": []
+  },
+  "lib/services/api/codex_auth_service.dart#CodexAuthService.validCredentials#1": {
+    "member": "writeCodexCredentials",
+    "digest": "1968be6d03e141eecc4b9679ee7df5ed47ab8cde0f1f013a7de1a1a8607f4d47",
+    "classifications": []
+  }
+}

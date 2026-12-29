@@ -1,0 +1,2083 @@
+{
+  "round": 4,
+  "date": "2026-10-23",
+  "rows": 448207,
+  "oldRowsPreserved": 203545,
+  "sources": [
+    {
+      "rounds": [
+        2,
+        3
+      ],
+      "provider": "OpenRouter",
+      "rows": 203545,
+      "models": [
+        "google/gemini-2.5-flash-lite",
+        "openai/gpt-4.1-mini"
+      ]
+    },
+    {
+      "round": 4,
+      "source": "luna",
+      "model": "gpt-6-luna",
+      "generated": "2026-10-23",
+      "apiCostUsd": 0,
+      "inputRows": 248539,
+      "retainedRows": 244662,
+      "sourceSha256": "f984cc43d2a830fb630c87fac76206c06679217a502a7f1b59d3093760356e3b"
+    }
+  ],
+  "drops": {
+    "control_character": 1954,
+    "old_training_overlap": 1386,
+    "old_holdout_overlap": 147,
+    "wrong_script": 260,
+    "luna_global_duplicate": 130
+  },
+  "totalDropped": 3877,
+  "leakageDropsByPriorCohortAndSplit": {
+    "old:test": 48,
+    "old:calibration": 39,
+    "new:test": 29,
+    "new:calibration": 31
+  },
+  "splits": {
+    "old": {
+      "calibration": 8836,
+      "test": 8811,
+      "train": 137737
+    },
+    "new": {
+      "train": 43361,
+      "test": 2364,
+      "calibration": 2436
+    },
+    "luna": {
+      "test": 19558,
+      "train": 213893,
+      "calibration": 11211
+    }
+  },
+  "weakLocaleAudit": {
+    "ja": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7852,
+      "allFailed": 30,
+      "sample": [
+        {
+          "locale": "ja",
+          "key": "bowl-food",
+          "title": "お昼は海鮮丼にしようかな",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "ice-cream",
+          "title": "暑い日はアイスに限る",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "bicycle",
+          "title": "パンク修理キットを準備",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "tractor",
+          "title": "運転席の暑さ対策",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "camera",
+          "title": "カメラのレンズを掃除",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "book-open",
+          "title": "ブックレビューを書きたい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "lightning",
+          "title": "稲光のあと何秒？",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "pi",
+          "title": "円の公式を覚えたい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "bug",
+          "title": "たまに落ちるのはなぜ？",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "mask-happy",
+          "title": "お芝居の発表会準備",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "camera",
+          "title": "古いフィルムカメラ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "farm",
+          "title": "小さな畑を始めたい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "binary",
+          "title": "二進数",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "storefront",
+          "title": "小売店のレジ周りを整理",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "golf",
+          "title": "ゴルフを始める道具",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "broom",
+          "title": "細かい砂ぼこりの掃除",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "smiley-wink",
+          "title": "冗談だよとやわらかく言う",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "currency-eur",
+          "title": "ユーロを円に換算したい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "paint-roller",
+          "title": "週末に壁のペンキ塗り",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "person-simple-bike",
+          "title": "サイクリングのコース探し",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "person-simple-hike",
+          "title": "歩きやすい靴を選びたい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "piano-keys",
+          "title": "ピアノ楽譜を探してる",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "bird",
+          "title": "文鳥の名前を考え中",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "snowflake",
+          "title": "結晶モチーフのネイル",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "barbell",
+          "title": "筋トレの週メニュー相談",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "tree-evergreen",
+          "title": "常緑樹の剪定はいつ？",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "music-note",
+          "title": "お気に入りのサントラ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "hands-clapping",
+          "title": "最高の演奏だったと伝える",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "identification-card",
+          "title": "マイナカードを受け取りたい",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ja",
+          "key": "drone",
+          "title": "初飛行ちょっと緊張",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "zh": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7874,
+      "allFailed": 35,
+      "sample": [
+        {
+          "locale": "zh",
+          "key": "heartbeat",
+          "title": "运动后心跳很快正常吗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "calendar-heart",
+          "title": "妈妈生日提醒",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "syringe",
+          "title": "如何正确丢弃针头",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "coins",
+          "title": "清点收银台硬币",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "basketball",
+          "title": "我的球漏气了",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "golf",
+          "title": "高尔夫手套买多大",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "horse",
+          "title": "马术头盔挑选建议",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "joystick",
+          "title": "想买个格斗摇杆练习",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "hand-waving",
+          "title": "打个招呼再走",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "paint-roller",
+          "title": "墙面补色有色差",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "hands-clapping",
+          "title": "掌声送给毕业生",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "hands-praying",
+          "title": "合十手势的由来",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "car",
+          "title": "附近哪里可以租车",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "cloud-rain",
+          "title": "外面开始下雨了",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "infinity",
+          "title": "画一个漂亮的∞",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "cloud-lightning",
+          "title": "夏夜的雷阵雨",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "palette",
+          "title": "颜料品牌求推荐",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "fan",
+          "title": "电风扇收纳前要注意啥",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "tea-bag",
+          "title": "薄荷茶包晚上喝好吗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "shopping-cart",
+          "title": "购物车怎么合并订单",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "charging-station",
+          "title": "充电时车里能开空调吗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "money",
+          "title": "算算每月结余",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "sunglasses",
+          "title": "小朋友能戴太阳镜吗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "lifebuoy",
+          "title": "救生圈过期还能用吗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "handshake",
+          "title": "合作关系有点僵",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "pants",
+          "title": "牛仔裤配什么上衣",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "spray-bottle",
+          "title": "细雾喷头哪里可以买",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "git-branch",
+          "title": "合并完怎么清理分支",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "beer-stein",
+          "title": "深色啤酒适合冬天喝",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh",
+          "key": "snowflake",
+          "title": "雪花结晶",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "zh_TW": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7873,
+      "allFailed": 74,
+      "sample": [
+        {
+          "locale": "zh_TW",
+          "key": "timer",
+          "title": "每組運動間隔多久",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "snowflake",
+          "title": "冬天的雪花插畫",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "dress",
+          "title": "試穿晚宴服的時間",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "notepad",
+          "title": "每天寫三件工作事項",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "train",
+          "title": "台鐵時刻表查詢",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "cherries",
+          "title": "週末想烤櫻桃塔",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "headphones",
+          "title": "飛機上用哪種耳機",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "medal",
+          "title": "獎牌背面可以刻字嗎",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "sneaker",
+          "title": "籃球鞋支撐性推薦",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "first-aid-kit",
+          "title": "家庭急救箱要放什麼",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "building-apartment",
+          "title": "樓上半夜很吵",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "boxing-glove",
+          "title": "新手一週練幾次",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "sticker",
+          "title": "貼紙邊緣翹起來了",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "film-reel",
+          "title": "老戲院放映膠卷體驗",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "recycle",
+          "title": "社區回收日是哪天",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "lightning",
+          "title": "山上遇到雷雨",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "balloon",
+          "title": "小孩生日會買幾顆氣球",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "person-simple-run",
+          "title": "夜跑反光裝備推薦",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "chats-circle",
+          "title": "群聊裡怎麼不漏訊息",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "phone-call",
+          "title": "電話會議開場白",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "briefcase",
+          "title": "我的上班包太舊了",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "soccer-ball",
+          "title": "踢完球小腿很緊",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "fire-extinguisher",
+          "title": "租屋處消防安全",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "spiral",
+          "title": "螺旋筆記本推薦",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "planet",
+          "title": "找一顆最像地球的行星",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "virtual-reality",
+          "title": "VR 頭顯連不上電腦",
+          "source": "luna",
+          "nativeLetterShare": 0.7777777777777778
+        },
+        {
+          "locale": "zh_TW",
+          "key": "cloud-rain",
+          "title": "雨聲白噪音推薦",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "star",
+          "title": "最棒的旅行回憶",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "swatches",
+          "title": "配色太花怎麼調整",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "zh_TW",
+          "key": "car",
+          "title": "中古車試車注意事項",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "el": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7863,
+      "allFailed": 51,
+      "sample": [
+        {
+          "locale": "el",
+          "key": "pepper",
+          "title": "Πιπεριές γεμιστές με τυρί κρέμα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "hands-clapping",
+          "title": "Χειροκρότημα για το παιδί",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "sun-horizon",
+          "title": "Ώρα δύσης για σήμερα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "envelope",
+          "title": "Φάκελος με εμπιστευτικά χαρτιά",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "grains",
+          "title": "Φακές με καστανό ρύζι",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "waves",
+          "title": "Να πάμε για μπάνιο με τέτοιο κυματισμό",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "virtual-reality",
+          "title": "Ρυθμίσεις άνεσης για VR",
+          "source": "luna",
+          "nativeLetterShare": 0.9
+        },
+        {
+          "locale": "el",
+          "key": "ear",
+          "title": "Αυτιά που πονάνε στο αεροπλάνο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "gear-six",
+          "title": "Προσαρμογή αρχικής σελίδας",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "thumbs-up",
+          "title": "Μια χαρά, προχώρα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "person-simple-swim",
+          "title": "Πώς αναπνέω στο νερό",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "guitar",
+          "title": "Θήκη για την κιθάρα μου",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "peace",
+          "title": "Σταματούν ποτέ οι πόλεμοι;",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "phone-call",
+          "title": "Επαγγελματικό τηλεφώνημα στα γρήγορα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "math-operations",
+          "title": "Μαθηματικά",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "television",
+          "title": "Τηλεόραση για το υπνοδωμάτιο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "game-controller",
+          "title": "Κοντρόλερ για καινούριο παιχνίδι",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "ladder",
+          "title": "Κλάδεμα δέντρου στην αυλή",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "garage",
+          "title": "Φως με αισθητήρα στην είσοδο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "lock",
+          "title": "Λουκέτο για το ντουλάπι του γυμναστηρίου",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "balloon",
+          "title": "Κόκκινο μπαλόνι για δώρο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "jeep",
+          "title": "Οδήγηση σε χιονισμένο δρόμο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "pencil-line",
+          "title": "Σχέδιο από παρατήρηση",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "crown",
+          "title": "Στέμμα για το αποκριάτικο πάρτι",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "flag-checkered",
+          "title": "Εκκίνηση του ποδηλατικού αγώνα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "police-car",
+          "title": "Αστυνομικό τμήμα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "flower-tulip",
+          "title": "Τουλίπα",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "briefcase",
+          "title": "Ωράριο και υπερωρίες",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "el",
+          "key": "chef-hat",
+          "title": "Φτιάχνω μενού για μικρό bistro",
+          "source": "luna",
+          "nativeLetterShare": 0.7692307692307693
+        },
+        {
+          "locale": "el",
+          "key": "road-horizon",
+          "title": "Μικρή απόδραση με το αυτοκίνητο",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "ko": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7865,
+      "allFailed": 4,
+      "sample": [
+        {
+          "locale": "ko",
+          "key": "robot",
+          "title": "반려 로봇 장단점",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "pill",
+          "title": "약 먹는 시간 알림",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "printer",
+          "title": "회의 자료 여러 부 인쇄",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "currency-btc",
+          "title": "비트코인 입금 주소 바뀌었나",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "coffee",
+          "title": "테이크아웃 컵 사이즈",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "tree-palm",
+          "title": "야자수 많은 섬 어디야",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "island",
+          "title": "배 멀미 덜하는 법",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "campfire",
+          "title": "캠프파이어 가능한 곳",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "door",
+          "title": "현관 중문 설치 고민",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "pencil-line",
+          "title": "드로잉 초보 팁",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "police-car",
+          "title": "경찰 민원 접수 방법",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "desk",
+          "title": "모서리 넓은 업무 책상",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "building-apartment",
+          "title": "아파트 관리비 줄이는 방법",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "suitcase",
+          "title": "캐리어에 옷 넣는 요령",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "armchair",
+          "title": "회전 암체어 관리 팁",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "television",
+          "title": "스마트 TV 앱 설치",
+          "source": "luna",
+          "nativeLetterShare": 0.75
+        },
+        {
+          "locale": "ko",
+          "key": "tram",
+          "title": "트램 티켓 사는 방법",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "cat",
+          "title": "새끼 고양이 이유식 시기",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "onigiri",
+          "title": "매실 오니기리 간단하게",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "fingerprint",
+          "title": "지문 인식 오류 해결",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "thermometer",
+          "title": "온도 측정 실험 기록",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "eye",
+          "title": "시력 검사 주기",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "ladder",
+          "title": "사다리 최대 하중 확인",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "taxi",
+          "title": "여행지 택시 요금",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "leaf",
+          "title": "잎맥 관찰하기",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "puzzle-piece",
+          "title": "천 조각 퍼즐 추천",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "clover",
+          "title": "행운을 부르는 네잎풀",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "garage",
+          "title": "차고 선반 튼튼한 제품",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "shield-check",
+          "title": "사기 링크 신고하기",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "ko",
+          "key": "first-aid-kit",
+          "title": "집에 거즈가 필요할까",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "pl": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7860,
+      "allFailed": 0,
+      "sample": [
+        {
+          "locale": "pl",
+          "key": "tractor",
+          "title": "Wymiana filtra paliwa",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "alien",
+          "title": "Życie na odległej planecie",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "archive",
+          "title": "Porządek w archiwum biurowym",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "hand-heart",
+          "title": "Wspieram bliską osobę w chorobie",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "balloon",
+          "title": "Balony na urodziny dziecka",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "carrot",
+          "title": "Marchewkowe placuszki dla dzieci",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "police-car",
+          "title": "Czy policja przyjmie zgłoszenie online",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "flying-saucer",
+          "title": "Czy to dron czy UFO?",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "shower",
+          "title": "Jak odkamienić słuchawkę prysznica",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "basketball",
+          "title": "Jak poprawić kozłowanie",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "credit-card",
+          "title": "Spłacić kartę kredytową",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "cherries",
+          "title": "Tarta z wiśniami i kruszonką",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "hands-clapping",
+          "title": "Brawa dla całej drużyny",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "pants",
+          "title": "Spodnie na rower miejski",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "egg",
+          "title": "Czy można zamrozić żółtka",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "clipboard-text",
+          "title": "Lista zadań po spotkaniu",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "virus",
+          "title": "Wirus a odporność organizmu",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "basketball",
+          "title": "Buty na halę do kosza",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "boxing-glove",
+          "title": "Boli mnie kciuk po ciosach",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "cloud",
+          "title": "Chmura dla małej firmy",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "bowl-steam",
+          "title": "Bulion z domowym makaronem",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "contactless-payment",
+          "title": "Karta nie działa przy terminalu",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "knife",
+          "title": "Jaki nóż do chleba",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "bank",
+          "title": "Opłaty za prowadzenie konta",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "drone",
+          "title": "Przepisy dotyczące lotów",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "sneaker",
+          "title": "Lagane tenisice za ljeto",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "envelope",
+          "title": "Przypomnienie o płatności",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "sticker",
+          "title": "Ozdoby na telefon",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "bowl-food",
+          "title": "Moja ulubiona kompozycja",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "pl",
+          "key": "tree-evergreen",
+          "title": "Czy cis jest bezpieczny dla psa",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "hu": {
+      "sampleRows": 30,
+      "sampleFailed": 0,
+      "sampleFailureShare": 0.0,
+      "allRows": 7864,
+      "allFailed": 0,
+      "sample": [
+        {
+          "locale": "hu",
+          "key": "speaker-hifi",
+          "title": "Olcsó hifi fejlesztés",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "calendar-heart",
+          "title": "Mikor ünnepeljük a nagypapát",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "piggy-bank",
+          "title": "Malacpersely ajándékba",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "target",
+          "title": "Minőségi célok a gyártásban",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "suitcase",
+          "title": "Családi bőrönd beosztása",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "trophy",
+          "title": "Aranyszínű díj",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "pepper",
+          "title": "Töltött paprika rizses hússal",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "bed",
+          "title": "Melatonin vagy tea este",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "pencil-simple",
+          "title": "Ceruzák kis dobozban",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "swimming-pool",
+          "title": "Uszodabérlet árak",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "calendar",
+          "title": "Naptár színek csapatonként",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "flask",
+          "title": "Egyszerű kémiai kísérletek",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "gear",
+          "title": "Kódolás kezdőknek",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "mailbox",
+          "title": "Levelek rendszerezése munkahelyen",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "handbag",
+          "title": "Esti clutch telefonhoz",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "car",
+          "title": "Hova tegyem a csomagokat",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "cloud-rain",
+          "title": "Felhőszakadás a környéken",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "tennis-ball",
+          "title": "Teniszlabda nyomásmérő doboz",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "handshake",
+          "title": "Első találkozó üzleti partnerrel",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "butterfly",
+          "title": "Pillangós szülinapi dekor",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "hands-clapping",
+          "title": "Hajrá, meg tudod csinálni",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "screwdriver",
+          "title": "Biztonságos csavarhúzó villanyhoz",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "virtual-reality",
+          "title": "Séta a digitális galériában",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "pulse",
+          "title": "Mit jelent az alsó vérnyomásérték",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "shooting-star",
+          "title": "Perseidák megfigyelése",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "sailboat",
+          "title": "Vitorlásverseny nézőként",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "door",
+          "title": "Kulcs bent maradt az ajtóban",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "device-mobile",
+          "title": "App értesítések beállítása",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "magnet",
+          "title": "Miért nem fogja a mágnes az alumíniumot",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "hu",
+          "key": "hands-praying",
+          "title": "Egy perc nyugalom",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    },
+    "th": {
+      "sampleRows": 30,
+      "sampleFailed": 1,
+      "sampleFailureShare": 0.03333333333333333,
+      "allRows": 7841,
+      "allFailed": 70,
+      "sample": [
+        {
+          "locale": "th",
+          "key": "game-controller",
+          "title": "จอยสั่นตอนแข่งรถ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "robot",
+          "title": "เรียนรู้ ROS เบื้องต้น",
+          "source": "luna",
+          "nativeLetterShare": 0.7857142857142857
+        },
+        {
+          "locale": "th",
+          "key": "handshake",
+          "title": "หาพันธมิตรทางธุรกิจ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "bug",
+          "title": "ไล่ดู stack trace ให้ที",
+          "source": "luna",
+          "nativeLetterShare": 0.375
+        },
+        {
+          "locale": "th",
+          "key": "moon-stars",
+          "title": "คืนนี้ดาวเยอะจัง",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "hand-waving",
+          "title": "กล่าวสวัสดีตอนเช้า",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "tent",
+          "title": "นอนเต็นท์ริมลำธาร",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "syringe",
+          "title": "เข็มฉีดยาเก็บยังไง",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "game-controller",
+          "title": "เช็ดคราบบนจอยเกม",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "garage",
+          "title": "รีโมตประตูโรงรถเสีย",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "tennis-ball",
+          "title": "ฝึกแบ็กแฮนด์สองมือ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "cloud-snow",
+          "title": "หิมะตกที่ญี่ปุ่น",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "lockers",
+          "title": "ตู้เหล็กขึ้นสนิมแล้ว",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "chart-bar",
+          "title": "รายรับเดือนมกรา",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "folders",
+          "title": "หาเอกสารในไดรฟ์ไม่เจอ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "speaker-hifi",
+          "title": "ฟังเพลงแจ๊สที่บ้าน",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "ice-cream",
+          "title": "โคนกรอบหรือถ้วยดี",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "fingerprint",
+          "title": "มือถือจำลายนิ้วไม่ได้",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "strategy",
+          "title": "แผนธุรกิจระยะยาว",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "paw-print",
+          "title": "หมาเลียเท้าตลอดเลย",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "heart",
+          "title": "ลดเค็มดีต่อหัวใจ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "television",
+          "title": "สมาร์ตทีวีดูยูทูบได้ไหม",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "newspaper",
+          "title": "ข่าวท้องถิ่นแถวบ้านฉัน",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "puzzle-piece",
+          "title": "ไขปริศนาฆาตกรรม",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "pill",
+          "title": "กินยาซ้ำไปหรือเปล่า",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "ear",
+          "title": "ลูกบ่นเจ็บหู",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "yin-yang",
+          "title": "ชีวิตต้องมีจังหวะ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "coffee",
+          "title": "ชงกาแฟที่บ้านง่ายๆ",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "fire-extinguisher",
+          "title": "ถังดับเพลิงหนักเกินไป",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        },
+        {
+          "locale": "th",
+          "key": "recycle",
+          "title": "วิธีทิ้งถ่านไฟฉาย",
+          "source": "luna",
+          "nativeLetterShare": 1.0
+        }
+      ]
+    }
+  },
+  "scriptRule": "At least half of Unicode letters in the expected script; allows mixed product names. Latin script cannot prove Polish/Hungarian language; Han cannot prove Chinese variant or Japanese fluency.",
+  "oldTestRows": 8811,
+  "oldRowsSha256": "ea907b4cad6246aca41970452898453445d2dc5954a580df1a8b53c38913ef04",
+  "coverageComplete": true,
+  "lunaTestRows": 19558,
+  "lunaTestShare": 0.07993885441956658,
+  "validationRule": "Preserve old and round-3 validation; Luna validation is a 5% hash sample of non-test rows. Neither test used for tuning.",
+  "samplesRound3": [
+    {
+      "cohort": "old",
+      "locale": "ar",
+      "title": "تحديث سيرتي الذاتية",
+      "expected": "briefcase"
+    },
+    {
+      "cohort": "old",
+      "locale": "cs",
+      "title": "Jak funguje procesor",
+      "expected": "cpu"
+    },
+    {
+      "cohort": "old",
+      "locale": "de",
+      "title": "Anschlussmöglichkeiten am Laptop",
+      "expected": "laptop"
+    },
+    {
+      "cohort": "old",
+      "locale": "el",
+      "title": "Επιπλέον βάρη για μπάρα.",
+      "expected": "barbell"
+    },
+    {
+      "cohort": "old",
+      "locale": "en",
+      "title": "Predicting tidal waves",
+      "expected": "waves"
+    },
+    {
+      "cohort": "old",
+      "locale": "es",
+      "title": "Equipo esencial para acampar",
+      "expected": "tent"
+    },
+    {
+      "cohort": "old",
+      "locale": "fa",
+      "title": "پل های تاریخی ایران",
+      "expected": "bridge"
+    },
+    {
+      "cohort": "old",
+      "locale": "fr",
+      "title": "Les secrets de l'univers",
+      "expected": "moon-stars"
+    },
+    {
+      "cohort": "old",
+      "locale": "he",
+      "title": "שאלות לגבי תאורה",
+      "expected": "lamp"
+    },
+    {
+      "cohort": "old",
+      "locale": "hi",
+      "title": "हील्स का स्टाइल",
+      "expected": "high-heel"
+    },
+    {
+      "cohort": "old",
+      "locale": "id",
+      "title": "Buku terlaris",
+      "expected": "books"
+    },
+    {
+      "cohort": "old",
+      "locale": "it",
+      "title": "Fari come attrazioni turistiche",
+      "expected": "lighthouse"
+    },
+    {
+      "cohort": "old",
+      "locale": "ja",
+      "title": "鼻水の対処法",
+      "expected": "drop"
+    },
+    {
+      "cohort": "old",
+      "locale": "ko",
+      "title": "음악 관련 메모",
+      "expected": "note"
+    },
+    {
+      "cohort": "old",
+      "locale": "pt",
+      "title": "Custo de armazenamento em nuvem",
+      "expected": "cloud"
+    },
+    {
+      "cohort": "old",
+      "locale": "ru",
+      "title": "Тренировка удара справа",
+      "expected": "tennis-ball"
+    },
+    {
+      "cohort": "old",
+      "locale": "th",
+      "title": "การสร้างความมั่นใจ",
+      "expected": "person"
+    },
+    {
+      "cohort": "old",
+      "locale": "uk",
+      "title": "Як знайти спокій через молитву?",
+      "expected": "hands-praying"
+    },
+    {
+      "cohort": "old",
+      "locale": "zh",
+      "title": "制作地图",
+      "expected": "compass"
+    },
+    {
+      "cohort": "old",
+      "locale": "zh_TW",
+      "title": "寬褲",
+      "expected": "pants"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "تطوير البرمجيات",
+      "expected": "magic-wand"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Kryptoměny BTC",
+      "expected": "currency-btc"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Daten visualisieren",
+      "expected": "chart-line-up"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Εργασιακή ρουτίνα",
+      "expected": "briefcase"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "حل مشكلة برمجية",
+      "expected": "magic-wand"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "ETH historie",
+      "expected": "currency-eth"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Budgetplanung",
+      "expected": "chart-pie-slice"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Πώς να οργανωθώ;",
+      "expected": "briefcase"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "استشاري الكود",
+      "expected": "magic-wand"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "RUB dnes",
+      "expected": "currency-rub"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Aufteilung",
+      "expected": "chart-pie-slice"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Ασφάλεια εγγράφων",
+      "expected": "briefcase-metal"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "نصائح البرمجة",
+      "expected": "magic-wand"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Jen směnárna",
+      "expected": "currency-jpy"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Geldbeutel",
+      "expected": "tip-jar"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "Ενοικίαση και αγορά γραφείων",
+      "expected": "building-office"
+    },
+    {
+      "cohort": "new",
+      "locale": "ar",
+      "title": "كتابة كود Python",
+      "expected": "magic-wand"
+    },
+    {
+      "cohort": "new",
+      "locale": "cs",
+      "title": "Faktura šablona",
+      "expected": "invoice"
+    },
+    {
+      "cohort": "new",
+      "locale": "de",
+      "title": "Tip Jar App",
+      "expected": "tip-jar"
+    },
+    {
+      "cohort": "new",
+      "locale": "el",
+      "title": "smart office κτίρια",
+      "expected": "building-office"
+    }
+  ],
+  "selectedTrial": "r5_04",
+  "finalHyperparameters": {
+    "dim": 71,
+    "buckets": 73728,
+    "epochs": 40,
+    "learningRate": 0.25,
+    "labelSmoothing": 0.07,
+    "lunaWeight": 0.25,
+    "compactLocaleWeight": 1.0,
+    "formatVersion": 4,
+    "featureVersion": 4,
+    "oldWeight": 1,
+    "head": "flat_auxiliary",
+    "featureDropout": 0.125,
+    "patience": 4,
+    "seed": 17642
+  },
+  "bestEpoch": 16,
+  "assetSha256": "a7a2c759bd7bf2b9ec4f6c00d54d718dcb3ae488d996d322e0e3fa35373a3969"
+}

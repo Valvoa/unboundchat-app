@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Oma tekoälyagenttisi oikeassa sovelluksessa",
+    "UnboundChatin palvelimet eivät voi lukea keskustelujasi.",
+    "Yhdistä Hermes tai OpenClaw",
+    "Lisää laitteita QR-koodilla",
+    "Näe ja hallitse kaikkia laitteita",
+    "Tai keskustele satojen mallien kanssa",
+    "Vastauksia, joiden lähteet voit tarkistaa",
+    "Tiedostot, kuvat ja ääni samassa keskustelussa"
+  ],
+  "featureHeadline": "Oma tekoälyagenttisi",
+  "agentName": "Hermes · kotipalvelin",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alexin puhelin",
+  "laptopName": "Alexin kannettava",
+  "representative": "Havainnollistava demoaineisto",
+  "chatTitle": "Päivä Lissabonissa",
+  "chatPrompt": "Suunnittele rento päivä Lissabonissa.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Päivä Lissabonissa\", \"items\": [{\"title\": \"9.00 · Aloita Alfamasta\"}, {\"title\": \"11.00 · Joen vartta pitkin\", \"detail\": \"Kävele Praça do Comérciolle.\"}, {\"title\": \"13.00 · Lounas Baixassa\"}, {\"title\": \"16.00 · Auringonlasku näköalapaikalla\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Miksi kaupunkeihin istutetaan puita",
+  "researchPrompt": "Miten puut auttavat viilentämään kaupunkeja?",
+  "researchAnswer": "## Viileämpi kaupunki luonnon keinoin\n\nPuut viilentävät katuja varjollaan ja lehtiensä vapauttamalla vedellä.\n\n**Ydinajatus:** suojele täysikasvuisia puita ja istuta niitä kävelyreittien varrelle. Vaikutus riippuu ilmastosta, puulajeista ja katujen suunnittelusta.",
+  "mediaTitle": "Ideoita viikonlopuksi",
+  "mediaPrompt": "Järjestä nämä tiedostot puolestani.",
+  "mediaAnswer": "Kuvasi, pakkauslistasi ja äänimuistiosi ovat nyt yhdessä. Tehdään suunnitelma.",
+  "documentName": "Pakkauslista.pdf",
+  "imageName": "UnboundChat-logo.png",
+  "voiceName": "Matkaideoita.m4a",
+  "modelVariant": "Päättely",
+  "topics": [
+    "Päivä Lissabonissa",
+    "Viikon ruokalista",
+    "Epävakaan testin korjaus",
+    "Unitutkimuksen tiivistelmä",
+    "Puutarhan suunnittelu",
+    "Lukulista",
+    "Junamatka Wieniin",
+    "Ideoita parvekepuutarhaan",
+    "Asynkronisten funktioiden ymmärtäminen",
+    "Sesongin mukainen ruokalista",
+    "Muistiinpanoja museosta",
+    "Tutkimus: puhdas energia",
+    "Rauhallinen kävelyreitti",
+    "Uuden kielen opiskelu",
+    "Python-skriptin katselmointi",
+    "Viikko helppoja lounaita",
+    "Sähköpyörien vertailu",
+    "Muistiinpanoja yleisöluennolta",
+    "Porton kaupunkiopas",
+    "Hapanjuuren aloitus",
+    "Listan lajittelu Dartissa",
+    "Tutkimus: merivirrat",
+    "Perheen piknikin suunnittelu",
+    "Kirjaston lukusuunnitelma",
+    "Linssikeiton resepti",
+    "Paikallisten retkeilyreittien opas"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Puut ja kasvillisuus",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Varjo ja haihdunta auttavat viilentämään ilmaa."
+    },
+    {
+      "title": "Kaupunkien viheralueet",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Viheralueet edistävät terveellistä kaupunkiympäristöä."
+    },
+    {
+      "title": "Kaupungit ja ilmasto",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Vihreä infrastruktuuri on osa kaupunkien ilmastosopeutumista."
+    }
+  ],
+  "workPcName": "Alexin työtietokone",
+  "projectNames": [
+    "Matka Portugaliin",
+    "Kotitoimisto"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Minulla on yksi päivä Lissabonissa. Mistä aloitan?",
+      "answer": "Aloita Alfaman rauhallisilta kaduilta, kaakelitalojen ja kahvikupin ääreltä. Seuraa sitten jokea kohti keskustaa."
+    },
+    {
+      "prompt": "Voinko kulkea koko matkan jalan?",
+      "answer": "Kyllä. Valitse mäkiin mukavat kengät ja varaa aikaa pysähdyksiin. Jätä iltapäivän ohjelmaan joustoa."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Valmistelen viikonloppumatkaa.",
+      "answer": "Säilytä reitti, pakkauslista ja nopeat ideat tässä keskustelussa, niin löydät ne helposti."
+    },
+    {
+      "prompt": "Mitä pakkauslistalle pitäisi laittaa?",
+      "answer": "Aloita matkustusasiakirjoista, mukavista kerrospukeutumiseen sopivista vaatteista ja laturista. Lisää vesipullo ja sään vaatimat varusteet."
+    },
+    {
+      "prompt": "Lähetän muutaman muistiinpanon puhelimestani.",
+      "answer": "Lähetä kuva, asiakirja ja äänimuistio tänne. Voit käydä ne yhdessä läpi, kun on aika tehdä suunnitelma."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Luen kaupunkien lämpötiloista. Mitä kannattaa vertailla?",
+      "answer": "Tarkastele varjoa, pintamateriaaleja ja paikallista säätä. Samaan vuorokaudenaikaan tehtyjä mittauksia on helpompi vertailla."
+    },
+    {
+      "prompt": "Millainen on hyödyllinen suunnitelma kaupunginosalle?",
+      "answer": "Aseta kävelyreitit ja vilkkaat julkiset tilat etusijalle. Vertaa useita lähestymistapoja ja tarkista kunkin taustalla oleva näyttö."
+    }
+  ],
+  "researchAgentName": "Hermes · tutkimuspalvelin",
+  "writingAgentName": "Hermes · kirjoituspalvelin"
+}

@@ -1,0 +1,59 @@
+# SPDX-License-Identifier: MIT
+name: unbound-dev
+
+services:
+  connector:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile
+      target: connector
+    # The embedded mailbox and the Hermes adapter bind loopback only.
+    # Host networking preserves the exact origin advertised in pairing proofs.
+    network_mode: host
+    init: true
+    restart: "no"
+    volumes:
+      - connector-data:/data
+      - hermes-data:/home/agent/.hermes
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, unbound-connector, status, --json, --config, /etc/unbound/config.json]
+      interval: 10s
+      timeout: 5s
+      start_period: 20s
+      retries: 6
+
+  hermes:
+    build:
+      context: ..
+      dockerfile: dev/Dockerfile
+      target: hermes
+    network_mode: service:connector
+    depends_on:
+      connector:
+        condition: service_healthy
+    init: true
+    restart: "no"
+    env_file: .env
+    volumes:
+      - connector-data:/data
+      - hermes-data:/home/agent/.hermes
+      - workspace:/workspace
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, python, /opt/dev/hermes-entrypoint.py, --health]
+      interval: 15s
+      timeout: 5s
+      start_period: 60s
+      retries: 4
+
+volumes:
+  connector-data:
+  hermes-data:
+  workspace:

@@ -1,0 +1,9 @@
+{
+  "family": "Instrument Serif",
+  "source": "https://raw.githubusercontent.com/google/fonts/9710da1eacb3be272583c3224dcb70f9da6eadbb/ofl/instrumentserif/InstrumentSerif-Italic.ttf",
+  "upstreamCommit": "9710da1eacb3be272583c3224dcb70f9da6eadbb",
+  "fontSha256": "08939b8bdf534afec24ae0ef5e03f948940cd9a8fe08e7fecbad040e62327385",
+  "license": "SIL Open Font License 1.1",
+  "licenseFile": "InstrumentSerif-LICENSE.txt",
+  "modifications": "None"
+}

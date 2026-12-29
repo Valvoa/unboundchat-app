@@ -1,0 +1,9 @@
+{
+  "lib/services/agent/browser/android_browser_action_channel.dart#AndroidBrowserActionChannel._invokeMethod#1": {
+    "member": "invokeMethod",
+    "digest": "0f6a6eefa8df5d7d4f5f886bc5461fbefb55ebccdb536673bc1429c5fb89f130",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

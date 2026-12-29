@@ -1,0 +1,9 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>large-content</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','large-content');</script>
+<h1>Large catalog</h1><div id="catalog"></div><script>
+for(let i=0;i<3400;i++){const e=document.createElement(i%100===0?'h2':'p');e.textContent=i%100===0?'Section '+i:'Catalog row '+i+' with useful visible facts.';document.querySelector('#catalog').append(e);}const p=document.createElement('p');p.textContent='Final catalog marker 3400';document.querySelector('#catalog').append(p);record('rows',3400);
+</script>

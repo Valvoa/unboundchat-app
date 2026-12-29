@@ -1,0 +1,27 @@
+{
+  "lib/services/security/app_lock_pin_security.dart#_AppLockPinSecurity._verify#1": {
+    "member": "writeAppLockPinThrottle",
+    "digest": "73c2c172167bffc05b39a8cc0448d0fdb396c980c186a942b9d67d9d217c24d5",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_pin_security.dart#_AppLockPinSecurity._verify#2": {
+    "member": "saveAppLockPinVerifier",
+    "digest": "34e79255cbbd31f1744a848db1e9ef75e67f8adca222103fcf431641238ea55f",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_pin_security.dart#_AppLockPinSecurity.authorizeChange#1": {
+    "member": "_verify",
+    "digest": "e19b2160fdc930f4ef1689d74ffc97781415a444ded5c48acdbb2ac347ec4dba",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_pin_security.dart#_AppLockPinSecurity.setPin#1": {
+    "member": "saveAppLockPinVerifier",
+    "digest": "93afa353f9f07f011e0a1a854544b3999470d1e41a9ecb237c51db0726892f94",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_pin_security.dart#_AppLockPinSecurity.verify#1": {
+    "member": "_verify",
+    "digest": "1c6753fe36cffd34e1a333031b627a26a8518e54f7f8937e27f895fc3e4c54b4",
+    "classifications": []
+  }
+}

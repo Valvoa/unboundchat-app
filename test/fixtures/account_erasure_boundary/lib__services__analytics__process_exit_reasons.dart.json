@@ -1,0 +1,12 @@
+{
+  "lib/services/analytics/process_exit_reasons.dart#MethodChannelProcessExitReasonSource.currentProcessFingerprint#1": {
+    "member": "invokeMethod",
+    "digest": "edfea7f06b5bae12fb6bb8d2d68a3febe6e29e099ed29573a713d54b5a059051",
+    "classifications": []
+  },
+  "lib/services/analytics/process_exit_reasons.dart#MethodChannelProcessExitReasonSource.recentSince#1": {
+    "member": "invokeMethod",
+    "digest": "750c8ebd43d38bdf41f45050b09b61646fee7c37640b7f14cbe774e5204c0ba9",
+    "classifications": []
+  }
+}

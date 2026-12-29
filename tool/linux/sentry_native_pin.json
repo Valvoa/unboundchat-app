@@ -1,0 +1,15 @@
+{
+  "repository": "https://github.com/getsentry/sentry-native.git",
+  "tag": "0.15.4",
+  "commit": "a1827544e2da7e50517615003288c25380f8d457",
+  "submodules": {
+    "external/benchmark": "48f5cc21bac647a8a64e9787cb84f349e334b7ac",
+    "external/breakpad": "25b6b727af49fa383161e7dba4a82ab0661b69b8",
+    "external/crashpad": "36801259f1a75a2cf400ca7788bd20b371c0c8f4",
+    "external/crashpad/third_party/lss/lss": "9719c1e1e676814c456b55f5f070eabad6709d31",
+    "external/crashpad/third_party/mini_chromium/mini_chromium": "64339ac9468a8c3af236ca9186b42a33354455b9",
+    "external/crashpad/third_party/zlib/zlib": "fef58692c1d7bec94c4ed3d030a45a1832a9615d",
+    "external/libunwindstack-ndk": "284202fb1e42dbeba6598e26ced2e1ec404eecd1",
+    "external/third_party/lss": "ed31caa60f20a4f6569883b2d752ef7522de51e0"
+  }
+}

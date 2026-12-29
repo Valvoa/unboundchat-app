@@ -1,0 +1,12 @@
+{
+  "lib/features/e2e/presentation/add_code_scanner.dart#_AddCodeScannerState._start#1": {
+    "member": "invokeMethod",
+    "digest": "dc4f7a5a8eccd2f1504706f7dda337f1b77ba08de05065aeb6fd5d80714f92ee",
+    "classifications": []
+  },
+  "lib/features/e2e/presentation/add_code_scanner.dart#_AddCodeScannerState.build#1": {
+    "member": "invokeMethod",
+    "digest": "0a5c9c83d33f571df5653c98cc3eba0738d727182ae9b5ea773f7143a6922f0f",
+    "classifications": []
+  }
+}

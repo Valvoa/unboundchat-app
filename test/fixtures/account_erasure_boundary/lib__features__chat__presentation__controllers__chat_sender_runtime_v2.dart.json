@@ -1,0 +1,16 @@
+{
+  "lib/features/chat/presentation/controllers/chat_sender_runtime_v2.dart#ChatSenderRuntimeV2._resendRuntimeV2#1": {
+    "member": "send",
+    "digest": "f1a343160e2132f6608bcce629a8afaf08e4219c0a102a71ecf779eaa9458a88",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  },
+  "lib/features/chat/presentation/controllers/chat_sender_runtime_v2.dart#ChatSenderRuntimeV2._sendRuntimeV2#1": {
+    "member": "send",
+    "digest": "d1d4096da64724e7c83f32d4f80ea17c5bc42d3d33909aa40bb2eeea32905b54",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

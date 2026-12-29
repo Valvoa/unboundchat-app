@@ -1,0 +1,87 @@
+{
+  "max_start_load": 1.0,
+  "measurement_budget_seconds": 780,
+  "measurements": [
+    {
+      "id": "offline-tick",
+      "command": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--reporter=expanded",
+        "--concurrency=1",
+        "--dart-define-from-file=config/production.json",
+        "--dart-define=UNBOUND_DISABLE_HERMES=true",
+        "test/bench/perf_baseline_test.dart"
+      ],
+      "parser": {
+        "kind": "regex",
+        "pattern": "\"afterTickMaxUs\":(\\d+)",
+        "scale": 0.001
+      },
+      "unit": "ms",
+      "target": 1000,
+      "repetitions": 1,
+      "timeout_seconds": 45
+    },
+    {
+      "id": "baseline-harness-wall",
+      "command": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--reporter=expanded",
+        "--concurrency=1",
+        "--dart-define-from-file=config/production.json",
+        "--dart-define=UNBOUND_DISABLE_HERMES=true",
+        "test/bench/perf_baseline_harness_test.dart"
+      ],
+      "parser": {
+        "kind": "wall_ms"
+      },
+      "unit": "ms",
+      "target": null,
+      "repetitions": 1,
+      "timeout_seconds": 45
+    },
+    {
+      "id": "hermes-catch-up-cpu",
+      "command": [
+        "flutter",
+        "test",
+        "--no-pub",
+        "--reporter=expanded",
+        "--concurrency=1",
+        "--dart-define-from-file=config/production.json",
+        "--dart-define=UNBOUND_DISABLE_HERMES=true",
+        "test/unit/services/hermes/hermes_catch_up_benchmark_test.dart"
+      ],
+      "parser": {
+        "kind": "regex",
+        "pattern": "CATCH_UP measured=true envelopes=210 elapsedMs=\\d+ cpuMs=(\\d+)"
+      },
+      "unit": "ms",
+      "target": 5000,
+      "repetitions": 1,
+      "timeout_seconds": 45
+    },
+    {
+      "id": "hosted-wake-entry",
+      "command": [
+        "bash",
+        "test/cross_stack/run.sh",
+        "--hosted",
+        "--cases",
+        "H_wake_latency"
+      ],
+      "parser": {
+        "kind": "regex",
+        "pattern": "HOSTED WAKE METRIC \\{\"phase\":\"(?:phased|burst)\",\"index\":\\d+,\"publishToEngineMs\":(\\d+)\\}"
+      },
+      "unit": "ms",
+      "target": 2000,
+      "repetitions": 1,
+      "timeout_seconds": 240
+    }
+  ]
+}

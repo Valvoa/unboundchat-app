@@ -1,0 +1,12 @@
+{
+  "lib/services/sync/auth/account_deletion_service.dart#AccountDeletionService._deleteAccount#1": {
+    "member": "_deleteLiveRemoteAccount",
+    "digest": "362ee7e760456d13addf8461dab34c5ea9c4e81e6e8862ef89c0969778e92e2a",
+    "classifications": []
+  },
+  "lib/services/sync/auth/account_deletion_service.dart#AccountDeletionService._deleteLiveRemoteAccount#1": {
+    "member": "create",
+    "digest": "f559060ae4fa7b348e852e8cf13c2aeac6299d85e5e4d3d693b0be678fc5d8c0",
+    "classifications": []
+  }
+}

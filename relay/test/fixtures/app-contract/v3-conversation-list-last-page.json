@@ -1,0 +1,18 @@
+{
+  "keys": [
+    "protocolVersion",
+    "deviceGeneration",
+    "capabilityRevision",
+    "topologyRevision",
+    "conversations",
+    "nextAfter"
+  ],
+  "sample": {
+    "protocolVersion": 3,
+    "deviceGeneration": "22222222-2222-4222-8222-222222222222",
+    "capabilityRevision": 1,
+    "topologyRevision": 1,
+    "conversations": [],
+    "nextAfter": null
+  }
+}

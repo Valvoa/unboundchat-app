@@ -1,0 +1,1477 @@
+{
+  "version": "trusted_add_v1",
+  "now": 1792490401000,
+  "pages": {
+    "positive": [
+      {
+        "id": "two_lists_in_one_page",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 0,
+          "lists": [
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "00000000000000000000000000000065",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "00000000000000000000000000000066",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000003",
+                    "key_id": "00000000000000000000000000000067",
+                    "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                    "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                    "admin": false
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "00000000000000000000000000000068",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+            },
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": false
+        }
+      }
+    ],
+    "negative": [
+      {
+        "id": "wrong_invitation",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "0000000000000000000000000000000000000000000000000000000000000000",
+          "after_epoch": 0,
+          "lists": [
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "00000000000000000000000000000065",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "00000000000000000000000000000066",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000003",
+                    "key_id": "00000000000000000000000000000067",
+                    "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                    "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                    "admin": false
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "00000000000000000000000000000068",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+            },
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": false
+        },
+        "code": "list_rollback"
+      },
+      {
+        "id": "wrong_cursor",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 1,
+          "lists": [
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "00000000000000000000000000000065",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "00000000000000000000000000000066",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000003",
+                    "key_id": "00000000000000000000000000000067",
+                    "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                    "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                    "admin": false
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "00000000000000000000000000000068",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+            },
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": false
+        },
+        "code": "list_rollback"
+      },
+      {
+        "id": "wrong_more",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 0,
+          "lists": [
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 1,
+                "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "00000000000000000000000000000065",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "00000000000000000000000000000066",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000003",
+                    "key_id": "00000000000000000000000000000067",
+                    "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                    "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                    "admin": false
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "00000000000000000000000000000068",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+            },
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": true
+        },
+        "code": "list_rollback"
+      },
+      {
+        "id": "missing_prefix",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 0,
+          "lists": [
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": false
+        },
+        "code": "list_rollback"
+      },
+      {
+        "id": "empty_page",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 0,
+          "lists": [],
+          "more": false
+        },
+        "code": "list_rollback"
+      },
+      {
+        "id": "invalid_list",
+        "invitation": {
+          "body": {
+            "extension": "trusted_add_v1",
+            "qr": {
+              "v": 1,
+              "url": "https://mailbox.example/",
+              "binding": "gw-vector",
+              "mode": "e2e_v1",
+              "pair_id": "0000000000000000000000000000005a",
+              "issued": 1792490400000,
+              "expires": 1792491000000,
+              "connector_id": "00000000000000000000000000000001",
+              "connector_key_id": "000000000000000000000000000000c9",
+              "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+            },
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "admin": true,
+            "epoch": 2,
+            "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+          },
+          "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+        },
+        "after": 0,
+        "page": {
+          "invitation_hash": "9aa91cdeafd1fdd77a4ee8a6d191756c3bc3418d69839c5a641b0c9dab1d0b64",
+          "after_epoch": 0,
+          "lists": [
+            {
+              "body": null,
+              "signer": "owner",
+              "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+            },
+            {
+              "body": {
+                "v": 1,
+                "binding": "gw-vector",
+                "epoch": 2,
+                "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+                "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+                "connector": {
+                  "id": "00000000000000000000000000000001",
+                  "key_id": "000000000000000000000000000000c9",
+                  "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+                  "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+                  "admin": false
+                },
+                "devices": [
+                  {
+                    "id": "00000000000000000000000000000002",
+                    "key_id": "000000000000000000000000000000ca",
+                    "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                    "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                    "admin": true
+                  },
+                  {
+                    "id": "00000000000000000000000000000004",
+                    "key_id": "000000000000000000000000000000cc",
+                    "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                    "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                    "admin": false
+                  }
+                ]
+              },
+              "signer": "owner",
+              "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+            }
+          ],
+          "more": false
+        },
+        "code": "invalid_shape"
+      }
+    ]
+  },
+  "positive": [
+    {
+      "id": "full_chain",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ]
+    },
+    {
+      "id": "rotated_chain_admin",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "000000000000000000000000000000c9",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": true,
+          "epoch": 2,
+          "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+        },
+        "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        },
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 2,
+            "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "000000000000000000000000000000c9",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "000000000000000000000000000000ca",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "000000000000000000000000000000cc",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+        }
+      ]
+    }
+  ],
+  "negative": [
+    {
+      "id": "flag_tamper",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": true,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "code": "invalid_signature"
+    },
+    {
+      "id": "unknown_owner",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "0101010101010101010101010101010101010101010101010101010101010101",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "4680c1c296c19ef93a58d2a1e1782ebde659e28115006432b23d7bb67ee003f4ad7849c5af04c7e248df21aed19163b0749305f0b0650ceed8cca0a2bfa1ff02"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "code": "untrusted_signer"
+    },
+    {
+      "id": "wrong_head",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "signature": "088db19faccfadd80fcf0acf11567ca401901363cdba41f8983b30643c51a682acda3f5f9b4c71e8be154db39628c514bb8af2b1820d667ae0f516d45580b60f"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "code": "list_rollback"
+    },
+    {
+      "id": "missing_genesis",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [],
+      "code": "list_rollback"
+    },
+    {
+      "id": "duplicate_epoch",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        },
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "code": "list_rollback"
+    },
+    {
+      "id": "bad_list_signature",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+      ],
+      "code": "invalid_signature"
+    },
+    {
+      "id": "reordered_chain",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "000000000000000000000000000000c9",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": true,
+          "epoch": 2,
+          "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+        },
+        "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 2,
+            "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "000000000000000000000000000000c9",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "000000000000000000000000000000ca",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "000000000000000000000000000000cc",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+        },
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "code": "list_rollback"
+    },
+    {
+      "id": "skipped_link",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "000000000000000000000000000000c9",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": true,
+          "epoch": 2,
+          "list_hash": "0c35cc4adbe69476c28c9426aaa07f99b9e9f3e684c49db07371e9c800706bf2"
+        },
+        "signature": "c9fd844325131104147d74b34384b671632ffcaea7ba1ab8afbf71f979b5334e92456418ae910096f9ccbd8a1285a596a687c2079e6f9690a08c48965c9ddf00"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 2,
+            "previous": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "000000000000000000000000000000c9",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "2bd3950461202e242f2bae83c077119d5ba4ae300583d7ebb7923b226d853343",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "000000000000000000000000000000ca",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "06453fcd9cef5a1f53acc4f942104c0c8e9e27d5c7b37f5507cdcd1628105963",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "000000000000000000000000000000cc",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "0faa684ed28867b97f4a6a2dee5df8ce974e76b7018e3f22a1c4cf2678570f20",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "14208b5ba2b052685097e093d6ee017da1c5dfe422847afb50bcea88eda6819e437b1d99b800c3e7f2bffaa5d832bafa157c3333b6edbe1b94b9d3ec4a812d0d"
+        }
+      ],
+      "code": "list_rollback"
+    },
+    {
+      "id": "expired",
+      "invitation": {
+        "body": {
+          "extension": "trusted_add_v1",
+          "qr": {
+            "v": 1,
+            "url": "https://mailbox.example/",
+            "binding": "gw-vector",
+            "mode": "e2e_v1",
+            "pair_id": "0000000000000000000000000000005a",
+            "issued": 1792490400000,
+            "expires": 1792491000000,
+            "connector_id": "00000000000000000000000000000001",
+            "connector_key_id": "00000000000000000000000000000065",
+            "connector_sign": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+            "connector_enc": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+            "secret": "4646464646464646464646464646464646464646464646464646464646464646"
+          },
+          "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+          "admin": false,
+          "epoch": 1,
+          "list_hash": "0d6ac7a7bf7c60a62e5c0ebe3092791c3afdec80dfea2814fc571cceac2a6e09"
+        },
+        "signature": "93b107c1c4348e41c474b53280b49169a49b09401a570e1378b1aba821f37046bb88cd49d9e310f54dd6a02b4d71a88ae287ee72c0e8d98d327aa500d6ddb607"
+      },
+      "chain": [
+        {
+          "body": {
+            "v": 1,
+            "binding": "gw-vector",
+            "epoch": 1,
+            "previous": "0000000000000000000000000000000000000000000000000000000000000000",
+            "owner_key": "5e212c0980e4b39fc09721134aa02109374edfd260c0d3d03cb501c8d65457a9",
+            "connector": {
+              "id": "00000000000000000000000000000001",
+              "key_id": "00000000000000000000000000000065",
+              "sign_key": "8a88e3dd7409f195fd52db2d3cba5d72ca6709bf1d94121bf3748801b40f6f5c",
+              "enc_key": "73b2d8b76aa9b53660032bc8f5d8bee3a3ae4e3b3a7fd49ade81f7347a34aa68",
+              "admin": false
+            },
+            "devices": [
+              {
+                "id": "00000000000000000000000000000002",
+                "key_id": "00000000000000000000000000000066",
+                "sign_key": "8139770ea87d175f56a35466c34c7ecccb8d8a91b4ee37a25df60f5b8fc9b394",
+                "enc_key": "97c3b10b4d6c133a78ea5dcc1cf6421d3f81ae37b1f628ce14ca6fce7730f333",
+                "admin": true
+              },
+              {
+                "id": "00000000000000000000000000000003",
+                "key_id": "00000000000000000000000000000067",
+                "sign_key": "ed4928c628d1c2c6eae90338905995612959273a5c63f93636c14614ac8737d1",
+                "enc_key": "b307ae8660efaed4d6a65f6640896892ea4a1f0075555c489d1312a2e1677c28",
+                "admin": false
+              },
+              {
+                "id": "00000000000000000000000000000004",
+                "key_id": "00000000000000000000000000000068",
+                "sign_key": "ca93ac1705187071d67b83c7ff0efe8108e8ec4530575d7726879333dbdabe7c",
+                "enc_key": "5855784cb3c8c796d84ac93e8f4a53dab0bb31e80960042cfa87f03a4293b308",
+                "admin": false
+              }
+            ]
+          },
+          "signer": "owner",
+          "signature": "c78897b06d5610a499c5158e2601b9c36863459baaec2a4fa10cf24e2f1eb3df30310f662d23967206ba12c7565587c163b49542d95a99d6f6ac39db63d0910d"
+        }
+      ],
+      "now": 1792491000000,
+      "code": "pair_expired"
+    }
+  ]
+}

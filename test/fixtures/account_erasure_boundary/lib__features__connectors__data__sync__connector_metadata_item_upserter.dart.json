@@ -1,0 +1,12 @@
+{
+  "lib/features/connectors/data/sync/connector_metadata_item_upserter.dart#ConnectorMetadataItemUpserter.upsert#1": {
+    "member": "upsertItem",
+    "digest": "579a1cfcee8074fe79bd843ac41461c2ae72b050242a92d868dd24fcace2aef7",
+    "classifications": [
+      "opaque key: parameter",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration",
+      "opaque key: unproven declaration"
+    ]
+  }
+}

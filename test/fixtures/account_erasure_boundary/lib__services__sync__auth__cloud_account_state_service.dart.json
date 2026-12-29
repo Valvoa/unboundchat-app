@@ -1,0 +1,36 @@
+{
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService._getCloudAccountState#1": {
+    "member": "write",
+    "digest": "d6c9c0b28a0655a8f53b0274f049c70c0f0c2604fb2156666231ce617cbde6cf",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService.ensureCurrentResetGeneration#1": {
+    "member": "_getCloudAccountState",
+    "digest": "4d5c84d1c066333b023e90049689053b58d4ba9d96b9687c50b8373c24a0b60d",
+    "classifications": []
+  },
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService.getCloudAccountState#1": {
+    "member": "readCloudAccountState",
+    "digest": "7cbaa6e883e5d4bb361236eb671b5fc870b7df021bb7053d0a0ab3967162d0c1",
+    "classifications": []
+  },
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService.isCloudAccountValid#1": {
+    "member": "ensureCurrentResetGeneration",
+    "digest": "fa41e7ef67dab954b7b72b0678ba2573a72dd82d088d8abe7e748e312ce330bd",
+    "classifications": []
+  },
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService.readCloudAccountState#1": {
+    "member": "_getCloudAccountState",
+    "digest": "064c81d19910cc1aedd2613aba2d5aacc46d716e92c61a2c207e8337acaf4e22",
+    "classifications": []
+  },
+  "lib/services/sync/auth/cloud_account_state_service.dart#CloudAccountStateService.writePendingRemoteWipe#1": {
+    "member": "write",
+    "digest": "de562bcffcdae2cd3b0bd14b67e2a70c6ba2d895fe82ba5126912f41a04b1c20",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  }
+}

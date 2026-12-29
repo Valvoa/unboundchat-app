@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "model": "fixture/model",
+  "prompt": {"id":"tortilla","text":"Cook an egg.","expect":["recipe"],"lang":"en"},
+  "repeat": 1,
+  "outcome": "ok",
+  "latencyMs": 1200,
+  "request": {"guidanceChars": 123},
+  "response": {
+    "choices": [{"message":{"role":"assistant","content":"Cook one egg.\n```ui\n{\"type\":\"recipe\",\"title\":\"Eggs\",\"servings\":1,\"ingredients\":[{\"qty\":1,\"name\":\"egg\"}],\"steps\":[\"Cook.\"]}\n```"}}],
+    "usage": {"prompt_tokens":10,"completion_tokens":30,"total_tokens":40,"cost":0.001}
+  }
+}

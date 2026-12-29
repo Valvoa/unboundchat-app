@@ -1,0 +1,43 @@
+{
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.read#1": {
+    "member": "write",
+    "digest": "e39d067279e5baf0304ea87b9f955df5c3ea790ebc7b44e51477b257074d12c7",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.read#2": {
+    "member": "replace",
+    "digest": "75059c1cc720db8e884b6d2f719ab345ac40ecafa68bde779584ad412876f347",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.read#3": {
+    "member": "replace",
+    "digest": "75059c1cc720db8e884b6d2f719ab345ac40ecafa68bde779584ad412876f347",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.read#4": {
+    "member": "delete",
+    "digest": "3cde995c5e893fc575177d562bd33f564f168ee6a072ab3f8f25966adb3ad6d1",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.read#5": {
+    "member": "write",
+    "digest": "81e389051d32eb94803573ea3e4c5f19fb9739c21342df2fc4a259accaa377d9",
+    "classifications": []
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.replace#1": {
+    "member": "write",
+    "digest": "a2fca8549a4d3956e6dce46e47aedb99823d9681f1f16dabc26f6bc3267d4341",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/cost/cost_reservation_journal.dart#CostReservationJournal.replace#2": {
+    "member": "write",
+    "digest": "358709a063c9bc436b08d0e2ad9e88f4ce783140fa06139e7f69a75e50534a18",
+    "classifications": []
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "lib/core/config/supabase_public_key.dart#SupabasePublicKeyClient.send#1": {
+    "member": "send",
+    "digest": "7f0577f029984aca95932976ad1066b2c4239480967e72fb89f30aaf5c4ea0cd",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  },
+  "lib/core/config/supabase_public_key.dart#SupabasePublicKeyClient.send#2": {
+    "member": "send",
+    "digest": "7f0577f029984aca95932976ad1066b2c4239480967e72fb89f30aaf5c4ea0cd",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

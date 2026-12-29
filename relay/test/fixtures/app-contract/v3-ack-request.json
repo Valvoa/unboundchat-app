@@ -1,0 +1,8 @@
+{
+  "keys": [
+    "throughCursor"
+  ],
+  "sample": {
+    "throughCursor": 1
+  }
+}

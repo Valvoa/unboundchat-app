@@ -1,0 +1,18 @@
+{
+  "type": "links",
+  "introducedIn": 2,
+  "whenToUse": "Real web destinations from tool/web results; gallery for images.",
+  "schema": "Required: items. Each item: title, url",
+  "limits": "1–8 items; description ≤400. Domain comes from url, not a supplied label.",
+  "example": {
+    "type": "links",
+    "items": [
+      {
+        "title": "Tourism",
+        "url": "https://www.webtenerife.com/",
+        "description": "Island guide",
+        "image": "https://example.org/island.jpg"
+      }
+    ]
+  }
+}

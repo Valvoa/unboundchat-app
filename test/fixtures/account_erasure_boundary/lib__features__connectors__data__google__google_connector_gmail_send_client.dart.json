@@ -1,0 +1,9 @@
+{
+  "lib/features/connectors/data/google/google_connector_gmail_send_client.dart#GoogleGmailSendClient.send#1": {
+    "member": "send",
+    "digest": "628d4d88c8164a238cc6e3b86cd09197f7eb14e73bf73583163f39c73324a219",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

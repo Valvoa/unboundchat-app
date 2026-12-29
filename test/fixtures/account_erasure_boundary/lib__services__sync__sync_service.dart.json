@@ -1,0 +1,7 @@
+{
+  "lib/services/sync/sync_service.dart#SyncService._validateCloudAccountBeforeUpload#1": {
+    "member": "readCloudAccountState",
+    "digest": "71a0efa22d5c759b5ae3b15fcd628a00649c072be8a4fb5a9fc1f2a97ced1095",
+    "classifications": []
+  }
+}

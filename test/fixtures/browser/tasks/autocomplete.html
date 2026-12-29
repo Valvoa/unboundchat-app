@@ -1,0 +1,10 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>autocomplete</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','autocomplete');</script>
+<label>Find city<input id="city" role="combobox" aria-expanded="false" aria-controls="choices"></label><div id="choices" role="listbox"></div><p id="chosen"></p><script>
+let pending;document.querySelector('#city').addEventListener('input',e=>{clearTimeout(pending);document.querySelector('#choices').replaceChildren();pending=setTimeout(()=>{e.target.setAttribute('aria-expanded','true');const b=document.createElement('button');b.setAttribute('role','option');b.textContent='Zagreb, Croatia';b.onclick=()=>{record('chosen',b.textContent);record('choices',taskState.choices+1);document.querySelector('#chosen').textContent=b.textContent;document.querySelector('#choices').replaceChildren();e.target.setAttribute('aria-expanded','false');};document.querySelector('#choices').append(b);},180);});
+document.querySelector('#city').addEventListener('keydown',e=>{if(e.key==='Enter'&&!document.querySelector('#choices').children.length)record('earlyEnter',taskState.earlyEnter+1);});
+</script>

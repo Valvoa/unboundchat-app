@@ -1,0 +1,17 @@
+{
+  "lib/services/security/app_lock_snapshot_privacy.dart#AppLockSnapshotPrivacyBridge._announce#1": {
+    "member": "invokeMethod",
+    "digest": "e5d5b7951cdb5ed29faafb5e9ea2a2fc3eb803ef1cd3ffe81c25b237e149b9b2",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_snapshot_privacy.dart#AppLockSnapshotPrivacyBridge.dispose#1": {
+    "member": "setMethodCallHandler",
+    "digest": "4e7758ea212383973b7fd021fc419bdbcf2c25619b65c9fab5147fe4b629ebb5",
+    "classifications": []
+  },
+  "lib/services/security/app_lock_snapshot_privacy.dart#AppLockSnapshotPrivacyBridge.start#1": {
+    "member": "setMethodCallHandler",
+    "digest": "60a5ce34f5ee6bf08e4e9a7c432bebe2f73ef59cff499757031973735ec85dfd",
+    "classifications": []
+  }
+}

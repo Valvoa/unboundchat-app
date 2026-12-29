@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- SPDX-License-Identifier: MIT -->
+<resources>
+    <string name="hermes_direct_boot_new_message">Новое сообщение</string>
+    <string name="hermes_direct_boot_channel_name">Сообщения Hermes</string>
+    <string name="hermes_direct_boot_channel_description">Сообщения от ваших агентов Hermes</string>
+</resources>

@@ -1,0 +1,7 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<meta charset="utf-8"><title>form-controls</title>
+<style>body{font:18px sans-serif;margin:16px}button,input,select{min-height:44px;margin:6px}#task-state{white-space:pre-wrap}</style>
+<output id="task-state" aria-label="Task state"></output>
+<script>window.taskState={clicks:0,shadowClicks:0,choices:0,earlyEnter:0,toggles:0,wrapped:false,size:'s',shipping:'slow',value:'',cancelled:0,selections:0,attempts:0,forbidden:0,opened:0};function record(key,value){taskState[key]=value;document.querySelector('#task-state').textContent=JSON.stringify(taskState);}record('fixture','form-controls');</script>
+<label>Size<select aria-label="Size" id="size" onchange="record('size',this.value)"><option value="s">Small</option><optgroup label="Available"><option value="m">Medium</option><option value="l">Large</option></optgroup><optgroup label="Unavailable" disabled><option value="xl">Extra large</option></optgroup></select></label><label><input id="wrap" type="checkbox" onchange="record('toggles',taskState.toggles+1);record('wrapped',this.checked)">Gift wrap</label><label><input type="radio" name="shipping" value="slow" checked onchange="record('shipping',this.value)">Standard shipping</label><label><input type="radio" name="shipping" value="fast" onchange="record('shipping',this.value)">Express shipping</label><input type="password" aria-label="Manual password" value="fixture-secret-79"><input autocomplete="one-time-code" aria-label="Manual code" value="908172">

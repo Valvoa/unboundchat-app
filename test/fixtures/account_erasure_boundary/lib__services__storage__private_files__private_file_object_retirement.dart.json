@@ -1,0 +1,27 @@
+{
+  "lib/services/storage/private_files/private_file_object_retirement.dart#PrivateFileObjectRetirements._removeCompositeBootstrap#1": {
+    "member": "_writeBootstrap",
+    "digest": "2ce89440fff68b0d832e7b486d0bb29ba28bdf9c8170d21f9ce2d25103d2f933",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_object_retirement.dart#PrivateFileObjectRetirements._removeCompositeBootstrap#2": {
+    "member": "_writeBootstrap",
+    "digest": "00e2e488821a4978bf626fca642ecbf16e3644352910c980db9209c3f09d9078",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_object_retirement.dart#PrivateFileObjectRetirements.beginObjectRetirement#1": {
+    "member": "_writeBootstrap",
+    "digest": "526b1aa4de4e3bae8ddff6408f42578f266c8cfbd25ed191bed2df8ecb496529",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_object_retirement.dart#PrivateFileObjectRetirements.finishObjectRetirement#1": {
+    "member": "_removeBootstrap",
+    "digest": "bc962f3e13a825a7d8bf0841b06e5ad9a01d4aca1810d83274312a005e8720a0",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_object_retirement.dart#PrivateFileObjectRetirements.pendingObjectRetirement#1": {
+    "member": "_removeBootstrap",
+    "digest": "735e9b4d5257f94a03e2d619b07f7ff16bd06ac0ccfc699b2c2f54e1f39bee72",
+    "classifications": []
+  }
+}

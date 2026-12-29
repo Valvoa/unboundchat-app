@@ -1,0 +1,41 @@
+{
+  "lib/services/free_tier/free_tier_providers.dart#_PlatformFreeTierAdmissionStorage.delete#1": {
+    "member": "delete",
+    "digest": "4810ef5660ba421c63bde71c120bbbab7f53bd5b4095b1861415b5b7fe1a547e",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/free_tier/free_tier_providers.dart#_PlatformFreeTierAdmissionStorage.write#1": {
+    "member": "write",
+    "digest": "baf14ff3e252c0ed141fb2d5f3371fda3db5953c5dfdfab689042cb30301caa3",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/free_tier/free_tier_providers.dart#_loadFreeTierAdmission#1": {
+    "member": "write",
+    "digest": "d08f47601e9115f107d8ebdbd2155c14b00410cb403dda071333dc410625ac55",
+    "classifications": []
+  },
+  "lib/services/free_tier/free_tier_providers.dart#_loadFreeTierAdmission#2": {
+    "member": "write",
+    "digest": "7296ede78ff2505768510243659a9e2b04d586f3520a17e066f8c76911807974",
+    "classifications": []
+  },
+  "lib/services/free_tier/free_tier_providers.dart#_loadFreeTierAdmission#3": {
+    "member": "write",
+    "digest": "0c44fdb6217b61d0e260325c7dc3ad6640889654da6151d0e316487a22e624bd",
+    "classifications": []
+  },
+  "lib/services/free_tier/free_tier_providers.dart#_loadFreeTierAdmission#4": {
+    "member": "delete",
+    "digest": "b270e1a9485b98b191e8f5cd2953d4c6e841f662f751f5c8feb63345fb2894de",
+    "classifications": []
+  },
+  "lib/services/free_tier/free_tier_providers.dart#freeTierAdmissionProvider#1": {
+    "member": "_loadFreeTierAdmission",
+    "digest": "ffe6cf56f0e8ade863631d7147bbf240e820febb8abf8c4ecd232d9b425a551d",
+    "classifications": []
+  }
+}

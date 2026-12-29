@@ -1,0 +1,12 @@
+{
+  "lib/features/tasks/data/tasks_repository.dart#DriftTasksRepository.apply#1": {
+    "member": "reconcileTaskReminder",
+    "digest": "b2a91b5e5dbc1111527cce503ef98a043ad49d8afcd33adfaaa0d4d2c898d87c",
+    "classifications": []
+  },
+  "lib/features/tasks/data/tasks_repository.dart#DriftTasksRepository.reconcileTaskReminder#1": {
+    "member": "_reconcileTask",
+    "digest": "1af31b605eebb37d174e3e2b93dbe1a5b245fd6af43496cb247bdc7d55c2c4f7",
+    "classifications": []
+  }
+}

@@ -1,0 +1,428 @@
+/* SPDX-License-Identifier: MIT */
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  /* Legacy names kept for the policy pages. */
+  --primary: #1A73E8;
+  --secondary: #34A853;
+  --accent: #74efff;
+
+  /* Brand, taken from the Open mark (assets/icons/logo.svg). */
+  --ink: #04060b;
+  --ink-raised: #0a101c;
+  --cyan: #74efff;
+  --cyan-bright: #9cffff;
+  --cyan-deep: #188ac4;
+  --rail: #0d67bb;
+  --paper: #efe9dd;
+  --paper-ink: #11151d;
+  --ember: #ff9a4d;
+  --hairline: rgba(156, 255, 255, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+  background: var(--ink);
+}
+
+body {
+  background: var(--ink);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgba(116, 239, 255, 0.35);
+  color: #fff;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+summary:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid var(--accent) !important;
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.75rem 1rem;
+  border-radius: 0.75rem;
+  background: var(--cyan);
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ---------- Typography ---------- */
+
+.font-display {
+  font-family: var(--font-display), 'Instrument Serif', Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.02em;
+}
+
+.font-code {
+  font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+}
+
+.eyebrow {
+  font-family: ui-monospace, 'JetBrains Mono', 'SFMono-Regular', Menlo, Consolas, monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+/* Gradient text, used by the policy pages and a few headlines. */
+.gradient-text {
+  background: linear-gradient(120deg, var(--cyan-bright), var(--cyan) 40%, var(--cyan-deep));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.outline-text {
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(156, 255, 255, 0.28);
+}
+
+/* ---------- Atmosphere ---------- */
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  mix-blend-mode: overlay;
+}
+
+.pixel-field {
+  background-image:
+    linear-gradient(rgba(116, 239, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(116, 239, 255, 0.05) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+}
+
+/* ---------- Reveal on scroll (only once scripts run; see layout) ---------- */
+
+.js .reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity 0.9s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1);
+  transition-delay: var(--reveal-delay, 0s);
+}
+
+.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+/* ---------- Hero: the bubble lets its pixels go ---------- */
+
+@keyframes pixel-escape {
+  0% { transform: translate(0, 0) rotate(0deg) scale(1); opacity: 0; }
+  12% { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)) rotate(var(--rot)) scale(var(--end-scale, 0.6)); opacity: 0; }
+}
+
+.escaping-pixel {
+  position: absolute;
+  border-radius: 18%;
+  background: linear-gradient(135deg, var(--cyan-bright), var(--cyan-deep));
+  box-shadow: 0 0 24px rgba(116, 239, 255, 0.45);
+  animation: pixel-escape var(--dur, 9s) cubic-bezier(0.3, 0.1, 0.3, 1) infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+@keyframes mark-breathe {
+  0%, 100% { transform: scale(1); filter: drop-shadow(0 0 40px rgba(116, 239, 255, 0.25)); }
+  50% { transform: scale(1.026); filter: drop-shadow(0 0 70px rgba(116, 239, 255, 0.4)); }
+}
+
+.mark-breathe {
+  animation: mark-breathe 7s ease-in-out infinite;
+}
+
+/* ---------- Model ribbon ---------- */
+
+@keyframes ribbon {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+.ribbon-track {
+  animation: ribbon 60s linear infinite;
+}
+
+.ribbon-track.reverse {
+  animation-direction: reverse;
+  animation-duration: 75s;
+}
+
+.ribbon:hover .ribbon-track {
+  animation-play-state: paused;
+}
+
+/* ---------- The route (BYOK diagram) ---------- */
+
+@keyframes packet {
+  from { stroke-dashoffset: 0; }
+  to { stroke-dashoffset: -240; }
+}
+
+.packet-line {
+  stroke-dasharray: 6 18;
+  animation: packet 3.2s linear infinite;
+}
+
+/* ---------- Voice tile ---------- */
+
+@keyframes wave {
+  0%, 100% { transform: scaleY(0.25); }
+  50% { transform: scaleY(1); }
+}
+
+.wave-bar {
+  transform-origin: center;
+  animation: wave 1.3s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ---------- Thinking dots ---------- */
+
+@keyframes think {
+  0%, 80%, 100% { opacity: 0.2; transform: translateY(0); }
+  40% { opacity: 1; transform: translateY(-3px); }
+}
+
+.think-dot {
+  animation: think 1.4s ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+/* ---------- Paper section (light, editorial) ---------- */
+
+.paper {
+  --accent: var(--rail);
+  background: var(--paper);
+  color: var(--paper-ink);
+}
+
+.paper ::selection {
+  background: rgba(13, 103, 187, 0.25);
+  color: var(--paper-ink);
+}
+
+/* ---------- Legacy classes still used by the policy pages ---------- */
+
+.gradient-bg {
+  background: var(--ink);
+}
+
+.feature-card {
+  @apply rounded-2xl p-6;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--hairline);
+  transition: border-color 0.3s ease, background-color 0.3s ease;
+}
+
+.feature-card:hover {
+  background: rgba(116, 239, 255, 0.05);
+  border-color: rgba(116, 239, 255, 0.3);
+}
+
+.btn-primary {
+  @apply font-semibold py-3 px-8 rounded-full;
+  background: var(--cyan);
+  color: var(--ink);
+  transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary:hover {
+  box-shadow: 0 10px 40px rgba(116, 239, 255, 0.35);
+  transform: translateY(-2px);
+}
+
+.btn-secondary {
+  @apply font-semibold py-3 px-8 rounded-full;
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  transition: border-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-secondary:hover {
+  border-color: var(--cyan);
+  transform: translateY(-2px);
+}
+
+.section-divider {
+  background: linear-gradient(90deg, transparent, rgba(116, 239, 255, 0.3), transparent);
+  height: 1px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+
+  /* Content that normally animates into place is simply present. */
+  .js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+
+  .escaping-pixel {
+    display: none;
+  }
+}
+
+/* Agent-first home: approved mockup layouts not covered by shared helpers. */
+.home-heading {
+  font-size: clamp(2.75rem, 5.84vw, 5.25rem);
+  line-height: 0.95;
+}
+
+.home-lead {
+  @apply text-[19px] leading-relaxed text-white/60;
+}
+
+.home-chip {
+  @apply inline-flex items-center gap-2 rounded-full border border-white/10 px-4 py-2 text-sm text-white/60;
+}
+
+.agent-avatar {
+  @apply flex h-[30px] w-[30px] shrink-0 items-center justify-center rounded-full bg-gradient-to-br from-brand-ember to-[#c2410c] text-[13px] font-bold;
+}
+
+.agent-message {
+  @apply ml-auto mt-4 w-fit max-w-[80%] rounded-[18px] rounded-br-md bg-gradient-to-br from-brand-deep to-brand-rail px-3.5 py-[9px] text-sm;
+}
+
+.agent-tool {
+  @apply font-code mt-3 flex items-center gap-2 rounded-xl border border-white/[0.06] bg-white/[0.03] px-3 py-2 text-xs text-white/50;
+}
+
+.connect-path {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+}
+
+.connect-node {
+  @apply rounded-2xl border border-white/15 bg-[#0a101c] p-3.5 text-center text-sm font-semibold;
+}
+
+.connect-node small {
+  @apply font-code mt-1 block text-[11px] font-normal text-white/45;
+}
+
+.connect-pill {
+  @apply font-code mr-1 mt-2 inline-block rounded-lg px-[7px] py-[3px] text-[11px] font-normal;
+}
+
+.connect-wire {
+  position: relative;
+  height: 64px;
+  width: 2px;
+  margin: 10px auto;
+}
+
+.connect-wire svg {
+  position: absolute;
+  width: 64px;
+  height: 2px;
+  transform: rotate(90deg);
+  transform-origin: 1px 1px;
+}
+
+.connect-wire > span {
+  top: 20px;
+  left: 18px;
+  transform: none;
+}
+
+.pocket-grid, .pocket-features {
+  display: grid;
+  gap: 34px;
+}
+
+.pocket-phone {
+  position: relative;
+}
+
+@media (min-width: 1024px) {
+  .connect-path {
+    grid-template-columns: minmax(0, 0.8fr) minmax(30px, 0.45fr) minmax(0, 1.15fr) minmax(30px, 0.45fr) minmax(0, 1.25fr);
+  }
+  .connect-wire {
+    width: auto;
+    height: 2px;
+    margin: 0 10px;
+  }
+  .connect-wire svg {
+    position: static;
+    width: 100%;
+    height: 2px;
+    transform: none;
+  }
+  .connect-wire > span {
+    top: -26px;
+    left: 50%;
+    transform: translateX(-50%);
+  }
+  .pocket-grid {
+    grid-template-columns: minmax(0, 1fr) 330px minmax(0, 1fr);
+    grid-template-rows: repeat(3, auto);
+    column-gap: 56px;
+    row-gap: 34px;
+    align-items: center;
+  }
+  .pocket-phone {
+    grid-column: 2;
+    grid-row: 1 / 4;
+  }
+  .pocket-features {
+    display: contents;
+  }
+  .pocket-feature-1, .pocket-feature-2, .pocket-feature-3 {
+    grid-column: 1;
+    text-align: right;
+  }
+  .pocket-feature-1 { grid-row: 1; }
+  .pocket-feature-2 { grid-row: 2; }
+  .pocket-feature-3 { grid-row: 3; }
+  .pocket-feature-4 { grid-column: 3; grid-row: 1; }
+  .pocket-feature-5 { grid-column: 3; grid-row: 2; }
+  .pocket-feature-6 { grid-column: 3; grid-row: 3; }
+  .pocket-feature:nth-child(-n+3) dt {
+    flex-direction: row-reverse;
+  }
+  .pocket-feature:nth-child(-n+3) dd {
+    padding-left: 0;
+  }
+}

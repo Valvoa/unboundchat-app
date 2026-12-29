@@ -1,0 +1,17 @@
+{
+  "lib/services/chat/streaming/streaming_orchestrator_continuation_admission.dart#_StreamingOrchestratorContinuationAdmission._finishIfNextPaidTurnBlocked#1": {
+    "member": "settleCapturedCosts",
+    "digest": "79fa8c351a22cbc7a7cc2c3086deb315378ff4ca217851d41c3a1d37e08a0013",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_continuation_admission.dart#_StreamingOrchestratorContinuationAdmission._finishIfNextPaidTurnBlocked#2": {
+    "member": "_persist",
+    "digest": "96c61786422664de7c0744def12515341cd124bc336eaef6c6a437e5af59161f",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_continuation_admission.dart#_StreamingOrchestratorContinuationAdmission._finishIfNextPaidTurnBlocked#3": {
+    "member": "_finishStream",
+    "digest": "6e763abffc10d526168d2e0fcc4f47405ce45f8731669faadb57500673b40e9a",
+    "classifications": []
+  }
+}

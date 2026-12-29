@@ -1,0 +1,373 @@
+[
+  {
+    "header": {
+      "event_id": "fixture-event-id",
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "trace": {
+        "trace_id": "11111111111111111111111111111111",
+        "public_key": "fixture",
+        "release": "com.example.fixture@1.2.3",
+        "environment": "verification"
+      },
+      "dsn": "https://fixture@example.invalid/1"
+    },
+    "item": {
+      "content_type": "application/json",
+      "type": "event"
+    },
+    "event": {
+      "event_id": "fixture-event-id",
+      "timestamp": "fixture-event-time",
+      "release": "com.example.fixture@1.2.3",
+      "dist": "7",
+      "environment": "verification",
+      "tags": {
+        "plan": "pro",
+        "error_context": "application_error",
+        "error_coded": "false"
+      },
+      "type": "default",
+      "fingerprint": [
+        "{{ default }}",
+        "application_error",
+        "uncoded"
+      ],
+      "message": {
+        "formatted": "application_error"
+      },
+      "contexts": {
+        "trace": {
+          "span_id": "2222222222222222",
+          "trace_id": "11111111111111111111111111111111",
+          "op": "fixture"
+        }
+      },
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "StateError",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "fixture.dart",
+                  "function": "fixture",
+                  "lineno": 10,
+                  "colno": 3,
+                  "in_app": true,
+                  "platform": "dart"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "header": {
+      "event_id": "fixture-event-id",
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "trace": {
+        "trace_id": "11111111111111111111111111111111",
+        "public_key": "fixture",
+        "release": "com.example.fixture@1.2.3",
+        "environment": "verification"
+      },
+      "dsn": "https://fixture@example.invalid/1"
+    },
+    "item": {
+      "content_type": "application/json",
+      "type": "event"
+    },
+    "event": {
+      "event_id": "fixture-event-id",
+      "timestamp": "fixture-event-time",
+      "release": "com.example.fixture@1.2.3",
+      "dist": "7",
+      "environment": "verification",
+      "level": "fatal",
+      "tags": {
+        "plan": "pro",
+        "error_context": "flutter_error",
+        "error_coded": "false"
+      },
+      "type": "default",
+      "fingerprint": [
+        "{{ default }}",
+        "flutter_error",
+        "uncoded"
+      ],
+      "message": {
+        "formatted": "flutter_error"
+      },
+      "contexts": {
+        "trace": {
+          "span_id": "2222222222222222",
+          "trace_id": "11111111111111111111111111111111",
+          "op": "fixture"
+        }
+      },
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "StateError",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "fixture.dart",
+                  "function": "fixture",
+                  "lineno": 20,
+                  "colno": 3,
+                  "in_app": true,
+                  "platform": "dart"
+                }
+              ]
+            },
+            "mechanism": {
+              "type": "FlutterError",
+              "handled": false
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "header": {
+      "event_id": "fixture-event-id",
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "trace": {
+        "trace_id": "11111111111111111111111111111111",
+        "public_key": "fixture",
+        "release": "com.example.fixture@1.2.3",
+        "environment": "verification"
+      },
+      "dsn": "https://fixture@example.invalid/1"
+    },
+    "item": {
+      "content_type": "application/json",
+      "type": "event"
+    },
+    "event": {
+      "event_id": "fixture-event-id",
+      "timestamp": "fixture-event-time",
+      "release": "com.example.fixture@1.2.3",
+      "dist": "7",
+      "environment": "verification",
+      "tags": {
+        "plan": "pro",
+        "error_context": "application_error",
+        "error_coded": "false"
+      },
+      "type": "default",
+      "fingerprint": [
+        "{{ default }}",
+        "application_error",
+        "uncoded"
+      ],
+      "breadcrumbs": [
+        {
+          "timestamp": "fixture-breadcrumb-time",
+          "message": "agent.runtime_cron_fire.cancelled",
+          "category": "app",
+          "data": {
+            "phase": "schedule_claim",
+            "reason": "overlap"
+          },
+          "level": "info",
+          "type": "default"
+        },
+        {
+          "timestamp": "fixture-breadcrumb-time",
+          "message": "agent.capability_execution.ok",
+          "category": "app",
+          "data": {
+            "name": "ssh_authority_read"
+          },
+          "level": "info",
+          "type": "default"
+        },
+        {
+          "timestamp": "fixture-breadcrumb-time",
+          "message": "agent.runtime_cron_fire.failed",
+          "category": "app",
+          "data": {
+            "phase": "owner_cleanup"
+          },
+          "level": "info",
+          "type": "default"
+        },
+        {
+          "timestamp": "fixture-breadcrumb-time",
+          "message": "agent.capability_execution.ok",
+          "category": "app",
+          "data": {
+            "name": "ssh_authority_write",
+            "accepted": true
+          },
+          "level": "info",
+          "type": "default"
+        }
+      ],
+      "message": {
+        "formatted": "application_error"
+      },
+      "contexts": {
+        "trace": {
+          "span_id": "2222222222222222",
+          "trace_id": "11111111111111111111111111111111",
+          "op": "fixture"
+        }
+      },
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "exception": {
+        "values": [
+          {
+            "type": "StateError",
+            "stacktrace": {
+              "frames": [
+                {
+                  "filename": "fixture.dart",
+                  "function": "fixture",
+                  "lineno": 30,
+                  "colno": 3,
+                  "in_app": true,
+                  "platform": "dart"
+                }
+              ]
+            }
+          }
+        ]
+      }
+    }
+  },
+  {
+    "header": {
+      "event_id": "fixture-event-id",
+      "sdk": {
+        "name": "sentry.dart",
+        "version": "fixture-sdk-version",
+        "packages": [
+          {
+            "name": "pub:sentry",
+            "version": "fixture-sdk-package-version"
+          }
+        ],
+        "integrations": [
+          "flutterErrorIntegration"
+        ]
+      },
+      "trace": {
+        "trace_id": "11111111111111111111111111111111",
+        "public_key": "fixture",
+        "release": "com.example.fixture@1.2.3",
+        "environment": "verification"
+      },
+      "dsn": "https://fixture@example.invalid/1"
+    },
+    "item": {
+      "content_type": "application/json",
+      "type": "event"
+    },
+    "event": {
+      "event_id": "fixture-event-id",
+      "timestamp": "fixture-event-time",
+      "release": "com.example.fixture@1.2.3",
+      "dist": "7",
+      "environment": "verification",
+      "level": "warning",
+      "tags": {
+        "tool": "unknown_tool",
+        "fault_code": "timeout",
+        "stage": "execute",
+        "model": "fixture/model",
+        "provider": "openrouter",
+        "recovered": "unknown",
+        "unknown_effect": "false",
+        "origin": "unknown"
+      },
+      "fingerprint": [
+        "agent-tool-fault",
+        "unknown_tool",
+        "timeout"
+      ],
+      "message": {
+        "formatted": "agent tool fault: unknown_tool timeout"
+      }
+    }
+  }
+]

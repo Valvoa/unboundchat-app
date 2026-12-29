@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Agen AI Anda dalam aplikasi nyata",
+    "Server UnboundChat tidak dapat membaca percakapan Anda.",
+    "Hubungkan Hermes atau OpenClaw",
+    "Tambahkan perangkat dengan kode QR",
+    "Lihat dan kendalikan setiap perangkat",
+    "Atau mengobrol dengan ratusan model",
+    "Jawaban dengan sumber yang bisa diperiksa",
+    "File, gambar, dan suara dalam obrolan"
+  ],
+  "featureHeadline": "Agen AI Anda sendiri",
+  "agentName": "Hermes · server rumah",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Ponsel Alex",
+  "laptopName": "Laptop Alex",
+  "representative": "Data demo ilustratif",
+  "chatTitle": "Sehari di Lisboa",
+  "chatPrompt": "Rencanakan hari yang santai di Lisboa.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Sehari di Lisboa\", \"items\": [{\"title\": \"09.00 · Mulai di Alfama\"}, {\"title\": \"11.00 · Menyusuri sungai\", \"detail\": \"Berjalanlah ke Praça do Comércio.\"}, {\"title\": \"13.00 · Makan siang di Baixa\"}, {\"title\": \"16.00 · Menikmati matahari terbenam di gardu pandang\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Mengapa kota menanam pohon",
+  "researchPrompt": "Bagaimana pohon membantu menyejukkan kota?",
+  "researchAnswer": "## Kota lebih sejuk secara alami\n\nPohon menyejukkan jalan melalui naungan dan air yang dilepaskan daunnya.\n\n**Intinya:** lindungi pohon dewasa dan tanam pohon di sepanjang jalur pejalan kaki. Hasilnya bergantung pada iklim, jenis pohon, dan desain jalan.",
+  "mediaTitle": "Ide untuk akhir pekan",
+  "mediaPrompt": "Tolong atur file-file ini.",
+  "mediaAnswer": "Gambar, daftar bawaan, dan catatan suara Anda sudah terkumpul. Mari buat rencana.",
+  "documentName": "Daftar bawaan.pdf",
+  "imageName": "Logo UnboundChat.png",
+  "voiceName": "Ide perjalanan.m4a",
+  "modelVariant": "Penalaran",
+  "topics": [
+    "Sehari di Lisboa",
+    "Menu mingguan",
+    "Memperbaiki pengujian yang tidak stabil",
+    "Merangkum studi tentang tidur",
+    "Merencanakan kebun",
+    "Daftar bacaan",
+    "Perjalanan kereta ke Wina",
+    "Ide kebun balkon",
+    "Memahami fungsi asinkron",
+    "Menu musiman",
+    "Catatan museum",
+    "Riset: energi bersih",
+    "Rute jalan kaki yang tenang",
+    "Belajar bahasa baru",
+    "Meninjau skrip Python",
+    "Seminggu makan siang praktis",
+    "Membandingkan sepeda listrik",
+    "Catatan kuliah umum",
+    "Panduan kota Porto",
+    "Biang roti sourdough",
+    "Mengurutkan daftar di Dart",
+    "Riset: arus samudra",
+    "Merencanakan piknik keluarga",
+    "Rencana membaca di perpustakaan",
+    "Resep sup lentil",
+    "Panduan mendaki di sekitar"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Pohon dan vegetasi",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "Naungan dan evapotranspirasi membantu menyejukkan udara."
+    },
+    {
+      "title": "Ruang hijau perkotaan",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Ruang hijau mendukung lingkungan perkotaan yang sehat."
+    },
+    {
+      "title": "Kota dan iklim",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "Adaptasi perkotaan mencakup infrastruktur hijau."
+    }
+  ],
+  "workPcName": "PC kerja Alex",
+  "projectNames": [
+    "Perjalanan ke Portugal",
+    "Ruang kerja di rumah"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Saya punya satu hari di Lisboa. Sebaiknya mulai dari mana?",
+      "answer": "Mulailah di Alfama untuk menikmati jalan yang tenang, rumah berlapis ubin, dan secangkir kopi. Lalu susuri sungai menuju pusat kota."
+    },
+    {
+      "prompt": "Bisa semuanya ditempuh dengan berjalan kaki?",
+      "answer": "Bisa. Pakai sepatu yang nyaman untuk tanjakan dan sisihkan waktu untuk berhenti. Biarkan jadwal sore tetap fleksibel."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Saya sedang bersiap untuk perjalanan akhir pekan.",
+      "answer": "Simpan rute, daftar bawaan, dan ide singkat dalam obrolan ini agar mudah ditemukan."
+    },
+    {
+      "prompt": "Apa saja yang perlu masuk daftar bawaan?",
+      "answer": "Mulailah dengan dokumen perjalanan, pakaian nyaman yang bisa dipakai berlapis, dan pengisi daya. Tambahkan botol air dan perlengkapan sesuai cuaca."
+    },
+    {
+      "prompt": "Saya akan mengirim beberapa catatan dari ponsel.",
+      "answer": "Kirim gambar, dokumen, dan catatan suara ke sini. Anda bisa meninjaunya bersama saat siap membuat rencana."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Saya sedang membaca tentang suhu kota. Apa yang sebaiknya dibandingkan?",
+      "answer": "Perhatikan naungan, bahan permukaan, dan cuaca setempat. Pengukuran pada waktu yang sama lebih mudah dibandingkan."
+    },
+    {
+      "prompt": "Apa yang membuat rencana lingkungan berguna?",
+      "answer": "Utamakan jalur pejalan kaki dan ruang publik yang ramai. Bandingkan beberapa pendekatan dan periksa bukti untuk masing-masing."
+    }
+  ],
+  "researchAgentName": "Hermes · server riset",
+  "writingAgentName": "Hermes · server penulisan"
+}

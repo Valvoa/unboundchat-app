@@ -1,0 +1,26 @@
+{
+  "type": "place",
+  "introducedIn": 2,
+  "whenToUse": "One place from user notes or sources; use place to highlight one, places for several.",
+  "schema": "Required: name. All other fields are optional",
+  "limits": "rating 0–5; reviews integer≥0; price €|€€|€€€|€€€€. Paired lat/lng -90..90/-180..180. If open is supplied, now is required (boolean); HH:mm until only if true, opens only if false. No device location access.",
+  "example": {
+    "type": "place",
+    "name": "Plaza",
+    "category": "Square",
+    "rating": 4.4,
+    "reviews": 820,
+    "price": "€€",
+    "open": {
+      "now": true,
+      "until": "23:30"
+    },
+    "distance": "12 min walk",
+    "address": "Santa Cruz",
+    "phone": "+34 922 123 456",
+    "website": "https://example.org",
+    "lat": 28.4677,
+    "lng": -16.2473,
+    "image": "https://example.org/p.jpg"
+  }
+}

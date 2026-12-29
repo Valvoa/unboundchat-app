@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat은 마이크를 사용하여 음성 메시지를 녹음합니다. 예를 들어, 질문을 음성으로 녹음하면 AI와의 대화를 위해 텍스트로 변환할 수 있습니다.";

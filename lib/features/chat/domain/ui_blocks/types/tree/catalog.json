@@ -1,0 +1,24 @@
+{
+  "type": "tree",
+  "introducedIn": 3,
+  "whenToUse": "Known hierarchy; never invent nodes or relationships.",
+  "schema": "Required: title, nodes. Each node: label",
+  "limits": "1–120 nodes total; ≤6 levels (roots level 1); label ≤120, detail ≤160; expanded integer 0–6 (default 2), mono boolean (false; true for files). Expansion local.",
+  "example": {
+    "type": "tree",
+    "title": "Project",
+    "mono": true,
+    "expanded": 2,
+    "nodes": [
+      {
+        "label": "lib/",
+        "detail": "Source",
+        "children": [
+          {
+            "label": "main.dart"
+          }
+        ]
+      }
+    ]
+  }
+}

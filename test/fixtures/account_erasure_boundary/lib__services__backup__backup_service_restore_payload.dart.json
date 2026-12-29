@@ -1,0 +1,52 @@
+{
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromData#1": {
+    "member": "_restoreFromDataOwned",
+    "digest": "94d0cf84a24f4d63e3914f033dede8d2523e29f0685850ae976413edf53e3ab1",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#1": {
+    "member": "_createRestoreTransaction",
+    "digest": "57dcebcee344913b662af0deba9d1421c19e05b537e7f0f80e5cf4d77e59c162",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#2": {
+    "member": "_advanceRestoreTransaction",
+    "digest": "b9e5a0a4da7c8be166bd6d233cb7586af78622477cff76b23fc64eca694d90a5",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#3": {
+    "member": "_advanceRestoreTransaction",
+    "digest": "b9e5a0a4da7c8be166bd6d233cb7586af78622477cff76b23fc64eca694d90a5",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#4": {
+    "member": "_advanceRestoreTransaction",
+    "digest": "b9e5a0a4da7c8be166bd6d233cb7586af78622477cff76b23fc64eca694d90a5",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#5": {
+    "member": "writePendingBackupRestoreTransaction",
+    "digest": "277e19304c7b8302a356f0ed24a04115a6d477bf71a361f511e34647ffb04004",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#6": {
+    "member": "_persistMediaPhase",
+    "digest": "facb550635829da305da49de7f01d23187739b9e4acca4abe89215e40814dac6",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#7": {
+    "member": "_advanceRestoreTransaction",
+    "digest": "b9e5a0a4da7c8be166bd6d233cb7586af78622477cff76b23fc64eca694d90a5",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#8": {
+    "member": "_persistMediaPhase",
+    "digest": "facb550635829da305da49de7f01d23187739b9e4acca4abe89215e40814dac6",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_payload.dart#_BackupRestorePayload._restoreFromDataOwned#9": {
+    "member": "_saveReceipt",
+    "digest": "506fee40ac132ecf76d4ac3fd933eca7cda6e395208cd31e22740c7503da652d",
+    "classifications": []
+  }
+}

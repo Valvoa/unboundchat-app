@@ -1,0 +1,102 @@
+[
+  {
+    "run": "p168/eval/run1",
+    "model": "mistralai/mistral-large-4-0",
+    "prompt": "hike_day",
+    "block": 2,
+    "reason": "malformedJson",
+    "source": "{\"type\":\"dayplan\",\"title\":\"Примерный · 16 февраля 2027 · на машине\",\"duration\":\"8 ч\",\"items\":[{\"time\":\"08:30\",\"title\":\"Выезд из Образцово\",\"detail\":\"Старт пораньше, чтобы успеть до возможного дождя после обеда.\"},{\"time\":\"09:10\",\"title\":\"Визит-центр Пример-дель-Центр\",\"detail\":\"Короткая остановка: карта маршрутов, туалет, информация о тропах.\"},{\"time\":\"09:50\",\"title\":\"Тропа Sendero de los Ejemplos\",\"detail\":\"Короткая лёгкая петля по сосновому лесу, подходит для любого уровня. Около часа с остановками.\"},{\"time\":\"11:15\",\"title\":\"Bosque Ejemplo (Образцовый лес)\",\"detail\":\"Ещё одна короткая и простая тропа среди мха и папоротников.\"},{\"time\":\"12:20\",\"title\":\"Обед в Макетане\",\"detail\":\"Рыбацкая деревушка у океана — обед с видом на море, пока погода облачная, но сухая.\"},{\"time\":\"13:45\",\"title\":\"Пляж Демохо и прогулка у воды\",\"detail\":\"Лёгкая прогулка по берегу, без подъёмов. Запасной вариант при дожде — вернуться к машине раньше.\"},{\"time\":\"15:00\",\"title\":\"Деревня Шаблоново\",\"detail\":\"Пещерный посёлок в скалах, короткая прогулка по ровной местности.\"},{\"time\":\"16:00\",\"title\":\"Выезд обратно\",\"detail\":\"Ранний выезд с запасом: к 16:00 прогнозируется туман и дождь 40%.\"},{\"time\":\"16:30\",\"title\":\"Возвращение в Образцово\",\"detail\":\"Финиш дня.\"],\"legs\":[{\"mode\":\"car\",\"duration\":\"45 мин\",\"note\":\"Оценка: дорога 00 в горы\"},{\"mode\":\"car\",\"duration\":\"20 мин\",\"note\":\"Оценка: по горной дороге\"},{\"mode\":\"car\",\"duration\":\"15 мин\",\"note\":\"Оценка\"},{\"mode\":\"car\",\"duration\":\"30 мин\",\"note\":\"Оценка: Макетана — Демохо\"},{\"mode\":\"car\",\"duration\":\"20 мин\",\"note\":\"Оценка\"},{\"mode\":\"car\",\"duration\":\"15 мин\",\"note\":\"Оценка\"},{\"mode\":\"car\",\"duration\":\"45 мин\",\"note\":\"Оценка: спуск с гор\"}]}\n",
+    "type": "dayplan",
+    "classification": "b",
+    "detail": "Expecting ',' delimiter: line 1 column 1255 (char 1254)"
+  },
+  {
+    "run": "p168/eval/run2",
+    "model": "openai/gpt-6.1-sol",
+    "prompt": "booking_email",
+    "block": 1,
+    "reason": "alreadyAccepted",
+    "source": "{\"type\":\"booking\",\"kind\":\"car\",\"title\":\"DemoCar Demoport — car return\",\"status\":\"confirmed\",\"code\":\"EX-00 123\",\"end\":\"2027-02-16T08:40:00+01:00\",\"start\":\"2027-02-16T08:40:00+01:00\",\"address\":\"Sample Airport\",\"phone\":\"+1 202 555 0147\",\"provider\":\"DemoCar Demoport\"}\n",
+    "type": "booking",
+    "classification": "a",
+    "reportedReason": "outOfRange",
+    "detail": "Reported end == start rejection is already fixed in the supplied branch"
+  },
+  {
+    "run": "p168/eval/run2",
+    "model": "qwen/qwen3.8-flash",
+    "prompt": "quote_statement",
+    "block": 1,
+    "reason": "missingField",
+    "source": "{\"type\":\"quote\",\"text\":\"The zoo will open a new penguin enclosure on 1 November.\"}\n",
+    "type": "quote",
+    "classification": "b",
+    "detail": "Missing required author"
+  },
+  {
+    "run": "p169/eval/base",
+    "model": "z-ai/glm-5.3-flash",
+    "prompt": "tortilla",
+    "block": 1,
+    "reason": "missingField",
+    "source": "{\"type\":\"recipe\",\"title\":\"Испанская тортилья с картофелем и луком\",\"servings\":2,\"time\":\"35 мин\",\"ingredients\":[{\"qty\":4,\"name\":\"яйца\"},{\"qty\":2,\"name\":\"средние картофелины (около 300 г)\"},{\"qty\":0.5,\"name\":\"луковицы\"},{\"qty\":3,\"unit\":\"ст. л.\",\"name\":\"растительного масла\"},{\"name\":\"соль по вкусу\"}],\"steps\":[\"Очистите картофель и нарежьте тонкими ломтиками или небольшими кубиками. Лук нарежьте полукольцами.\",\"Разогрейте масло в сковороде на среднем огне, выложите картофель с луком и обжаривайте 15–20 минут, иногда помешивая, до мягкости. Картофель не должен хрустеть — он должен стать мягким и слегка золотистым.\",\"Слейте лишнее масло (его можно использовать ещё раз) и дайте картофелю немного остыть.\",\"Взбейте яйца в большой миске с щепоткой соли, добавьте картофель с луком и аккуратно перемешайте. Оставьте на 5–10 минут, чтобы картофель пропитался яйцом.\",\"Поставьте сковороду на средний огонь с небольшим количеством масла, вылейте смесь и готовьте на слабом огне 4–5 минут, пока края не схватятся.\",\"Накройте сковороду плоской тарелкой, уверенно переверните тортилью на тарелку и сдвиньте обратно в сковороду сырой стороной вниз.\",\"Готовьте ещё 3–4 минуты. Внутри тортилья должна остаться слегка сочной — это классический вариант.\",\"Снимите с огня, дайте отдохнуть 5 минут и подавайте тёплой или комнатной температуры, нарезав на кусочки как пирог.\"]}\n",
+    "type": "recipe",
+    "classification": "b",
+    "detail": "Ingredient 5 is missing required qty"
+  },
+  {
+    "run": "p169/eval/base",
+    "model": "openai/gpt-6-luna",
+    "prompt": "booking_email",
+    "block": 2,
+    "reason": "malformedJson",
+    "source": "{\"type\":\"contact\",\"name\":\"Casa Example\",\"role\":\"Restaurant\",\"address\":\"Example Quay, Demo Isle\",\"phones\":[{\"label\":\"Reservations\",\"+44 20 7946 0123\"}],\"whatsapp\":\"+44 7700 900456\",\"hours\":\"12:00–22:00\"}\n",
+    "type": "contact",
+    "classification": "b",
+    "detail": "Expecting ':' delimiter: line 1 column 149 (char 148)"
+  },
+  {
+    "run": "p169/eval/new1",
+    "model": "mistralai/mistral-large-4-0",
+    "prompt": "trip_intake",
+    "block": 1,
+    "reason": "malformedJson",
+    "source": "{\"type\":\"compare\",\"items\":[{\"name\":\"Budget weekend\",\"subtitle\":\"General ideas\",\"highlights\":[\"Self-catering or market meals\",\"Free walks, parks, viewpoints\",\"Public transport or one shared taxi day\"],\"pros\":[\"Lowest cost\",\"Flexible schedule\",\"More local feel\"],\"cons\":[\"More planning effort\",\"Less comfort\",\"Shared rooms or dorms\"},{\"name\":\"Comfort weekend\",\"subtitle\":\"General ideas\",\"highlights\":[\"Boutique hotel or apartment\",\"Sit-down meals, one nice dinner\",\"Door-to-door transfers or rental car\"],\"pros\":[\"Relaxed logistics\",\"Better rest\",\"Time saved\"],\"cons\":[\"Higher cost\",\"Less spontaneity\",\"Fixed bookings\"}]}\n",
+    "type": "compare",
+    "classification": "b",
+    "detail": "Expecting ',' delimiter: line 1 column 331 (char 330)"
+  },
+  {
+    "run": "p169/eval/new1",
+    "model": "mistralai/mistral-large-4-0",
+    "prompt": "sales",
+    "block": 1,
+    "reason": "outOfRange",
+    "source": "{\"type\":\"chart\",\"kind\":\"line\",\"labels\":[\"Январь\",\"Февраль\",\"Март\",\"Апрель\"],\"series\":[{\"name\":\"Заказы\",\"values\":[12,18,15,24]}],\"unit\":\"заказов\",\"stacked\":false}\n",
+    "type": "chart",
+    "classification": "a",
+    "detail": "stacked key present on line chart, even though false"
+  },
+  {
+    "run": "p169/eval/new1",
+    "model": "mistralai/mistral-large-4-0",
+    "prompt": "match_score",
+    "block": 1,
+    "reason": "outOfRange",
+    "source": "{\"type\":\"score\",\"competition\":\"Сегунда\",\"status\":\"final\",\"start\":\"2026-10-18\",\"venue\":\"Элиодоро Родригес Лопес\",\"home\":{\"name\":\"Тенерифе\",\"score\":2},\"away\":{\"name\":\"Малага\",\"score\":1},\"events\":[{\"minute\":\"12\",\"side\":\"home\",\"kind\":\"goal\",\"text\":\"Игрок Первый\"},{\"minute\":\"34\",\"side\":\"away\",\"kind\":\"goal\",\"text\":\"Игрок Второй\"},{\"minute\":\"52\",\"side\":\"home\",\"kind\":\"card\",\"text\":\"Жёлтая карточка Игроку Четвёртому\"},{\"minute\":\"61\",\"side\":\"home\",\"kind\":\"goal\",\"text\":\"Игрок Третий\"}]}\n",
+    "type": "score",
+    "classification": "a",
+    "detail": "start is date-only rather than timestamp with offset"
+  },
+  {
+    "run": "p169/eval/new2",
+    "model": "openai/gpt-6-luna",
+    "prompt": "nearby",
+    "block": 2,
+    "reason": "outOfRange",
+    "source": "{\"type\":\"place\",\"name\":\"Парк Дуб\",\"category\":\"Парк\",\"distance\":\"500 м\",\"image\":\"\"}\n",
+    "type": "place",
+    "classification": "b",
+    "detail": "image is an empty string, not a valid HTTP(S) URL"
+  }
+]

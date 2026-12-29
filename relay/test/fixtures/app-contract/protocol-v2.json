@@ -1,0 +1,38 @@
+{
+  "keys": [
+    "protocolVersion",
+    "capabilities",
+    "actions",
+    "eventTypes"
+  ],
+  "sample": {
+    "protocolVersion": 2,
+    "capabilities": [
+      "typed_text_actions",
+      "typed_text_events",
+      "history_gaps",
+      "interactive_prompts",
+      "linked_threads",
+      "live_stop",
+      "private_media",
+      "reaction_snapshots",
+      "reply_references",
+      "rich_text_events",
+      "transient_status",
+      "ui_blocks_v1",
+      "ui_blocks_v2",
+      "ui_blocks_v3"
+    ],
+    "actions": [
+      "send_text",
+      "send_reply",
+      "answer_prompt",
+      "stop_run",
+      "send_media"
+    ],
+    "eventTypes": [
+      "message_created",
+      "message_edited"
+    ]
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._bind#1": {
+    "member": "invokeMethod",
+    "digest": "26669f3ce4c4c35045f11e19046372401623cfba5416cd8a9ab0a896e7dc13a4",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._cancel#1": {
+    "member": "invokeMethod",
+    "digest": "01bb934e6fc6e3b6b82873df5350b1bbe938470ac06836e3c41987d97e07e607",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._close#1": {
+    "member": "invokeMethod",
+    "digest": "1adebef3ffa45ed17093c8502639ee64f3bcfbce52d17897bf26a9dfc5cc2ae3",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._close#2": {
+    "member": "invokeMethod",
+    "digest": "d7b3ba25611c554354e7721c005edd1ca2eb4e4d0ce2b221db3a106d34249f8b",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._execute#1": {
+    "member": "invokeMethod",
+    "digest": "b1c138a7c71a4aac55189b2df8a1a93c26c1f1824bae4dd19476874f6af78ae3",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/hermes/hermes_media_android_export.dart#HermesMediaAndroidExport._quiesceNativePartition#1": {
+    "member": "invokeMethod",
+    "digest": "4735f36b939a207589796ce80341c53d15c9817f0302f6275c903f49fc89bfff",
+    "classifications": []
+  }
+}

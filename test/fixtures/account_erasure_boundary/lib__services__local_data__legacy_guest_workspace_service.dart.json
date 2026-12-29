@@ -1,0 +1,118 @@
+{
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._applyBackupCarryover#1": {
+    "member": "importBackupEncryptionConfiguration",
+    "digest": "bafee0f89952d11697cf9f673ac9b2b11092182181082071ff4493417b63104e",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._commitBackupCarryover#1": {
+    "member": "delete",
+    "digest": "26b15e542de313808b73110413cb7fcbaccccea3b17f269182a6ce554bcd5b9b",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._ensureTargetRollbackSnapshot#1": {
+    "member": "createAtRestRecoverySnapshot",
+    "digest": "538c2661c714fbdc852252a93709c769e709a0f8b2dc37064f82ca1c23679ab7",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importBackupOnly#1": {
+    "member": "_prepareBackupCarryover",
+    "digest": "3c9a640100ebaa74a25bedb61d7adb96543272094ab310c725069f15dd27cb1a",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importBackupOnly#2": {
+    "member": "_applyBackupCarryover",
+    "digest": "83c6eebe1db22dd13c46751250603f85f3400aca44d747f5b090de30b49e4c78",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importGuestWorkspace#1": {
+    "member": "_importBackupOnly",
+    "digest": "ffcfe5aa4c472053a7c4a795775dbb58ee369f722dc2736514e9967e937f7e19",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importGuestWorkspace#2": {
+    "member": "_ensureTargetRollbackSnapshot",
+    "digest": "f2cc86c2604fb83b7c8e40a7defcd7e4542dfd3a55489b8bcc70b55c06ab6aa9",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importGuestWorkspace#3": {
+    "member": "_prepareBackupCarryover",
+    "digest": "87053cb2bda82dc751c89dc90482a3d2d19c388edb28544f08fa4e39757a12dc",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._importGuestWorkspace#4": {
+    "member": "_applyBackupCarryover",
+    "digest": "9dfc99fffe3c3f7a6258fcda7e090d8b787fe4288b5142623ea6df99b1ae2190",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareAgentWorkspaceRebase#1": {
+    "member": "write",
+    "digest": "fe079dbefa326c9171589c9737a7e28fd799ed5fc61ad3c3ed36343c19718d74",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareAgentWorkspaceRebase#2": {
+    "member": "write",
+    "digest": "a8cd5920e7ac0ef99e2714bba080a24c65836ce3a10315dcb5f75076428f1524",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareAttachmentRebase#1": {
+    "member": "write",
+    "digest": "5b1ea1296466521556f831eb5dea0eb962cfe4d40cb1e57192ec3001f98a8a47",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareBackupCarryover#1": {
+    "member": "write",
+    "digest": "73d9976af3a5034f338d9def85bd838b02ec5a74d0c3a49f043f9a2a22ba552d",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareProjectVaultRebase#1": {
+    "member": "write",
+    "digest": "2e7ffca55ad84b99256a64c07d8d83abfa3dc7d736531d5baeb77e0ddaff4a1b",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._prepareProjectVaultRebase#2": {
+    "member": "write",
+    "digest": "ed58f4db6061f5bc53a2a3cb8e1f3aea67f492e6cd98e7b50a38afddc9b7cb5a",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._preserveTargetBuiltIns#1": {
+    "member": "write",
+    "digest": "f47a3057abbba0e0ccf45586d18ad0f34f15751b687e57402aed5b163b565ba3",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService._rollbackBackupCarryover#1": {
+    "member": "delete",
+    "digest": "e3bee30bcc1a6b5f8bf6218f3dd95b9d34bb4e687ae1681fdf00e4c41a28eb25",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#LegacyGuestWorkspaceService.new#1": {
+    "member": "_createEncryptedSnapshot",
+    "digest": "2ebe52e3ecdbdb585efcef588a8429d4a96f6e0befa503f093d97d80de95b65a",
+    "classifications": []
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#_createEncryptedSnapshot#1": {
+    "member": "createEncryptedConsistentSnapshot",
+    "digest": "a1b876be9f40efb00885b29560ff34a5b013984fbcb06eaeb2ada7efbc7a35e1",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/local_data/legacy_guest_workspace_service.dart#_unqueueUneditedBuiltInSeeds#1": {
+    "member": "write",
+    "digest": "a9b2b3b5f6987b1319fd6bb89deca635c384a6305262c5bdb6d8dddb94bc6daa",
+    "classifications": [
+      "opaque key: computed expression"
+    ]
+  }
+}

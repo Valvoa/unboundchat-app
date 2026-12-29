@@ -1,0 +1,52 @@
+{
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest._persistBootstrap#1": {
+    "member": "writePrivateFileBootstrap",
+    "digest": "c54567129232c565de722327e0ff9f9c17eb27b69e3f5def5caaf47e6f603fb6",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest._removeBootstrap#1": {
+    "member": "_removeCompositeBootstrap",
+    "digest": "ca77226bf66a4102e5e64ae358594f62b06c9a82588ccfe3c3a0726a6f208bf3",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest._removeBootstrap#2": {
+    "member": "_writeBootstrap",
+    "digest": "2fe802c1c04e9c75602e09e05f63253aba9fae818bb8c2d8c454136489e0524f",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest._writeBootstrap#1": {
+    "member": "_persistBootstrap",
+    "digest": "4ea18a8ddcbc031431fc7be11aabf640fca5577b5078a428147e7faae2dc45ca",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.beginConsumer#1": {
+    "member": "_beginConsumer",
+    "digest": "96aae0135c6928faa0957a1cb057d33153b6d5b19ee581dce4407c77454d1894",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.finish#1": {
+    "member": "_removeBootstrap",
+    "digest": "853f9e375f058f65d98d97855e25968982822993564ae7e87e368178751996a7",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.finishAbort#1": {
+    "member": "_removeBootstrap",
+    "digest": "751480a9706ab5f0dda335b68ad37f6424a3ffb067c96a0898310ec3057dc65f",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.finishConsumer#1": {
+    "member": "_removeBootstrap",
+    "digest": "f9b378a99660e8fed8a28d93ac59d38485ab0c1e8bd044dba2cc3beba21c5379",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.plan#1": {
+    "member": "_persistBootstrap",
+    "digest": "370f64fc308558405c04dcc8243cbac20bd7c238f24924e2c14f86ca5dbaad8f",
+    "classifications": []
+  },
+  "lib/services/storage/private_files/private_file_manifest.dart#PrivateFileManifest.rollBack#1": {
+    "member": "finishAbort",
+    "digest": "5f04b6e311c09cec5f864c12c762013d09cb837ac31741cc2342e7a7d841584c",
+    "classifications": []
+  }
+}

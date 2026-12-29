@@ -1,0 +1,8 @@
+{
+  "keys": [
+    "error"
+  ],
+  "sample": {
+    "error": "conversation_not_found"
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "lib/core/local_data/local_data_set_aside.dart#LocalDataSetAside.run.preserve#1": {
+    "member": "setAsideMalformedKey",
+    "digest": "efe33fb81b2c799c4d66723abb5ad5b78f46b0408ce9afc4c89f8d7bf655a888",
+    "classifications": [
+      "opaque key: computed expression",
+      "opaque key: parameter"
+    ]
+  }
+}

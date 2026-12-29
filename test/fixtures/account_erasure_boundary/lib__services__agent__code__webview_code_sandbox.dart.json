@@ -1,0 +1,12 @@
+{
+  "lib/services/agent/code/webview_code_sandbox.dart#_NativeCodeWebViewHandle._confirmRetirement#1": {
+    "member": "invokeMapMethod",
+    "digest": "e5d14952304d4edd82b41f76ab564aaf5f1a38a9329e48610e940b0078313986",
+    "classifications": []
+  },
+  "lib/services/agent/code/webview_code_sandbox.dart#_NativeCodeWebViewHandle._run#1": {
+    "member": "invokeMethod",
+    "digest": "0a7877cb42a70d19828d386460dab70333b99fbfe6e66c9086a4159ed1a41ded",
+    "classifications": []
+  }
+}

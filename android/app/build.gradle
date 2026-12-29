@@ -1,0 +1,880 @@
+// SPDX-License-Identifier: MIT
+import groovy.json.JsonSlurper
+import java.security.KeyStore
+import java.security.MessageDigest
+import com.android.build.api.attributes.BuildTypeAttr
+
+
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    // The Flutter Gradle Plugin must be applied after the Android and Kotlin Gradle plugins.
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+// One package graph per invocation; never let an aggregate task mix SDK graphs.
+def requestedTasks = gradle.startParameter.taskNames.collect { it.toLowerCase(Locale.ROOT) }
+def requestedFoss = requestedTasks.any { it.contains('foss') }
+def requestedPlay = requestedTasks.any { it.contains('play') }
+def distribution = providers.gradleProperty('unboundDistribution')
+    .getOrElse(requestedFoss ? 'foss' : 'play')
+def externallySigned = providers.gradleProperty('unboundExternalSigning')
+    .map { it == 'true' }.getOrElse(false)
+if (!(distribution in ['play', 'foss']) || (requestedFoss && requestedPlay) ||
+        (requestedFoss && distribution != 'foss') || (requestedPlay && distribution != 'play')) {
+    throw new GradleException('Android distribution/profile mismatch.')
+}
+if (distribution == 'play' && externallySigned) {
+    throw new GradleException('External signing is available only for FOSS.')
+}
+if (distribution == 'foss' && requestedTasks.any {
+        it.contains('internalstaging') || it.contains('publicdebug') || it.contains('publicprofile') || it.contains('bundle')
+    }) {
+    throw new GradleException('FOSS accepts only a public release APK, never staging or debug signing.')
+}
+
+// Opt-in compiler verification has no distribution artifact. It mirrors the
+// public release sources/dependencies without requiring release credentials;
+// normal release APK/AAB signing validation remains unchanged below.
+def nativeCompileVerification =
+    providers.gradleProperty('unboundNativeCompileVerification')
+        .map { it == 'true' }.getOrElse(false)
+
+// Isolated instrumentation target only: no release variant, backend, signing or version change.
+def scheduleOwnershipProbe = providers.gradleProperty('unboundScheduleOwnershipVerification')
+    .map { it == 'true' }.getOrElse(false)
+
+// Local and CI builds remain keyless. Adding the Firebase console file later
+// turns on resource generation without putting project data in Git.
+def internalStagingGoogleServicesFile =
+    file("src/internalStaging/google-services.json")
+
+def internalStagingDefinesFile = rootProject.file('../config/staging.json')
+def productionDefinesFile = rootProject.file(
+    providers.gradleProperty('unboundBuildProfile').getOrElse('../config/production.json')
+)
+def hermesBuildSettingsResolver = rootProject.file('../tool/resolve_hermes_build_settings.dart')
+def flutterLocalPropertiesFile = rootProject.file('local.properties')
+def internalStagingFileValidationError =
+    'Internal Android fixed backend profile validation failed.'
+
+def readProfile = { File source ->
+    try {
+        def value = new JsonSlurper().parse(source)
+        if (!(value instanceof Map)) throw new GradleException('Build profile is malformed.')
+        return value.collectEntries { key, item -> [(key): item.toString()] }
+    } catch (Exception ignored) {
+        throw new GradleException('Build profile is unavailable or malformed.')
+    }
+}
+def internalStagingDefines = internalStagingDefinesFile.isFile() ?
+    readProfile(internalStagingDefinesFile) : [:]
+def productionDefines = productionDefinesFile.isFile() ?
+    readProfile(productionDefinesFile) : [:]
+def profileKeys = readProfile(rootProject.file('../config/example.json')).keySet()
+def internalStagingPublishableKeyName = 'UNBOUND_SUPABASE_PUBLISHABLE_KEY'
+def internalStagingPublishableKeySha256 = internalStagingDefines['UNBOUND_SUPABASE_KEY_SHA256']
+def internalStagingNativeOauthClientId = internalStagingDefines['UNBOUND_ANDROID_NATIVE_OAUTH_CLIENT_ID']
+def internalStagingDebugCertificateSha1 = internalStagingDefines['UNBOUND_ANDROID_DEBUG_CERTIFICATE_SHA1']
+
+def hexDigest = { String algorithm, byte[] value ->
+    MessageDigest.getInstance(algorithm).digest(value).collect {
+        String.format('%02x', it)
+    }.join()
+}
+
+def decodedDartDefines = {
+    def encoded = project.findProperty('dart-defines')?.toString()
+    if (encoded == null || encoded.isEmpty()) return []
+    try {
+        return encoded.split(',').collect {
+            new String(Base64.decoder.decode(it), 'UTF-8')
+        }
+    } catch (Exception ignored) {
+        throw new GradleException(
+            'Android backend dart-defines are malformed.'
+        )
+    }
+}
+
+def ownedDartDefines = {
+    def ownedNames = profileKeys as Set
+    def result = [:]
+    decodedDartDefines().each { entry ->
+        def separator = entry.indexOf('=')
+        if (separator <= 0) return
+        def name = entry.substring(0, separator)
+        if (!ownedNames.contains(name)) return
+        if (result.containsKey(name)) {
+            throw new GradleException(
+                'Android backend dart-defines contain a duplicate field.'
+            )
+        }
+        result[name] = entry.substring(separator + 1)
+    }
+    return result
+}
+
+// Local BYOK builds must not pick up a leftover operator Firebase file.
+// Configured builds retain all Dart, Firebase and certificate guards below.
+def nativeBackendMarker = ownedDartDefines()['UNBOUND_BACKEND_PROFILE']
+if (distribution == 'play' && nativeBackendMarker in ['production', 'internalStaging'] &&
+        (file("google-services.json").isFile() ||
+            internalStagingGoogleServicesFile.isFile())) {
+    apply plugin: "com.google.gms.google-services"
+}
+
+def validateInternalStagingDefinesFile = {
+    if (!internalStagingDefinesFile.isFile() ||
+            !hermesBuildSettingsResolver.isFile() ||
+            !flutterLocalPropertiesFile.isFile()) {
+        throw new GradleException(internalStagingFileValidationError)
+    }
+
+    def localProperties = new Properties()
+    try {
+        flutterLocalPropertiesFile.withInputStream {
+            localProperties.load(it)
+        }
+    } catch (Exception ignored) {
+        throw new GradleException(internalStagingFileValidationError)
+    }
+    def flutterSdkPath = localProperties.getProperty('flutter.sdk')
+    if (flutterSdkPath == null || flutterSdkPath.trim().isEmpty()) {
+        throw new GradleException(internalStagingFileValidationError)
+    }
+    def dartExecutableName =
+        System.getProperty('os.name').toLowerCase(Locale.ROOT)
+            .contains('windows') ? 'dart.exe' : 'dart'
+    def dartExecutable = rootProject.file(flutterSdkPath).toPath()
+        .resolve('bin')
+        .resolve('cache')
+        .resolve('dart-sdk')
+        .resolve('bin')
+        .resolve(dartExecutableName)
+        .toFile()
+    if (!dartExecutable.isFile()) {
+        throw new GradleException(internalStagingFileValidationError)
+    }
+
+    try {
+        def process = new ProcessBuilder(
+            dartExecutable.absolutePath,
+            hermesBuildSettingsResolver.absolutePath,
+            '--environment=staging',
+            '--artifact=internal',
+            "--defines-file=${internalStagingDefinesFile.absolutePath}",
+        ).directory(rootProject.projectDir.parentFile)
+            .redirectErrorStream(true)
+            .start()
+        process.outputStream.close()
+
+        // Drain all child output to avoid a blocked process, but retain only
+        // a small fixed prefix and never print it. Validator errors can name
+        // inputs that must not be copied into native build logs.
+        def capturedOutput = new ByteArrayOutputStream()
+        def buffer = new byte[4096]
+        def maxCapturedOutputBytes = 4096
+        process.inputStream.withCloseable { stream ->
+            int read
+            while ((read = stream.read(buffer)) != -1) {
+                def remaining =
+                    maxCapturedOutputBytes - capturedOutput.size()
+                if (remaining > 0) {
+                    capturedOutput.write(
+                        buffer,
+                        0,
+                        Math.min(read, remaining),
+                    )
+                }
+            }
+        }
+        if (process.waitFor() != 0) {
+            throw new GradleException(internalStagingFileValidationError)
+        }
+    } catch (GradleException error) {
+        throw error
+    } catch (InterruptedException ignored) {
+        Thread.currentThread().interrupt()
+        throw new GradleException(internalStagingFileValidationError)
+    } catch (Exception ignored) {
+        throw new GradleException(internalStagingFileValidationError)
+    }
+}
+
+// Public and internal flavors cannot share a backend identity.
+def validatePublicDartProfile = {
+    def values = ownedDartDefines()
+    if (values.isEmpty()) return
+    def marker = values['UNBOUND_BACKEND_PROFILE']
+    if (marker != 'production' && marker != 'unconfigured') {
+        throw new GradleException('Public Android flavor cannot use internal backend settings.')
+    }
+    def expected = marker == 'production' ? productionDefines : readProfile(rootProject.file('../config/example.json'))
+    if (values.keySet() != expected.keySet() || expected.any { key, value ->
+        values[key] != value
+    }) throw new GradleException('Public Android build profile does not match its file.')
+}
+
+def validateInternalStagingDartProfile = {
+    def values = ownedDartDefines()
+    def requiredNames = (internalStagingDefines.keySet() +
+        [internalStagingPublishableKeyName]) as Set
+    if (values.keySet() != requiredNames) {
+        throw new GradleException(
+            'Internal Android backend dart-defines are incomplete.'
+        )
+    }
+    internalStagingDefines.each { name, expected ->
+        if (values[name] != expected) {
+            throw new GradleException(
+                'Internal Android backend identities do not match.'
+            )
+        }
+    }
+    def publishableKey = values[internalStagingPublishableKeyName]
+    if (publishableKey == null || publishableKey.isEmpty() ||
+            hexDigest('SHA-256', publishableKey.getBytes('UTF-8')) !=
+                internalStagingPublishableKeySha256) {
+        throw new GradleException(
+            'Internal Android publishable key does not match its receipt.'
+        )
+    }
+}
+
+def validateInternalStagingGoogleServices = { File selectedFile ->
+    if (selectedFile == null || !selectedFile.isFile() ||
+            selectedFile.canonicalFile !=
+                internalStagingGoogleServicesFile.canonicalFile) {
+        throw new GradleException(
+            'Internal Android requires its exact google-services.json.'
+        )
+    }
+    def document
+    try {
+        document = new JsonSlurper().parse(selectedFile)
+    } catch (Exception ignored) {
+        throw new GradleException(
+            'Internal Android google-services.json is malformed.'
+        )
+    }
+    def project = document.project_info
+    if (project?.project_id != internalStagingDefines['UNBOUND_FIREBASE_PROJECT_ID'] ||
+            project?.project_number?.toString() != internalStagingDefines['UNBOUND_FIREBASE_PROJECT_NUMBER']) {
+        throw new GradleException(
+            'Internal Android Firebase project identity does not match.'
+        )
+    }
+    def client = document.client?.find {
+        it.client_info?.android_client_info?.package_name ==
+            internalStagingDefines['UNBOUND_ANDROID_PACKAGE_NAME']
+    }
+    if (client?.client_info?.mobilesdk_app_id !=
+            internalStagingDefines['UNBOUND_FIREBASE_APP_ID']) {
+        throw new GradleException(
+            'Internal Android Firebase app identity does not match.'
+        )
+    }
+    def oauthClients = client?.oauth_client ?: []
+    def webClientMatches = oauthClients.any {
+        it.client_type == 3 && it.client_id ==
+            internalStagingDefines['UNBOUND_GOOGLE_WEB_CLIENT_ID']
+    }
+    def nativeClientMatches = oauthClients.any {
+        it.client_type == 1 && it.client_id ==
+            internalStagingNativeOauthClientId &&
+            it.android_info?.package_name ==
+                internalStagingDefines['UNBOUND_ANDROID_PACKAGE_NAME'] &&
+            it.android_info?.certificate_hash?.toString()?.toLowerCase() ==
+                internalStagingDebugCertificateSha1
+    }
+    if (!webClientMatches || !nativeClientMatches) {
+        throw new GradleException(
+            'Internal Android Firebase OAuth identities do not match.'
+        )
+    }
+}
+
+def keystoreProperties = new Properties()
+def keystorePropertiesFile = rootProject.file('key.properties')
+if (keystorePropertiesFile.exists()) {
+    keystoreProperties.load(new FileInputStream(keystorePropertiesFile))
+}
+
+def requiredReleaseSigningProperties = [
+    'keyAlias',
+    'keyPassword',
+    'storeFile',
+    'storePassword',
+]
+def missingReleaseSigningProperties = requiredReleaseSigningProperties.findAll {
+    def value = keystoreProperties[it]
+    value == null || value.toString().trim().isEmpty()
+}
+def releaseStoreFile = missingReleaseSigningProperties.contains('storeFile')
+    ? null
+    : file(keystoreProperties['storeFile'])
+def releaseSigningReady = keystorePropertiesFile.exists() &&
+    missingReleaseSigningProperties.isEmpty() &&
+    releaseStoreFile != null &&
+    releaseStoreFile.isFile()
+
+android {
+    namespace = "com.marko.unboundchat"
+    compileSdk = flutter.compileSdkVersion
+    ndkVersion = "29.0.13846066"
+
+    compileOptions {
+        // Enable core library desugaring for flutter_local_notifications
+        coreLibraryDesugaringEnabled true
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = JavaVersion.VERSION_17
+    }
+
+    defaultConfig {
+        testInstrumentationRunner "android.test.InstrumentationTestRunner"
+        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
+        applicationId = ownedDartDefines()['UNBOUND_ANDROID_PACKAGE_NAME'] ?: 'org.example.unboundchat'
+        // You can update the following values to match your application needs.
+        // For more information, see: https://flutter.dev/to/review-gradle-config.
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = flutter.targetSdkVersion
+        versionCode = flutter.versionCode
+        versionName = flutter.versionName
+    }
+
+    flavorDimensions "distribution", "backend"
+    // AGP folds identical CMake configurations across flavors, including
+    // their preBuild dependencies. Distinct native identities keep one
+    // backend's validation graph from being pulled into the other build.
+    productFlavors {
+        play {
+            dimension "distribution"
+            externalNativeBuild {
+                cmake { arguments "-DUNBOUNDCHAT_DISTRIBUTION=play" }
+            }
+        }
+        foss {
+            dimension "distribution"
+            applicationIdSuffix ".foss"
+            externalNativeBuild {
+                cmake { arguments "-DUNBOUNDCHAT_DISTRIBUTION=foss" }
+            }
+        }
+        create("public") {
+            dimension "backend"
+            externalNativeBuild {
+                cmake {
+                    arguments "-DUNBOUNDCHAT_BACKEND_FLAVOR=public"
+                }
+            }
+        }
+        internalStaging {
+            dimension "backend"
+            applicationId = internalStagingDefines['UNBOUND_ANDROID_PACKAGE_NAME'] ?: 'org.example.unboundchat.staging'
+            externalNativeBuild {
+                cmake {
+                    arguments "-DUNBOUNDCHAT_BACKEND_FLAVOR=internalStaging"
+                }
+            }
+        }
+    }
+
+    signingConfigs {
+        release {
+            if (releaseSigningReady) {
+                keyAlias keystoreProperties['keyAlias']
+                keyPassword keystoreProperties['keyPassword']
+                storeFile releaseStoreFile
+                storePassword keystoreProperties['storePassword']
+            }
+        }
+    }
+
+    buildTypes {
+        // tool/run_android_diagnostics.dart builds device tests under their own
+        // id, so a test teardown can never uninstall the owner's real app.
+        debug {
+            if (decodedDartDefines().contains('UNBOUND_ANDROID_DIAGNOSTICS=true')) {
+                applicationIdSuffix '.researchdiagnostic'
+            }
+        }
+        if (scheduleOwnershipProbe) {
+            debug {
+                applicationIdSuffix '.scheduleprobe'
+                manifestPlaceholders.applicationName =
+                    'com.marko.unboundchat.schedule.AgentScheduleProbeApplication'
+            }
+        }
+        release {
+            if (distribution == 'play' && releaseSigningReady) {
+                signingConfig = signingConfigs.release
+            }
+            minifyEnabled true
+            shrinkResources true
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+            proguardFile(distribution == 'foss' ? 'proguard-foss.pro' : 'proguard-play.pro')
+        }
+        if (nativeCompileVerification) {
+            nativeVerification {
+                initWith release
+                debuggable false
+                signingConfig null
+                matchingFallbacks = ['release']
+            }
+        }
+    }
+    if (scheduleOwnershipProbe) {
+        sourceSets {
+            playPublicDebug {
+                manifest.srcFile 'src/scheduleOwnershipProbe/AndroidManifest.xml'
+                java.srcDir 'src/scheduleOwnershipProbe/kotlin'
+            }
+        }
+    }
+    if (nativeCompileVerification) {
+        sourceSets {
+            nativeVerification {
+                setRoot('src/release')
+                java.srcDir('src/release/kotlin')
+            }
+            playPublicNativeVerification {
+                setRoot('src/publicRelease')
+                java.srcDir('src/publicRelease/kotlin')
+            }
+        }
+    }
+}
+
+androidComponents.beforeVariants(androidComponents.selector().all()) { variant ->
+    def flavors = variant.productFlavors.collectEntries { [(it.first): it.second] }
+    variant.enable = flavors['distribution'] == distribution &&
+        (distribution != 'foss' || (flavors['backend'] == 'public' && variant.buildType == 'release'))
+}
+
+if (scheduleOwnershipProbe) {
+    androidComponents.beforeVariants(androidComponents.selector().all()) { variant ->
+        variant.enable = variant.enable && variant.buildType == 'debug' &&
+            variant.productFlavors.any { it.second == 'public' }
+    }
+} else {
+    // These tests need the explicit synthetic target; never run against a user's app.
+    kotlin.sourceSets.getByName('androidTest').kotlin.exclude(
+        '**/schedule/AgentScheduleEngineInstrumentedTest.kt',
+        '**/schedule/AgentScheduleWorkerInstrumentedTest.kt',
+    )
+}
+
+if (nativeCompileVerification) {
+    androidComponents.beforeVariants(
+        androidComponents.selector().withBuildType('nativeVerification')
+    ) { variant ->
+        variant.enable = variant.enable && variant.productFlavors.any { it.second == 'public' }
+    }
+    tasks.register('verifyPublicReleaseNativeCompile') {
+        group = 'verification'
+        description = 'Compiles public release-mode Kotlin, Java and resources without an APK/AAB.'
+        dependsOn(
+            'validatePublicBackendProfile',
+            'compilePlayPublicNativeVerificationKotlin',
+            'compilePlayPublicNativeVerificationJavaWithJavac',
+            'processPlayPublicNativeVerificationResources',
+        )
+    }
+    // Flutter creates plugin variants for every host build-type name and
+    // excludes dev plugins only for the exact name "release". Reuse the
+    // real release dependency declarations and select real release plugin
+    // variants, so this check cannot accidentally gain a dev-only class or
+    // omit a plugin's release-only sources.
+    gradle.projectsEvaluated {
+        for (def scope in ['', 'play', 'public', 'playPublic']) {
+            for (def suffix in ['Api', 'Implementation', 'CompileOnly',
+                    'RuntimeOnly', 'AnnotationProcessor']) {
+                def releaseName = scope.isEmpty() ?
+                    "release${suffix}" : "${scope}Release${suffix}"
+                def checkName = scope.isEmpty() ?
+                    "nativeVerification${suffix}" :
+                    "${scope}NativeVerification${suffix}"
+                def releaseDependencies = configurations.findByName(releaseName)
+                def checkDependencies = configurations.findByName(checkName)
+                if (releaseDependencies != null && checkDependencies != null) {
+                    checkDependencies.dependencies.clear()
+                    checkDependencies.extendsFrom(releaseDependencies)
+                }
+            }
+        }
+        for (def name in ['playPublicNativeVerificationCompileClasspath',
+                'playPublicNativeVerificationRuntimeClasspath']) {
+            configurations.getByName(name).attributes.attribute(
+                BuildTypeAttr.ATTRIBUTE,
+                objects.named(BuildTypeAttr, 'release'),
+            )
+        }
+    }
+    // Reject packaging at graph admission, before even a compile task runs.
+    // The compiler check is the only allowed root; accidental APK/AAB tasks
+    // added as dependencies are also refused. Resource-only intermediates
+    // cannot be installed and remain permitted compiler inputs.
+    gradle.taskGraph.whenReady { graph ->
+        if (gradle.startParameter.taskNames !=
+                [':app:verifyPublicReleaseNativeCompile']) {
+            throw new GradleException(
+                'Native compiler verification accepts only its verification task; packaging is forbidden.'
+            )
+        }
+        def artifactTask = graph.allTasks.find { task ->
+            task.project == project &&
+                task.name ==~ /(?i)(assemble|bundle|package|sign|install|publish).*/ &&
+                !(task.name ==~ /package.*Resources/)
+        }
+        if (artifactTask != null) {
+            throw new GradleException(
+                'Native compiler verification cannot create a distribution artifact.'
+            )
+        }
+    }
+}
+
+def validateDistributionProfile = tasks.register('validateDistributionProfile') {
+    group = 'verification'
+    description = 'Binds native distribution to the isolated pub graph and signing owner.'
+    doLast {
+        def appRoot = rootProject.projectDir.parentFile
+        def manifest = new File(appRoot, 'pubspec.yaml')
+        if (!manifest.text.contains("path: packages/platform_${distribution}")) {
+            throw new GradleException('Android distribution/pub profile mismatch.')
+        }
+        if (distribution == 'foss' || new File(appRoot, '.unbound-build-profile.json').isFile()) {
+            // Reuse the profile owner's hash, package-resolution and stale-registrant checks.
+            exec {
+                workingDir appRoot
+                commandLine(System.getProperty('os.name').toLowerCase(Locale.ROOT).contains('windows') ? 'python' : 'python3',
+                    'tool/build_flavor.py', "--profile=${distribution}", '--check-stage', appRoot.absolutePath)
+            }
+        }
+        def packageConfig = new File(appRoot, '.dart_tool/package_config.json')
+        if (!packageConfig.isFile()) {
+            throw new GradleException('Android requires the resolved distribution package graph.')
+        }
+        def packages = new JsonSlurper().parse(packageConfig).packages
+        def selected = packages.find { it.name == 'unbound_platform' }
+        if (selected == null || new File(packageConfig.toURI().resolve(selected.rootUri)).canonicalFile !=
+                new File(appRoot, "packages/platform_${distribution}").canonicalFile) {
+            throw new GradleException('Android distribution/resolved package mismatch.')
+        }
+        if (distribution == 'foss') {
+            if (!externallySigned || project.properties.keySet().any {
+                    it.toString().startsWith('android.injected.signing.')
+                } || android.buildTypes.release.signingConfig != null) {
+                throw new GradleException('FOSS requires explicit external signing; signing overrides are forbidden.')
+            }
+            if (keystorePropertiesFile.exists() || file('google-services.json').exists() ||
+                    internalStagingGoogleServicesFile.exists() ||
+                    new File(appRoot, 'scripts/.sentryconfig').exists()) {
+                throw new GradleException('FOSS refuses Play signing, Firebase and Sentry inputs.')
+            }
+            def values = ownedDartDefines()
+            if (!(values['UNBOUND_BACKEND_PROFILE'] in ['production', 'unconfigured'])) {
+                throw new GradleException('FOSS requires an exact public backend profile; staging is forbidden.')
+            }
+            validatePublicDartProfile()
+        }
+    }
+}
+
+def validateReleaseSigning = tasks.register('validateReleaseSigning') {
+    group = 'verification'
+    description = 'Fails when the release-signing configuration is unusable.'
+
+    doLast {
+        if (!keystorePropertiesFile.exists()) {
+            throw new GradleException(
+                'Android release signing is required: android/key.properties is missing.'
+            )
+        }
+        if (!missingReleaseSigningProperties.isEmpty()) {
+            throw new GradleException(
+                'Android release signing is incomplete. Missing required entries: ' +
+                missingReleaseSigningProperties.join(', ')
+            )
+        }
+        if (releaseStoreFile == null || !releaseStoreFile.isFile()) {
+            throw new GradleException(
+                'Android release signing is invalid: the configured keystore file does not exist.'
+            )
+        }
+    }
+}
+
+def validatePublicBackendProfile = tasks.register(
+    'validatePublicBackendProfile'
+) {
+    group = 'verification'
+    description = 'Rejects internal service settings on the public flavor.'
+    doLast {
+        validatePublicDartProfile()
+    }
+}
+
+def validateInternalStagingBackendProfile = tasks.register(
+    'validateInternalStagingBackendProfile'
+) {
+    group = 'verification'
+    description = 'Checks the complete internal Dart and Firebase profile.'
+    doLast {
+        if (project.properties.keySet().any {
+                it.toString().startsWith('android.injected.signing.')
+            }) {
+            throw new GradleException(
+                'Internal Android signing overrides are not supported.'
+            )
+        }
+        validateInternalStagingDefinesFile()
+        validateInternalStagingDartProfile()
+        validateInternalStagingGoogleServices(
+            internalStagingGoogleServicesFile
+        )
+
+        def debugSigning = android.signingConfigs.debug
+        def store = debugSigning.storeFile
+        if (store == null || !store.isFile()) {
+            throw new GradleException(
+                'Internal Android debug signing identity is unavailable.'
+            )
+        }
+        try {
+            // Debug keystores created by different JDK/AGP generations may
+            // be JKS or PKCS12. Check both formats without trusting a
+            // caller-controlled store type.
+            def keyStore = null
+            for (def storeType in ['JKS', 'PKCS12']) {
+                try {
+                    def candidate = KeyStore.getInstance(storeType)
+                    store.withInputStream {
+                        candidate.load(
+                            it,
+                            debugSigning.storePassword.toCharArray()
+                        )
+                    }
+                    keyStore = candidate
+                    break
+                } catch (Exception ignored) {
+                    // Try the other standard Android debug-keystore format.
+                }
+            }
+            if (keyStore == null) {
+                throw new GradleException(
+                    'Internal Android debug signing identity is invalid.'
+                )
+            }
+            def certificate = keyStore.getCertificate(debugSigning.keyAlias)
+            def actualSha1 = hexDigest('SHA-1', certificate.encoded)
+            if (actualSha1 != internalStagingDebugCertificateSha1) {
+                throw new GradleException(
+                    'Internal Android debug signing identity does not match.'
+                )
+            }
+        } catch (GradleException error) {
+            throw error
+        } catch (Exception ignored) {
+            throw new GradleException(
+                'Internal Android debug signing identity is invalid.'
+            )
+        }
+    }
+}
+
+def rejectInternalStagingRelease = tasks.register(
+    'rejectInternalStagingRelease'
+) {
+    group = 'verification'
+    description = 'A1 permits only an internal staging debug APK.'
+    doLast {
+        throw new GradleException(
+            'Internal staging profile, release, and bundle builds are not allowed.'
+        )
+    }
+}
+
+def publicBackendProfileTasks = [
+    'prePlayPublicDebugBuild',
+    'prePlayPublicProfileBuild',
+    'prePlayPublicReleaseBuild',
+    'prePlayPublicNativeVerificationBuild',
+    'compileFlutterBuildPlayPublicDebug',
+    'compileFlutterBuildPlayPublicProfile',
+    'compileFlutterBuildPlayPublicRelease',
+    'compileFlutterBuildPlayPublicNativeVerification',
+    'processPlayPublicDebugGoogleServices',
+    'processPlayPublicProfileGoogleServices',
+    'processPlayPublicReleaseGoogleServices',
+    'processPlayPublicNativeVerificationGoogleServices',
+]
+def publicGoogleServicesTasks = [
+    'processPlayPublicDebugGoogleServices',
+    'processPlayPublicProfileGoogleServices',
+    'processPlayPublicReleaseGoogleServices',
+    'processPlayPublicNativeVerificationGoogleServices',
+]
+def internalStagingDebugProfileTasks = [
+    'prePlayInternalStagingDebugBuild',
+    'compileFlutterBuildPlayInternalStagingDebug',
+    'processPlayInternalStagingDebugGoogleServices',
+]
+// These are final debug-AAB entry points. Do not match every task containing
+// "bundle": AGP also gives a debug APK shared class/resource helper tasks
+// whose names contain that word.
+def internalStagingDebugBundleEntryTasks = [
+    'bundlePlayInternalStagingDebug',
+    'packagePlayInternalStagingDebugBundle',
+]
+
+validateInternalStagingBackendProfile.configure {
+    // This does not add the rejection to valid APK graphs. When a debug AAB
+    // already includes it, rejection wins before any private-file check.
+    mustRunAfter(rejectInternalStagingRelease)
+}
+
+// Every release variant passes through preReleaseBuild. Keeping validation out
+// of configuration time preserves keyless debug builds while release APK/AAB
+// builds fail before compilation or packaging can emit an unsafe artifact.
+tasks.matching { it.name ==~ /pre.*ReleaseBuild/ }.configureEach {
+    if (distribution == 'play') dependsOn(validateReleaseSigning)
+}
+tasks.matching {
+    it.name ==~ /pre.*Build/ || it.name.startsWith('compileFlutterBuild') ||
+        it.name ==~ /(?i)(package|bundle|assemble|sign).*Foss.*/
+}.configureEach {
+    dependsOn(validateDistributionProfile)
+}
+
+tasks.configureEach { task ->
+    if (task.name in publicBackendProfileTasks) {
+        task.dependsOn(validatePublicBackendProfile)
+    }
+    if (task.name in internalStagingDebugProfileTasks) {
+        task.dependsOn(validateInternalStagingBackendProfile)
+        task.mustRunAfter(rejectInternalStagingRelease)
+    }
+    def internalStagingProfile =
+        task.name.contains('InternalStagingProfile')
+    def internalStagingRelease =
+        task.name.contains('InternalStagingRelease')
+    if (task.name != rejectInternalStagingRelease.name &&
+            (internalStagingProfile || internalStagingRelease ||
+                task.name in internalStagingDebugBundleEntryTasks)) {
+        task.dependsOn(rejectInternalStagingRelease)
+    }
+    if (task.name in publicGoogleServicesTasks) {
+        // IGNORE returns before the plugin clears its output. Force the task
+        // to run and remove that output first so an old Firebase values.xml
+        // can never leak into a later keyless public build.
+        task.outputs.upToDateWhen { false }
+        task.doFirst {
+            def selected = task.googleServicesJsonFiles.get().find {
+                it.isFile()
+            }
+            if (selected == null) {
+                def outputDirectory = task.outputDirectory.get().asFile
+                project.delete(outputDirectory)
+            }
+        }
+    }
+}
+
+pluginManager.withPlugin('com.google.gms.google-services') {
+    // The plugin copies its ERROR default while registering each task. This
+    // later variant callback must configure only the public tasks afterward.
+    androidComponents.onVariants(androidComponents.selector().all()) { variant ->
+        def taskName =
+            "process${variant.name.capitalize()}GoogleServices".toString()
+        if (taskName in publicGoogleServicesTasks) {
+            tasks.named(taskName).configure { task ->
+                task.missingGoogleServicesStrategy.set(
+                    task.missingGoogleServicesStrategy.get().getClass().enumConstants.find { it.name() == 'IGNORE' }
+                )
+            }
+        } else if (taskName == 'processPlayInternalStagingDebugGoogleServices') {
+            tasks.named(taskName).configure { task ->
+                // With two dimensions the plugin searches combined flavor
+                // paths, so retain staging's existing, exact credential path.
+                task.googleServicesJsonFiles.set([internalStagingGoogleServicesFile])
+            }
+        }
+    }
+}
+
+tasks.matching {
+    it.name == 'processPlayInternalStagingDebugGoogleServices'
+}.configureEach { task ->
+    doFirst {
+        def selected = task.googleServicesJsonFiles.get().find {
+            it.isFile()
+        }
+        validateInternalStagingGoogleServices(selected)
+    }
+}
+
+flutter {
+    source = "../.."
+}
+
+// UnifiedPush's JVM Tink duplicates secure storage's Android Tink classes.
+// Keep Android keyset support at the connector's version, only in FOSS graphs.
+configurations.configureEach { configuration ->
+    if (configuration.name.startsWith('foss')) {
+        configuration.resolutionStrategy.dependencySubstitution {
+            substitute(module('com.google.crypto.tink:tink'))
+                .using(module('com.google.crypto.tink:tink-android:1.23.0'))
+                .because('UnifiedPush and secure storage need one Android Tink provider')
+        }
+    }
+}
+
+dependencies {
+    // Required for flutter_local_notifications core library desugaring
+    coreLibraryDesugaring 'com.android.tools:desugar_jdk_libs:2.1.4'
+    playImplementation platform('com.google.firebase:firebase-bom:34.18.0')
+    playImplementation 'com.google.firebase:firebase-messaging'
+    playImplementation 'com.google.android.play:app-update:2.1.0'
+    playImplementation 'com.google.android.play:app-update-ktx:2.1.0'
+    if (distribution == 'play') {
+        constraints {
+            // The removed plugin used to raise these Kotlin shims to 2.2.20.
+            playImplementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk7:2.2.20'
+            playImplementation 'org.jetbrains.kotlin:kotlin-stdlib-jdk8:2.2.20'
+        }
+    }
+    // Native preview workers need this on the app compile classpath.
+    implementation 'androidx.work:work-runtime:2.10.2'
+    // Worker.setForegroundAsync returns Guava's ListenableFuture. Guava already
+    // reaches the runtime classpath through plugins (and replaces the small
+    // listenablefuture artifact with an empty stub), but not the compile
+    // classpath, so AgentScheduleWorker failed to compile. Pin the version the
+    // app already ships; nothing new lands in the APK.
+    implementation 'com.google.guava:guava:33.3.1-android'
+    // The native connector uses Identity directly. google_sign_in_android
+    // already ships this SDK, but its implementation dependency is not
+    // exported onto the app compile classpath. Keep the existing SDK version.
+    playImplementation 'com.google.android.gms:play-services-auth:21.4.0'
+    // Native agent worlds require the provider-gated frame/world injection API.
+    implementation 'androidx.webkit:webkit:1.17.1'
+    testImplementation 'junit:junit:4.13.2'
+    // Android's local-test stubs do not implement org.json. Supply the JVM
+    // implementation so persistence tests exercise the production codec.
+    testImplementation 'org.json:json:20250517'
+}
+
+// Only the platform's built-in instrumentation classes, on the test compiler.
+// No application dependency or manifest library is added.
+tasks.withType(org.jetbrains.kotlin.gradle.tasks.KotlinCompile).configureEach {
+    if (name.endsWith('AndroidTestKotlin')) {
+        libraries.from(files(['android.test.base.jar', 'android.test.runner.jar', 'android.test.mock.jar'].collect {
+            new File(android.sdkDirectory, "platforms/android-${android.compileSdk}/optional/${it}")
+        }))
+    }
+}

@@ -1,0 +1,27 @@
+{
+  "lib/features/connectors/data/google/google_connector_drive_write_client.dart#GoogleDriveWriteClient.delete#1": {
+    "member": "markItemDeleted",
+    "digest": "447d5778aebb29a6c5fd1ccb78887bd1436d46712f77fcf571b1f7b3c9ec12f1",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_drive_write_client.dart#GoogleDriveWriteClient.move#1": {
+    "member": "upsertItem",
+    "digest": "bab2dac038e7593a8f172e9c38347115d59b26f958e594d52e0dc5bd27408001",
+    "classifications": [
+      "opaque key: computed expression",
+      "opaque key: computed expression",
+      "opaque key: unresolved element"
+    ]
+  },
+  "lib/features/connectors/data/google/google_connector_drive_write_client.dart#GoogleDriveWriteClient.upload#1": {
+    "member": "upsertItem",
+    "digest": "fad19d56467c3bc686c0ce5076537c48a594dfd8fc3bbab48149f27c88eefafd",
+    "classifications": [
+      "opaque key: computed expression",
+      "opaque key: unresolved element",
+      "opaque key: unresolved element"
+    ]
+  }
+}

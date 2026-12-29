@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat używa mikrofonu do nagrywania wiadomości głosowych. Możesz na przykład nagrać wypowiedziane pytanie, które zostanie przepisane na tekst do rozmowy z AI.";

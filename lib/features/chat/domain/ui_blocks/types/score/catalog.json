@@ -1,0 +1,32 @@
+{
+  "type": "score",
+  "introducedIn": 3,
+  "whenToUse": "Sourced sports fixture/result; scorecard for ratings.",
+  "schema": "Required: status, home, away. Each team: name. Optional events: each minute, side, kind, text",
+  "limits": "status scheduled|live|halftime|final|postponed|cancelled. name ≤60, short ≤5, score integer≥0: both present or both absent (not zero). competition ≤120, venue ≤160. Top minute live-only; minutes integer 0–999 or string 90+2 (≤12). events ≤16; side home|away; kind goal|card|sub|other; text ≤200. start requires a full timestamp with offset; if only a date is known, omit start and state the date in prose.",
+  "example": {
+    "type": "score",
+    "competition": "LaLiga",
+    "status": "live",
+    "minute": "67",
+    "start": "2026-10-18T17:00:00+01:00",
+    "venue": "Stadium",
+    "home": {
+      "name": "Tenerife",
+      "short": "TEN",
+      "score": 2
+    },
+    "away": {
+      "name": "Málaga",
+      "score": 1
+    },
+    "events": [
+      {
+        "minute": "64",
+        "side": "home",
+        "kind": "goal",
+        "text": "Home goal"
+      }
+    ]
+  }
+}

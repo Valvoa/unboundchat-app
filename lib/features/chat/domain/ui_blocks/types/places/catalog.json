@@ -1,0 +1,19 @@
+{
+  "type": "places",
+  "introducedIn": 2,
+  "whenToUse": "Several places from user notes or sources, not table/callout; place for one.",
+  "schema": "Required: items. Only name is required per place",
+  "limits": "2–10 items; other place fields optional, with the same rules. Omit unknown hours, ratings, address and coordinates. Expansion local.",
+  "example": {
+    "type": "places",
+    "location": "Santa Cruz",
+    "items": [
+      {
+        "name": "Plaza"
+      },
+      {
+        "name": "Auditorio"
+      }
+    ]
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._exchangeOwnedCallback#1": {
+    "member": "claimOwned",
+    "digest": "99816385f06128aa8151fe5b94a87f55d1a720433e5744f75e118ac4fd2217d5",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._exchangeOwnedCallback#2": {
+    "member": "_rollbackOwnedCallback",
+    "digest": "e241a845a37a2d13c420fefb7b46de640e522c3eedc35dfc089bb0416b57b7af",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._exchangeOwnedCallback#3": {
+    "member": "completeRecoveryIntent",
+    "digest": "3516a757ca89867a4e2e32bca946ebe11f7dbdb8acf706dbef7384798afe442e",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._exchangeOwnedCallback#4": {
+    "member": "commitProvedCallbackSession",
+    "digest": "dd9dd61bb78ef5768d2f135a51b7c5829a82925e518253ca29f284f9f2761f20",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._exchangeOwnedCallback#5": {
+    "member": "_rollbackOwnedCallback",
+    "digest": "560f1b2b4d4a4b5f00ee1cacbfe7aa9ac90eb0d745b3b30beeb870465d7de6ea",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._rollbackOwnedCallback#1": {
+    "member": "discardCallbackCandidate",
+    "digest": "228f14fda1b9564ba25937a4447a155c2fe6008937d76ec8fcd60914a3cb8d0d",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._sendOwnedPasswordResetEmail#1": {
+    "member": "prepare",
+    "digest": "0130774582c70dbf638efe9806feb426e739b0ac1d4e19c2d677cd613158c5ff",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._sendOwnedPasswordResetEmail#2": {
+    "member": "handleOwnedPasswordRecovery",
+    "digest": "e7ff01e6a9ca6b60a1f1a5bd7051ebebb7f0ef7c01457258e006cfcc72a533f4",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks._sendOwnedPasswordResetEmail#3": {
+    "member": "arm",
+    "digest": "3948614568837008819261c5fb1a541692238a28873b9eeaaafc5f748ac60dff",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks.handleOwnedPasswordRecovery#1": {
+    "member": "_exchangeOwnedCallback",
+    "digest": "0ad128fde9cb0aff6fd618922162c48ea8a344b04b03c3959d2c2dcfb8f9bb3e",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks.updatePasswordForRecovery#1": {
+    "member": "withRecoveryPasswordUpdate",
+    "digest": "2d76b35efdce279284a01f3792a9f80cc62abb5011089962ac5405939d3607d2",
+    "classifications": []
+  },
+  "lib/services/sync/sync_owned_auth_callbacks.dart#OwnedSyncAuthCallbacks.updatePasswordForRecovery#2": {
+    "member": "commitProvedCallbackSession",
+    "digest": "2ef2b136682a254477f31b00dcba775f2354981624d9bfa29a5cd545a2417bd0",
+    "classifications": []
+  }
+}

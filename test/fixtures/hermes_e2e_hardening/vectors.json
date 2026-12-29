@@ -1,0 +1,89 @@
+{
+  "format": 1,
+  "privacyCanaries": [
+    "cross-stack-private",
+    "private-file-canary"
+  ],
+  "maliciousMailbox": [
+    {
+      "id": "M02.replay",
+      "operation": "replay"
+    },
+    {
+      "id": "M02.changed_bytes",
+      "operation": "changed_bytes"
+    },
+    {
+      "id": "M02.duplicate",
+      "operation": "duplicate"
+    },
+    {
+      "id": "M03.reorder",
+      "operation": "reorder"
+    },
+    {
+      "id": "M04.drop",
+      "operation": "drop"
+    },
+    {
+      "id": "M08.wrong_recipient",
+      "operation": "wrong_recipient"
+    },
+    {
+      "id": "M01.swapped_sender_key",
+      "operation": "swapped_sender_key"
+    },
+    {
+      "id": "M11.revoked_device",
+      "operation": "revoked_device"
+    },
+    {
+      "id": "M11.old_epoch",
+      "operation": "old_epoch"
+    },
+    {
+      "id": "M09.legacy",
+      "operation": "legacy"
+    },
+    {
+      "id": "M09.plaintext",
+      "operation": "plaintext"
+    },
+    {
+      "id": "M13.truncated",
+      "operation": "truncated"
+    },
+    {
+      "id": "M13.oversized",
+      "operation": "oversized"
+    },
+    {
+      "id": "M07.stale_version",
+      "operation": "stale_version"
+    },
+    {
+      "id": "M08.signed_metadata",
+      "operation": "signed_metadata"
+    },
+    {
+      "id": "M12.binding",
+      "operation": "binding"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "I01.delete_unconfirmed",
+      "operation": "delete",
+      "firstText": "cross-stack-private first send",
+      "remoteRevision": 0
+    },
+    {
+      "id": "I02.rename_empty",
+      "operation": "rename",
+      "titles": [
+        "",
+        " "
+      ]
+    }
+  ]
+}

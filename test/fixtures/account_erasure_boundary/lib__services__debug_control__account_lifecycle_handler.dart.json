@@ -1,0 +1,17 @@
+{
+  "lib/services/debug_control/account_lifecycle_handler.dart#AccountLifecycleHandler.createAnonAccount#1": {
+    "member": "initializeWithPassphrase",
+    "digest": "4eba62b045660fc887770ea0ac0c085b00952a7624aede10f5f45d4cf6e50fee",
+    "classifications": []
+  },
+  "lib/services/debug_control/account_lifecycle_handler.dart#AccountLifecycleHandler.createAnonAccount#2": {
+    "member": "storeEncryptionIdentity",
+    "digest": "152da1a103932ca94d2fe4cfaca3d72dc052f3c701e5d626f8cc63c8957cd90f",
+    "classifications": []
+  },
+  "lib/services/debug_control/account_lifecycle_handler.dart#AccountLifecycleHandler.signInWithRecoveryPhrase#1": {
+    "member": "initializeWithPassphrase",
+    "digest": "eda1150cccfddc050f8682b409ed21b9d73e2887a7cf3ee58d82627ff7a12c92",
+    "classifications": []
+  }
+}

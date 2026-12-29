@@ -1,0 +1,24 @@
+{
+  "keys": [
+    "protocolVersion",
+    "accept",
+    "deviceId",
+    "deviceGeneration",
+    "capabilityRevision",
+    "cursor",
+    "eventId",
+    "channelId",
+    "conversationId"
+  ],
+  "sample": {
+    "protocolVersion": 3,
+    "accept": "typed_text_actions,typed_text_events,history_gaps,conversation_threads",
+    "deviceId": "11111111-1111-4111-8111-111111111111",
+    "deviceGeneration": "22222222-2222-4222-8222-222222222222",
+    "capabilityRevision": 1,
+    "cursor": 1,
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "conversationId": "33333333-3333-4333-8333-333333333333"
+  }
+}

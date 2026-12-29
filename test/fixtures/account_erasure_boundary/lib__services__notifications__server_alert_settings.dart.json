@@ -1,0 +1,19 @@
+{
+  "lib/services/notifications/server_alert_settings.dart#ServerAlertSettings._update#1": {
+    "member": "write",
+    "digest": "51213c7a5bd72328a1304c9f2fb967b2a0658ff080eedbfa974a5291fd49a7bd",
+    "classifications": [
+      "opaque key: unproven declaration"
+    ]
+  },
+  "lib/services/notifications/server_alert_settings.dart#ServerAlertSettings.setEnabled#1": {
+    "member": "_update",
+    "digest": "c0c4809e2fc40c40cfc49a83f9b5c9182cc7704f68db980b7233b798ece1ff4a",
+    "classifications": []
+  },
+  "lib/services/notifications/server_alert_settings.dart#ServerAlertSettings.setPaid#1": {
+    "member": "_update",
+    "digest": "8502b82398ee2df8ce350d2e2753848e1b5b275846df211271322a09c0e5a5ff",
+    "classifications": []
+  }
+}

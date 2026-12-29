@@ -1,0 +1,14 @@
+{
+  "keys": [
+    "deviceGeneration",
+    "expectedRevision",
+    "capabilities"
+  ],
+  "sample": {
+    "deviceGeneration": "22222222-2222-4222-8222-222222222222",
+    "expectedRevision": 0,
+    "capabilities": [
+      "conversation_threads"
+    ]
+  }
+}

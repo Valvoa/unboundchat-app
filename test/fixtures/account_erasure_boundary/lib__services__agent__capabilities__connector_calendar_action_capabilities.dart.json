@@ -1,0 +1,17 @@
+{
+  "lib/services/agent/capabilities/connector_calendar_action_capabilities.dart#AgentExecuteCalendarEventCreateCapability.execute#1": {
+    "member": "createEvent",
+    "digest": "ab09221544403bb4d60045fe0a6214c3360d56eee4912bf754943e54e4a11d87",
+    "classifications": []
+  },
+  "lib/services/agent/capabilities/connector_calendar_action_capabilities.dart#AgentExecuteCalendarEventDeleteCapability.execute#1": {
+    "member": "deleteEvent",
+    "digest": "7990ff8f43efecd88c92171e197f027918790f293f4b60588304198ec7100afe",
+    "classifications": []
+  },
+  "lib/services/agent/capabilities/connector_calendar_action_capabilities.dart#AgentExecuteCalendarEventUpdateCapability.execute#1": {
+    "member": "updateEvent",
+    "digest": "e248dc91fecc91b543eb17999fa0ecac98b7b90732518d7bb0dd32b4d0c989a3",
+    "classifications": []
+  }
+}

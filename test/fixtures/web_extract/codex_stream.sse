@@ -1,0 +1,11 @@
+data: {"type":"response.output_item.added","item":{"id":"ws_1","type":"web_search_call","status":"in_progress"}}
+
+data: {"type":"response.web_search_call.searching","item_id":"ws_1"}
+
+data: {"type":"response.output_item.done","item":{"id":"ws_1","type":"web_search_call","action":{"type":"search","query":"weather today"}}}
+
+data: {"type":"response.output_text.delta","delta":"Sunny"}
+
+data: {"type":"response.completed","response":{"output":[{"type":"message","content":[{"type":"output_text","text":"Sunny","annotations":[{"type":"url_citation","url":"https://example.org/weather","title":"Forecast","start_index":0,"end_index":5}]}]}],"usage":{"input_tokens":4,"output_tokens":2}}}
+
+data: [DONE]

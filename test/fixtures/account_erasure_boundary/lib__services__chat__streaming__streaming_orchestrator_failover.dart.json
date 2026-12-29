@@ -1,0 +1,37 @@
+{
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._admitGeminiFailover#1": {
+    "member": "_flushCostHolds",
+    "digest": "be11915aafb1415fb384397d6cbf9f066b67e9d1945bf5272f63c2d739fea32a",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._admitGeminiFailover#2": {
+    "member": "_flushCostHolds",
+    "digest": "be11915aafb1415fb384397d6cbf9f066b67e9d1945bf5272f63c2d739fea32a",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._failOverToOpenRouter#1": {
+    "member": "_admitGeminiFailover",
+    "digest": "f4cf9164ef018e88fb047b29f6a601b42438b532ee9d547821a8cf0c31953759",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._failOverToOpenRouter#2": {
+    "member": "_flushCostHolds",
+    "digest": "da78c1cf5b1e44548ea93df21b18deaf56403d53bf3623629a4111c67b1b3656",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._failOverToOpenRouter#3": {
+    "member": "_flushCostHolds",
+    "digest": "da78c1cf5b1e44548ea93df21b18deaf56403d53bf3623629a4111c67b1b3656",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._flushCostHolds#1": {
+    "member": "flush",
+    "digest": "b257a5c9d8060a22fadcfa7146afee67d15fbd6eba20f7fbdc622e267e594ec2",
+    "classifications": []
+  },
+  "lib/services/chat/streaming/streaming_orchestrator_failover.dart#_StreamingOrchestratorFailover._withGeminiFailover#1": {
+    "member": "_failOverToOpenRouter",
+    "digest": "062b2dc0606d0249635423ee754f5cd0bcab8cda32e52de601005f28a1755cfa",
+    "classifications": []
+  }
+}

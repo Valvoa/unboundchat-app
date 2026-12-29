@@ -1,0 +1,251 @@
+{
+  "format": 1,
+  "notes": [
+    "M01-M13 preserve design IDs; fault IDs preserve existing cross_stack aliases where present.",
+    "Owner is the primary lane; IDs are shared across stacks. null errorCode means no invented error (pending/UNKNOWN/no-op).",
+    "This manifest is a contract, not a claim that all cross-stack/native cases pass.",
+    "No starred cases are marked in the supplied design."
+  ],
+  "cases": [
+    {
+      "id": "M01",
+      "owner": "connector",
+      "expectedOutcome": "Keep trusted keys; reject swapped signer before content admission.",
+      "errorCode": "invalid_signature"
+    },
+    {
+      "id": "M02",
+      "owner": "connector",
+      "expectedOutcome": "Exact duplicate is a no-op; changed identity bytes fail; old replay fails.",
+      "errorCode": "idempotency_conflict"
+    },
+    {
+      "id": "M03",
+      "owner": "connector",
+      "expectedOutcome": "Wait for missing prefix; repair commits in sequence once.",
+      "errorCode": "sequence_gap"
+    },
+    {
+      "id": "M04",
+      "owner": "harness",
+      "expectedOutcome": "Withheld traffic stays pending; restored traffic catches up once.",
+      "errorCode": null
+    },
+    {
+      "id": "M05",
+      "owner": "connector",
+      "expectedOutcome": "Keep epoch/list pins; reject rollback or fork.",
+      "errorCode": "list_rollback"
+    },
+    {
+      "id": "M06",
+      "owner": "connector",
+      "expectedOutcome": "Reject self-authorized membership; competing CAS loses.",
+      "errorCode": "untrusted_signer"
+    },
+    {
+      "id": "M07",
+      "owner": "connector",
+      "expectedOutcome": "Stale prompt version cannot grant approval.",
+      "errorCode": "prompt_outdated"
+    },
+    {
+      "id": "M08",
+      "owner": "app",
+      "expectedOutcome": "Reject altered signed metadata before projection.",
+      "errorCode": "invalid_signature"
+    },
+    {
+      "id": "M09",
+      "owner": "app",
+      "expectedOutcome": "Keep E2E mode; never show or send plaintext fallback.",
+      "errorCode": "downgrade_refused"
+    },
+    {
+      "id": "M10",
+      "owner": "app",
+      "expectedOutcome": "Only authenticated endpoint ACK settles exact outbox identity.",
+      "errorCode": "invalid_shape"
+    },
+    {
+      "id": "M11",
+      "owner": "connector",
+      "expectedOutcome": "Reject removed sender and old epoch; exclude removed recipients.",
+      "errorCode": "untrusted_signer"
+    },
+    {
+      "id": "M12",
+      "owner": "harness",
+      "expectedOutcome": "Reject all 12 directed cross-family routes before content admission.",
+      "errorCode": "stale_epoch"
+    },
+    {
+      "id": "M13",
+      "owner": "mailbox",
+      "expectedOutcome": "Bound parser/media work; preserve receipts; export no unchecked file.",
+      "errorCode": "limit_exceeded"
+    },
+    {
+      "id": "F_vm_crash",
+      "owner": "harness",
+      "expectedOutcome": "Saved admission survives; ambiguous tool execution stays UNKNOWN; never retry automatically.",
+      "errorCode": null
+    },
+    {
+      "id": "F_connector_kill",
+      "owner": "connector",
+      "expectedOutcome": "All commit/send/ACK boundaries recover exact bytes once.",
+      "errorCode": null
+    },
+    {
+      "id": "F_connector_update",
+      "owner": "connector",
+      "expectedOutcome": "Upgrade keeps pins/keys/receipts; unsupported state blocks.",
+      "errorCode": "recovery_blocked"
+    },
+    {
+      "id": "F_app_offline",
+      "owner": "app",
+      "expectedOutcome": "Seven-day catch-up keeps IDs; rotation waits for fresh keys or explicit removal.",
+      "errorCode": null
+    },
+    {
+      "id": "F_android_doze",
+      "owner": "app",
+      "expectedOutcome": "Delayed wake allowed; no false delivery; foreground catches up once.",
+      "errorCode": null
+    },
+    {
+      "id": "F_reboot_locked",
+      "owner": "app",
+      "expectedOutcome": "Generic notice before unlock; no seed/plaintext in pre-unlock storage.",
+      "errorCode": null
+    },
+    {
+      "id": "F_disk_full",
+      "owner": "connector",
+      "expectedOutcome": "Failed commit emits no ACK/send; free space then recover exact work.",
+      "errorCode": null
+    },
+    {
+      "id": "F_clock_skew",
+      "owner": "harness",
+      "expectedOutcome": "Injected skew never extends expiry or bypasses replay; timeout is UNKNOWN.",
+      "errorCode": "pair_expired"
+    },
+    {
+      "id": "F_relay_restart",
+      "owner": "mailbox",
+      "expectedOutcome": "Outage preserves outbox; bounded retry; trusted repair beyond retention.",
+      "errorCode": null
+    },
+    {
+      "id": "M02.replay",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "replay_rejected"
+    },
+    {
+      "id": "M02.changed_bytes",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "idempotency_conflict"
+    },
+    {
+      "id": "M02.duplicate",
+      "owner": "connector",
+      "expectedOutcome": "Safe no-op; state unchanged before repair.",
+      "errorCode": null
+    },
+    {
+      "id": "M03.reorder",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "sequence_gap"
+    },
+    {
+      "id": "M04.drop",
+      "owner": "harness",
+      "expectedOutcome": "Safe no-op; state unchanged before repair.",
+      "errorCode": null
+    },
+    {
+      "id": "M08.wrong_recipient",
+      "owner": "app",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "recipient_mismatch"
+    },
+    {
+      "id": "M01.swapped_sender_key",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "invalid_signature"
+    },
+    {
+      "id": "M11.revoked_device",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "untrusted_signer"
+    },
+    {
+      "id": "M11.old_epoch",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "stale_epoch"
+    },
+    {
+      "id": "M09.legacy",
+      "owner": "app",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "downgrade_refused"
+    },
+    {
+      "id": "M09.plaintext",
+      "owner": "app",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "invalid_shape"
+    },
+    {
+      "id": "M13.truncated",
+      "owner": "mailbox",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "invalid_shape"
+    },
+    {
+      "id": "M13.oversized",
+      "owner": "mailbox",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "limit_exceeded"
+    },
+    {
+      "id": "M07.stale_version",
+      "owner": "connector",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "prompt_outdated"
+    },
+    {
+      "id": "M08.signed_metadata",
+      "owner": "app",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "invalid_signature"
+    },
+    {
+      "id": "M12.binding",
+      "owner": "harness",
+      "expectedOutcome": "State unchanged; no content/dispatch/ACK progress.",
+      "errorCode": "stale_epoch"
+    },
+    {
+      "id": "I01.delete_unconfirmed",
+      "owner": "app",
+      "expectedOutcome": "Reject delete; keep first message/outbox; create no mutation or extra send.",
+      "errorCode": "conversation_not_confirmed"
+    },
+    {
+      "id": "I02.rename_empty",
+      "owner": "app",
+      "expectedOutcome": "Reject empty/padded title before metadata or command is queued.",
+      "errorCode": "conversation_title_invalid"
+    }
+  ]
+}

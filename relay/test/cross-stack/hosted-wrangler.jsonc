@@ -1,0 +1,22 @@
+// SPDX-License-Identifier: MIT
+{
+  "name": "unbound-hosted-cross-stack-local",
+  "main": "hosted-worker.ts",
+  "compatibility_date": "2026-09-01",
+  "compatibility_flags": ["nodejs_compat", "enable_request_signal"],
+  "durable_objects": { "bindings": [
+    { "name": "GATEWAY_RELAY", "class_name": "GatewayRelay" },
+    { "name": "GATEWAY_DIRECTORY", "class_name": "GatewayDirectory" },
+    { "name": "RELAY_ACCOUNT", "class_name": "RelayAccount" },
+    { "name": "ABUSE_GUARD", "class_name": "AbuseGuard" }
+  ] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["GatewayRelay", "GatewayDirectory", "AbuseGuard", "RelayAccount"] }],
+  "vars": {
+    "CLOUD_PLAN_ENFORCEMENT": "off", "GUEST_ADMISSION_MODE": "on",
+    "HERMES_APNS_ENABLED": "false", "RELAY_TEST_MODE": "true",
+    "RELAY_OPERATIONS_MODE": "serving",
+    "SUPABASE_PUBLISHABLE_KEY": "synthetic-cross-stack-publishable",
+    "RELAY_ABUSE_KEY": "synthetic-cross-stack-abuse-key-over-32-bytes"
+  },
+  "observability": { "enabled": false }
+}

@@ -1,0 +1,13 @@
+<!-- SPDX-License-Identifier: MIT -->
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- The synthetic engine cannot dispatch provider/network traffic. -->
+    <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
+    <application android:name="com.marko.unboundchat.schedule.AgentScheduleProbeApplication"
+        tools:replace="android:name">
+        <provider android:name="androidx.startup.InitializationProvider"
+            android:authorities="${applicationId}.androidx-startup" tools:node="merge">
+            <meta-data android:name="androidx.work.WorkManagerInitializer" tools:node="remove" />
+        </provider>
+    </application>
+</manifest>

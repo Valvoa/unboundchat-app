@@ -1,0 +1,510 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light dark">
+    <meta
+      name="description"
+      content="Offline review lab for the Unbound Design System v3 candidate."
+    >
+    <title>Unbound Design System v3</title>
+    <link rel="stylesheet" href="styles.css">
+    <script defer src="app.js"></script>
+  </head>
+  <body class="is-initializing" data-theme="light" data-accent="cobalt" data-viewport="desktop" data-motion="full">
+    <script>
+      (() => {
+        const allowed = {
+          theme: ["light", "dark"],
+          accent: ["cobalt", "violet", "forest", "teal", "crimson", "amber", "cyan", "magenta"],
+          viewport: ["desktop", "mobile"],
+          motion: ["full", "reduced"],
+        };
+        let stored = {};
+        try {
+          stored = JSON.parse(localStorage.getItem("unbound-design-system-v3-candidate-07") || "{}");
+        } catch (_) {}
+        const query = new URLSearchParams(location.search);
+        Object.entries(allowed).forEach(([key, values]) => {
+          const value = query.get(key) || stored[key];
+          if (values.includes(value)) document.body.dataset[key] = value;
+        });
+      })();
+    </script>
+    <svg class="icon-sprite" aria-hidden="true">
+      <symbol id="i-spark" viewBox="0 0 24 24"><path d="M12 2.8c.8 4.2 2.8 6.4 7.2 7.2-4.4.8-6.4 3-7.2 7.2-.8-4.2-2.8-6.4-7.2-7.2 4.4-.8 6.4-3 7.2-7.2Z"/><path d="M19 16.2c.3 1.8 1.2 2.7 3 3-1.8.3-2.7 1.2-3 3-.3-1.8-1.2-2.7-3-3 1.8-.3 2.7-1.2 3-3Z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.8" cy="10.8" r="6.7"/><path d="m16 16 4.5 4.5"/></symbol>
+      <symbol id="i-chat" viewBox="0 0 24 24"><path d="M20 15.5a3 3 0 0 1-3 3H9l-5 3v-14a3 3 0 0 1 3-3h10a3 3 0 0 1 3 3v8Z"/></symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1-2.8 2.8-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.6v.2h-4V21a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1L4.2 17l.1-.1a1.7 1.7 0 0 0 .3-1.9A1.7 1.7 0 0 0 3 14H2.8v-4H3a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9L4.2 7 7 4.2l.1.1A1.7 1.7 0 0 0 9 4.6a1.7 1.7 0 0 0 1-1.6v-.2h4V3a1.7 1.7 0 0 0 1 1.6 1.7 1.7 0 0 0 1.9-.3l.1-.1L19.8 7l-.1.1a1.7 1.7 0 0 0-.3 1.9 1.7 1.7 0 0 0 1.6 1h.2v4H21a1.7 1.7 0 0 0-1.6 1Z"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M20.3 15.2A8.5 8.5 0 0 1 8.8 3.7a8.5 8.5 0 1 0 11.5 11.5Z"/></symbol>
+      <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></symbol>
+      <symbol id="i-mobile" viewBox="0 0 24 24"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></symbol>
+      <symbol id="i-arrow-up" viewBox="0 0 24 24"><path d="m6 11 6-6 6 6M12 5v14"/></symbol>
+      <symbol id="i-paperclip" viewBox="0 0 24 24"><path d="m9.5 12.5 5.8-5.8a3.2 3.2 0 1 1 4.5 4.5l-8.2 8.2a5 5 0 1 1-7.1-7.1l8-8"/></symbol>
+      <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 6h7M15 6h5M4 12h3M11 12h9M4 18h10M18 18h2"/><circle cx="13" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="16" cy="18" r="2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4.2 4.2L19 6.5"/></symbol>
+      <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></symbol>
+      <symbol id="i-file" viewBox="0 0 24 24"><path d="M6 2.8h8l4 4V21H6V2.8Z"/><path d="M14 2.8v4h4M9 12h6M9 16h6"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3 2.8 20h18.4L12 3Z"/><path d="M12 9v5M12 17.5h.01"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6.1 8a7 7 0 0 1 11.5-1.5L20 9M4 15l2.4 2.5A7 7 0 0 0 18 16"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="m11 12 9-9M16 7l2 2M13 10l2 2"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 2.8 20 6v5c0 5.2-3.4 8.7-8 10.2C7.4 19.7 4 16.2 4 11V6l8-3.2Z"/><path d="m8.5 12 2.2 2.2 4.8-5"/></symbol>
+      <symbol id="i-brain" viewBox="0 0 24 24"><path d="M9 5.2A3.2 3.2 0 0 0 3.8 8a3.3 3.3 0 0 0 .6 5.9A3.2 3.2 0 0 0 9 18.8M15 5.2A3.2 3.2 0 0 1 20.2 8a3.3 3.3 0 0 1-.6 5.9 3.2 3.2 0 0 1-4.6 4.9M9 4v16M15 4v16M9 8h2M13 12h2M9 16h2"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6h7l2 2h9v11H3V6Z"/></symbol>
+      <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="10" r="2"/><path d="m5 18 5-5 3 3 2-2 4 4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></symbol>
+      <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m9 5 7 7-7 7"/></symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="8" y="3" width="8" height="12" rx="4"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8 21h8"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-2.9-5.6 2.9 1.1-6.2L3 9.6l6.2-.9L12 3Z"/></symbol>
+      <symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4.5 21a7.5 7.5 0 0 1 15 0"/></symbol>
+      <symbol id="i-plug" viewBox="0 0 24 24"><path d="m8 3 2 5M16 3l-2 5M7 8h10v2a5 5 0 0 1-5 5v6M8 21h8"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M18 9a6 6 0 0 0-12 0c0 7-3 7-3 7h18s-3 0-3-7M10 20h4"/></symbol>
+      <symbol id="i-database" viewBox="0 0 24 24"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></symbol>
+    </svg>
+
+    <div class="lab-shell">
+      <aside class="lab-rail" aria-label="Design system navigation">
+        <a class="brand" href="#foundations" aria-label="Unbound design system home">
+          <span class="brand-mark vector-brand-mark"><img src="../assets/icons/logo.svg" alt=""></span>
+          <span class="brand-copy"><strong>Unbound</strong><small>Design system v3</small></span>
+        </a>
+
+        <nav class="lab-nav">
+          <a href="#foundations" data-route="foundations"><span>01</span> Foundations</a>
+          <a href="#components" data-route="components"><span>02</span> Components</a>
+          <a href="#templates" data-route="templates"><span>03</span> Templates</a>
+          <a href="#motion" data-route="motion"><span>04</span> Motion & guidance</a>
+        </nav>
+
+        <div class="candidate-note">
+          <span class="status-dot"></span>
+          <div><strong>Approved direction</strong><small>Open mark · onboarding · agent states</small></div>
+        </div>
+      </aside>
+
+      <div class="lab-content">
+        <header class="lab-toolbar">
+          <div class="toolbar-title">
+            <button class="rail-toggle icon-button" type="button" data-toggle-rail aria-label="Toggle navigation">
+              <svg><use href="#i-sliders"></use></svg>
+            </button>
+            <div><small>Unbound / v3 candidate</small><strong data-page-title>Foundations</strong></div>
+          </div>
+
+          <div class="toolbar-controls" aria-label="Preview controls">
+            <div class="segmented compact" role="group" aria-label="Color scheme">
+              <button type="button" data-set-theme="light" aria-label="Light theme"><svg><use href="#i-sun"></use></svg></button>
+              <button type="button" data-set-theme="dark" aria-label="Dark theme"><svg><use href="#i-moon"></use></svg></button>
+            </div>
+            <label class="select-control">
+              <span class="accent-dot"></span>
+              <select data-accent-select aria-label="Accent color">
+                <option value="cobalt">Cobalt</option>
+                <option value="violet">Violet</option>
+                <option value="forest">Forest</option>
+                <option value="teal">Teal</option>
+                <option value="crimson">Crimson</option>
+                <option value="amber">Amber</option>
+                <option value="cyan">Cyan</option>
+                <option value="magenta">Magenta</option>
+              </select>
+            </label>
+            <div class="segmented compact viewport-control" role="group" aria-label="Preview viewport">
+              <button type="button" data-set-viewport="desktop" aria-label="Desktop 1280 by 800"><svg><use href="#i-monitor"></use></svg></button>
+              <button type="button" data-set-viewport="mobile" aria-label="Mobile 412 by 892"><svg><use href="#i-mobile"></use></svg></button>
+            </div>
+            <button class="motion-toggle compact-button" type="button" data-toggle-motion aria-pressed="false">
+              Motion <span data-motion-label>On</span>
+            </button>
+          </div>
+        </header>
+
+        <main class="lab-main">
+          <section class="lab-page" data-page="foundations" aria-labelledby="foundations-title">
+            <div class="page-intro editorial-intro">
+              <div>
+                <p class="eyebrow">Refine, don’t reinvent</p>
+                <h1 id="foundations-title">Calmer surfaces.<br><em>Clearer hierarchy.</em></h1>
+              </div>
+              <p>
+                A more deliberate expression of the current UnboundChat product: quiet canvas,
+                crisp working surfaces, one useful accent, and motion that explains state without
+                competing with the conversation.
+              </p>
+            </div>
+
+            <div class="principle-strip" aria-label="Design principles">
+              <article><span>01</span><strong>Content owns the room</strong><p>Chrome recedes. Messages, work, and decisions stay primary.</p></article>
+              <article><span>02</span><strong>Depth earns its place</strong><p>Boundaries and tonal steps replace decorative glow.</p></article>
+              <article><span>03</span><strong>Motion has a job</strong><p>Transitions confirm location, causality, or progress.</p></article>
+              <article><span>04</span><strong>Privacy feels composed</strong><p>Trust is expressed through clarity, not security theatre.</p></article>
+            </div>
+
+            <div class="section-heading"><div><p class="eyebrow">Color</p><h2>Semantic surface ladder</h2></div><p>Seven neutral stops make density legible without tinting every container.</p></div>
+            <div class="surface-ladder">
+              <article class="swatch swatch-canvas"><span></span><strong>Canvas</strong><code>--canvas</code></article>
+              <article class="swatch swatch-chrome"><span></span><strong>Chrome</strong><code>--chrome</code></article>
+              <article class="swatch swatch-surface"><span></span><strong>Surface</strong><code>--surface</code></article>
+              <article class="swatch swatch-raised"><span></span><strong>Raised</strong><code>--surface-raised</code></article>
+              <article class="swatch swatch-interactive"><span></span><strong>Interactive</strong><code>--surface-interactive</code></article>
+              <article class="swatch swatch-border"><span></span><strong>Border</strong><code>--border-subtle</code></article>
+              <article class="swatch swatch-border-strong"><span></span><strong>Strong border</strong><code>--border-strong</code></article>
+            </div>
+
+            <div class="section-heading"><div><p class="eyebrow">Accent</p><h2>Eight voices, one grammar</h2></div><p>Accent communicates selection, progress, and character—not general decoration.</p></div>
+            <div class="accent-grid">
+              <button type="button" data-set-accent="cobalt"><span class="accent-sample cobalt"></span><strong>Cobalt</strong><code>#2D5BD9</code></button>
+              <button type="button" data-set-accent="violet"><span class="accent-sample violet"></span><strong>Violet</strong><code>#7657D5</code></button>
+              <button type="button" data-set-accent="forest"><span class="accent-sample forest"></span><strong>Forest</strong><code>#188563</code></button>
+              <button type="button" data-set-accent="teal"><span class="accent-sample teal"></span><strong>Teal</strong><code>#0D8F88</code></button>
+              <button type="button" data-set-accent="crimson"><span class="accent-sample crimson"></span><strong>Crimson</strong><code>#C63D58</code></button>
+              <button type="button" data-set-accent="amber"><span class="accent-sample amber"></span><strong>Amber</strong><code>#B67A22</code></button>
+              <button type="button" data-set-accent="cyan"><span class="accent-sample cyan"></span><strong>Cyan</strong><code>#168AAD</code></button>
+              <button type="button" data-set-accent="magenta"><span class="accent-sample magenta"></span><strong>Magenta</strong><code>#A64DAF</code></button>
+            </div>
+
+            <div class="two-column token-columns">
+              <section class="specimen-card typography-specimen">
+                <div class="specimen-label"><span>Typography</span><code>Inter + Instrument Serif</code></div>
+                <p class="type-display">Private by design.<br><em>Powerful by choice.</em></p>
+                <p class="type-title">Your AI, without the audience.</p>
+                <p class="type-body">UnboundChat keeps the interface precise and familiar while giving important moments a warmer editorial voice.</p>
+                <p class="type-label">LABEL / 12 · MEDIUM · 0.08em</p>
+                <p class="type-code">agent.run.status = “working”</p>
+              </section>
+              <section class="specimen-card density-specimen">
+                <div class="specimen-label"><span>Geometry</span><code>4 px base</code></div>
+                <div class="measure-row"><span>Space</span><i class="m4"></i><i class="m8"></i><i class="m12"></i><i class="m16"></i><i class="m24"></i><i class="m32"></i></div>
+                <div class="radius-row"><span>Radius</span><i>8</i><i>12</i><i>16</i><i>24</i><i>∞</i></div>
+                <div class="elevation-row"><span>Depth</span><i class="depth-0">0</i><i class="depth-1">1</i><i class="depth-2">2</i></div>
+                <div class="motion-scale"><span>Motion</span><strong>120</strong><i></i><strong>220</strong><i></i><strong>320</strong><i></i><strong>480 ms</strong></div>
+              </section>
+            </div>
+
+            <div class="section-heading"><div><p class="eyebrow">Application</p><h2>Accent is a signal</h2></div><p>The same chroma scales from a whisper to a decisive action.</p></div>
+            <div class="accent-application">
+              <article><span class="tone normal"></span><strong>Normal</strong><code>9% / 15%</code><p>Subtle selected surface</p></article>
+              <article><span class="tone strong"></span><strong>Strong</strong><code>14% / 22%</code><p>Active state and emphasis</p></article>
+              <article><span class="tone bordered"></span><strong>Border</strong><code>28% / 38%</code><p>Focus and bounded status</p></article>
+              <article><span class="tone solid"><svg><use href="#i-check"></use></svg></span><strong>Solid</strong><code>100%</code><p>Primary action only</p></article>
+            </div>
+          </section>
+
+          <section class="lab-page" data-page="components" aria-labelledby="components-title" hidden>
+            <div class="page-intro">
+              <div><p class="eyebrow">Reusable language</p><h1 id="components-title">Components</h1></div>
+              <p>Every control has one visual job, a visible focus state, and a calm default. Samples are live: tab through, type, open the dialog, and switch themes.</p>
+            </div>
+
+            <div class="component-grid">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Actions</span><h2>Buttons</h2></div><code>44 px default</code></div>
+                <div class="component-row wrap">
+                  <button class="button primary" type="button"><svg><use href="#i-plus"></use></svg>New chat</button>
+                  <button class="button secondary" type="button">Continue</button>
+                  <button class="button quiet" type="button">Not now</button>
+                  <button class="button danger" type="button"><svg><use href="#i-x"></use></svg>Remove API key</button>
+                  <button class="button primary" type="button" disabled>Working…</button>
+                  <button class="icon-button surface" type="button" aria-label="Settings"><svg><use href="#i-settings"></use></svg></button>
+                </div>
+              </section>
+
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Input</span><h2>Fields & selection</h2></div><code>12 px radius</code></div>
+                <div class="field-grid">
+                  <label class="field"><span>Workspace name</span><input value="Product direction" aria-label="Workspace name"></label>
+                  <label class="field"><span>API key</span><span class="input-with-icon"><svg><use href="#i-key"></use></svg><input type="password" value="unbound-secret" aria-label="API key"></span><small>Stored on this device.</small></label>
+                  <label class="check-control"><input type="checkbox" checked><span><svg><use href="#i-check"></use></svg></span><strong>Include citations</strong></label>
+                  <label class="switch-control"><span><strong>Memory</strong><small>Use saved preferences</small></span><input type="checkbox" checked><i></i></label>
+                </div>
+              </section>
+
+              <section class="component-card">
+                <div class="component-heading"><div><span>Status</span><h2>Chips</h2></div></div>
+                <div class="component-row wrap">
+                  <span class="chip accent"><span></span>Selected</span>
+                  <span class="chip success"><span></span>Connected</span>
+                  <span class="chip warning"><span></span>Needs attention</span>
+                  <span class="chip neutral">Free plan</span>
+                </div>
+              </section>
+
+              <section class="component-card">
+                <div class="component-heading"><div><span>Feedback</span><h2>Notice</h2></div></div>
+                <div class="notice"><span class="notice-icon"><svg><use href="#i-shield"></use></svg></span><div><strong>Your key stays local</strong><p>It is encrypted before it reaches device storage.</p></div></div>
+              </section>
+
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Conversation</span><h2>Messages & composer</h2></div></div>
+                <div class="message-demo">
+                  <div class="message-row user"><div class="message-bubble">Turn these notes into a crisp launch brief.</div></div>
+                  <div class="message-row assistant"><span class="assistant-mark"><svg><use href="#i-spark"></use></svg></span><div><p>Lead with the customer outcome, then make the rollout easy to scan.</p><div class="citation-row"><span>1</span><span>2</span><small>2 sources</small></div></div></div>
+                  <div class="composer compact-composer"><button class="icon-button" type="button" aria-label="Attach a file"><svg><use href="#i-paperclip"></use></svg></button><span>Ask anything…</span><button class="send-button" type="button" aria-label="Send"><svg><use href="#i-arrow-up"></use></svg></button></div>
+                </div>
+              </section>
+
+              <section class="component-card">
+                <div class="component-heading"><div><span>Empty state</span><h2>Useful, not vacant</h2></div></div>
+                <div class="empty-state"><span><svg><use href="#i-chat"></use></svg></span><strong>No conversations yet</strong><p>Start a chat and it will appear here.</p><button class="button secondary small" type="button">New chat</button></div>
+              </section>
+
+              <section class="component-card">
+                <div class="component-heading"><div><span>Overlay</span><h2>Dialog</h2></div></div>
+                <div class="dialog-sample"><div><span class="mini-dialog-icon"><svg><use href="#i-chat"></use></svg></span><p><strong>Editing stays reversible.</strong><br><small>Keep the decision close to its context.</small></p></div><button class="button secondary" type="button" data-open-dialog>Open dialog</button></div>
+              </section>
+            </div>
+          </section>
+
+          <section class="lab-page templates-page" data-page="templates" aria-labelledby="templates-title" hidden>
+            <div class="page-intro templates-intro">
+              <div><p class="eyebrow">Latest Flutter source only</p><h1 id="templates-title">Screen templates</h1></div>
+              <div class="template-summary"><strong>Ready for implementation handoff.</strong><span>Open mark, onboarding, and three agent states are retained.</span></div>
+            </div>
+
+            <div class="component-grid" data-runtime-pattern="hermes-management" aria-labelledby="hermes-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="hermes-runtime-title">Hermes management</h2></div><code>Flutter Settings leaf</code></div>
+                <div class="notice"><span class="notice-icon"><svg><use href="#i-plug"></use></svg></span><div><strong>One entry, one ordinary leaf.</strong><p>Chat settings places Hermes after Agent Mode defaults and before Folders. Chats remain ordinary conversation rows.</p></div></div>
+                <div class="component-row wrap"><span class="chip accent"><span></span>Explicit enrollment</span><span class="chip neutral">Manual refresh</span><span class="chip neutral">Fresh / last known</span><span class="chip warning"><span></span>Recovery-aware cleanup</span></div>
+                <div class="field-grid">
+                  <div class="field"><span>Enrollment sequence</span><code>hermes auth status nous</code><code>hermes auth add nous --type oauth</code><small>Create a short-lived code, copy the safe helper command, restart Hermes separately, then refresh agents once.</small></div>
+                  <div class="field"><span>Ownership boundary</span><strong>Archive keeps local messages. Relay delete and revoke do not erase copies saved on devices or the Hermes computer.</strong><small>Removing a Hermes conversation from Chats deletes only this device's saved copy.</small></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="component-grid" data-runtime-pattern="hermes-rich-chat" aria-labelledby="hermes-rich-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="hermes-rich-runtime-title">Rich Hermes chat</h2></div><code>Flutter conversation route</code></div>
+                <div class="notice"><span class="notice-icon"><svg><use href="#i-chat"></use></svg></span><div><strong>The ordinary chat design, with Hermes controls.</strong><p>The current Flutter chat supplies the canvas, header, composer, user bubbles and unboxed assistant text. Saved message format selects literal text or authenticated Markdown. Remote Markdown images stay blocked, and diagram source remains readable code.</p></div></div>
+                <div class="component-row wrap"><span class="chip accent"><span></span>Durable reply</span><span class="chip neutral">Read-only reactions</span><span class="chip neutral">Typing / working</span><span class="chip warning"><span></span>Recovery-aware delivery</span></div>
+                <div class="field-grid">
+                  <div class="field"><span>Reply continuity</span><strong>A removable reply banner keeps the draft in place.</strong><small>Reply previews use saved local author and content, navigate to the stable transcript item, and show an explicit unavailable state when the target is gone.</small></div>
+                  <div class="field"><span>Dense transcript states</span><strong>Search, streamed full edits, Retry, Cancel, Send again, gap notices, and delivery state stay on the existing route.</strong><small>Generic typing or working status remains temporary and outside transcript history.</small></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="component-grid" data-runtime-pattern="hermes-controls" aria-labelledby="hermes-controls-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="hermes-controls-runtime-title">Hermes controls and linked chats</h2></div><code>Flutter conversation route</code></div>
+                <div class="notice"><span class="notice-icon"><svg><use href="#i-chat"></use></svg></span><div><strong>Authenticated choices stay in their transcript context.</strong><p>Prompt options preserve relay wording, freeze after any local attempt, and report submission separately from execution. Direct Stop remains distinct from delivery Cancel.</p></div></div>
+                <div class="component-row wrap"><span class="chip accent"><span></span>Prompt choices</span><span class="chip neutral">Static command help</span><span class="chip neutral">Saved parent link</span><span class="chip warning"><span></span>Authority checked on action</span></div>
+                <div class="field-grid">
+                  <div class="field"><span>Composer ownership</span><strong>/steer and /queue preserve the complete draft; /stop and /retry require an empty draft.</strong><small>Help inserts and focuses only. It never sends, parses, or invents a command result. Scheduling remains ordinary chat guidance.</small></div>
+                  <div class="field"><span>Linked continuity</span><strong>A child can open its saved local parent after an exact account, gateway, route, and topology check.</strong><small>Missing local parents are unavailable. Archived, revoked, or offline saved history remains readable.</small></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="component-grid" data-runtime-pattern="hermes-media" aria-labelledby="hermes-media-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>A3 synthetic testing · media off by default</span><h2 id="hermes-media-runtime-title">Hermes files and voice</h2></div><code>Existing conversation route</code></div>
+                <p>Use the ordinary Flutter chat's Add, mic and Send controls and attachment treatment. Omit only inapplicable API controls. The composer has no permanent test or implementation hint.</p>
+                <div class="field-grid">
+                  <div class="field"><span>One selected file</span><strong>quarterly-notes-with-a-long-name.txt</strong><small>Optional caption · up to 25 MiB · Remove before sending</small></div>
+                  <div class="field"><span>Voice recording</span><strong>Recording · Stop · Cancel</strong><small>60-second limit. Hermes owns transcription. Picked audio remains audio.</small></div>
+                  <div class="field"><span>Saved attachment</span><strong>View image · Play · Save to device · Share</strong><small>Video and documents never open automatically. Files remain owned through playback and export.</small></div>
+                  <div class="field"><span>Unavailable file</span><strong>Retry · Skip this file</strong><small>A file error never means a saved file or a user decline. A receipt never proves Hermes consumed the file.</small></div>
+                </div>
+              </section>
+            </div>
+
+            <div class="component-grid" data-runtime-pattern="conversation-list" aria-labelledby="conversation-list-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="conversation-list-runtime-title">One list for agents and models</h2></div><code>Phase 1 · Flutter</code></div>
+                <p>One activity order and device-local archive. Search includes archived chats. Compact 1.5.170 rows show an avatar with an unread dot, one-line title, an optional one-line grey preview with ellipsis, and right-aligned time. Long press opens actions; swipe deletes or bookmarks. Archived appears only when it has chats.</p>
+                <div class="component-row wrap"><span class="chip neutral">Archive</span><span class="chip neutral">Small status icon with spoken label</span></div>
+                <p>Pending and unknown deletes block sends. A rejection keeps saved history. Delete removes the app copy across devices; the agent’s history, files, memory and jobs stay on its server.</p>
+              </section>
+            </div>
+            <div class="component-grid" data-runtime-pattern="model-picker-hermes" aria-labelledby="engine-picker-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="engine-picker-runtime-title">Model picker with Hermes filter</h2></div><code>Phase 1 · Flutter</code></div>
+                <div class="component-row wrap"><span class="chip neutral">All</span><span class="chip accent">Hermes</span><span class="chip neutral">Favorites</span></div>
+                <p>One picker keeps the 1.5.170 model catalog with search, filters, favorites and prices. Its Hermes filter lists saved agents as model-style rows; there is no intermediate sheet. Cached availability remains explicit. An agent choice opens an unsaved composer. The first message saves the conversation and outbox together. A different engine opens a new chat; an ordinary model chat retains its model-switch behavior.</p>
+              </section>
+            </div>
+            <div class="component-grid" data-runtime-pattern="chat-home" aria-labelledby="chat-home-runtime-title">
+              <section class="component-card span-2">
+                <div class="component-heading"><div><span>Implemented runtime pattern</span><h2 id="chat-home-runtime-title">Home and conversation list: restored 1.5.170</h2></div><code>Phase 1 · Flutter</code></div>
+                <div class="component-row wrap"><span class="chip neutral">Conversations</span><span class="chip neutral">Long press for actions</span></div>
+                <p>Home always opens the existing conversations layout inside the startup and lock shell. Split layouts keep their sidebar and chat. Fresh installs use the same Home. There is no Home mode or switch card. The old device-only preference is removed once with a structured log. Focus, RTL and reduced motion retain every action and state.</p>
+              </section>
+            </div>
+
+            <div class="template-browser" aria-label="Choose a screen template">
+              <div class="template-group retained-template-group">
+                <div class="template-group-heading"><strong>Retained direction</strong><small>Continue refining these screens</small></div>
+                <div class="template-buttons">
+                  <button class="active" type="button" data-set-template="onboarding">Onboarding</button>
+                  <button type="button" data-set-template="agent-live">Agent · Live run</button>
+                  <button type="button" data-set-template="agent-attention">Agent · Permission</button>
+                  <button type="button" data-set-template="agent-terminal">Agent · Failed</button>
+                </div>
+              </div>
+              <details class="rejected-template-group" data-rejected-templates>
+                <summary><span><strong>Rejected references</strong><small>8 screens · comparison only · do not port</small></span><svg aria-hidden="true"><use href="#i-chevron"></use></svg></summary>
+                <div class="template-buttons">
+                  <button type="button" data-set-template="chats-home">Chats</button>
+                  <button type="button" data-set-template="chat-empty">Chat · Empty</button>
+                  <button type="button" data-set-template="chat-populated">Chat · Conversation</button>
+                  <button type="button" data-set-template="settings">Settings</button>
+                  <button type="button" data-set-template="assistant">Assistant</button>
+                  <button type="button" data-set-template="models">Models</button>
+                  <button type="button" data-set-template="search">Search</button>
+                  <button type="button" data-set-template="subscription">Subscription</button>
+                </div>
+              </details>
+            </div>
+            <div class="template-controls">
+              <label class="select-control large template-select-fallback"><span>Screen</span><select data-template-select aria-label="Choose screen template">
+                <optgroup label="Retained"><option value="onboarding">Onboarding</option><option value="agent-live">Agent · Live run</option><option value="agent-attention">Agent · Permission</option><option value="agent-terminal">Agent · Failed</option></optgroup>
+                <optgroup label="Rejected references"><option value="chats-home">Chats · Home</option><option value="chat-empty">Chat · Empty</option><option value="chat-populated">Chat · Conversation</option><option value="settings">Settings</option><option value="assistant">Assistant</option><option value="models">Models</option><option value="search">Search</option><option value="subscription">Subscription</option></optgroup>
+              </select></label>
+              <span class="viewport-readout" data-viewport-readout>1280 × 800</span>
+            </div>
+
+            <div class="preview-area">
+              <div class="preview-shell" data-preview-shell>
+                <div class="preview-topline"><span><i></i><i></i><i></i></span><strong data-preview-name>Onboarding</strong><small data-preview-size>1280 × 800</small></div>
+                <div class="app-preview">
+                  <template id="workspace-sidebar-template">
+                    <div class="app-logo"><img src="../assets/icons/logo.png" alt=""><span><strong>UnboundChat</strong><small>FREE</small></span></div>
+                    <button class="sidebar-new" type="button"><svg><use href="#i-plus"></use></svg><span>New chat</span></button>
+                    <label class="sidebar-search"><svg><use href="#i-search"></use></svg><input type="search" placeholder="Search conversations" aria-label="Search conversations"><kbd>Ctrl K</kbd></label>
+                    <button class="upgrade-nudge" type="button"><span><svg><use href="#i-spark"></use></svg></span><span><strong>Get more with Pro</strong><small>Agent runs, sync, and more</small></span><svg><use href="#i-chevron"></use></svg></button>
+                    <nav class="sidebar-filters" aria-label="Chat filters"><a class="active"><svg><use href="#i-chat"></use></svg><span>All chats</span><strong>27</strong></a><a><svg><use href="#i-star"></use></svg><span>Favorites</span><strong>6</strong></a></nav>
+                    <div class="sidebar-collections"><small>Folders</small><button type="button"><span class="collection-dot cobalt"></span>Work <strong>9</strong></button><button type="button"><span class="collection-dot forest"></span>Personal <strong>7</strong></button><small>Projects</small><button type="button"><svg><use href="#i-folder"></use></svg>Unbound launch <strong>5</strong></button></div>
+                    <div class="conversation-list"><div class="sidebar-section-heading"><span>Recent</span><strong>27</strong></div><div data-sidebar-chats></div></div>
+                    <button class="sidebar-profile" type="button"><span>A</span><span><strong>Alex</strong><small>Synced · Free plan</small></span><span class="settings-label"><svg><use href="#i-settings"></use></svg>Settings</span></button>
+                  </template>
+
+                  <section class="app-template workspace-template home-template" data-template="chats-home" hidden>
+                    <aside class="app-sidebar" data-workspace-sidebar></aside>
+                    <main class="chats-home-main">
+                      <header class="home-mobile-head"><div class="home-brand"><img src="../assets/icons/logo.png" alt=""><span><strong>UnboundChat</strong><small>FREE</small></span></div><button class="icon-button" type="button" aria-label="Open settings"><svg><use href="#i-settings"></use></svg></button></header>
+                      <div class="home-scroll">
+                        <div class="home-title-row"><div><p class="eyebrow">Your workspace</p><h2>All chats</h2><p>27 conversations across work, projects, and everyday questions.</p></div><button class="button primary" type="button"><svg><use href="#i-plus"></use></svg>New chat</button></div>
+                        <label class="home-search"><svg><use href="#i-search"></use></svg><input type="search" placeholder="Search 27 conversations" aria-label="Search 27 conversations"><kbd>Ctrl K</kbd></label>
+                        <div class="home-filters"><button class="active" type="button"><svg><use href="#i-chat"></use></svg><span>All chats</span><strong>27</strong></button><button type="button"><svg><use href="#i-star"></use></svg><span>Favorites</span><strong>6</strong></button></div>
+                        <section class="home-collections"><div class="home-section-heading"><div><p class="eyebrow">Organize</p><h3>Folders & projects</h3></div><button class="button quiet small" type="button">Manage</button></div><div><button type="button"><span class="collection-icon work"><svg><use href="#i-folder"></use></svg></span><span><strong>Work</strong><small>9 chats</small></span></button><button type="button"><span class="collection-icon personal"><svg><use href="#i-folder"></use></svg></span><span><strong>Personal</strong><small>7 chats</small></span></button><button type="button"><span class="collection-icon project"><svg><use href="#i-folder"></use></svg></span><span><strong>Unbound launch</strong><small>Project · 5 chats</small></span></button></div></section>
+                        <section class="home-recent"><div class="home-section-heading"><div><p class="eyebrow">Recent</p><h3>Conversations</h3></div><span>27 total</span></div><div class="home-conversation-list" data-home-chats></div></section>
+                      </div>
+                    </main>
+                  </section>
+
+                  <section class="app-template workspace-template" data-template="chat-empty" hidden>
+                    <aside class="app-sidebar" data-workspace-sidebar></aside>
+                    <main class="chat-main empty-chat">
+                      <header class="chat-header"><button class="mobile-only icon-button" type="button" aria-label="Open navigation"><svg><use href="#i-chat"></use></svg></button><button class="model-selector" type="button" title="Claude 4.5 Sonnet · Anthropic via OpenRouter"><span class="provider-logo provider-anthropic" aria-hidden="true"></span><span><strong>Claude 4.5 Sonnet</strong><small>Anthropic · OpenRouter</small></span><svg><use href="#i-chevron"></use></svg></button><div class="chat-header-actions"><button class="icon-button" type="button" aria-label="Search this chat"><svg><use href="#i-search"></use></svg></button><button class="icon-button" type="button" aria-label="Chat options"><svg><use href="#i-more"></use></svg></button></div></header>
+                      <div class="empty-chat-content"><h2>Good evening, Alex</h2><p>What are you exploring today?</p><div class="prompt-grid"><button><svg><use href="#i-file"></use></svg><span><strong>Write a story</strong><small>Create a scene, outline, or first draft</small></span></button><button><svg><use href="#i-brain"></use></svg><span><strong>Explain a topic</strong><small>Break down something complex</small></span></button><button><svg><use href="#i-settings"></use></svg><span><strong>Help with code</strong><small>Debug, review, or plan a change</small></span></button><button><svg><use href="#i-file"></use></svg><span><strong>Summarize text</strong><small>Pull out the important points</small></span></button></div></div>
+                      <div class="chat-compose-wrap"><div class="composer"><textarea aria-label="Message" placeholder="Ask anything"></textarea><div class="composer-actions"><div class="composer-tools"><button class="composer-tool" type="button" aria-label="Add to chat"><svg><use href="#i-plus"></use></svg><span>Add</span></button><button class="composer-tool" type="button" aria-label="Web Search"><svg><use href="#i-globe"></use></svg><span>Web</span></button><button class="composer-tool" type="button" aria-label="Deep Research" title="Deep Research"><svg><use href="#i-brain"></use></svg><span>Research</span></button><button class="composer-tool" type="button" aria-label="Agent Mode"><svg><use href="#i-spark"></use></svg><span>Agent</span></button></div><div class="composer-submit"><button class="composer-tool voice-tool" type="button" aria-label="Voice input"><svg><use href="#i-mic"></use></svg><span>Voice</span></button><button class="send-button" type="button" aria-label="Send"><svg><use href="#i-arrow-up"></use></svg></button></div></div></div><small>AI can make mistakes. Check important information.</small></div>
+                    </main>
+                  </section>
+
+                  <section class="app-template workspace-template" data-template="chat-populated" hidden>
+                    <aside class="app-sidebar" data-workspace-sidebar></aside>
+                    <main class="chat-main populated-chat">
+                      <header class="chat-header"><button class="mobile-only icon-button" type="button" aria-label="Open navigation"><svg><use href="#i-chat"></use></svg></button><button class="model-selector" type="button" title="Gemini 3.1 Pro Preview · Google via OpenRouter"><span class="provider-logo provider-google" aria-hidden="true"></span><span><strong>Gemini 3.1 Pro Preview</strong><small>Google · OpenRouter</small></span><svg><use href="#i-chevron"></use></svg></button><div class="chat-header-actions"><button class="project-button" type="button"><svg><use href="#i-folder"></use></svg>Unbound launch</button><button class="icon-button" type="button" aria-label="Search this chat"><svg><use href="#i-search"></use></svg></button><button class="icon-button" type="button" aria-label="Chat options"><svg><use href="#i-more"></use></svg></button></div></header>
+                      <div class="thread"><div class="thread-date">Today</div><div class="message-row user"><div><div class="attachment-pill"><svg><use href="#i-file"></use></svg><span><strong>launch-brief.pdf</strong><small>180 KB · PDF</small></span></div><div class="message-bubble">Turn these notes into a crisp launch brief for the team.</div><small class="message-time">10:30</small></div></div><div class="message-row assistant"><span class="assistant-mark"><svg><use href="#i-spark"></use></svg></span><div class="assistant-copy"><p>Lead with the customer outcome, then make the rollout easy to scan.</p><p>Keep the first release focused. Frame it around three decisions:</p><ol><li><strong>Who it helps</strong> — the team that needs a dependable research workspace.</li><li><strong>What ships</strong> — the smallest coherent set of capabilities.</li><li><strong>How we learn</strong> — observable signals, reviewed after two weeks.</li></ol><div class="message-tools"><button>Edit</button><button>Copy</button><button>Regenerate</button><span>10:31</span></div></div></div></div>
+                      <div class="chat-compose-wrap"><div class="composer"><textarea aria-label="Follow up" placeholder="Message Unbound"></textarea><div class="composer-actions"><div class="composer-tools"><button class="composer-tool" type="button" aria-label="Add to chat"><svg><use href="#i-plus"></use></svg><span>Add</span></button><button class="composer-tool" type="button" aria-label="Web Search"><svg><use href="#i-globe"></use></svg><span>Web</span></button><button class="composer-tool active" type="button" aria-label="Deep Research" title="Deep Research"><svg><use href="#i-brain"></use></svg><span>Research</span></button><button class="composer-tool" type="button" aria-label="Agent Mode"><svg><use href="#i-spark"></use></svg><span>Agent</span></button></div><div class="composer-submit"><button class="composer-tool voice-tool" type="button" aria-label="Voice input"><svg><use href="#i-mic"></use></svg><span>Voice</span></button><button class="send-button" type="button" aria-label="Send"><svg><use href="#i-arrow-up"></use></svg></button></div></div></div><small>AI can make mistakes. Check important information.</small></div>
+                    </main>
+                  </section>
+
+                  <section class="app-template workbench-template" data-template="agent-live" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>Four-day workweek evidence brief</strong><small>Agent run</small></div><button class="button quiet small" type="button">Stop</button></header>
+                    <main class="workbench-main"><div class="workbench-card live"><div class="run-heading"><div><span class="run-icon"><svg><use href="#i-spark"></use></svg></span><div><span class="live-label"><i></i>Working</span><h2>Four-day workweek evidence brief</h2><p>Comparing measured outcomes across six sources</p></div></div><button class="icon-button" type="button" aria-label="Agent run options"><svg><use href="#i-more"></use></svg></button></div><div class="run-progress"><span></span></div><div class="run-metrics"><span><strong>2 of 3</strong> steps</span><span><strong>6</strong> sources</span><span><strong>04:12</strong> elapsed</span></div><div class="workbench-grid"><section><p class="section-label">Plan</p><div class="timeline-step done"><i><svg><use href="#i-check"></use></svg></i><span><strong>Build research plan</strong><small>Complete</small></span></div><div class="timeline-step running"><i><span></span></i><span><strong>Searching the web</strong><small>four day workweek measured outcomes</small></span></div><div class="timeline-step queued"><i>3</i><span><strong>Write the evidence brief</strong><small>Waiting</small></span></div></section><aside><p class="section-label">Live activity</p><div class="activity-card"><span><svg><use href="#i-globe"></use></svg></span><div><strong>Searching sources</strong><small>Started 8 seconds ago</small><code>four day workweek…</code></div></div><p class="section-label">Output</p><div class="file-card"><svg><use href="#i-file"></use></svg><span><strong>evidence-brief.md</strong><small>Draft · updating</small></span><i></i></div></aside></div></div></main>
+                  </section>
+
+                  <section class="app-template workbench-template" data-template="agent-attention" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>Four-day workweek evidence brief</strong><small>Agent run</small></div><span class="chip warning"><span></span>Paused</span></header>
+                    <main class="workbench-main"><div class="workbench-card attention"><div class="run-heading"><div><span class="run-icon"><svg><use href="#i-lock"></use></svg></span><div><span class="attention-label">Your permission is needed</span><h2>Read a source page?</h2><p>The agent wants to open a public URL to continue the brief.</p></div></div></div><div class="permission-panel"><div class="permission-domain"><span><svg><use href="#i-globe"></use></svg></span><div><strong>Public web page</strong><small>Read-only access · one time</small></div></div><p>The page content may be used to support the answer and its citations. Nothing will be posted or changed.</p><div class="permission-actions"><button class="button quiet" type="button">Deny</button><button class="button secondary" type="button">Allow once</button><button class="button primary" type="button">Allow for this run</button></div></div><div class="trust-note"><svg><use href="#i-shield"></use></svg><span><strong>You stay in control.</strong> Permission applies only to this request.</span></div></div></main>
+                  </section>
+
+                  <section class="app-template workbench-template" data-template="agent-terminal" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>OWASP security checklist</strong><small>Agent run</small></div><span class="chip neutral">Ended</span></header>
+                    <main class="workbench-main"><div class="workbench-card terminal"><div class="run-heading"><div><span class="run-icon danger-icon"><svg><use href="#i-alert"></use></svg></span><div><span class="failure-label">Run stopped</span><h2>The source could not be reached.</h2><p>Your completed work is safe. Retry from the failed step or continue without this source.</p></div></div></div><div class="failure-summary"><div><span><svg><use href="#i-globe"></use></svg></span><div><strong>Fetch source page</strong><small>Network error · a few seconds ago</small></div></div><code>Connection timed out before the page responded.</code></div><div class="terminal-actions"><button class="button secondary" type="button">Continue without it</button><button class="button primary" type="button"><svg><use href="#i-refresh"></use></svg>Retry step</button></div><div class="completed-summary"><svg><use href="#i-check"></use></svg><span><strong>1 step completed</strong><small>Search results and notes remain available.</small></span></div></div></main>
+                  </section>
+
+                  <section class="app-template destination-template settings-template" data-template="settings" hidden>
+                    <aside class="settings-sidebar"><div class="settings-back"><button class="icon-button" type="button" aria-label="Close settings"><svg><use href="#i-chevron"></use></svg></button><strong>Settings</strong><button class="icon-button settings-mobile-search" type="button" aria-label="Search settings"><svg><use href="#i-search"></use></svg></button></div><nav><a class="active"><svg><use href="#i-user"></use></svg>Account</a><a><svg><use href="#i-key"></use></svg>AI API Keys</a><a><svg><use href="#i-plug"></use></svg>Connectors</a><a><svg><use href="#i-chat"></use></svg>Chat</a><a><svg><use href="#i-bell"></use></svg>Notifications</a><a><svg><use href="#i-sun"></use></svg>Appearance</a><a><svg><use href="#i-database"></use></svg>Data</a><a><svg><use href="#i-lock"></use></svg>Security &amp; Privacy</a><a><svg><use href="#i-alert"></use></svg>About</a><hr><a class="danger-link"><svg><use href="#i-alert"></use></svg>Danger Zone</a></nav><div class="settings-version">UnboundChat <span>1.5.48+433</span></div></aside>
+                    <main class="settings-content"><header><div><p class="eyebrow">Settings</p><h2>Account</h2><p>Manage your account and subscription.</p></div><button class="icon-button settings-search-button" type="button" aria-label="Search settings"><svg><use href="#i-search"></use></svg></button></header><div class="settings-profile-card"><span class="profile-avatar">A</span><span><strong>Alex</strong><small>alex@example.com</small></span><span class="chip neutral">Free plan</span></div><div class="settings-desktop-pane"><div class="settings-section"><h3>Subscription</h3><button class="setting-row"><span class="setting-icon"><svg><use href="#i-spark"></use></svg></span><span><strong>Unbound Pro</strong><small>Unlock agent runs, encrypted sync, and more</small></span><svg><use href="#i-chevron"></use></svg></button></div><div class="settings-section"><h3>Account</h3><button class="setting-row"><span class="setting-icon"><svg><use href="#i-user"></use></svg></span><span><strong>Profile</strong><small>Name, email, and account details</small></span><svg><use href="#i-chevron"></use></svg></button><button class="setting-row"><span class="setting-icon"><svg><use href="#i-refresh"></use></svg></span><span><strong>Sync status</strong><small>Up to date on this device</small></span><svg><use href="#i-chevron"></use></svg></button></div></div><div class="settings-mobile-hub"><div class="settings-section"><h3>Start here</h3><button class="setting-row"><span class="setting-icon"><svg><use href="#i-user"></use></svg></span><span><strong>Account</strong><small>Plan, profile, and subscription</small></span><svg><use href="#i-chevron"></use></svg></button><button class="setting-row"><span class="setting-icon"><svg><use href="#i-key"></use></svg></span><span><strong>API Keys</strong><small>OpenRouter, OpenAI, Gemini, and more</small></span><svg><use href="#i-chevron"></use></svg></button></div><div class="settings-section"><h3>Preferences</h3><button class="setting-row"><span class="setting-icon"><svg><use href="#i-chat"></use></svg></span><span><strong>Chat</strong><small>Assistant, agent mode, folders, and projects</small></span><svg><use href="#i-chevron"></use></svg></button><button class="setting-row"><span class="setting-icon"><svg><use href="#i-sun"></use></svg></span><span><strong>Appearance</strong><small>Theme, accent, and text size</small></span><svg><use href="#i-chevron"></use></svg></button><button class="setting-row"><span class="setting-icon"><svg><use href="#i-bell"></use></svg></span><span><strong>Notifications</strong><small>Agent runs and background activity</small></span><svg><use href="#i-chevron"></use></svg></button></div><div class="settings-section"><h3>More</h3><button class="setting-row"><span class="setting-icon"><svg><use href="#i-alert"></use></svg></span><span><strong>About</strong><small>Version, licenses, and help</small></span><svg><use href="#i-chevron"></use></svg></button><button class="setting-row"><span class="setting-icon"><svg><use href="#i-settings"></use></svg></span><span><strong>Advanced</strong><small>Connectors, data, security, and diagnostics</small></span><svg><use href="#i-chevron"></use></svg></button></div></div></main>
+                  </section>
+
+                  <section class="app-template destination-template assistant-template" data-template="assistant" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>Assistant</strong><small>Personas, skills, and memories</small></div></header>
+                    <main class="assistant-main"><div class="assistant-tabs" role="tablist" aria-label="Assistant sections"><button class="active" type="button" role="tab" aria-selected="true">Personas</button><button type="button" role="tab" aria-selected="false">Skills</button><button type="button" role="tab" aria-selected="false">Memories</button></div><section class="assistant-panel"><div class="assistant-panel-heading"><div><p class="eyebrow">Personas</p><h2>System prompts</h2></div><button class="button secondary small" type="button"><svg><use href="#i-plus"></use></svg>Create</button></div><button class="persona-row safety-row" type="button"><span class="persona-icon"><svg><use href="#i-shield"></use></svg></span><span><strong>App safety instruction</strong><small>Always included · view the exact instruction</small></span><svg><use href="#i-chevron"></use></svg></button><button class="persona-row" type="button"><span class="persona-icon neutral-icon"><svg><use href="#i-x"></use></svg></span><span><strong>None</strong><small>Use no personal system prompt</small></span><span class="selection-ring"></span></button><button class="persona-row selected" type="button"><span class="conversation-avatar hue-3">✍️</span><span><strong>Editorial Partner</strong><small>Default · Claude 4.5 Sonnet</small></span><span class="selection-ring"><svg><use href="#i-check"></use></svg></span></button><button class="persona-row" type="button"><span class="conversation-avatar hue-6">🧭</span><span><strong>Clear-thinking coach</strong><small>Ask precise questions before advising</small></span><span class="selection-ring"></span></button></section></main>
+                  </section>
+
+                  <section class="app-template onboarding-template" data-template="onboarding">
+                    <div class="onboarding-progress"><span class="active"></span><span></span><span></span></div><div class="onboarding-content"><div class="onboarding-art"><span class="orb orb-one" aria-hidden="true"><i class="orbit-dot orbit-dot-cyan"></i><i class="orbit-dot orbit-dot-accent"></i><i class="orbit-dot orbit-dot-muted"></i></span><span class="orb orb-two" aria-hidden="true"><i class="orbit-dot orbit-dot-cyan"></i><i class="orbit-dot orbit-dot-accent"></i></span><span class="onboarding-mark"><img class="onboarding-logo" src="../assets/icons/logo.svg" alt="UnboundChat"></span></div><p class="eyebrow">Welcome to Unbound</p><h2>Your AI.<br><em>Your boundaries.</em></h2><p class="onboarding-lede">A private workspace for thinking, making, and getting things done—with the models you choose.</p><div class="onboarding-points"><span><svg><use href="#i-lock"></use></svg><strong>Your conversations stay yours</strong></span><span><svg><use href="#i-key"></use></svg><strong>Bring your own providers</strong></span><span><svg><use href="#i-sliders"></use></svg><strong>Change anything, anytime</strong></span></div><button class="button primary onboarding-button">Continue <svg><use href="#i-chevron"></use></svg></button><small>No account required to begin.</small></div>
+                  </section>
+
+                  <section class="app-template destination-template models-template" data-template="models" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>Choose a model</strong><small>186 models from your connected providers</small></div><button class="button quiet small" type="button">Done</button></header><main class="models-main"><div class="catalog-stress-note"><svg><use href="#i-sliders"></use></svg><span><strong>Catalog stress fixture</strong><small>Representative OpenRouter density and long names; availability changes live.</small></span></div><div class="search-field"><svg><use href="#i-search"></use></svg><input placeholder="Search 186 models" aria-label="Search 186 models"><kbd>Ctrl K</kbd></div><div class="filter-row"><button class="chip accent" type="button">All</button><button class="chip neutral" type="button">Favorites</button><button class="chip neutral" type="button">Vision</button><button class="chip neutral" type="button">Reasoning</button><button class="chip neutral" type="button">Free</button><button class="chip neutral" type="button">ZDR</button></div><section class="model-group"><div class="model-group-heading"><div><p class="eyebrow">Pinned</p><h3>Favorites</h3></div><small>4 models</small></div><div class="model-list" data-model-fixture="favorites"></div></section><section class="model-group"><div class="model-group-heading"><div><p class="eyebrow">History</p><h3>Recent</h3></div><small>4 models</small></div><div class="model-list" data-model-fixture="recent"></div></section><section class="model-group"><div class="model-group-heading"><div><p class="eyebrow">OpenRouter</p><h3>All Models</h3></div><small>186 models</small></div><div class="model-list" data-model-fixture="all"></div></section><div class="privacy-footer"><svg><use href="#i-shield"></use></svg><span>Requests go directly to the provider you choose.</span></div></main>
+                  </section>
+
+                  <section class="app-template subscription-template" data-template="subscription" hidden>
+                    <header class="floating-app-header"><button class="icon-button" type="button" aria-label="Close"><svg><use href="#i-x"></use></svg></button><span class="wordmark"><img src="../assets/icons/logo.png" alt="">UnboundChat</span><button class="button quiet small" type="button">Restore</button></header><main class="subscription-main"><div class="subscription-copy"><span class="pro-mark"><svg><use href="#i-spark"></use></svg></span><p class="eyebrow">Unbound Pro</p><h2>More room for<br><em>your best work.</em></h2><p>Support independent development and unlock the full private workspace.</p></div><div class="plan-card"><div class="plan-badge">Most popular</div><div class="plan-price"><span>Yearly</span><strong>€49.99</strong><small>€4.17 / month</small></div><div class="plan-features"><span><svg><use href="#i-check"></use></svg>Unlimited conversations</span><span><svg><use href="#i-check"></use></svg>Agent runs and advanced tools</span><span><svg><use href="#i-check"></use></svg>Encrypted sync across devices</span><span><svg><use href="#i-check"></use></svg>All future Pro features</span></div><button class="button primary plan-button" type="button">Start yearly plan</button><button class="monthly-link" type="button">Prefer monthly? <strong>View option</strong></button></div><p class="subscription-note"><svg><use href="#i-shield"></use></svg>Subscriptions never change how your content is handled.</p></main>
+                  </section>
+
+                  <section class="app-template destination-template search-template" data-template="search" hidden>
+                    <header class="simple-app-header"><button class="icon-button" type="button" aria-label="Back"><svg><use href="#i-chevron"></use></svg></button><div><strong>Search</strong><small>Across 27 conversations</small></div></header><main class="search-main"><div class="search-field hero-search"><svg><use href="#i-search"></use></svg><input value="launch" aria-label="Search conversations"><button class="icon-button" type="button" aria-label="Clear search"><svg><use href="#i-x"></use></svg></button></div><div class="search-meta"><span>8 results</span><div><button class="chip accent" type="button">Messages</button><button class="chip neutral" type="button">Chats</button></div></div><div class="search-results"><button type="button"><span class="result-icon"><svg><use href="#i-chat"></use></svg></span><span><strong>Product direction and launch scope decisions</strong><p>Turn these notes into a crisp <mark>launch</mark> brief for the team.</p><small>Today · Gemini 3.1 Pro Preview</small></span><svg><use href="#i-chevron"></use></svg></button><button type="button"><span class="result-icon"><svg><use href="#i-chat"></use></svg></span><span><strong>Customer interview themes — June</strong><p>What should we measure during the first two weeks after <mark>launch</mark>?</p><small>Yesterday · Claude 4.5 Sonnet</small></span><svg><use href="#i-chevron"></use></svg></button><button type="button"><span class="result-icon"><svg><use href="#i-file"></use></svg></span><span><strong>Launch brief draft and review notes</strong><p>The first <mark>launch</mark> should remain focused on a coherent workflow.</p><small>Jul 10 · Attachment</small></span><svg><use href="#i-chevron"></use></svg></button></div></main>
+                  </section>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="lab-page" data-page="motion" aria-labelledby="motion-title" hidden>
+            <div class="page-intro editorial-intro">
+              <div><p class="eyebrow">Quietly alive</p><h1 id="motion-title">Motion with<br><em>a reason.</em></h1></div>
+              <p>Movement is short, interruptible, and spatially honest. It confirms what changed, where it went, and whether work is still happening.</p>
+            </div>
+
+            <div class="motion-stage" aria-label="Motion demonstrations">
+              <div class="motion-orbit"><span class="motion-core"><svg><use href="#i-spark"></use></svg></span><i class="orbit-a"></i><i class="orbit-b"></i><i class="orbit-c"></i></div>
+              <div class="motion-copy"><span class="chip accent"><span></span>Live sample</span><h2>Presence, not spectacle</h2><p>A soft status pulse can reassure. A drifting backdrop cannot explain state and should stay out of working screens.</p><button class="button secondary" type="button" data-replay-motion><svg><use href="#i-refresh"></use></svg>Replay sequence</button></div>
+            </div>
+
+            <div class="motion-token-grid">
+              <article><span>120 ms</span><strong>Immediate</strong><p>Press, hover, focus, icon response.</p><div class="motion-track quick"><i></i></div></article>
+              <article><span>220 ms</span><strong>Standard</strong><p>Selection, disclosure, small state change.</p><div class="motion-track standard"><i></i></div></article>
+              <article><span>320 ms</span><strong>Enter / exit</strong><p>Sheet, dialog, route content, empty state.</p><div class="motion-track enter"><i></i></div></article>
+              <article><span>480 ms</span><strong>Editorial</strong><p>Onboarding and subscription hero moments only.</p><div class="motion-track editorial"><i></i></div></article>
+            </div>
+
+            <div class="guidance-grid">
+              <section><div class="guidance-heading do"><svg><use href="#i-check"></use></svg><h2>Use motion to</h2></div><ul><li>Connect an action to the surface it reveals.</li><li>Keep live progress perceptible at a glance.</li><li>Preserve direction across navigation changes.</li><li>Ease opacity and transform together.</li></ul></section>
+              <section><div class="guidance-heading dont"><svg><use href="#i-x"></use></svg><h2>Avoid motion that</h2></div><ul><li>Loops near reading content without conveying state.</li><li>Moves more than 12 px for routine interaction.</li><li>Delays access to controls or information.</li><li>Ignores the reduced-motion preference.</li></ul></section>
+            </div>
+
+            <div class="reduced-motion-note"><span><svg><use href="#i-shield"></use></svg></span><div><p class="eyebrow">Reduced motion is a first-class mode</p><h2>Meaning survives when movement disappears.</h2><p>Every animated state retains a static change in color, border, label, or progress.</p></div><button class="button secondary" type="button" data-toggle-motion>Toggle preview</button></div>
+          </section>
+        </main>
+
+        <footer class="lab-footer"><span>Unbound Design System v3 · Candidate 07</span><span>Offline · No external dependencies</span></footer>
+      </div>
+    </div>
+
+    <dialog class="preview-dialog" id="preview-dialog">
+      <form method="dialog">
+        <div class="dialog-heading"><span><svg><use href="#i-chat"></use></svg></span><button class="icon-button" value="cancel" aria-label="Close dialog"><svg><use href="#i-x"></use></svg></button></div>
+        <p class="eyebrow">Edit message</p>
+        <h2>Change what you asked</h2>
+        <p>Messages after this point will be regenerated. Your original remains in revision history.</p>
+        <label class="field"><span>Message</span><textarea>Turn these notes into a crisp launch brief for the team.</textarea></label>
+        <div class="dialog-actions"><button class="button quiet" value="cancel">Cancel</button><button class="button primary" value="confirm">Save and regenerate</button></div>
+      </form>
+    </dialog>
+    <div class="toast" role="status" aria-live="polite" data-toast hidden><svg><use href="#i-check"></use></svg><span>Preview reset</span></div>
+  </body>
+</html>

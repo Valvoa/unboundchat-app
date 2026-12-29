@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "Tu agente IA en una app",
+    "Los servidores de UnboundChat no pueden leer tus chats.",
+    "Conecta Hermes u OpenClaw",
+    "Añade dispositivos con un código QR",
+    "Consulta y controla cada dispositivo",
+    "O chatea con cientos de modelos",
+    "Respuestas con fuentes que puedes comprobar",
+    "Archivos, imágenes y voz, juntos"
+  ],
+  "featureHeadline": "Tu propio agente de IA",
+  "agentName": "Hermes · servidor doméstico",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Teléfono de Alex",
+  "laptopName": "Portátil de Alex",
+  "representative": "Datos de demostración",
+  "chatTitle": "Un día en Lisboa",
+  "chatPrompt": "Organiza un día tranquilo en Lisboa.",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"Un día en Lisboa\", \"items\": [{\"title\": \"09:00 · Empieza en Alfama\"}, {\"title\": \"11:00 · Junto al río\", \"detail\": \"Camina hasta Praça do Comércio.\"}, {\"title\": \"13:00 · Comida en Baixa\"}, {\"title\": \"16:00 · Atardecer en el mirador\", \"detail\": \"Miradouro de Santa Catarina.\"}]}\n```",
+  "researchTitle": "Por qué las ciudades plantan árboles",
+  "researchPrompt": "¿Cómo ayudan los árboles a refrescar las ciudades?",
+  "researchAnswer": "## Una ciudad más fresca, de forma natural\n\nLos árboles refrescan las calles con su sombra y el agua que liberan sus hojas.\n\n**La idea clave:** proteger los árboles maduros y plantar a lo largo de las rutas peatonales. Los resultados dependen del clima, las especies y el diseño de las calles.",
+  "mediaTitle": "Ideas para el fin de semana",
+  "mediaPrompt": "Organiza estos archivos.",
+  "mediaAnswer": "Tu imagen, la lista de equipaje y la nota de voz están juntas. Vamos a preparar un plan.",
+  "documentName": "Lista de equipaje.pdf",
+  "imageName": "Logotipo de UnboundChat.png",
+  "voiceName": "Ideas para el viaje.m4a",
+  "modelVariant": "Razonamiento",
+  "topics": [
+    "Un día en Lisboa",
+    "Menú semanal",
+    "Corregir un test inestable",
+    "Resumir un estudio sobre el sueño",
+    "Diseñar un jardín",
+    "Lista de lecturas",
+    "Un viaje en tren a Viena",
+    "Ideas para un jardín en el balcón",
+    "Entender las funciones asíncronas",
+    "Un menú de temporada",
+    "Notas del museo",
+    "Investigación: energía limpia",
+    "Una ruta tranquila a pie",
+    "Aprender un nuevo idioma",
+    "Revisar un script de Python",
+    "Una semana de comidas sencillas",
+    "Comparar bicicletas eléctricas",
+    "Notas de una charla pública",
+    "Una guía de Oporto",
+    "Una masa madre",
+    "Ordenar una lista en Dart",
+    "Investigación: corrientes oceánicas",
+    "Organizar un pícnic familiar",
+    "Un plan de lectura en la biblioteca",
+    "Una receta de sopa de lentejas",
+    "Una guía de senderismo local"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "Árboles y vegetación",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "La sombra y la evapotranspiración ayudan a refrescar el aire."
+    },
+    {
+      "title": "Espacios verdes urbanos",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "Los espacios verdes favorecen entornos urbanos saludables."
+    },
+    {
+      "title": "Ciudades y clima",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "La adaptación urbana incluye infraestructuras verdes."
+    }
+  ],
+  "workPcName": "PC de trabajo de Alex",
+  "projectNames": [
+    "Viaje a Portugal",
+    "Despacho en casa"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "Tengo un día en Lisboa. ¿Por dónde empiezo?",
+      "answer": "Empieza en Alfama, con sus calles tranquilas, casas de azulejos y un café. Después sigue el río hacia el centro."
+    },
+    {
+      "prompt": "¿Puedo hacerlo todo a pie?",
+      "answer": "Sí. Ponte calzado cómodo para las cuestas y deja tiempo para parar. No cierres el plan de la tarde."
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "Estoy preparando una escapada de fin de semana.",
+      "answer": "Guarda la ruta, la lista de equipaje y las ideas rápidas en este chat para encontrarlas fácilmente."
+    },
+    {
+      "prompt": "¿Qué incluyo en la lista de equipaje?",
+      "answer": "Empieza por la documentación, ropa cómoda para vestirte por capas y un cargador. Añade una botella de agua y lo que necesites según el tiempo."
+    },
+    {
+      "prompt": "Enviaré algunas notas desde el móvil.",
+      "answer": "Envía aquí la imagen, el documento y la nota de voz. Podrás revisarlos juntos cuando quieras preparar el plan."
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "Estoy leyendo sobre las temperaturas en las ciudades. ¿Qué debería comparar?",
+      "answer": "Fíjate en la sombra, los materiales de las superficies y el tiempo local. Las mediciones tomadas a la misma hora son más fáciles de comparar."
+    },
+    {
+      "prompt": "¿Qué hace que un plan para un barrio sea útil?",
+      "answer": "Da prioridad a las rutas peatonales y los espacios públicos concurridos. Compara varios enfoques y comprueba las pruebas que respaldan cada uno."
+    }
+  ],
+  "researchAgentName": "Hermes · servidor de investigación",
+  "writingAgentName": "Hermes · servidor de escritura"
+}

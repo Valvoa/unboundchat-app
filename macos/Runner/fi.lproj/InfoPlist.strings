@@ -1,0 +1,2 @@
+/* Microphone purpose; kept in sync with nativeMicrophonePurpose in ARB. */
+"NSMicrophoneUsageDescription" = "UnboundChat käyttää mikrofonia ääniviestien tallentamiseen. Voit esimerkiksi tallentaa puhutun kysymyksen, joka muutetaan tekstiksi tekoälykeskustelua varten.";

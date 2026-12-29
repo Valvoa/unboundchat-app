@@ -1,0 +1,9 @@
+{
+  "lib/features/connectors/data/google/google_desktop_oauth.dart#GoogleDesktopOAuth._json#1": {
+    "member": "send",
+    "digest": "250f910bd7d79c20bc8d41cc86eb2958ba2d98780be68d6b656a9d736a6a8d8d",
+    "classifications": [
+      "unresolved messenger channel"
+    ]
+  }
+}

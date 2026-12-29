@@ -1,0 +1,12 @@
+{
+  "lib/services/sync/auth/sync_sign_in_service.dart#SyncSignInService._signInWithGoogleOwnedDesktop#1": {
+    "member": "prepare",
+    "digest": "a12441b03e293d1698687f426759a3ecc9dad4877a07563cab5a770f47f058dc",
+    "classifications": []
+  },
+  "lib/services/sync/auth/sync_sign_in_service.dart#SyncSignInService._signInWithGoogleOwnedDesktop#2": {
+    "member": "arm",
+    "digest": "5f23c2f00f2a5b0f4f07b734efad07540830510fa8cf7a3bf54a80bc774df172",
+    "classifications": []
+  }
+}

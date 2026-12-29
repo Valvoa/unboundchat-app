@@ -1,0 +1,21 @@
+{
+  "type": "gallery",
+  "introducedIn": 2,
+  "whenToUse": "Real image URLs from tool results.",
+  "schema": "Required: images. Each image: url",
+  "limits": "2–12 images; caption optional.",
+  "example": {
+    "type": "gallery",
+    "title": "Representative image results",
+    "images": [
+      {
+        "url": "https://example.org/coast.jpg",
+        "caption": "Coast"
+      },
+      {
+        "url": "https://example.org/trail.jpg",
+        "caption": "Trail"
+      }
+    ]
+  }
+}

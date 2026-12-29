@@ -1,0 +1,25 @@
+{
+  "name": "unboundchat-hermes-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.3.14",
+  "scripts": {
+    "cf-typegen": "wrangler types --strict-vars=false",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p test/tsconfig.json && tsc --noEmit -p tsconfig.operations.json",
+    "test": "bun tool/run-tests.ts",
+    "check:unused-exports": "bun tool/check-unused-exports.ts",
+    "test:stock": "bash test/run-stock-hermes.sh",
+    "test:watch": "vitest",
+    "check": "bun run cf-typegen && bun run typecheck && bun run check:unused-exports && bun run test",
+    "dry-run": "wrangler deploy --dry-run"
+
+  },
+  "devDependencies": {
+    "@cloudflare/vitest-plugin": "1.1.2",
+    "@types/node": "22.20.1",
+    "typescript": "5.7.3",
+    "vitest": "4.1.11",
+    "wrangler": "4.129.1"
+  }
+}

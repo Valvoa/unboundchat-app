@@ -1,0 +1,5 @@
+# SPDX-License-Identifier: MIT
+# capture.dart deliberately does not match Flutter's *_test.dart discovery.
+# The sharded runner also excludes test/store_screenshots/ explicitly.
+tags:
+  store_screenshots:

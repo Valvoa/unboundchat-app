@@ -1,0 +1,22 @@
+{
+  "keys": [
+    "protocolVersion",
+    "type",
+    "gatewayId",
+    "channelId",
+    "messageId",
+    "bufferId",
+    "eventId",
+    "sequence"
+  ],
+  "sample": {
+    "protocolVersion": 2,
+    "type": "message_accepted",
+    "gatewayId": "gw-contract",
+    "channelId": "11111111-1111-4111-8111-111111111111",
+    "messageId": "11111111-1111-4111-8111-111111111111",
+    "bufferId": "11111111-1111-4111-8111-111111111111",
+    "eventId": "11111111-1111-4111-8111-111111111111",
+    "sequence": 1
+  }
+}

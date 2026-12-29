@@ -1,0 +1,49 @@
+{
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge._previewMethod#1": {
+    "member": "invokeMethod",
+    "digest": "fd0c1c65c38cc397ecdb3174289f9928ba306109b382bcf78eb7c3e59cb6e829",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.acknowledge#1": {
+    "member": "invokeMethod",
+    "digest": "06502ee9cfa0dee88cb2b508e6071d2f3bf2e6558ac29739780fa40012d0abdd",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.admitPreviewOwner#1": {
+    "member": "invokeMethod",
+    "digest": "20242d37f23cf3bbb526057af3b838dc324319067c851fdb1689a2f91688a17a",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.currentInstallationId#1": {
+    "member": "invokeMethod",
+    "digest": "124f5e6d9f36ae8faee91a6f35bf50bfd4150b35c1a16f908a7c3bf2df86eb15",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.drainPreviewOutcomes#1": {
+    "member": "invokeMethod",
+    "digest": "2d80168a01b8897890306bf7d99afbcddfb91624854c0af843cf5e50da39df03",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.drainPreviewOutcomes#2": {
+    "member": "invokeMethod",
+    "digest": "2d80168a01b8897890306bf7d99afbcddfb91624854c0af843cf5e50da39df03",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#HermesAndroidFcmBridge.pendingSignals#1": {
+    "member": "invokeMethod",
+    "digest": "b49b9c1f2f280dffecc18b30abb23153818dfc4b479a59bfe25cf0e83d3af67d",
+    "classifications": []
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#MethodChannelHermesAndroidFcmPlatform.invokeMethod#1": {
+    "member": "invokeMethod",
+    "digest": "1bb2af09a04039bbde22077c90661e4059c163fc44691b8311adda951db7f2e9",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/hermes/hermes_android_fcm.dart#setHermesNotificationStrings#1": {
+    "member": "invokeMethod",
+    "digest": "ad6a6d0dd914f6b23dbadf191527c87db064f15500a71f7c723c3f4c8c9337cb",
+    "classifications": []
+  }
+}

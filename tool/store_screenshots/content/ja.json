@@ -1,0 +1,168 @@
+{
+  "captions": [
+    "専用AIエージェントを\nアプリで",
+    "私たちのサーバーは\nチャットを読めません",
+    "HermesやOpenClawに\n接続",
+    "QRコードで\nデバイスを追加",
+    "すべてのデバイスを\n確認・管理",
+    "数百のAIモデルとも\nチャット",
+    "出典を確かめられる\n回答",
+    "ファイルも画像も音声も\nひとつのチャットに"
+  ],
+  "featureHeadline": "あなた専用のAIエージェント",
+  "agentName": "Hermes · 自宅サーバー",
+  "accountName": "Alex Rivera",
+  "accountEmail": "alex@example.com",
+  "phoneName": "Alexのスマートフォン",
+  "laptopName": "AlexのノートPC",
+  "representative": "説明用のデモデータ",
+  "chatTitle": "リスボンの一日",
+  "chatPrompt": "リスボンでゆったり過ごす一日のプランを考えて。",
+  "chatAnswer": "```ui\n{\"type\": \"steps\", \"title\": \"リスボンの一日\", \"items\": [{\"title\": \"9:00 · アルファマからスタート\"}, {\"title\": \"11:00 · 川沿いを散策\", \"detail\": \"Praça do Comércioまで歩きます。\"}, {\"title\": \"13:00 · バイシャでランチ\"}, {\"title\": \"16:00 · 展望台で夕日を眺める\", \"detail\": \"Miradouro de Santa Catarina。\"}]}\n```",
+  "researchTitle": "都市に木を植える理由",
+  "researchPrompt": "木はどのように都市を涼しくするの？",
+  "researchAnswer": "## 自然の力で、もっと涼しい街へ\n\n木は日陰をつくり、葉から水分を放出することで街路を涼しくします。\n\n**大切なのは：** 成長した木を守り、歩行ルート沿いに植樹すること。効果は気候や樹種、街路の設計によって変わります。",
+  "mediaTitle": "週末のアイデア",
+  "mediaPrompt": "このファイルを整理して。",
+  "mediaAnswer": "画像、持ち物リスト、ボイスメモがひとつにまとまりました。プランを立てましょう。",
+  "documentName": "持ち物リスト.pdf",
+  "imageName": "UnboundChatのロゴ.png",
+  "voiceName": "旅行のアイデア.m4a",
+  "modelVariant": "推論",
+  "topics": [
+    "リスボンの一日",
+    "一週間の献立",
+    "不安定なテストを修正",
+    "睡眠研究を要約",
+    "庭づくりの計画",
+    "読書リスト",
+    "ウィーンへの鉄道旅行",
+    "ベランダガーデンのアイデア",
+    "非同期関数を理解する",
+    "季節の献立",
+    "美術館のメモ",
+    "調査：クリーンエネルギー",
+    "静かな散歩ルート",
+    "新しい言語を学ぶ",
+    "Pythonスクリプトのレビュー",
+    "一週間の簡単ランチ",
+    "電動自転車を比較",
+    "公開講座のメモ",
+    "ポルトの街歩きガイド",
+    "サワードウの種づくり",
+    "Dartでリストを並べ替える",
+    "調査：海流",
+    "家族で楽しむピクニックの計画",
+    "図書館での読書計画",
+    "レンズ豆のスープのレシピ",
+    "近場のハイキングガイド"
+  ],
+  "models": [
+    {
+      "id": "anthropic/claude-sonnet-4.5",
+      "name": "Claude Sonnet 4.5"
+    },
+    {
+      "id": "openai/gpt-5",
+      "name": "GPT-5"
+    },
+    {
+      "id": "google/gemini-2.5-pro",
+      "name": "Gemini 2.5 Pro"
+    },
+    {
+      "id": "deepseek/deepseek-r1",
+      "name": "DeepSeek R1"
+    },
+    {
+      "id": "qwen/qwen3-235b-a22b",
+      "name": "Qwen3 235B"
+    },
+    {
+      "id": "mistralai/mistral-large",
+      "name": "Mistral Large"
+    },
+    {
+      "id": "meta-llama/llama-4-maverick",
+      "name": "Llama 4 Maverick"
+    },
+    {
+      "id": "x-ai/grok-4",
+      "name": "Grok 4"
+    },
+    {
+      "id": "moonshotai/kimi-k2",
+      "name": "Kimi K2"
+    },
+    {
+      "id": "z-ai/glm-4.5",
+      "name": "GLM 4.5"
+    },
+    {
+      "id": "openai/gpt-4.1",
+      "name": "GPT-4.1"
+    },
+    {
+      "id": "google/gemini-2.5-flash",
+      "name": "Gemini 2.5 Flash"
+    }
+  ],
+  "sources": [
+    {
+      "title": "樹木と植生",
+      "url": "https://www.epa.gov/heatislands/using-trees-and-vegetation-reduce-heat-islands",
+      "snippet": "日陰と蒸発散が空気を冷やします。"
+    },
+    {
+      "title": "都市の緑地",
+      "url": "https://www.who.int/europe/health-topics/urban-health",
+      "snippet": "緑地は健康的な都市環境を支えます。"
+    },
+    {
+      "title": "都市と気候",
+      "url": "https://www.ipcc.ch/report/ar6/wg2/",
+      "snippet": "都市の適応策にはグリーンインフラも含まれます。"
+    }
+  ],
+  "workPcName": "Alexの仕事用PC",
+  "projectNames": [
+    "ポルトガル旅行",
+    "自宅の仕事部屋"
+  ],
+  "chatHistory": [
+    {
+      "prompt": "リスボンで一日過ごすなら、どこから始めたらいい？",
+      "answer": "まずはアルファマで、静かな路地やタイル張りの家を眺めながらコーヒーを一杯。そのあと川沿いを中心部へ向かいましょう。"
+    },
+    {
+      "prompt": "全部歩いて回れる？",
+      "answer": "はい。坂道に備えて歩きやすい靴を履き、休憩の時間も取りましょう。午後は予定を詰めすぎないのがおすすめです。"
+    }
+  ],
+  "mediaHistory": [
+    {
+      "prompt": "週末の旅行の準備をしている。",
+      "answer": "ルートや持ち物リスト、思いついたアイデアをこのチャットにまとめておくと、すぐに見つけられます。"
+    },
+    {
+      "prompt": "持ち物リストには何を入れたらいい？",
+      "answer": "まずは旅行に必要な書類、重ね着しやすい服、充電器を。水筒と天気に合わせた持ち物も加えましょう。"
+    },
+    {
+      "prompt": "スマートフォンからメモをいくつか送るね。",
+      "answer": "画像、書類、ボイスメモをここに送ってください。プランを立てるときに、まとめて見返せます。"
+    }
+  ],
+  "researchHistory": [
+    {
+      "prompt": "都市の気温について読んでいる。何を比較すればいい？",
+      "answer": "日陰、地表の素材、地域の天候に注目しましょう。同じ時刻に測ったデータは比較しやすくなります。"
+    },
+    {
+      "prompt": "地域の計画を役立つものにするには？",
+      "answer": "歩行ルートや人の多い公共空間を優先しましょう。複数の方法を比較し、それぞれの根拠を確認することが大切です。"
+    }
+  ],
+  "researchAgentName": "Hermes · 調査用サーバー",
+  "writingAgentName": "Hermes · 執筆用サーバー"
+}
