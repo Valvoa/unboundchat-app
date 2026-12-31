@@ -1,4 +1,19 @@
 {
+  "lib/services/backup/backup_service_older_restore.dart#_BackupOlderRestore._commitOlderInstall#1": {
+    "member": "_persistMediaPhase",
+    "digest": "6c1688c487062859b3e23e58aeac67116c6f8bc06386a397d5766e17ee799f7f",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_older_restore.dart#_BackupOlderRestore._commitOlderInstall#2": {
+    "member": "_saveReceipt",
+    "digest": "d5f19eebc681ee5a35e21e6fa2f35149e9085dc069b46b39963714b5d69aef7b",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_older_restore.dart#_BackupOlderRestore._commitOlderInstall#3": {
+    "member": "_finishCommittedRestore",
+    "digest": "fc595f39999319890744dbc0cab9eb73a95bcefafcf14016428a716f91134dbc",
+    "classifications": []
+  },
   "lib/services/backup/backup_service_older_restore.dart#_BackupOlderRestore._holdChatsOfOlderRestore#1": {
     "member": "writePendingBackupRestoreTransaction",
     "digest": "a0b753bb4e0bde1ca2e4d977fac6cfcb23b82b772964b47d535ed910ea804db8",

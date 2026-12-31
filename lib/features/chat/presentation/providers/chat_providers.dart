@@ -59,7 +59,7 @@ import '../../domain/repositories/message_repository.dart';
 /// it is recomputed on every minute boundary by [chatClockTickProvider], so a
 /// session that stays open across noon, 18:00 or midnight re-renders with the
 /// greeting, day separators and relative timestamps the new time calls for.
-final chatNowProvider = Provider<DateTime>(
+final chatNowProvider = Provider.autoDispose<DateTime>(
   (ref) =>
       ref.watch(chatClockTickProvider).value ?? ref.watch(chatClockProvider)(),
 );
@@ -71,17 +71,22 @@ final chatNowProvider = Provider<DateTime>(
 /// also carries the minute tick.
 final chatClockProvider = Provider<DateTime Function()>((ref) => DateTime.now);
 
-/// Emits the local time at every minute boundary for as long as something is
-/// watching [chatNowProvider].
+/// Minute-resolution surfaces subscribe through [chatNowProvider].
+final chatClockTickProvider = StreamProvider.autoDispose<DateTime>(
+  (ref) => ref.watch(chatMinuteTicksProvider),
+);
+
+/// One aligned timer for all chat surfaces. Day separators filter this stream
+/// before notifying Riverpod, so unchanged labels never request a frame.
 ///
 /// Each emission is scheduled against the clock rather than with a fixed
 /// [Timer.periodic], so the tick stays aligned with the wall clock instead of
 /// drifting by the accumulated latency of previous ticks. The timer is
 /// cancelled when the last listener goes away and when the provider is
 /// disposed, so an idle container holds no pending work.
-final chatClockTickProvider = StreamProvider<DateTime>((ref) {
+final chatMinuteTicksProvider = Provider.autoDispose<Stream<DateTime>>((ref) {
   final clock = ref.watch(chatClockProvider);
-  final controller = StreamController<DateTime>();
+  final controller = StreamController<DateTime>.broadcast();
   Timer? timer;
 
   void scheduleNext() {

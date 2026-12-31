@@ -49,6 +49,7 @@ TESTS = (
     "sync_identity_expected_owner_test.py",
     "sync_reset_cloud_tombstone_prerequisite_test.py",
     "sync_reset_cut2_followup_rollback_test.py",
+    "sync_admission_reason_test.py",
     "sync_session_passphrase_rebind_test.py",
     "sync_session_passphrase_rebind_rollback_test.py",
     "sync_wipe_capability_and_cleanup_test.py",

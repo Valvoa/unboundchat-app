@@ -100,9 +100,10 @@ for (const persistent of [true, false]) {
         `#!/bin/sh\nexec ${quotedExecutable} --site-per-process "$@"\n`, { mode: 0o700 });
       const authorizations = [];
       const client = new DriverClient({ authorize: event => {
-        authorizations.push(event);
-        return new URL(event.url).origin === site.deniedBase
+        const decision = new URL(event.url).origin === site.deniedBase
           ? { allow: false, reason: 'blocked_url_host' } : { allow: true };
+        authorizations.push({ ...event, allow: decision.allow });
+        return decision;
       } });
       t.after(async () => {
         if(!client.nativeOwner.cleaned) {
@@ -141,13 +142,27 @@ for (const persistent of [true, false]) {
           action: 'click', ...(approvedSubmit ? { approvedSubmit } : {}) }, 25_000);
       }
 
-      for (const name of ['Denied popup', 'Redirect popup', 'Resource popup']) {
+      // A click can finish before the popup asks for admission. Each denied
+      // URL is unique here. Subresources have no navigationBlocked event.
+      async function waitForDenial(path) {
+        const url = site.deniedBase + path;
+        const request = await client.waitFor(event =>
+          event.event === 'authorize' && event.url === url, 10000);
+        assert.equal(authorizations.find(event => event.requestId === request.requestId)?.allow, false);
+        if (request.navigation) {
+          await client.waitFor(event => event.event === 'navigationBlocked' &&
+            event.url === url && event.reason === 'blocked_url_host', 10000);
+        }
+      }
+
+      for (const [name, paths] of [
+        ['Denied popup', ['/popup-initial']],
+        ['Redirect popup', ['/popup-redirect']],
+        ['Resource popup', ['/popup-image', '/popup-fetch']],
+      ]) {
         await t.test(name, async () => {
-          const before = authorizations.length;
           await click(name);
-          assert.ok(authorizations.slice(before).some(event =>
-            new URL(event.url).origin === site.deniedBase),
-          `${name} must reach the authorizer before dispatch`);
+          await Promise.all(paths.map(waitForDenial));
           assert.equal(site.hits.filter(hit => hit[0] === 'denied').length, 0);
         });
       }
@@ -156,10 +171,8 @@ for (const persistent of [true, false]) {
         assert.equal(site.hits.filter(hit => hit[1] === '/post' && hit[2] === 'POST').length, 0);
       });
       await t.test('exact popup POST still requires host admission', async () => {
-        const before = authorizations.length;
         await click('Denied POST popup', true);
-        assert.ok(authorizations.slice(before).some(event =>
-          event.url === `${site.deniedBase}/popup-post`));
+        await waitForDenial('/popup-post');
         assert.equal(site.hits.filter(hit => hit[0] === 'denied').length, 0);
       });
       await t.test('ordinary approved popup is retained', async () => {

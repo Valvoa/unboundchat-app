@@ -23,13 +23,13 @@ export interface LinuxRelease {
 }
 
 export const LINUX_RELEASE: LinuxRelease = {
-  version: '1.5.254',
-  buildNumber: 647,
-  fileName: 'UnboundChat-1.5.254+647-amd64.deb',
-  sizeBytes: 262999122,
-  installedSizeMiB: 921.4423828125,
-  sha256: '2ccabf0eedf99754446c67595ab82ba1f590d5dd714893274a1c5fdcbc8e8852',
-  releasedOn: '2026-12-27',
+  version: '1.5.255',
+  buildNumber: 648,
+  fileName: 'UnboundChat-1.5.255+648-amd64.deb',
+  sizeBytes: 263084848,
+  installedSizeMiB: 921.83203125,
+  sha256: '6d374de4142b280891a708a8cadf434bcefd2e9770aee5c0cba433c83bf2988e',
+  releasedOn: '2026-12-28',
   architecture: 'amd64',
   minimumOs: 'Ubuntu 24.04 LTS or newer',
   available: true,
@@ -38,24 +38,24 @@ export const LINUX_RELEASE: LinuxRelease = {
 // RPM and AppImage are published. tool/release.dart fills their identities
 // from verified release artifacts. Never enter these values by hand.
 export const LINUX_RPM_RELEASE: LinuxRelease = {
-  version: '1.5.254',
-  buildNumber: 647,
-  fileName: 'UnboundChat-1.5.254+647-x86_64.rpm',
-  sizeBytes: 276068513,
-  sha256: '11a01f9a0933126ff5903578be6a8977d913a7f095852118e186e35f4499e583',
-  releasedOn: '2026-12-27',
+  version: '1.5.255',
+  buildNumber: 648,
+  fileName: 'UnboundChat-1.5.255+648-x86_64.rpm',
+  sizeBytes: 276193490,
+  sha256: '907faf7cbd14a96b73d76aa261d6313b7ec66dc4361fa66d803704032a556212',
+  releasedOn: '2026-12-28',
   architecture: 'x86_64',
   minimumOs: 'Fedora (not working yet; a fix is on the way)',
   available: true,
 };
 
 export const LINUX_APPIMAGE_RELEASE: LinuxRelease = {
-  version: '1.5.254',
-  buildNumber: 647,
-  fileName: 'UnboundChat-1.5.254+647-x86_64.AppImage',
-  sizeBytes: 344226296,
-  sha256: '517327c18f9d21a2dc7130ba371664b0739179b59b3ebc82f21edb4b183b4511',
-  releasedOn: '2026-12-27',
+  version: '1.5.255',
+  buildNumber: 648,
+  fileName: 'UnboundChat-1.5.255+648-x86_64.AppImage',
+  sizeBytes: 344365560,
+  sha256: '622b203e928f23cde369506935ca78b3c55526ec5f84f8e2c5da02f7c4f4529d',
+  releasedOn: '2026-12-28',
   architecture: 'x86_64',
   minimumOs: 'Ubuntu 24.04 LTS or newer (not working on Fedora yet; other distributions not verified)',
   available: true,
@@ -72,12 +72,12 @@ export interface DirectRelease {
 }
 
 export const ANDROID_RELEASE: DirectRelease = {
-  version: '1.5.254',
-  buildNumber: 647,
-  fileName: 'UnboundChat-1.5.254+647-direct.apk',
-  sizeBytes: 274862171,
-  sha256: '650a428594c2cf13da89893b2ea0cd54beb949219989289e40c46c61663fd7a1',
-  releasedOn: '2026-12-27',
+  version: '1.5.255',
+  buildNumber: 648,
+  fileName: 'UnboundChat-1.5.255+648-direct.apk',
+  sizeBytes: 276121408,
+  sha256: '08b8256fa62b5725987ceccd85863674a476585e3020473140527d55da796b4d',
+  releasedOn: '2026-12-28',
   available: true,
 };
 

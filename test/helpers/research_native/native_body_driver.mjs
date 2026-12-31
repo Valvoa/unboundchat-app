@@ -145,9 +145,14 @@ createInterface({input:process.stdin}).on('line', async line => {
       phase = 'renderer_crash';
       // Actual Chromium renderer crash; distinct from Android callback fakes.
       const cdp = await context.newCDPSession(page);
-      const crashed = page.waitForEvent('crash', {timeout:5000});
-      void cdp.send('Page.crash').catch(() => {});
-      await crashed;
+      const never = new Promise(() => {});
+      const crashed = new Promise(resolve => page.once('crash', () => resolve(true)));
+      // A dying renderer may reject the command too. Only a page that still
+      // answers proves that the crash was refused.
+      const refused = cdp.send('Page.crash').then(() => never,
+        () => page.evaluate(() => false).catch(() => never));
+      if (!await Promise.race([crashed, refused])) throw new Error('crash refused');
+      phase = 'renderer_crash_observed';
     }
     if (config.fault !== 'renderer_crash') phase = 'execution';
     const result = await page.evaluate(async ({body, request}) => {

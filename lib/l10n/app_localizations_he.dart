@@ -3952,6 +3952,13 @@ class AppLocalizationsHe extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'פרטי';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'עם Pro, הנתונים של החשבון הזה מסתנכרנים אוטומטית, כולל צ\'אטים, פרויקטים, מיומנויות, זיכרונות, קבצי סביבת העבודה, הגדרות, מפתחות API ועוד. תמונות וקבצים שצורפו לצ\'אטים מסתנכרנים רק אם מפעילים גם את האפשרות “סנכרן קבצים מצורפים”. עותקים שנשמרו בסביבות העבודה של צ׳אטים ופרויקטים מסתנכרנים גם כשהאפשרות כבויה. התוכן מוצפן במכשיר הזה לפני ההעלאה. רשומות השימוש והעלויות אינן מוצפנות. אם האפשרות הזו תישאר כבויה, הסנכרון יתחיל רק לאחר לחיצה על “סנכרן עכשיו” או כניסה חוזרת לחשבון הזה.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'סנכרון החשבון הזה עם Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'יצירת חשבון עם דוא״ל יוצרת חשבון נפרד. החשבון האנונימי הזה והנתונים שלו יישארו נגישים באמצעות משפט השחזור במכשיר זה או במכשיר אחר.';
 
@@ -5902,7 +5909,7 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'כיבוי סנכרון קבצים מצורפים ימחק את כל הקבצים המצורפים שלך מהענן. ההודעות שלך ימשיכו להיות מסונכרנות. לא ניתן לבטל פעולה זו.';
+      'כיבוי האפשרות ימחק מהענן את התמונות והקבצים שצורפו להודעות שלך. כל התוכן בסביבות העבודה של צ׳אטים ופרויקטים יישאר שם, כולל עותקים של הקבצים המצורפים האלה. כל עוד האפשרות ״סנכרון ענן״ מופעלת, קבצים ועותקים חדשים בסביבות העבודה ימשיכו לעלות לענן לאחר הצפנת התוכן שלהם. גם ההודעות שלך ימשיכו להסתנכרן. לא ניתן לבטל פעולה זו.';
 
   @override
   String get deleteBackup => 'מחק גיבוי';
@@ -8590,6 +8597,10 @@ class AppLocalizationsHe extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'לחיצה על “סנכרן עכשיו” מפעילה את התכונה “סנכרון ענן” לכל החשבון הזה, כולל צ\'אטים, פרויקטים, מיומנויות, זיכרונות, קבצי סביבת העבודה, הגדרות, מפתחות API ועוד. התוכן מוצפן במכשיר הזה לפני ההעלאה. רשומות השימוש והעלויות אינן מוצפנות.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'הנתונים שיובאו מאוחסנים באופן מקומי. לסנכרן אותם עכשיו עם סביבת העבודה המוצפנת בענן של החשבון הזה?';
 
@@ -9490,6 +9501,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get onboardingNoAccountRequired => 'אין צורך בחשבון כדי להתחיל.';
 
   @override
+  String get onboardingOpenSource =>
+      'קוד פתוח. אפשר לעיין בקוד או להשתתף בפיתוח.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'עמוד $current מתוך $total';
   }
@@ -9543,6 +9558,19 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'מפתח API של OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'זה הטקסט שממנו האפליקציה בנויה. עכשיו כל אחד יכול לראות איך האפליקציה עובדת, לדווח על בעיה או לעזור לשפר אותה. הצ\'אטים שלך אינם חלק ממנו, ואין צורך לעשות דבר.';
+
+  @override
+  String get openSourceNewsCode => 'לצפייה בקוד';
+
+  @override
+  String get openSourceNewsHelp => 'איך אפשר לעזור';
+
+  @override
+  String get openSourceNewsTitle => 'הקוד של UnboundChat פתוח עכשיו לציבור';
 
   @override
   String openSourceUrl(String url) {
@@ -13189,6 +13217,9 @@ class AppLocalizationsHe extends AppLocalizations {
       'השמע סימני שמע לשליחה, קבלה ופעולות אחרות';
 
   @override
+  String get sourceCode => 'קוד המקור';
+
+  @override
   String get sourceLabel => 'מקור';
 
   @override
@@ -13408,6 +13439,10 @@ class AppLocalizationsHe extends AppLocalizations {
   String get startupStartFresh => 'התחלה מחדש במכשיר הזה…';
 
   @override
+  String get startupStartFreshAccount =>
+      'אין ל-UnboundChat אפשרות לפתוח את הנתונים המקומיים של החשבון הזה.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'כל מה שבגיבוי: ניתן לשחזר דרך $settings › $backup';
   }
@@ -13424,6 +13459,10 @@ class AppLocalizationsHe extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'להתחיל מחדש';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'מאגר המפתחות במכשיר הזה פגום. החיבור לחשבון ינותק ויהיה צורך להזין שוב את מפתחות ה-API שנשמרו. הקובץ הישן יישמר.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13610,7 +13649,7 @@ class AppLocalizationsHe extends AppLocalizations {
       'לא ניתן היה למחוק את הקבצים המצורפים שסונכרנו. יש לנסות שוב.';
 
   @override
-  String get syncAttachmentsDescription => 'כלול תמונות וקבצים בסנכרון';
+  String get syncAttachmentsDescription => 'סנכרון תמונות וקבצים בהודעות שלך';
 
   @override
   String get syncBackToPassphrase => 'חזרה למשפט הסיסמה';

@@ -15,7 +15,7 @@ import 'sync_log.dart';
 /// One admitted attachment phase, including its transport and continuations.
 /// A retired phase retains this exact authority even after its owner reopens.
 final class AttachmentSyncOperation {
-  AttachmentSyncOperation(this._ownerIsCurrent, this._runId);
+  AttachmentSyncOperation(this._ownerIsCurrent, this._runId, [this._syncIsOff]);
 
   static const _zoneKey = #attachmentSyncOperation;
   static const _stopBudget = Duration(seconds: 2);
@@ -28,6 +28,7 @@ final class AttachmentSyncOperation {
 
   final bool Function() _ownerIsCurrent;
   final String? _runId;
+  final Future<bool> Function()? _syncIsOff;
   String? get runId => _runId;
   final cancelToken = CancelToken();
   final _transports = <CancelToken>{};
@@ -56,6 +57,16 @@ final class AttachmentSyncOperation {
 
   static void requireCurrent() {
     if (current?.isCurrent == false) throw cancelled;
+  }
+
+  /// Retires the phase between two sends once device sync is off. Work outside
+  /// a sync cycle, such as deleting every cloud file, has no such check.
+  static Future<void> requireSyncOn({bool uploadsHeld = false}) async {
+    requireCurrent();
+    if (uploadsHeld || (await current?._syncIsOff?.call() ?? false)) {
+      current?._cancel();
+    }
+    requireCurrent();
   }
 
   /// Retains the first successful probe's session and generation for this

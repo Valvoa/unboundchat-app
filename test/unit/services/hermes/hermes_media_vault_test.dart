@@ -70,6 +70,8 @@ class _Paths extends PathProviderPlatform {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  late Directory probeDirectory;
+  late String compiledProbe;
   late Directory root;
   late AppDatabase db;
   late DriftHermesMessengerRepository repository;
@@ -103,6 +105,22 @@ void main() {
       );
     }
   }
+
+  // The lock probe runs in its own process up to three times per case. Compile
+  // it once, so a case waits for the process and its lock, not for a compiler.
+  setUpAll(() async {
+    probeDirectory = await Directory.systemTemp.createTemp('hermes-probe-');
+    compiledProbe = p.join(probeDirectory.path, 'lock_probe.dill');
+    final compile = await Process.run('dart', [
+      'compile',
+      'kernel',
+      'test/fixtures/hermes_media_lock_probe.dart',
+      '-o',
+      compiledProbe,
+    ]);
+    expect(compile.exitCode, 0, reason: '${compile.stdout}\n${compile.stderr}');
+  });
+  tearDownAll(() => probeDirectory.delete(recursive: true));
 
   setUp(() async {
     OwnedFileLock.reattachEngine();
@@ -148,10 +166,7 @@ void main() {
       identity: identity,
     );
     await lock.parent.create(recursive: true);
-    final child = await Process.start('dart', [
-      'test/fixtures/hermes_media_lock_probe.dart',
-      lock.path,
-    ]);
+    final child = await Process.start('dart', [compiledProbe, lock.path]);
     final stderrText = StringBuffer();
     final stderrDone = child.stderr
         .transform(utf8.decoder)
@@ -170,7 +185,7 @@ void main() {
       await child.exitCode;
       await lines.cancel();
     });
-    // Dart startup includes compilation and OS scheduling. Await ownership,
+    // Dart startup includes OS scheduling. Await ownership,
     // bounded by the enclosing test deadline, rather than racing a second clock.
     if (!await lines.moveNext()) {
       final exit = await child.exitCode.timeout(
@@ -471,6 +486,9 @@ void main() {
       next.stdin.writeln('release');
       expect(await next.exitCode, 0);
     },
+    // Two processes must start and report here, 3.5 seconds on a quiet host. A
+    // merge-gate host was measured standing almost still for 33 seconds.
+    timeout: const Timeout(Duration(seconds: 90)),
   );
 
   test(
@@ -1146,12 +1164,14 @@ void main() {
   test(
     'cancellation waits for actual source cancellation before releasing ownership',
     () async {
+      final reading = Completer<void>();
       final cancelled = Completer<void>();
       final release = Completer<void>();
       addTearDown(() {
         if (!release.isCompleted) release.complete();
       });
       final source = StreamController<List<int>>(
+        onListen: reading.complete,
         onCancel: () async {
           cancelled.complete();
           await release.future;
@@ -1160,9 +1180,10 @@ void main() {
       final operation = await vault.beginStore(intent(3));
       final writing = operation.write(source.stream);
       final failed = expectLater(writing, throwsA(anything));
-      await Future<void>.delayed(const Duration(milliseconds: 30));
+      // Cancel a source that is being read: before that nobody would cancel it.
+      await reading.future;
       operation.requestCancel();
-      await cancelled.future.timeout(const Duration(seconds: 2));
+      await cancelled.future;
       final closing = operation.close();
       expect(
         await exports

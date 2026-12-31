@@ -411,6 +411,365 @@ void _topErrorAuthRegressions() {
       },
     );
 
+    group('bootstrap admission', () {
+      const current = 'bootstrap_sync_ciphertext_session_v4';
+      const legacy = 'bootstrap_sync_ciphertext_session_v3';
+      const canary = 'admissioncanary';
+      const unexpected = 'private_salt_${canary}_private_token_session_id';
+      Iterable<String> receipts() => logs.where(
+        (line) =>
+            line.contains('event=sync.auth_session.') &&
+            line.contains('operation=bootstrap_ciphertext_session'),
+      );
+
+      for (final code in [
+        'ok',
+        'no_uid',
+        'invalid_session',
+        'stale_generation',
+        'capability_missing',
+        'lease_busy',
+        'lease_future',
+        'expired_unsupported',
+        unexpected,
+      ]) {
+        final reason = code == unexpected ? 'unknown' : code;
+        test('$reason logs once for concurrent callers', () async {
+          final sut = _buildAuthSut();
+          addTearDown(sut.service.dispose);
+          final calls = <String>[];
+          final release = Completer<void>();
+          sut.adapter.bootstrapCode = code;
+          sut.adapter.beforeRpc = (name) async {
+            calls.add(name);
+            await release.future;
+          };
+          final first = sut.service.bootstrapCiphertextSession();
+          final second = sut.service.bootstrapCiphertextSession();
+          release.complete();
+          expect(await first, code == 'ok');
+          expect(await second, code == 'ok');
+          if (code != 'ok') {
+            expect(await sut.service.bootstrapCiphertextSession(), isFalse);
+            expect(logs.join(), contains('reason=bootstrap_retry_backoff'));
+          }
+          expect(calls, [current]);
+          expect(receipts(), hasLength(1));
+          expect(receipts().single, contains('reason=$reason'));
+          for (final value in [
+            'user-auth',
+            'user_auth',
+            'private_salt',
+            canary,
+            'private_token',
+            'session_id',
+            'generation=',
+            'salt=',
+            'userId=',
+            'sessionId=',
+            'token=',
+          ]) {
+            expect(logs.join(), isNot(contains(value)));
+          }
+          _expectRefreshTokensAbsent(logs);
+        });
+      }
+
+      for (final admitted in [true, false]) {
+        test('missing function uses legacy answer $admitted', () async {
+          final sut = _buildAuthSut();
+          addTearDown(sut.service.dispose);
+          final calls = <String>[];
+          sut.adapter.ciphertextMigrationStatus = admitted ? 'ready' : 'wait';
+          sut.adapter.beforeRpc = (name) {
+            calls.add(name);
+            if (name == current) {
+              throw const PostgrestException(
+                code: 'PGRST202',
+                message: unexpected,
+              );
+            }
+          };
+          expect(await sut.service.bootstrapCiphertextSession(), admitted);
+          expect(calls, [current, legacy]);
+          expect(
+            receipts().single,
+            contains(admitted ? 'reason=legacy_ok' : 'reason=legacy_refused'),
+          );
+          expect(logs.join(), contains('stage=bootstrap_v3_fallback'));
+          expect(logs.join(), isNot(contains(unexpected)));
+        });
+      }
+
+      group('server session', () {
+        late _AuthSut sut;
+        late Session session;
+        late List<String> calls;
+
+        Session issued(
+          int issue, {
+          String user = 'user-auth',
+          String id = 'session-alpha',
+        }) {
+          String part(Object value) => base64Url
+              .encode(utf8.encode(jsonEncode(value)))
+              .replaceAll('=', '');
+          return Session(
+            accessToken: [
+              part({'alg': 'HS256', 'typ': 'JWT'}),
+              part({'sub': user, 'session_id': id, 'iat': issue}),
+              part('fixture-signature'),
+            ].join('.'),
+            tokenType: 'bearer',
+            user: User(
+              id: user,
+              appMetadata: const {},
+              userMetadata: const {},
+              aud: 'authenticated',
+              createdAt: '',
+            ),
+          );
+        }
+
+        setUp(() {
+          session = issued(1);
+          calls = [];
+          sut = _buildAuthSut(
+            wrapAuthClient: (delegate) {
+              final auth = _MockGoTrueClient();
+              when(() => auth.currentUser).thenAnswer((_) => session.user);
+              when(() => auth.currentSession).thenAnswer((_) => session);
+              when(
+                () => auth.onAuthStateChange,
+              ).thenAnswer((_) => delegate.onAuthStateChange);
+              return auth;
+            },
+          );
+          addTearDown(sut.service.dispose);
+        });
+
+        test(
+          'refresh during v4 still allows the missing-function fallback',
+          () async {
+            sut.adapter.beforeRpc = (name) {
+              calls.add(name);
+              if (name == current) {
+                session = issued(2);
+                throw const PostgrestException(
+                  code: 'PGRST202',
+                  message: unexpected,
+                );
+              }
+            };
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            expect(calls, [current, legacy]);
+            expect(receipts().single, contains('reason=legacy_ok'));
+            expect(logs.join(), isNot(contains('session-alpha')));
+            expect(logs.join(), isNot(contains(session.accessToken)));
+          },
+        );
+
+        test(
+          'refresh keeps v3 until a new sign-in or account change',
+          () async {
+            sut.adapter.beforeRpc = (name) {
+              calls.add(name);
+              if (name == current) {
+                throw const PostgrestException(
+                  code: 'PGRST202',
+                  message: unexpected,
+                );
+              }
+            };
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            session = issued(2);
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            expect(calls, [current, legacy, legacy]);
+            session = issued(3, id: 'session-beta');
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            session = issued(4, user: 'other-user', id: 'session-beta');
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            expect(calls, [
+              current,
+              legacy,
+              legacy,
+              current,
+              legacy,
+              current,
+              legacy,
+            ]);
+            expect(receipts(), hasLength(4));
+            expect(logs.join(), isNot(contains(unexpected)));
+          },
+        );
+
+        test('refresh shares a pending refusal and its backoff', () async {
+          final started = Completer<void>();
+          final release = Completer<void>();
+          sut.adapter.bootstrapCode = 'lease_busy';
+          sut.adapter.beforeRpc = (name) async {
+            calls.add(name);
+            if (!started.isCompleted) started.complete();
+            await release.future;
+          };
+          final first = sut.service.bootstrapCiphertextSession();
+          await started.future;
+          session = issued(2);
+          final second = sut.service.bootstrapCiphertextSession();
+          release.complete();
+          expect(await first, isFalse);
+          expect(await second, isFalse);
+          expect(await sut.service.bootstrapCiphertextSession(), isFalse);
+          expect(calls, [current]);
+          expect(receipts().single, contains('reason=lease_busy'));
+          expect(logs.join(), contains('reason=bootstrap_retry_backoff'));
+        });
+
+        test(
+          'a replacement session does not inherit bootstrap refusal backoff',
+          () async {
+            sut.adapter.ciphertextMigrationStatus = 'wait';
+            expect(await sut.service.bootstrapCiphertextSession(), isFalse);
+            session = session.copyWith(accessToken: 'replacement-token');
+            sut.adapter.ciphertextMigrationStatus = 'ready';
+            expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+            expect(logs.join(), contains('stage=bootstrap_session_identity'));
+            expect(logs.join(), isNot(contains('replacement-token')));
+          },
+        );
+
+        test('a new sign-in while v4 is pending blocks fallback', () async {
+          sut.adapter.beforeRpc = (name) {
+            calls.add(name);
+            if (calls.length == 1) {
+              session = issued(2, id: 'session-beta');
+              throw const PostgrestException(
+                code: 'PGRST202',
+                message: unexpected,
+              );
+            }
+          };
+          await expectLater(
+            sut.service.bootstrapCiphertextSession(),
+            throwsA(isA<SyncAuthContextChanged>()),
+          );
+          expect(receipts(), isEmpty);
+          expect(
+            logs.join(),
+            contains('event=performance.bounded_operation.failed'),
+          );
+          expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+          expect(calls, [current, current]);
+        });
+      });
+
+      test(
+        'a gateway 404 fails without selecting v3 or starting backoff',
+        () async {
+          final sut = _buildAuthSut();
+          addTearDown(sut.service.dispose);
+          final calls = <String>[];
+          const fault = PostgrestException(code: '404', message: unexpected);
+          sut.adapter.beforeRpc = (name) {
+            calls.add(name);
+            if (calls.length == 1) throw fault;
+          };
+          await expectLater(
+            sut.service.bootstrapCiphertextSession(),
+            throwsA(same(fault)),
+          );
+          expect(receipts(), isEmpty);
+          expect(
+            logs.join(),
+            contains('event=performance.bounded_operation.failed'),
+          );
+          expect(logs.join(), isNot(contains('bootstrap_v3_fallback')));
+          expect(logs.join(), isNot(contains(unexpected)));
+          expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+          expect(calls, [current, current]);
+        },
+      );
+
+      test('a missing function cannot retry after session loss', () async {
+        final sut = _buildAuthSut();
+        addTearDown(sut.service.dispose);
+        final calls = <String>[];
+        sut.adapter.beforeRpc = (name) {
+          calls.add(name);
+          sut.client.expireSession();
+          throw const PostgrestException(code: 'PGRST202', message: unexpected);
+        };
+        await expectLater(
+          sut.service.bootstrapCiphertextSession(),
+          throwsA(isA<SyncAuthContextChanged>()),
+        );
+        expect(calls, [current]);
+        expect(receipts(), isEmpty);
+        expect(
+          logs.join(),
+          contains('event=performance.bounded_operation.failed'),
+        );
+        expect(logs.join(), isNot(contains(unexpected)));
+      });
+
+      test('a late missing-function reply cannot start a fallback', () async {
+        final sut = _buildAuthSut(timeouts: _tinyAuthTimeouts);
+        addTearDown(sut.service.dispose);
+        final calls = <String>[];
+        final release = Completer<void>();
+        sut.adapter.beforeRpc = (name) async {
+          calls.add(name);
+          if (calls.length > 1) return;
+          await release.future;
+          throw const PostgrestException(code: 'PGRST202', message: unexpected);
+        };
+        await expectLater(
+          sut.service.bootstrapCiphertextSession(),
+          throwsA(isA<BoundedRemoteTimeout>()),
+        );
+        release.complete();
+        await pumpEventQueue();
+        expect(receipts(), isEmpty);
+        expect(logs.join(), contains('event=sync.push.timed_out'));
+        expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+        expect(calls, [current, current]);
+      });
+
+      for (final fault in ['network', 'timeout', 'permission']) {
+        test('$fault preserves failure without fallback or backoff', () async {
+          final sut = _buildAuthSut(timeouts: _tinyAuthTimeouts);
+          addTearDown(sut.service.dispose);
+          final calls = <String>[];
+          final release = Completer<void>();
+          addTearDown(release.complete);
+          sut.adapter.bootstrapCode = 'ok';
+          sut.adapter.beforeRpc = (name) async {
+            calls.add(name);
+            if (calls.length > 1) return;
+            if (fault == 'network') throw const SocketException(unexpected);
+            if (fault == 'timeout') return release.future;
+            throw const PostgrestException(code: '42501', message: unexpected);
+          };
+          await expectLater(
+            sut.service.bootstrapCiphertextSession(),
+            throwsA(switch (fault) {
+              'network' => isA<SyncReasonException>().having(
+                (e) => e.reason,
+                'reason',
+                SyncStatusReason.networkErrorWillRetry,
+              ),
+              'timeout' => isA<BoundedRemoteTimeout>(),
+              _ => isA<PostgrestException>(),
+            }),
+          );
+          expect(receipts(), isEmpty);
+          expect(logs.join(), isNot(contains('sync_cloud_bootstrap_refused')));
+          expect(await sut.service.bootstrapCiphertextSession(), isTrue);
+          expect(calls, [current, current]);
+        });
+      }
+    });
+
     test(
       'bootstrap refusal shares a retry window across cloud readers',
       () async {
@@ -419,7 +778,7 @@ void _topErrorAuthRegressions() {
         sut.adapter.ciphertextMigrationStatus = 'wait';
         var calls = 0;
         sut.adapter.beforeRpc = (name) async {
-          if (name == 'bootstrap_sync_ciphertext_session_v3') calls++;
+          if (name == 'bootstrap_sync_ciphertext_session_v4') calls++;
         };
         for (var attempt = 0; attempt < 4; attempt++) {
           await expectLater(
@@ -450,7 +809,7 @@ void _topErrorAuthRegressions() {
         sut.adapter.ciphertextMigrationStatus = 'wait';
         var calls = 0;
         sut.adapter.beforeRpc = (name) async {
-          if (name == 'bootstrap_sync_ciphertext_session_v3') calls++;
+          if (name == 'bootstrap_sync_ciphertext_session_v4') calls++;
         };
         for (final seconds in [60, 120, 240, 480, 900, 900]) {
           expect(await sut.service.bootstrapCiphertextSession(), isFalse);
@@ -491,7 +850,7 @@ void _topErrorAuthRegressions() {
         var calls = 0;
         Completer<void>? answer;
         sut.adapter.beforeRpc = (name) async {
-          if (name != 'bootstrap_sync_ciphertext_session_v3') return;
+          if (name != 'bootstrap_sync_ciphertext_session_v4') return;
           calls++;
           await answer?.future;
         };
@@ -576,38 +935,6 @@ void _topErrorAuthRegressions() {
       },
     );
 
-    test(
-      'a replacement session does not inherit bootstrap refusal backoff',
-      () async {
-        Session? replacement;
-        final sut = _buildAuthSut(
-          wrapAuthClient: (delegate) {
-            final auth = _MockGoTrueClient();
-            when(
-              () => auth.currentUser,
-            ).thenAnswer((_) => delegate.currentUser);
-            when(
-              () => auth.currentSession,
-            ).thenAnswer((_) => replacement ?? delegate.currentSession);
-            when(
-              () => auth.onAuthStateChange,
-            ).thenAnswer((_) => delegate.onAuthStateChange);
-            return auth;
-          },
-        );
-        addTearDown(sut.service.dispose);
-        sut.adapter.ciphertextMigrationStatus = 'wait';
-        expect(await sut.service.bootstrapCiphertextSession(), isFalse);
-        replacement = Session(
-          accessToken: 'replacement-token',
-          tokenType: 'bearer',
-          user: sut.service.currentUser!,
-        );
-        sut.adapter.ciphertextMigrationStatus = 'ready';
-        expect(await sut.service.bootstrapCiphertextSession(), isTrue);
-      },
-    );
-
     for (final operation in [
       'cloud_state',
       'reset_generation',
@@ -619,8 +946,6 @@ void _topErrorAuthRegressions() {
         () async {
           final sut = _buildAuthSut();
           addTearDown(sut.service.dispose);
-          // The RPC's false result does not distinguish a stale session from
-          // migration contention (20260721200000_sync_ciphertext_aad_v3.sql).
           sut.adapter.ciphertextMigrationStatus = 'wait';
           await expectLater(
             switch (operation) {

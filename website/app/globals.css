@@ -228,6 +228,15 @@ summary:focus-visible,
   color: var(--paper-ink);
 }
 
+/* A dark card inside a paper section, and a light button inside that card. */
+.paper .bg-brand-paperink ::selection {
+  color: var(--paper);
+}
+
+.paper .bg-brand-paperink .bg-brand-paper::selection {
+  color: var(--paper-ink);
+}
+
 /* ---------- Legacy classes still used by the policy pages ---------- */
 
 .gradient-bg {

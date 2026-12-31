@@ -275,6 +275,72 @@ class ResearchNativeFixture {
         ),
       );
 
+  /// Guest code logs this to the real console as its first statement.
+  static const guestEntry = "globalThis.console.log('guest-entered');";
+
+  /// The same production helpers, started through an entry that writes a file
+  /// when the browser reports [guestEntry]. Only running guest code does that.
+  Future<({AgentCodeRpcSandbox sandbox, Directory entryRoot})>
+  guestEntrySandbox({required bool nativeBody}) async {
+    if (nativeBody) await nativeBodySandbox();
+    final helperRoot = Directory(
+      '${root.path}/${nativeBody ? 'native-normal' : 'linux-entry'}',
+    );
+    final entryRoot = Directory('${helperRoot.path}/entry');
+    await entryRoot.create(recursive: true);
+    var helper = Uri.file('$repoRoot/linux/browser/sandbox.mjs');
+    if (nativeBody) {
+      helper = Uri.file('${helperRoot.path}/body.mjs');
+      await File('${helperRoot.path}/sandbox.mjs').rename(helper.toFilePath());
+    } else {
+      await File(
+        '$repoRoot/linux/browser/code_process_owner.mjs',
+      ).copy('${helperRoot.path}/code_process_owner.mjs');
+    }
+    // Both helpers import playwright-core, whose module object is shared.
+    final playwright = nativeBody
+        ? jsonEncode('${researchPlaywrightDirectory(repoRoot)}/index.js')
+        : "createRequire(${jsonEncode('$helper')}).resolve('playwright-core')";
+    final launcher = File('${helperRoot.path}/sandbox.mjs');
+    await launcher.writeAsString('''
+import {createRequire} from 'node:module';
+import {writeFileSync} from 'node:fs';
+const {chromium}=createRequire(import.meta.url)($playwright);
+const launch=chromium.launch.bind(chromium);
+chromium.launch=async options=>{
+ const browser=await launch(options);
+ const newContext=browser.newContext.bind(browser);
+ browser.newContext=async settings=>{
+  const context=await newContext(settings);
+  context.on('console',message=>{
+   if(message.text()==='guest-entered')writeFileSync(${jsonEncode('${entryRoot.path}/entered')},'');
+  });
+  return context;
+ };
+ return browser;
+};
+await import(${jsonEncode('$helper')});
+''');
+    return (
+      sandbox: _OwnedSandbox(
+        this,
+        PlaywrightCodeSandbox(
+          onOwnerReady: _captureCodeOwner,
+          paths: PlaywrightCodePaths(
+            node: node,
+            chromium: chromium,
+            helper: launcher.path,
+          ),
+        ),
+      ),
+      entryRoot: entryRoot,
+    );
+  }
+
+  /// The single-cell tests need the owner's actual retirement before the
+  /// sandbox resumes from close and joins the admitted tool call.
+  Future<void> get cellRetired => _codeOwners.single.actualRetirement;
+
   /// Shipped native JavaScript with production Linux transport/deadline/RPC.
   /// The transport difference is explicit; native plugin startup is not tested.
   Future<AgentCodeRpcSandbox> nativeBodySandbox({

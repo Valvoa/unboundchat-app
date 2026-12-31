@@ -7,6 +7,8 @@ class ControlledDeadlineClock {
   Duration _elapsed = Duration.zero;
   final _timers = <_DeadlineTimer>[];
 
+  bool get hasPendingTimer => _timers.any((timer) => timer.isActive);
+
   Timer timer(Duration duration, void Function() callback) {
     final timer = _DeadlineTimer(
       _elapsed + duration,
@@ -16,11 +18,32 @@ class ControlledDeadlineClock {
     return timer;
   }
 
-  Future<T> run<T>(Future<T> Function() operation) => runZoned(
+  /// Keep other timers real, even when cleanup reuses the work budget.
+  Future<T> runWithDeadline<T>(
+    Duration deadline,
+    Future<T> Function() operation,
+  ) {
+    var captured = false;
+    return _run(
+      operation,
+      control: (duration) {
+        if (captured || duration != deadline) return false;
+        captured = true;
+        return true;
+      },
+    );
+  }
+
+  Future<T> run<T>(Future<T> Function() operation) => _run(operation);
+
+  Future<T> _run<T>(
+    Future<T> Function() operation, {
+    bool Function(Duration)? control,
+  }) => runZoned(
     operation,
     zoneSpecification: ZoneSpecification(
       createTimer: (self, parent, zone, duration, callback) =>
-          duration == Duration.zero
+          duration == Duration.zero || !(control?.call(duration) ?? true)
           ? parent.createTimer(zone, duration, callback)
           : timer(duration, zone.bindCallback(callback)),
     ),

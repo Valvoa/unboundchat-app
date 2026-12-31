@@ -230,18 +230,25 @@ describe('policy statements follow the code', () => {
 
   test('the known issues name the right version at every place, in order', () => {
     const issues = source('../../KNOWN_ISSUES.md');
+    // The page names app versions, never a package number such as 1.5.256.0.
+    expect(issues).not.toMatch(/\b\d+(?:\.\d+){3}/);
+    const appVersion = /\b1\.5\.\d+\b/g;
     const versions = (heading: string) => {
       const parts = issues.split(heading.startsWith('## ') ? `\n${heading}\n` : `### ${heading}\n`);
       expect({ heading, found: parts.length - 1 }).toEqual({ heading, found: 1 });
-      return parts[1].split(/^##/m)[0].match(/\b1\.5\.\d+\b/g);
+      return parts[1].split(/^##/m)[0].match(appVersion);
     };
     const expected = {
+      'An account with 12 words may not start to sync by itself': ['1.5.255', '1.5.256'],
       'A new device may ask for a passphrase you never made': ['1.5.254', '1.5.255'],
       'Sometimes the app does not open after you sign out': ['1.5.254', '1.5.255'],
       'After you sign in, new chats may not sync until you restart the app': ['1.5.254', '1.5.255'],
       'Older versions can send your first message to OpenRouter to name the chat': ['1.5.254', '1.5.255'],
       // The section starts with the version that is safe to restore in.
       '## Backup and restore': ['1.5.255'],
+      // The last version that does it, the fix, and twice the version to update to.
+      'After "Start fresh", older versions delete your earlier backups':
+        ['1.5.255', '1.5.256', '1.5.256', '1.5.256'],
       // The last version that does it, the fix, and the advice to update first.
       'After a restore, older versions can delete old chats': ['1.5.254', '1.5.255', '1.5.255'],
       // 1.5.254 repaired these restores; the advice names 1.5.255 because of auto-delete.
@@ -250,13 +257,13 @@ describe('policy statements follow the code', () => {
       // The first 1.5.253 names the test in which no chats were left. The last
       // one of these entries says who updates before the app is opened again.
       'An account may stay closed after a restore': ['1.5.254', '1.5.254', '1.5.255', '1.5.253', '1.5.253'],
-      'A second restore after a failed one can delete chats': ['1.5.255', '1.5.253'],
-      'On Windows, another program can stop a restore': ['1.5.255', '1.5.254', '1.5.253', '1.5.253'],
+      'A second restore after a failed one can delete chats': ['1.5.256', '1.5.253'],
+      'On Windows, another program can stop a restore': ['1.5.256', '1.5.254', '1.5.253', '1.5.253'],
     };
     for (const [heading, list] of Object.entries(expected)) {
       expect({ heading, versions: versions(heading) }).toEqual({ heading, versions: list });
     }
-    expect(issues.match(/\b1\.5\.\d+\b/g)).toEqual(Object.values(expected).flat());
+    expect(issues.match(appVersion)).toEqual(Object.values(expected).flat());
   });
 
   test('the terms leave the MIT rights to the source code alone', () => {

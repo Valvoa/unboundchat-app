@@ -66,6 +66,14 @@ class AppConfig {
     ).toString();
   }
 
+  /// The public repository with the source code of the app.
+  static const String sourceCodeUrl =
+      'https://github.com/Valvoa/unboundchat-app';
+
+  /// How to take part. `HEAD` follows the default branch, whatever its name.
+  static const String contributingUrl =
+      '$sourceCodeUrl/blob/HEAD/CONTRIBUTING.md';
+
   /// Published from `website/app/terms/page.tsx`; keep both locations aligned.
   static String get termsOfServiceUrl =>
       BackendBuildProfile.selected.termsOfServiceUrl;

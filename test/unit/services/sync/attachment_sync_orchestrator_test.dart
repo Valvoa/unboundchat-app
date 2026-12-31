@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:io';
 
 import 'package:drift/drift.dart'
     show ApplyInterceptor, QueryExecutor, QueryInterceptor, Value;
@@ -33,6 +34,7 @@ import 'package:unboundchat/services/sync/sync_pipeline/sync_progress_reporter.d
 
 import '../../../helpers/fake_supabase_adapter.dart';
 import '../../../helpers/fake_sync_server.dart';
+import '../../../helpers/fake_upower_bus.dart';
 import '../../../helpers/test_database.dart';
 import 'held_attachment_sql.dart';
 
@@ -323,6 +325,7 @@ void main() {
       BatteryInfo info, {
       bool enabled = true,
       AttachmentSyncResult? result,
+      BatteryService? service,
     }) {
       logs = <String>[];
       AppLogger.instance.installSessionSink(logs.add);
@@ -355,7 +358,7 @@ void main() {
         supabase: SupabaseClient('https://example.supabase.co', 'test'),
         auth: _MockSyncAuthService(),
         encryption: _MockSyncEncryptionService(),
-        batteryService: battery,
+        batteryService: service ?? battery,
         realtime: _MockRealtimeSubscription(),
         pull: _MockPullPipeline(),
         attachmentSyncService: attachment,
@@ -385,6 +388,23 @@ void main() {
       (line) =>
           line.contains('event=sync.attachment_cycle.started') &&
           line.contains('phase=preflight'),
+    );
+
+    test(
+      'a Linux desktop without a battery syncs automatically',
+      () async {
+        await FakeUPowerBus.start(battery: false);
+        final desktop = BatteryService();
+        addTearDown(desktop.dispose);
+        await desktop.getBatteryInfo();
+        final automatic = await run(
+          build(desktop.lastKnownInfo, service: desktop),
+          userRequested: false,
+        );
+        expect(automatic.state, AttachmentCycleState.done);
+        expect(transferCalls(), 1);
+      },
+      skip: Platform.isWindows ? 'needs a unix socket' : false,
     );
 
     for (final (label, info) in [

@@ -182,6 +182,21 @@ numbers. Deleting a project says what happens to its chats and files. Reduced
 motion turns every reveal into an instant switch. This records an implemented
 runtime pattern and does not change the Open Rail surface inventory.
 
+**One-time news card** tells people who update that the source code is open. It
+is the open-corner card of the upgrade reminder, in the same place: first in
+the scrolling chat list on phones and first in the sidebar list on wide
+screens. It never sits in the chat pane, over a dialog or in the collapsed
+sidebar. A code glyph and title, a short text, two text links with an outward
+arrow and a 44-pixel Close make up the card. It has no entrance motion, badge,
+sound or accent fill. It waits for another start while an app update, a locked
+sync or the question about reports needs an answer. After Close nothing takes
+its place until the next start, not even the upgrade reminder. Settings → About
+keeps a Source code row. Close, a confirmed browser handoff or finishing onboarding
+saves a device-local flag. A failed save can let the card appear again.
+The welcome page puts a quiet source link immediately below the no-account
+line. It opens the repository without advancing onboarding or dismissing the
+news. This records an implemented runtime pattern and does not
+change the Open Rail surface inventory.
 
 **Home and conversation list: restored 1.5.170.** Home always uses the phone
 conversation list or the existing split chat/sidebar. Compact rows keep an

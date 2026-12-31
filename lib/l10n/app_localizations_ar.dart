@@ -3998,6 +3998,13 @@ class AppLocalizationsAr extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'خاص';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'مع Pro، تتم مزامنة بيانات هذا الحساب تلقائيًا، بما فيها المحادثات والمشاريع والمهارات والذكريات وملفات مساحة العمل والإعدادات ومفاتيح API وغيرها. لا تتم مزامنة الصور والملفات المرفقة بالمحادثات إلا إذا فعّلت أيضًا «مزامنة المرفقات». وتتم مزامنة النسخ المحفوظة في مساحات عمل المحادثات والمشاريع حتى عند إيقاف هذا الخيار. تُشفّر المحتويات على هذا الجهاز قبل رفعها، ولا تُشفّر سجلات الاستخدام والتكلفة. إذا تركت هذا الخيار معطّلًا، فلن تبدأ المزامنة حتى تضغط على «مزامنة الآن» أو تسجّل الدخول إلى هذا الحساب مرة أخرى.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'مزامنة هذا الحساب مع Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'يؤدي إنشاء حساب بالبريد الإلكتروني إلى إنشاء حساب منفصل. يظل هذا الحساب المجهول وبياناته متاحين باستخدام عبارة الاسترداد على هذا الجهاز أو جهاز آخر.';
 
@@ -5968,7 +5975,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'إيقاف مزامنة المرفقات سيحذف جميع مرفقاتك من السحابة. ستبقى رسائلك متزامنة. لا يمكن التراجع عن هذا.';
+      'عند إيقاف هذا الخيار، تُحذف الصور والملفات المرفقة برسائلك من السحابة. يبقى كل ما في مساحات عمل المحادثات والمشاريع هناك، بما في ذلك نُسخ هذه المرفقات. ما دامت المزامنة السحابية مفعّلة، يستمر رفع الملفات والنُسخ الجديدة في مساحات العمل بعد تشفير محتواها. وتستمر مزامنة رسائلك أيضًا. لا يمكن التراجع عن هذا الإجراء.';
 
   @override
   String get deleteBackup => 'حذف النسخة الاحتياطية';
@@ -8683,6 +8690,10 @@ class AppLocalizationsAr extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'يؤدي الضغط على «مزامنة الآن» إلى تشغيل المزامنة السحابية لهذا الحساب بأكمله، بما في ذلك المحادثات والمشاريع والمهارات والذكريات وملفات مساحة العمل والإعدادات ومفاتيح API وغيرها. تُشفّر المحتويات على هذا الجهاز قبل رفعها، ولا تُشفّر سجلات الاستخدام والتكلفة.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'يتم تخزين البيانات المستوردة محليًا. هل تريد مزامنتها الآن مع مساحة العمل السحابية المشفرة لهذا الحساب؟';
 
@@ -9593,6 +9604,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get onboardingNoAccountRequired => 'لا يلزم حساب للبدء.';
 
   @override
+  String get onboardingOpenSource =>
+      'مفتوح المصدر. اطّلع على الكود أو شارك في تطويره.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'الصفحة $current من $total';
   }
@@ -9646,6 +9661,19 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'مفتاح API لـ OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'الكود هو النص الذي يُبنى منه التطبيق. يمكن لأي شخص الآن أن يرى كيف يعمل التطبيق، أو يبلغ عن مشكلة، أو يساعد في تحسينه. محادثاتك ليست جزءًا منه، ولا يلزمك فعل أي شيء.';
+
+  @override
+  String get openSourceNewsCode => 'عرض الكود';
+
+  @override
+  String get openSourceNewsHelp => 'كيف يمكنك المساعدة';
+
+  @override
+  String get openSourceNewsTitle => 'أصبح كود UnboundChat متاحًا للجميع';
 
   @override
   String openSourceUrl(String url) {
@@ -13362,6 +13390,9 @@ class AppLocalizationsAr extends AppLocalizations {
       'تشغيل التنبيهات الصوتية عند الإرسال والاستقبال والإجراءات الأخرى';
 
   @override
+  String get sourceCode => 'الكود المصدري';
+
+  @override
   String get sourceLabel => 'المصدر';
 
   @override
@@ -13585,6 +13616,10 @@ class AppLocalizationsAr extends AppLocalizations {
   String get startupStartFresh => 'البدء من جديد على هذا الجهاز…';
 
   @override
+  String get startupStartFreshAccount =>
+      'يتعذّر على UnboundChat فتح البيانات المحلية لهذا الحساب.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'كل ما في نسخة احتياطية: استعده من $settings › $backup';
   }
@@ -13601,6 +13636,10 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'البدء من جديد';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'مخزن المفاتيح على هذا الجهاز تالف. سيتم تسجيل خروجك من حسابك، وسيتعين عليك إدخال مفاتيح API المحفوظة من جديد. سيتم الاحتفاظ بالملف القديم.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13789,7 +13828,7 @@ class AppLocalizationsAr extends AppLocalizations {
       'تعذّر حذف المرفقات التي تمت مزامنتها. حاول مرة أخرى.';
 
   @override
-  String get syncAttachmentsDescription => 'تضمين الصور والملفات في المزامنة';
+  String get syncAttachmentsDescription => 'مزامنة الصور والملفات في رسائلك';
 
   @override
   String get syncBackToPassphrase => 'العودة إلى عبارة المرور';

@@ -111,12 +111,14 @@ class SettingsPrivacyController extends Notifier<bool> {
       LogEvents.syncAttachmentCycleStarted,
       fields: {'step': LogValue.token('settings_preference')},
     );
+    void Function()? releaseUploads;
     try {
       authority = settings.captureAccountOperationAuthority();
       authority.requireCurrent();
       final result = enabled
           ? const SettingsAttachmentDeleteResult(success: true, deletedCount: 0)
           : await settings.deleteAllRemoteAttachments();
+      releaseUploads = result.releaseUploads;
       authority.requireCurrent();
       if (!result.success) {
         AppLogger.instance.event(
@@ -139,6 +141,7 @@ class SettingsPrivacyController extends Notifier<bool> {
       );
       return result;
     } catch (error, stackTrace) {
+      releaseUploads?.call();
       AppLogger.instance.event(
         failureIsTimedOut(error)
             ? LogEvents.syncCycleTimedOut

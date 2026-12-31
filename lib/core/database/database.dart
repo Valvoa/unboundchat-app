@@ -439,10 +439,25 @@ final class _RestoreValidationResult {
   final bool hasRequiredTables;
 }
 
+// An app update can separate publication from recovery. Check the version
+// without migrating either copy until recovery has chosen which one to keep.
+bool _supportsRestoreSchema(Object? version, bool requireCurrentSchema) =>
+    version is int &&
+    version > 0 &&
+    version <= AppDatabase.currentSchemaVersion &&
+    (!requireCurrentSchema || version == AppDatabase.currentSchemaVersion);
+
+bool _hasRestoreTables(sqlite.Database database) {
+  final tables = database
+      .select("SELECT name FROM sqlite_schema WHERE type = 'table'")
+      .map((row) => row.columnAt(0) as String)
+      .toSet();
+  return tables.containsAll(const {'conversations', 'messages'});
+}
+
 _RestoreValidationResult _validateRestoreCandidateInWorker(
   String path,
   String? encryptionKeyHex,
-  int currentSchemaVersion,
   bool requireCurrentSchema,
 ) {
   sqlite.Database? database;
@@ -474,9 +489,7 @@ _RestoreValidationResult _validateRestoreCandidateInWorker(
 
     final version =
         database.select('PRAGMA user_version').single.columnAt(0) as int;
-    if (version <= 0 ||
-        version > currentSchemaVersion ||
-        (requireCurrentSchema && version != currentSchemaVersion)) {
+    if (!_supportsRestoreSchema(version, requireCurrentSchema)) {
       return _RestoreValidationResult(
         integrityPassed: true,
         foreignKeysPassed: true,
@@ -485,16 +498,11 @@ _RestoreValidationResult _validateRestoreCandidateInWorker(
       );
     }
 
-    final tableNames = database
-        .select("SELECT name FROM sqlite_schema WHERE type = 'table'")
-        .map((row) => row.columnAt(0) as String)
-        .toSet();
-    const requiredTables = {'conversations', 'messages'};
     return _RestoreValidationResult(
       integrityPassed: true,
       foreignKeysPassed: true,
       schemaVersion: version,
-      hasRequiredTables: tableNames.containsAll(requiredTables),
+      hasRequiredTables: _hasRestoreTables(database),
     );
   } finally {
     database?.close();
@@ -504,29 +512,33 @@ _RestoreValidationResult _validateRestoreCandidateInWorker(
 /// What a database in its final place says about itself. Only [lost] proves
 /// that it is gone. A busy file, a failed read or any other doubt is [unknown]
 /// and never leads to a deletion.
-enum _PublishedDatabase { whole, lost, unknown }
+enum _PublishedDatabase {
+  current,
+  older,
+  lost,
+  unknown;
+
+  bool get isWhole => this == current || this == older;
+}
 
 _PublishedDatabase _inspectPublishedDatabaseInWorker(
   String path,
   String? keyHex,
   bool requireEncryption,
-  int currentSchemaVersion,
+  bool requireCurrentSchema,
 ) {
-  final found = _readPublishedDatabase(path, keyHex, currentSchemaVersion);
-  if (keyHex == null ||
-      requireEncryption ||
-      found != _PublishedDatabase.lost ||
-      _readPublishedDatabase(path, null, currentSchemaVersion) !=
-          _PublishedDatabase.whole) {
+  final found = _readPublishedDatabase(path, keyHex, requireCurrentSchema);
+  if (keyHex == null || requireEncryption || found != _PublishedDatabase.lost) {
     return found;
   }
-  return _PublishedDatabase.whole;
+  final plain = _readPublishedDatabase(path, null, requireCurrentSchema);
+  return plain.isWhole ? plain : found;
 }
 
 _PublishedDatabase _readPublishedDatabase(
   String path,
   String? keyHex,
-  int currentSchemaVersion, {
+  bool requireCurrentSchema, {
   bool undoesInterruptedWrite = false,
 }) {
   sqlite.Database? database;
@@ -551,12 +563,15 @@ _PublishedDatabase _readPublishedDatabase(
           ? _PublishedDatabase.lost
           : _PublishedDatabase.unknown;
     }
-    // A restore always installs the current schema. Any other one is a doubt.
     final version = database.select('PRAGMA user_version').single.columnAt(0);
-    return database.select('PRAGMA foreign_key_check').isEmpty &&
-            version == currentSchemaVersion
-        ? _PublishedDatabase.whole
-        : _PublishedDatabase.unknown;
+    if (database.select('PRAGMA foreign_key_check').isNotEmpty ||
+        !_supportsRestoreSchema(version, requireCurrentSchema) ||
+        !_hasRestoreTables(database)) {
+      return _PublishedDatabase.unknown;
+    }
+    return version == AppDatabase.currentSchemaVersion
+        ? _PublishedDatabase.current
+        : _PublishedDatabase.older;
   } on sqlite.SqliteException catch (error) {
     // SQLITE_READONLY_ROLLBACK: a write was cut off, and only a connection that
     // may write can undo it.
@@ -566,7 +581,7 @@ _PublishedDatabase _readPublishedDatabase(
       return _readPublishedDatabase(
         path,
         keyHex,
-        currentSchemaVersion,
+        requireCurrentSchema,
         undoesInterruptedWrite: true,
       );
     }
@@ -881,28 +896,30 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
   static Future<void> deleteEncryptionKey(LocalDataIdentity identity) =>
       DatabaseEncryptionManager.instance.deleteKey(identity);
 
-  static Future<void> reconcilePendingEncryptedRestore(
+  static Future<bool> reconcilePendingEncryptedRestore(
     File databaseFile,
     LocalDataIdentity identity, {
     bool preserveInstalledRollback = false,
+    bool preserveOlderInstall = false,
     bool restoreIsOnRecord = false,
   }) async {
     if (!await databaseFile.exists() ||
         await _hasPlaintextSqliteHeader(databaseFile)) {
-      await reconcilePendingRestore(
+      return reconcilePendingRestore(
         databaseFile,
         preserveInstalledRollback: preserveInstalledRollback,
+        preserveOlderInstall: preserveOlderInstall,
         restoreIsOnRecord: restoreIsOnRecord,
         requireEncryption: true,
       );
-      return;
     }
     final encryptionKey = await DatabaseEncryptionManager.instance.readKey(
       identity,
     );
-    await reconcilePendingRestore(
+    return reconcilePendingRestore(
       databaseFile,
       preserveInstalledRollback: preserveInstalledRollback,
+      preserveOlderInstall: preserveOlderInstall,
       restoreIsOnRecord: restoreIsOnRecord,
       encryptionKeyHex: encryptionKey,
       requireEncryption: true,
@@ -917,10 +934,13 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
   /// Reconciles a durable replacement journal before the canonical database is
   /// handed to Drift. All artifact names are fixed derivations of [databaseFile];
   /// journal contents never supply filesystem paths. With [restoreIsOnRecord]
-  /// only the installed database itself may be in place.
-  static Future<void> reconcilePendingRestore(
+  /// only the installed database itself may be in place. Returns true when
+  /// [preserveOlderInstall] deferred cleanup of a validated older installation
+  /// so the caller can settle it together with the backup journal.
+  static Future<bool> reconcilePendingRestore(
     File databaseFile, {
     bool preserveInstalledRollback = false,
+    bool preserveOlderInstall = false,
     bool restoreIsOnRecord = false,
     String? encryptionKeyHex,
     bool requireEncryption = false,
@@ -946,7 +966,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         await _restoreRollback(files);
         await _deleteRequired(files.staged);
         await _clearRestoreJournal(files);
-        return;
+        return false;
       }
       if (rollbackSidecarsExist ||
           (!canonicalExists && stagedExists) ||
@@ -956,18 +976,42 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
           recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
         );
       }
+      // Media cleanup can outlive both lower slots. The recorded pair still
+      // needs the same no-replay decision as one with an installed receipt.
+      if (preserveOlderInstall && restoreIsOnRecord && canonicalExists) {
+        final installed = await _inspectPublishedDatabase(
+          files.canonical,
+          encryptionKeyHex,
+          requireEncryption,
+        );
+        if (!installed.isWhole) {
+          throw const DatabaseRestoreException(
+            'The committed database failed recovery validation',
+            recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
+          );
+        }
+        if (installed == _PublishedDatabase.older) return true;
+      }
       if (canonicalExists && stagedExists) {
         await _deleteRequired(files.staged);
       }
       if (canonicalExists && journalRead.hasStateFiles) {
         await _clearRestoreJournal(files);
       }
-      return;
+      return false;
     }
 
     switch (journal.phase) {
       case _DatabaseRestorePhase.prepared:
       case _DatabaseRestorePhase.rollbackReady:
+        if (restoreIsOnRecord && canonicalExists && rollbackExists) {
+          // A torn installed receipt can reveal the earlier rollbackReady slot.
+          // It cannot authorize replacing a database already committed above.
+          throw const DatabaseRestoreException(
+            'The restore receipts disagree about installation',
+            recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
+          );
+        }
         if (rollbackExists) {
           await _restoreRollback(files);
         } else if (!canonicalExists || rollbackSidecarsExist) {
@@ -978,7 +1022,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         }
         await _deleteRequired(files.staged);
         await _clearRestoreJournal(files);
-        return;
+        return false;
       case _DatabaseRestorePhase.installed:
         // The restore that installed this file still runs here. Only its own
         // failure path puts the previous database back, so it reports that.
@@ -1012,14 +1056,14 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
           );
         } else if (installed == _PublishedDatabase.lost &&
             !isAnother &&
-            await _isWholeDatabase(
+            await _isCurrentDatabase(
               files.rollback,
               encryptionKeyHex: encryptionKeyHex,
               requireEncryption: requireEncryption,
             )) {
           // The same key opens the previous one, so it is no wrong key either.
           await revert();
-        } else if (installed != _PublishedDatabase.whole ||
+        } else if (!installed.isWhole ||
             // Without a recovery copy and a recorded success, the previous
             // database may be back in place already.
             isAnother && (rollbackExists || restoreIsOnRecord)) {
@@ -1028,7 +1072,10 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
             recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
           );
         } else {
-          if (preserveInstalledRollback && rollbackExists) return;
+          if (preserveOlderInstall && installed == _PublishedDatabase.older) {
+            return true;
+          }
+          if (preserveInstalledRollback && rollbackExists) return false;
           await _deleteRequired(files.rollback);
           for (final sidecar in files.rollbackSidecars) {
             await _deleteRequired(sidecar);
@@ -1036,7 +1083,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         }
         await _deleteRequired(files.staged);
         await _clearRestoreJournal(files);
-        return;
+        return false;
     }
   }
 
@@ -1046,7 +1093,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
   static Future<void> requireValidInProcessInstalledRestores() async {
     for (final MapEntry(key: path, value: (:identity, salt: _))
         in _inProcessInstalledRestores.entries.toList(growable: false)) {
-      if (!await _isWholeDatabase(
+      if (!await _isCurrentDatabase(
         File(path),
         encryptionKeyHex: identity == null
             ? null
@@ -1115,7 +1162,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
       );
     }
     final key = await _pairedRestoreKey(identity);
-    if (!await _isWholeDatabase(
+    if (!await _isCurrentDatabase(
       files.rollback,
       encryptionKeyHex: key,
       requireEncryption: identity.isAuthenticated,
@@ -1145,7 +1192,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
     final key = await _pairedRestoreKey(identity);
     if (await _inspectPublishedDatabase(files.canonical, key, true) !=
             _PublishedDatabase.lost ||
-        !await _isWholeDatabase(
+        !await _isCurrentDatabase(
           files.rollback,
           encryptionKeyHex: key,
           requireEncryption: true,
@@ -1167,10 +1214,10 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
     LocalDataIdentity identity,
   ) async {
     if (!await File('${databaseFile.path}-journal').exists()) return;
-    await _isWholeDatabase(
+    await _inspectPublishedDatabase(
       databaseFile,
-      encryptionKeyHex: await _pairedRestoreKey(identity),
-      requireEncryption: identity.isAuthenticated,
+      await _pairedRestoreKey(identity),
+      identity.isAuthenticated,
     );
   }
 
@@ -1678,7 +1725,9 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
     await _flushFile(files.canonical);
   }
 
-  static Future<bool> _isWholeDatabase(
+  // An older schema can be opened after recovery. It must never be the
+  // evidence that authorizes replacing a different file during recovery.
+  static Future<bool> _isCurrentDatabase(
     File file, {
     String? encryptionKeyHex,
     bool requireEncryption = false,
@@ -1688,7 +1737,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         encryptionKeyHex,
         requireEncryption,
       ) ==
-      _PublishedDatabase.whole;
+      _PublishedDatabase.current;
 
   static Future<_PublishedDatabase> _inspectPublishedDatabase(
     File file,
@@ -1696,13 +1745,13 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
     bool requireEncryption,
   ) {
     final path = file.path;
-    const schemaVersion = currentSchemaVersion;
+    final requireCurrentSchema = hasInProcessInstalledRestore(file);
     return runDatabaseWork(
       () => _inspectPublishedDatabaseInWorker(
         path,
         encryptionKeyHex,
         requireEncryption,
-        schemaVersion,
+        requireCurrentSchema,
       ),
     );
   }
@@ -2439,7 +2488,6 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         () => _validateRestoreCandidateInWorker(
           candidatePath,
           encryptionKeyHex,
-          currentSchemaVersion,
           requireCurrentSchema,
         ),
       );
@@ -2456,9 +2504,7 @@ class AppDatabase extends _$AppDatabase with DatabaseOpenOutcome {
         );
       }
       final version = result.schemaVersion;
-      if (version <= 0 ||
-          version > currentSchemaVersion ||
-          (requireCurrentSchema && version != currentSchemaVersion)) {
+      if (!_supportsRestoreSchema(version, requireCurrentSchema)) {
         throw const DatabaseRestoreException(
           'The backup database schema is not supported',
           recoveryState: DatabaseRestoreRecoveryState.previousDatabaseAvailable,

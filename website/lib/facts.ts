@@ -2,6 +2,8 @@
 // Product facts quoted on the home page, each traced to the app source so a
 // future edit knows what to re-check. Keep claims here, not inline in copy.
 
+export const SOURCE_CODE_URL = 'https://github.com/Valvoa/unboundchat-app';
+
 /** OpenRouter's public catalog size, rounded down. Checked 2026-09-24 (458). */
 export const OPENROUTER_MODELS = '450+';
 export const OPENROUTER_MODELS_CHECKED = 'September 2026';

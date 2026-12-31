@@ -3,6 +3,7 @@ import 'dart:async';
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -23,6 +24,8 @@ import 'package:unboundchat/services/logging/log_events.dart';
 import 'package:unboundchat/services/sync/sync_auth_service.dart';
 import 'package:unboundchat/services/sync/sync_providers.dart';
 import 'package:unboundchat/shared/providers/pending_identity_action.dart';
+
+import '../../helpers/design_golden_harness.dart';
 
 final class _MockAnonCredentialService extends Mock
     implements AnonCredentialService {}
@@ -179,6 +182,7 @@ void main() {
             email: _credentials.email,
             password: _credentials.password,
             salt: _credentials.encryptionSalt,
+            syncChosen: false,
           ),
         ).thenAnswer((_) async {});
         when(
@@ -268,6 +272,7 @@ void main() {
         email: _credentials.email,
         password: _credentials.password,
         salt: _credentials.encryptionSalt,
+        syncChosen: false,
       ),
     ).thenAnswer((_) async {});
     final container = ProviderContainer(
@@ -309,9 +314,118 @@ void main() {
     expect(emittedLines.join(), isNot(contains(_credentials.email)));
   });
 
-  for (final billing in [false, true]) {
+  Future<void> checkSyncChoice(WidgetTester tester, Locale locale) async {
+    final l10n = lookupAppLocalizations(locale);
+    await tester.runAsync(loadDesignGoldenFonts);
+    await tester.binding.setSurfaceSize(const Size(320, 760));
+    addTearDown(() => tester.binding.setSurfaceSize(null));
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final container = ProviderContainer(
+      overrides: [
+        anonAccountCreationProvider.overrideWith(_FixedCreationNotifier.new),
+      ],
+    );
+    addTearDown(container.dispose);
+    await _pumpSetupFixture(tester, container, locale: locale);
+    await tester.pumpAndSettle();
+    expect(l10n.anonymousAccountSyncChoiceBody, contains(l10n.syncNow));
+    expect(l10n.anonymousAccountSyncChoiceBody, contains(l10n.syncAttachments));
+    if (locale.languageCode == 'en') {
+      expect(
+        l10n.anonymousAccountSyncChoiceBody,
+        allOf(
+          contains(
+            'chats, projects, skills, memories, workspace files, settings, API keys and more.',
+          ),
+          contains(
+            'Contents are encrypted on this device before upload; usage and cost records are not.',
+          ),
+          contains(
+            'Images and files attached to chats need Sync Attachments too; copies kept in chat and project workspaces sync without it.',
+          ),
+          endsWith('press Sync Now or sign in to this account again.'),
+        ),
+      );
+    }
+    final title = find.text(l10n.anonymousAccountSyncChoiceTitle);
+    expect(title, findsOneWidget);
+    if (locale.languageCode == 'ar') {
+      expect(Directionality.of(tester.element(title)), TextDirection.rtl);
+    }
+    final acknowledge = _interactiveWithSemanticLabel(l10n.saveRecoveryPhrase);
+    final proceed = _interactiveWithSemanticLabel(l10n.continueButton);
+    expect(
+      tester.getBottomLeft(acknowledge).dy,
+      lessThan(tester.getTopLeft(title).dy),
+    );
+    expect(
+      tester.getBottomLeft(title).dy,
+      lessThan(tester.getTopLeft(proceed).dy),
+    );
+    await tester.ensureVisible(title);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(title).label,
+      allOf(
+        contains(l10n.anonymousAccountSyncChoiceTitle),
+        contains(l10n.anonymousAccountSyncChoiceBody),
+      ),
+    );
+    for (final item in [
+      title,
+      find.text(l10n.anonymousAccountSyncChoiceBody),
+    ]) {
+      expect(
+        tester.renderObject<RenderParagraph>(item).didExceedMaxLines,
+        isFalse,
+      );
+      expect(tester.getRect(item).left, greaterThanOrEqualTo(0));
+      expect(tester.getRect(item).right, lessThanOrEqualTo(320));
+    }
+    await tester.tap(title);
+    await tester.pumpAndSettle();
+    expect(
+      tester.getSemantics(title),
+      matchesSemantics(
+        hasCheckedState: true,
+        isChecked: true,
+        hasTapAction: true,
+        hasEnabledState: true,
+        isEnabled: true,
+        label: tester.getSemantics(title).label,
+      ),
+    );
+    await tester.ensureVisible(proceed);
+    await tester.pumpAndSettle();
+    expect(tester.getBottomLeft(proceed).dy, lessThanOrEqualTo(760));
+    await tester.ensureVisible(find.text(l10n.showPhrase));
+    await tester.tap(find.text(l10n.showPhrase));
+    await tester.pumpAndSettle();
+    for (final word in _phrase) {
+      expect(
+        tester.renderObject<RenderParagraph>(find.text(word)).didExceedMaxLines,
+        isFalse,
+      );
+    }
+    expect(tester.takeException(), isNull);
+  }
+
+  for (final locale in AppLocalizations.supportedLocales) {
     testWidgets(
-      'signup provisions sync only for sync intent, billing=$billing',
+      'sync checkbox at 320 dp and double text in $locale',
+      (tester) => checkSyncChoice(tester, locale),
+    );
+  }
+
+  for (final (chosen, billing) in [
+    (false, false),
+    (false, true),
+    (true, false),
+    (true, true),
+  ]) {
+    testWidgets(
+      'signup provisions sync after choice=$chosen, billing=$billing',
       (tester) async {
         final credentials = _MockAnonCredentialService();
         final controller = _MockSettingsSyncController();
@@ -345,6 +459,7 @@ void main() {
             email: _credentials.email,
             password: _credentials.password,
             salt: _credentials.encryptionSalt,
+            syncChosen: chosen,
           ),
         ).thenAnswer((_) async {});
         when(
@@ -374,7 +489,33 @@ void main() {
               );
         }
         await _pumpSetupFixture(tester, container);
+        final title = find.text(l10n.anonymousAccountSyncChoiceTitle);
+        await tester.ensureVisible(title);
+        await tester.pumpAndSettle();
+        expect(
+          tester.getSemantics(title),
+          matchesSemantics(
+            hasCheckedState: true,
+            isChecked: false,
+            hasTapAction: true,
+            hasEnabledState: true,
+            isEnabled: true,
+            label: tester.getSemantics(title).label,
+          ),
+        );
+        if (chosen) {
+          await tester.tap(title);
+          await tester.pumpAndSettle();
+        }
         await _confirmRecoveryPhraseAndContinue(tester, AppLocalizationsDe());
+        verify(
+          () => controller.stagePendingAnonymousEncryptionSetup(
+            email: _credentials.email,
+            password: _credentials.password,
+            salt: _credentials.encryptionSalt,
+            syncChosen: chosen,
+          ),
+        ).called(1);
         if (billing) {
           expect(find.byType(AnonEmailDisplayDialog), findsOneWidget);
           verifyNever(() => controller.resumePendingAnonymousEncryptionSetup());
@@ -417,6 +558,7 @@ void main() {
         email: _credentials.email,
         password: _credentials.password,
         salt: _credentials.encryptionSalt,
+        syncChosen: false,
       ),
     ).thenAnswer((_) async {});
 
@@ -530,6 +672,7 @@ void main() {
           email: _credentials.email,
           password: _credentials.password,
           salt: _credentials.encryptionSalt,
+          syncChosen: false,
         ),
       ).thenAnswer((_) {
         enteredStaging.complete();
@@ -576,6 +719,7 @@ void main() {
             email: _credentials.email,
             password: _credentials.password,
             salt: _credentials.encryptionSalt,
+            syncChosen: false,
           ),
         );
       }
@@ -674,14 +818,15 @@ Finder _interactiveWithSemanticLabel(String label) {
 
 Future<void> _pumpSetupFixture(
   WidgetTester tester,
-  ProviderContainer container,
-) async {
+  ProviderContainer container, {
+  Locale locale = const Locale('de'),
+}) async {
   await tester.pumpWidget(
     UncontrolledProviderScope(
       container: container,
       child: MaterialApp(
         theme: AppTheme.light,
-        locale: const Locale('de'),
+        locale: locale,
         builder: (context, child) => MediaQuery(
           data: MediaQuery.of(context).copyWith(disableAnimations: true),
           child: child!,

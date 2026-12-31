@@ -302,6 +302,16 @@ class _DeleteAccountTile extends ConsumerWidget {
     final l10n = AppLocalizations.of(context)!;
     final container = ref.container;
     final syncController = container.read(settingsSyncControllerProvider);
+    void showFailure(String? code) {
+      if (!context.mounted) return;
+      AppFeedback.error(
+        context,
+        code == AppErrorCode.localAccountDeletionCutoverFailed
+            ? l10n.syncAccountWipeHandlingFailed
+            : l10n.failedToDeleteAccount,
+      );
+    }
+
     try {
       // Server deletion and complete local erasure are one coordinated
       // fail-closed cutover; success means Guest is already active.
@@ -317,8 +327,7 @@ class _DeleteAccountTile extends ConsumerWidget {
           error: result.error,
           stackTrace: StackTrace.current,
         );
-        if (!context.mounted) return;
-        AppFeedback.error(context, l10n.failedToDeleteAccount);
+        showFailure(result.errorCode);
         return;
       }
 
@@ -338,8 +347,7 @@ class _DeleteAccountTile extends ConsumerWidget {
         error: error,
         stackTrace: stackTrace,
       );
-      if (!context.mounted) return;
-      AppFeedback.error(context, l10n.failedToDeleteAccount);
+      showFailure(error is LoggableError ? error.errorCode : null);
     }
   }
 }

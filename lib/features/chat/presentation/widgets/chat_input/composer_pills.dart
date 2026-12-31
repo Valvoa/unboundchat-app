@@ -14,6 +14,7 @@ import '../../../../../core/config/platform_ui.dart';
 import '../../../../../core/config/spacing.dart';
 import '../../../../../core/config/typography.dart';
 import '../../../../../core/scenario_keys.dart';
+import '../../../../../shared/widgets/open_rail/ambient_motion.dart';
 import '../../../../../shared/widgets/pro_badge.dart';
 
 /// Animated group that fades out and collapses when [visible] is false.
@@ -403,7 +404,10 @@ class _PillTextFieldState extends State<PillTextField> {
             contentPadding: const EdgeInsetsDirectional.fromSTEB(14, 12, 14, 4),
           ),
           onSubmitted: widget.onSubmitted,
-          onChanged: widget.onChanged,
+          onChanged: (value) {
+            AmbientMotion.wake(context);
+            widget.onChanged?.call(value);
+          },
           onTapOutside: widget.onTapOutside,
         ),
       ),

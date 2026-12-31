@@ -568,7 +568,7 @@
         "_Partition"
       ]
     ],
-    "lib/core/local_data/local_data_partition_controller.dart#LocalDataPartitionHooks": [
+    "lib/core/local_data/local_data_partition_hooks.dart#LocalDataPartitionHooks": [
       [
         "test/fixtures/workspace_publication_close_probe.dart",
         "_Hooks"
@@ -7884,6 +7884,12 @@
       [
         "test/unit/services/sync/sync_owned_auth_callbacks_test.dart",
         "_Secrets"
+      ]
+    ],
+    "lib/services/storage/windows_data_protection.dart#WindowsDataProtection": [
+      [
+        "test/unit/core/storage/desktop_storage_test.dart",
+        "_Protection"
       ]
     ],
     "lib/services/subscription/debug_pro_service.dart#DebugProService": [

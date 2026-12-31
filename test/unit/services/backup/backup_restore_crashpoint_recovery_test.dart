@@ -1,4 +1,9 @@
 // SPDX-License-Identifier: MIT
+// Most tests here build and restore real databases. That takes about a second, but
+// a crowded gate machine has needed more than the default 30 seconds for it.
+@Timeout(Duration(minutes: 3))
+library;
+
 import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
@@ -58,6 +63,9 @@ import 'package:unboundchat/services/local_data/riverpod_local_data_partition_ho
 import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/logging/log_events.dart';
 import 'package:unboundchat/services/retention/restored_chats_hold.dart';
+import 'package:unboundchat/services/security/app_lock_service.dart';
+import 'package:unboundchat/services/storage/desktop_preferences.dart';
+import 'package:unboundchat/services/storage/desktop_store_file.dart';
 import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
 import 'package:unboundchat/services/subscription/subscription_sync_service.dart';
@@ -70,6 +78,7 @@ import '../../../helpers/fake_workspace_file_store.dart';
 import '../../../helpers/memory_identity_persistence.dart';
 import '../../../helpers/mock_backup_scheduler.dart';
 import '../../../helpers/mock_services.dart';
+import '../../../helpers/native_file_delegate.dart';
 import '../../../helpers/recording_browser_profile_engine.dart';
 import '../../../helpers/reminder_tasks_repository.dart';
 import '../../../helpers/service_failure_logs.dart';
@@ -457,6 +466,9 @@ List<File> _lowerSlots(File file) => [
   File('${file.path}.restore-journal.1'),
 ];
 
+Map<String, dynamic> _readLowerSlot(File slot) =>
+    jsonDecode(utf8.decode(slot.readAsBytesSync())) as Map<String, dynamic>;
+
 String _fingerprint(File file) =>
     sha256.convert(file.readAsBytesSync()).toString();
 
@@ -549,6 +561,26 @@ final class _RestoreImage {
     store.values
       ..clear()
       ..addAll(preferences);
+  }
+}
+
+Future<void> _expectBlockedImageTwice(
+  Directory root,
+  _MemorySecureStorage secure,
+  _MemoryPreferenceStore preferences,
+) async {
+  final before = _RestoreImage.capture(root, secure, preferences);
+  for (var attempt = 0; attempt < 2; attempt++) {
+    await _expectRecoveryBlocked(secure, preferences);
+    final after = _RestoreImage.capture(root, secure, preferences);
+    expect(after.receipt, before.receipt);
+    expect(after.keys, before.keys);
+    expect(after.preferences, before.preferences);
+    expect(after.directories, unorderedEquals(before.directories));
+    expect(after.files.keys, unorderedEquals(before.files.keys));
+    for (final entry in before.files.entries) {
+      expect(after.files[entry.key], entry.value, reason: entry.key);
+    }
   }
 }
 
@@ -1560,8 +1592,7 @@ final class _OwedRollback {
     final slots = [
       for (final entry in file.parent.listSync().whereType<File>())
         if (entry.path.startsWith('${file.path}.restore-journal'))
-          jsonDecode(utf8.decode(entry.readAsBytesSync()))
-              as Map<String, dynamic>,
+          _readLowerSlot(entry),
     ]..sort((a, b) => (a['sequence'] as int).compareTo(b['sequence'] as int));
     return slots.lastOrNull?['phase'] as String?;
   }
@@ -1683,6 +1714,16 @@ final class _OwedRollback {
     for (final file in (await oldMedia()).single.listSync().cast<File>())
       p.basename(file.path): _fingerprint(file),
   };
+
+  void setSchemaVersion(int version, {File? target}) {
+    final raw = sqlite.sqlite3.open((target ?? file).path);
+    try {
+      unlockSqlCipherDatabase(raw, '12' * 32);
+      raw.execute('PRAGMA user_version = $version');
+    } finally {
+      raw.close();
+    }
+  }
 
   /// Leaves the installed database recognizable and its content unreadable.
   void damage() {
@@ -2885,6 +2926,10 @@ void _testOpenBeforeOwedRollback() {
       expect((await state.restore(app)).success, isFalse);
 
       expect(state.device.onJournalWrite, isNull);
+      if (!guest) {
+        // Only a new process may decide to undo a recorded success.
+        expect((jsonDecode(state.journal!) as Map)['mediaPhase'], 'committed');
+      }
       await _closeIfOpen(app.read(databaseProvider));
       expect(File('${file.path}.restore-rollback').existsSync(), isTrue);
       for (final start in ['first', 'second']) {
@@ -3370,6 +3415,254 @@ void _testOpenBeforeOwedRollback() {
     }
   }
 
+  test('an app update settles the restored chats and attachments before '
+      'migrating their database', () async {
+    final state = await _OwedRollback.create('committed');
+    final attachments = await state.attachments();
+    // Recreate the schema before notification sequences were added.
+    final raw = sqlite.sqlite3.open(state.file.path);
+    try {
+      unlockSqlCipherDatabase(raw, '12' * 32);
+      raw
+        ..execute('DROP INDEX idx_hermes_desktop_notification_sequence')
+        ..execute(
+          'ALTER TABLE hermes_message_bindings '
+          'DROP COLUMN desktop_notification_sequence',
+        )
+        ..execute('PRAGMA user_version = 73');
+    } finally {
+      raw.close();
+    }
+    final before = _fingerprint(state.file);
+    var settled = false;
+    await _recover(
+      state.secure,
+      state.preferences,
+      afterCrashPoint: (point) {
+        if (point == BackupRestoreCrashPoint.mediaCommitted) {
+          expect(_fingerprint(state.file), before);
+          settled = true;
+        }
+      },
+    );
+    expect(settled, isTrue);
+    expect(state.secure.restoreTransaction, isNull);
+    state.journal = null;
+    final app = await state.restart(state.identity);
+    await state.expectRestored(app);
+    expect(await state.attachments(), attachments);
+    final db = app.read(databaseProvider);
+    expect(
+      (await db.customSelect('PRAGMA user_version').getSingle()).read<int>(
+        'user_version',
+      ),
+      AppDatabase.currentSchemaVersion,
+    );
+    expect(
+      await db.columnExists(
+        'hermes_message_bindings',
+        'desktop_notification_sequence',
+      ),
+      isTrue,
+    );
+  });
+
+  for (final phase in ['apiKeysApplied', 'databaseInstalled']) {
+    test('cross-version media rebuild at $phase keeps later writes, keys '
+        'and attachments', () async {
+      final state = await _OwedRollback.create('candidateActive');
+      final receipt = jsonDecode(state.secure.restoreTransaction!) as Map;
+      expect(receipt['mediaPhase'], 'candidateActive');
+      state.setSchemaVersion(73);
+      _OwedRollback._edit(
+        state.file,
+        "UPDATE conversations SET title = 'later'",
+      );
+      expect(_fingerprint(state.file), isNot(receipt['candidateFingerprint']));
+      final attachments = await state.attachments();
+      state.secure.apiKeys['api_key_openrouter'] = 'later-value';
+      state.secure.restoreTransaction = jsonEncode(
+        receipt
+          ..['phase'] = phase
+          ..['apiKeysIncluded'] = true
+          ..['oldApiKeys'] = {'api_key_openrouter': 'before'}
+          ..['newApiKeys'] = {'api_key_openrouter': 'imported'},
+      );
+      await _recover(state.secure, state.preferences);
+      expect(state.secure.apiKeys['api_key_openrouter'], 'later-value');
+      expect(await state.attachments(), attachments);
+      expect(state.secure.restoreTransaction, isNull);
+      expect(state.rollback.existsSync(), isFalse);
+      expect(await state.oldMedia(), isEmpty);
+      state.journal = null;
+      expect(await state.openTitle(), 'later');
+    });
+  }
+
+  test(
+    'cross-version media cleanup after lower cleanup never replays keys',
+    () async {
+      final state = await _OwedRollback.create('committed');
+      state.setSchemaVersion(73);
+      state.rollback.deleteSync();
+      for (final slot in _lowerSlots(state.file)) {
+        if (slot.existsSync()) slot.deleteSync();
+      }
+      state.secure.apiKeys['api_key_openrouter'] = 'later-value';
+      state.secure.restoreTransaction = jsonEncode(
+        (jsonDecode(state.secure.restoreTransaction!) as Map)
+          ..['apiKeysIncluded'] = true
+          ..['newApiKeys'] = {'api_key_openrouter': 'imported'},
+      );
+      final attachments = await state.attachments();
+      await _recover(state.secure, state.preferences);
+      expect(state.secure.apiKeys['api_key_openrouter'], 'later-value');
+      expect(await state.attachments(), attachments);
+      expect(state.secure.restoreTransaction, isNull);
+      expect(await state.oldMedia(), isEmpty);
+    },
+  );
+
+  for (final fault in ['missing active media', 'truncated retained media']) {
+    test('older committed cleanup blocks on $fault', () async {
+      final state = await _OwedRollback.create('committed');
+      state.setSchemaVersion(73);
+      state.commit();
+      expect(await state.databaseReceipt(state.identity), 'installed');
+      expect(state.rollback.existsSync(), isTrue);
+      if (fault == 'missing active media') {
+        _mediaFiles(await state.liveMedia()).stored.deleteSync();
+      } else {
+        _mediaFiles(
+          (await state.oldMedia()).single,
+        ).stored.writeAsBytesSync([1]);
+      }
+      await _expectBlockedImageTwice(
+        state.root,
+        state.secure,
+        state.preferences,
+      );
+    });
+  }
+
+  for (final fault in [
+    'damaged committed database',
+    'damaged committed media database',
+    'missing committed media database',
+    'workspace missing',
+    'media missing',
+    'retained media unknown',
+    'media rollback requested',
+    'media rollback complete',
+    'committed backup with a media rollback',
+    'keys not yet applied',
+    'older fallback only',
+  ]) {
+    test(
+      'cross-version recovery preserves every file and receipt on $fault',
+      () async {
+        final committed =
+            fault.contains('committed') || fault == 'retained media unknown';
+        final state = await _OwedRollback.create(
+          committed ? 'committed' : 'candidateActive',
+        );
+        final receipt = jsonDecode(state.secure.restoreTransaction!) as Map;
+        if (fault != 'older fallback only') state.setSchemaVersion(73);
+        if (committed || fault == 'older fallback only') {
+          state.setSchemaVersion(73, target: state.rollback);
+        }
+        receipt['candidateFingerprint'] = _fingerprint(state.file);
+        switch (fault) {
+          case 'damaged committed database':
+            receipt
+              ..['phase'] = 'committed'
+              ..remove('media')
+              ..remove('mediaPhase');
+            state.damage();
+          case 'damaged committed media database':
+            state.damage();
+          case 'missing committed media database':
+            state.file.deleteSync();
+          case 'workspace missing':
+          case 'older fallback only':
+            ((receipt['assets'] as List).first as Map)['files'] = {
+              'lost.txt': {'sha256': 'a' * 64, 'size': 3},
+            };
+            receipt
+              ..remove('media')
+              ..remove('mediaPhase');
+          case 'media missing':
+            (await state.liveMedia()).listSync().first.deleteSync();
+          case 'retained media unknown':
+            (await state.oldMedia()).single
+                .listSync()
+                .whereType<File>()
+                .first
+                .writeAsBytesSync([1]);
+          case 'committed backup with a media rollback':
+            receipt
+              ..['phase'] = 'committed'
+              ..['mediaPhase'] = 'rollbackRequested';
+          case 'media rollback requested':
+            receipt['mediaPhase'] = 'rollbackRequested';
+          case 'media rollback complete':
+            receipt['mediaPhase'] = 'rollbackComplete';
+          case 'keys not yet applied':
+            receipt['phase'] = 'preferencesApplied';
+        }
+        state.secure.restoreTransaction = jsonEncode(receipt);
+        final before = _RestoreImage.capture(
+          state.root,
+          state.secure,
+          state.preferences,
+        );
+        for (var attempt = 0; attempt < 2; attempt++) {
+          await _expectRecoveryBlocked(state.secure, state.preferences);
+          expect(state.secure.restoreTransaction, before.receipt);
+          expect(state.secure.apiKeys, before.keys);
+          expect(state.preferences.values, before.preferences);
+          for (final entry in before.files.entries) {
+            expect(
+              File(entry.key).readAsBytesSync(),
+              entry.value,
+              reason: entry.key,
+            );
+          }
+        }
+      },
+    );
+  }
+
+  for (final fault in ['missing', 'torn']) {
+    test('a committed older restore keeps both pairs when the installed '
+        'receipt is $fault', () async {
+      final state = await _OwedRollback.create('committed');
+      state.setSchemaVersion(73);
+      final slot = _lowerSlots(
+        state.file,
+      ).singleWhere((slot) => _readLowerSlot(slot)['phase'] == 'installed');
+      if (fault == 'missing') {
+        slot.deleteSync();
+      } else {
+        slot.writeAsStringSync('{');
+      }
+      final previous = await state.previousAttachments();
+      await state.expectStaysShut();
+      expect(await state.previousAttachments(), previous);
+    });
+  }
+
+  for (final version in [0, AppDatabase.currentSchemaVersion + 1]) {
+    test('a restored database at unsupported schema $version leaves both '
+        'copies intact', () async {
+      final state = await _OwedRollback.create('committed');
+      state.setSchemaVersion(version);
+      final previous = await state.previousAttachments();
+      await state.expectStaysShut();
+      expect(await state.previousAttachments(), previous);
+    });
+  }
+
   test('a committed restore finishes after the app wrote to the database and '
       'only some of the old media files were removed', () async {
     final state = await _OwedRollback.create('committed');
@@ -3549,6 +3842,21 @@ void _testOpenBeforeOwedRollback() {
 
   for (final (missing, damage) in [
     (
+      'an unknown attachment is among the restored files',
+      (_OwedRollback state) async {
+        _mediaFiles(await state.liveMedia()).part.writeAsBytesSync([1]);
+      },
+    ),
+    (
+      'the last database receipt predates installation',
+      (_OwedRollback state) async {
+        _lowerSlots(state.file)
+            .singleWhere((slot) => _readLowerSlot(slot)['phase'] == 'installed')
+            .deleteSync();
+        expect(await state.databaseReceipt(state.identity), 'rollbackReady');
+      },
+    ),
+    (
       'only some of the previous attachments are left',
       (_OwedRollback state) async {
         (await state.oldMedia()).single.listSync().first.deleteSync();
@@ -3581,6 +3889,18 @@ void _testOpenBeforeOwedRollback() {
       await state.expectStaysShut();
     });
   }
+
+  test('rollback resumes after the last staged attachment was removed '
+      'but its directory remains', () async {
+    final state = await _OwedRollback.create('media');
+    final media = (jsonDecode(state.journal!) as Map)['media'] as Map;
+    final live = await state.liveMedia();
+    final stage = Directory('${live.path}.stage.${media['operationToken']}')
+      ..createSync();
+
+    await state.expectPreviousReturns();
+    expect(stage.existsSync(), isFalse);
+  });
 
   // Each step of the return, as the app leaves it when it stops right there.
   final steps = <(String, Future<void> Function(_OwedRollback))>[
@@ -4105,7 +4425,68 @@ final class _ReportingRestore {
   }
 }
 
+class _RefuseRestore extends NativeFileDelegate {
+  _RefuseRestore(super.native);
+  bool attempted = false;
+  @override
+  Future<File> writeAsBytes(
+    List<int> bytes, {
+    FileMode mode = FileMode.write,
+    bool flush = false,
+  }) async {
+    attempted = true;
+    throw const FileSystemException('simulated refusal');
+  }
+}
+
 void _testReportingAnswerRestore() {
+  test('a refused desktop restore never leaks into a later save', () async {
+    final root = await _isolatedRoot('restore-refusal-');
+    const identity = LocalDataIdentity.guest();
+    final file = await AppDatabase.getDatabaseFile(identity: identity);
+    await file.parent.create(recursive: true);
+    final db = AppDatabase.forTesting(NativeDatabase(file));
+    await insertTestConversation(db, title: 'original');
+    await db.close();
+    const key = 'backup_encryption_enabled';
+    final secure = _MemorySecureStorage(apiKeys: const {});
+    secure.restoreTransaction = jsonEncode(
+      _oldReceipt(
+          version: 1,
+          identity: identity,
+          fingerprint: sha256.convert(utf8.encode(root.path)).toString(),
+          assets: const [],
+          oldPreferences: {key: false},
+        )
+        ..['phase'] = 'preferencesApplied'
+        ..['newPreferences'] = {key: true},
+    );
+    final previous = SharedPreferencesStorePlatform.instance;
+    DesktopPreferences.register();
+    SharedPreferences.resetStatic();
+    addTearDown(() {
+      DesktopStoreFile.fileForTesting = null;
+      SharedPreferencesStorePlatform.instance = previous;
+      SharedPreferences.resetStatic();
+    });
+    final prefs = await SharedPreferences.getInstance();
+    expect(await prefs.setBool(key, true), isTrue);
+    final path = p.join(
+      await root.resolveSymbolicLinks(),
+      'support',
+      'shared_preferences.json.tmp',
+    );
+    final refusal = _RefuseRestore(File(path));
+    DesktopStoreFile.fileForTesting = (name) =>
+        p.equals(name, path) ? refusal : File(name);
+    await _expectRecoveryBlocked(secure, null);
+    expect(refusal.attempted, isTrue);
+    DesktopStoreFile.fileForTesting = null;
+    expect(await prefs.setBool('previous', true), isTrue);
+    await prefs.reload();
+    expect(prefs.getBool(key), isTrue);
+  });
+
   setUp(
     () => BackendBuildProfile.debugSelectedOverride =
         DeploymentFixtures.production,
@@ -5249,6 +5630,14 @@ void main() {
       change: 'writable rebuild',
       keep: true,
     ),
+    for (final phase in ['apiKeysApplied', 'databaseInstalled'])
+      (
+        name: 'an older changed main keeps its keys and files at $phase',
+        upper: phase,
+        lower: null,
+        change: 'older changed main',
+        keep: true,
+      ),
     (
       name: 'databaseInstalled restart keeps matching candidate references',
       upper: 'databaseInstalled',
@@ -5270,6 +5659,14 @@ void main() {
       change: 'controller rollback',
       keep: false,
     ),
+    for (final attachment in ['missing', 'truncated', 'intact'])
+      (
+        name: 'older committed cleanup with guest attachment $attachment',
+        upper: 'committed',
+        lower: null,
+        change: 'committed attachment $attachment',
+        keep: true,
+      ),
     (
       name: 'committed restart keeps current references',
       upper: 'committed',
@@ -5358,7 +5755,11 @@ void main() {
       final syncAuth = MockSyncAuthService();
       when(() => syncAuth.isSyncEnabled()).thenAnswer((_) async => false);
       final hooks = _PartitionHooks(sync);
-      if (cut.change == 'writable rebuild') {
+      final olderChanged = cut.change == 'older changed main';
+      final writableRebuild =
+          cut.change == 'writable rebuild' ||
+          olderChanged && cut.upper == 'apiKeysApplied';
+      if (writableRebuild) {
         hooks.onRebuild = () async {
           if (image != null) return;
           _checkpointLaterWrite(file);
@@ -5386,7 +5787,7 @@ void main() {
               afterRestoreCrashPoint: (point) {
                 lastCrashPoint = point;
                 if (cut.lower != null ||
-                    cut.change == 'writable rebuild' ||
+                    writableRebuild ||
                     point.name != cut.upper) {
                   return;
                 }
@@ -5471,7 +5872,7 @@ void main() {
       if (change.startsWith('invalid main')) {
         final invalid = sqlite.sqlite3.open(file.path);
         try {
-          invalid.execute('PRAGMA user_version = 1');
+          invalid.execute('PRAGMA user_version = 0');
         } finally {
           invalid.close();
         }
@@ -5487,27 +5888,61 @@ void main() {
         expect(p.isWithin(active.path, candidatePath), isTrue);
         expect(File(candidatePath).readAsBytesSync(), [4, 5, 6]);
       }
+      if (change.startsWith('committed attachment ')) {
+        expect(rollback.existsSync(), isTrue);
+        expect(
+          slots.any((slot) => _readLowerSlot(slot)['phase'] == 'installed'),
+          isTrue,
+        );
+        expect((asset['files'] as Map).isNotEmpty, isTrue);
+        // Keep the installed journal mode when simulating a later write.
+        final raw = sqlite.sqlite3.open(file.path);
+        try {
+          raw
+            ..execute('PRAGMA user_version = 73')
+            ..execute(
+              "INSERT INTO conversations (title) VALUES ('later write')",
+            );
+        } finally {
+          raw.close();
+        }
+        secure.apiKeys['api_key_openrouter'] = 'later-value';
+        final attachment = File(candidatePath!);
+        if (change.endsWith('intact')) {
+          await _recover(secure, preferences);
+          expect(secure.restoreTransaction, isNull);
+          expect(rollback.existsSync(), isFalse);
+          expect(slots.any((slot) => slot.existsSync()), isFalse);
+          expect(await _titles(file), ['restored database', 'later write']);
+          expect(secure.apiKeys['api_key_openrouter'], 'later-value');
+          expect(attachment.readAsBytesSync(), [4, 5, 6]);
+        } else {
+          if (change.endsWith('missing')) {
+            attachment.deleteSync();
+          } else {
+            attachment.writeAsBytesSync([4]);
+          }
+          await _expectBlockedImageTwice(root, secure, preferences);
+        }
+        return;
+      }
       if (change == 'damaged publication') {
         File(candidatePath!).writeAsBytesSync([9, 9, 9]);
       }
-      if (change == 'later write') _checkpointLaterWrite(file);
+      if (change == 'later write' || olderChanged && !writableRebuild) {
+        _checkpointLaterWrite(file);
+      }
       final changedMain =
-          change == 'later write' || change == 'writable rebuild';
+          change == 'later write' || writableRebuild || olderChanged;
       if (changedMain) {
         expect(_fingerprint(file), isNot(receipt['candidateFingerprint']));
       }
-
-      final blocked =
-          change == 'missing main' ||
-          change == 'rollback sidecar' ||
-          change.endsWith('no fallback') ||
-          // Another schema version is a doubt, not a loss.
-          change.startsWith('invalid main') ||
-          change == 'invalid upper receipt';
-      if (blocked) {
+      Future<void> expectBlockedWithoutChanges() async {
         final before = _RestoreImage.capture(root, secure, preferences);
         await _expectRecoveryBlocked(secure, preferences);
         expect(secure.restoreTransaction, before.receipt);
+        expect(secure.apiKeys, before.keys);
+        expect(preferences.values, before.preferences);
         for (final entry in before.files.entries) {
           expect(
             File(entry.key).readAsBytesSync(),
@@ -5515,6 +5950,37 @@ void main() {
             reason: entry.key,
           );
         }
+      }
+
+      if (olderChanged) {
+        expect(
+          slots.any((slot) => _readLowerSlot(slot)['phase'] == 'installed'),
+          isTrue,
+        );
+        final raw = sqlite.sqlite3.open(file.path);
+        try {
+          raw.execute('PRAGMA user_version = 73');
+        } finally {
+          raw.close();
+        }
+
+        // A changed main needs the previous copy and every promised file.
+        // Recovery can retry as soon as the missing file becomes readable.
+        final unavailable = writableRebuild ? File(candidatePath!) : rollback;
+        final held = unavailable.renameSync('${unavailable.path}.held');
+        await expectBlockedWithoutChanges();
+        held.renameSync(unavailable.path);
+      }
+
+      final blocked =
+          change == 'missing main' ||
+          change == 'rollback sidecar' ||
+          change.endsWith('no fallback') ||
+          // An unversioned database cannot prove either outcome.
+          change.startsWith('invalid main') ||
+          change == 'invalid upper receipt';
+      if (blocked) {
+        await expectBlockedWithoutChanges();
         return;
       }
       final logs = <String>[];
@@ -5522,7 +5988,13 @@ void main() {
       addTearDown(AppLogger.instance.clearSessionSink);
       await _recover(secure, preferences);
       expect(secure.restoreTransaction, isNull);
-      if (changedMain) {
+      if (olderChanged) {
+        expect(
+          [secure.apiKeys, File(candidatePath!).existsSync()],
+          [image!.keys, true],
+        );
+      }
+      if (changedMain && !olderChanged) {
         // The upper fingerprint mismatch leaves the lower copy and journal
         // for the ordinary database opener to reconcile.
         expect(rollback.existsSync(), isTrue);
@@ -5539,7 +6011,7 @@ void main() {
       expect(_scratch(root, secure.localDataIdentity).existsSync(), isFalse);
       expect(
         preferences.values['theme_mode_v3'],
-        cut.keep && !changedMain ? 'dark' : 'light',
+        cut.keep && (!changedMain || olderChanged) ? 'dark' : 'light',
       );
       if (checksWriterInterruption) {
         expect(secure.apiKeys, {'api_key_openrouter': 'original-api-key'});
@@ -5720,7 +6192,7 @@ void main() {
     await liveDatabase.close();
     final fingerprint = sha256.convert(await liveFile.readAsBytes()).toString();
 
-    final preferences = _MemoryPreferenceStore({
+    SharedPreferences.setMockInitialValues({
       'theme_mode': 2,
       'app_lock_mode': 1,
       'app_lock_pin_hash': 'archive-pin-hash',
@@ -5728,6 +6200,7 @@ void main() {
       'app_lock_on_background': true,
       'app_lock_delay': 0,
     });
+    final preferences = await SharedPreferences.getInstance();
     final secureStorage = _MemorySecureStorage(apiKeys: const {});
     secureStorage.restoreTransaction = jsonEncode({
       'version': 1,
@@ -5766,25 +6239,24 @@ void main() {
         ),
         secureStorageProvider.overrideWithValue(secureStorage),
         backupServiceProvider.overrideWith(
-          (ref) => BackupService(
-            ref,
-            preferenceStore: preferences,
-            secureStorage: secureStorage,
-          ),
+          (ref) => BackupService(ref, secureStorage: secureStorage),
         ),
       ],
     );
     addTearDown(container.dispose);
 
+    await clearPreviousInstallPin(preferences);
     await container.read(backupServiceProvider).recoverPendingRestore();
+    await waitForStartupAppLock(container);
+    expect(container.read(appLockSettingsProvider).mode, AppLockMode.biometric);
 
     expect(secureStorage.restoreTransaction, isNull);
-    expect(preferences.values['theme_mode'], 2);
-    expect(preferences.values['app_lock_mode'], 2);
-    expect(preferences.values['app_lock_pin_hash'], 'destination-pin-hash');
-    expect(preferences.values['app_lock_pin_length'], 6);
-    expect(preferences.values['app_lock_on_background'], isFalse);
-    expect(preferences.values['app_lock_delay'], 60);
+    expect(preferences.get('theme_mode'), 2);
+    expect(preferences.get('app_lock_mode'), 2);
+    expect(preferences.get('app_lock_pin_hash'), 'destination-pin-hash');
+    expect(preferences.get('app_lock_pin_length'), 6);
+    expect(preferences.get('app_lock_on_background'), isFalse);
+    expect(preferences.get('app_lock_delay'), 60);
   });
 
   // Old (v1) and fresh-sanitized (v4) receipts roll forward at

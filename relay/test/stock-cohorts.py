@@ -38,7 +38,7 @@ def assertion_inventory(source):
 def verify_proof(source, baseline):
     # Frozen union: 362 original checks, six capacity-retry checks and three
     # timeout contracts. Two text-attempt checks use the reviewed API adapter.
-    # All 371 assertions, including repeats, must survive. Whitespace/line moves
+    # All 372 assertions, including repeats, must survive. Whitespace/line moves
     # do not change their identities. Each nested scenario has one lexical owner.
     if assertion_inventory(source) != Counter(baseline):
         raise ValueError('stock_original_assertion_inventory_changed')
@@ -66,7 +66,7 @@ def main():
     if args.check is not None:
         validate_selectors(args.check)
     print(json.dumps({'cohorts': [{'id': c, 'command': ['bash', 'relay/test/run-stock-hermes.sh', '--cohort=' + c]}
-                                for c in COHORTS], 'originalAssertions': 371}))
+                                for c in COHORTS], 'originalAssertions': 372}))
 
 
 if __name__ == '__main__':

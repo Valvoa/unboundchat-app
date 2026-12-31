@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased, rebind } from "../support/ports";
 import { expect, test } from "bun:test";
 import { mkdirSync, rmSync } from "node:fs";
 import { join } from "node:path";
@@ -40,10 +41,11 @@ test("binding endpoints have separate secrets; closing and reopening SQLite pres
     expect(queued.error.code).toBe("device_offline");
     expect(events).toHaveLength(0);
     await running.stop();
+    assertReleased([a.url, b.url]);
     expect(ports.size).toBe(0);
     store.close();
     store = new DeliveryStore(root);
-    running = startBindingPhoneMcp(store, transport);
+    running = await rebind(() => startBindingPhoneMcp(store, transport));
     const resumed = running.servers.find(server => server.config.bindingId === first)!;
     expect(resumed.config.token).toBe(token);
     expect(resumed.url).toBe(a.url);

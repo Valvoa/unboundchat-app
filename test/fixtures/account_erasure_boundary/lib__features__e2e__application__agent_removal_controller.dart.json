@@ -1,7 +1,7 @@
 {
   "lib/features/e2e/application/agent_removal_controller.dart#agentRemovalOperationProvider#1": {
     "member": "removeHostedBinding",
-    "digest": "cc8ba92cb4410f4961f6b4665ecd1494b87b3c7b8acc97a3157fe7c1437881c3",
+    "digest": "21d9e8b3dfbe1cd863da10fdd69f7bbff1c8bc29a9737f3f22335145b93937de",
     "classifications": []
   }
 }

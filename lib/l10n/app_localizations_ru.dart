@@ -4075,6 +4075,14 @@ class AppLocalizationsRu extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'ПРИВАТНЫЙ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'С Pro данные этого аккаунта синхронизируются автоматически. Это чаты, проекты, навыки, воспоминания, файлы рабочей области, настройки, API-ключи и другие данные. Изображения и файлы, прикреплённые к чатам, синхронизируются, только если также включить «Синхронизировать вложения». Копии, сохранённые в рабочих областях чатов и проектов, синхронизируются и без этой настройки. Перед отправкой содержимое шифруется на этом устройстве. Записи об использовании и расходах не шифруются. Если оставить эту опцию выключенной, синхронизация начнётся, только когда вы нажмёте «Синхронизировать» или снова войдёте в этот аккаунт.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Синхронизировать этот аккаунт по подписке Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'При создании аккаунта с электронной почтой создаётся отдельный аккаунт. Этот анонимный аккаунт и его данные останутся доступны по фразе восстановления на этом или другом устройстве.';
 
@@ -6090,7 +6098,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Отключение синхронизации вложений удалит все ваши вложения из облака. Ваши сообщения останутся синхронизированными. Это действие нельзя отменить.';
+      'Если отключить эту настройку, из облака будут удалены изображения и файлы, прикреплённые к вашим сообщениям. Всё содержимое рабочих областей чатов и проектов останется на месте, включая копии этих вложений. Пока включена «Облачная синхронизация», новые файлы и копии в рабочих областях по-прежнему загружаются в облако в зашифрованном виде. Ваши сообщения тоже продолжат синхронизироваться. Это действие нельзя отменить.';
 
   @override
   String get deleteBackup => 'Удалить копию';
@@ -8840,6 +8848,10 @@ class AppLocalizationsRu extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Кнопка «Синхронизировать» включает функцию «Облачная синхронизация» для всего аккаунта. Синхронизируются чаты, проекты, навыки, воспоминания, файлы рабочей области, настройки, API-ключи и другие данные. Перед отправкой содержимое шифруется на этом устройстве. Записи об использовании и расходах не шифруются.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Импортированные данные хранятся локально. Синхронизировать их сейчас с зашифрованным облачным рабочим пространством этой учётной записи?';
 
@@ -9762,6 +9774,10 @@ class AppLocalizationsRu extends AppLocalizations {
       'Для начала учётная запись не нужна.';
 
   @override
+  String get onboardingOpenSource =>
+      'Открытый код. Посмотреть или поучаствовать.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Страница $current из $total';
   }
@@ -9815,6 +9831,19 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'API-ключ OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Код — это текст, из которого собрано приложение. Теперь каждый может посмотреть, как оно работает, сообщить о проблеме или помочь его улучшить. Ваших чатов в нём нет, и делать ничего не нужно.';
+
+  @override
+  String get openSourceNewsCode => 'Посмотреть код';
+
+  @override
+  String get openSourceNewsHelp => 'Как помочь';
+
+  @override
+  String get openSourceNewsTitle => 'Код UnboundChat теперь открыт';
 
   @override
   String openSourceUrl(String url) {
@@ -13583,6 +13612,9 @@ class AppLocalizationsRu extends AppLocalizations {
       'Воспроизводить звуковые сигналы при отправке, получении и других действиях';
 
   @override
+  String get sourceCode => 'Исходный код';
+
+  @override
   String get sourceLabel => 'Источник';
 
   @override
@@ -13807,6 +13839,10 @@ class AppLocalizationsRu extends AppLocalizations {
   String get startupStartFresh => 'Начать заново на этом устройстве…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat не может открыть локальные данные этого аккаунта.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Всё, что есть в резервной копии: восстановите в «$settings › $backup»';
   }
@@ -13823,6 +13859,10 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Начать заново';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Хранилище ключей на этом устройстве повреждено. Вы выйдете из аккаунта, и сохранённые API-ключи придётся ввести заново. Старый файл сохранится.';
 
   @override
   String get startupStartFreshFailed =>
@@ -14015,7 +14055,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Включить изображения и файлы в синхронизацию';
+      'Синхронизировать изображения и файлы из сообщений';
 
   @override
   String get syncBackToPassphrase => 'Назад к паролю';

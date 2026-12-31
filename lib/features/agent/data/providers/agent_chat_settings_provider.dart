@@ -77,6 +77,9 @@ class AgentChatSettingsNotifier extends Notifier<AgentChatSettings> {
       );
       final raw = prefs.getString(_key(identity, _storageKey));
       if (!_isCurrent(identity, token)) return;
+      if (raw == null && prefs.settingsLost) {
+        state = AgentChatSettings(autonomy: AgentAutonomyMode.askEveryTime);
+      }
       Map<String, dynamic>? storedJson;
       if (raw != null && raw.isNotEmpty) {
         try {

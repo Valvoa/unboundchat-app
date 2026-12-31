@@ -84,6 +84,11 @@ class _FrozenPages extends PublicUrlFetchTransport {
   }
 }
 
+/// Upper bound for a state that real SQLite work must still produce. It is not
+/// a latency assertion: a merge-gate host was measured standing almost still
+/// for 33 seconds while these cases ran.
+const _stateLimit = Duration(seconds: 60);
+
 const _channel = MethodChannel('dexterous.com/flutter/local_notifications');
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -215,7 +220,7 @@ void main() {
           String category, {
           String? exceptCallId,
         }) async {
-          final deadline = DateTime.now().add(const Duration(seconds: 5));
+          final deadline = DateTime.now().add(_stateLimit);
           while (DateTime.now().isBefore(deadline)) {
             if (restartError != null) {
               Error.throwWithStackTrace(restartError!, restartStack!);
@@ -296,9 +301,7 @@ void main() {
             );
             expect(firstGrant.applied, true);
           }
-          final nativeResult = await gate.observed.future.timeout(
-            const Duration(seconds: 5),
-          );
+          final nativeResult = await gate.observed.future.timeout(_stateLimit);
           if (web) {
             expect(nativeResult.hasError, false);
             expect(nativeResult.data['url'], _FrozenPages.urls[pausedIndex]);
@@ -451,7 +454,7 @@ void main() {
             scope: second.permissionScope,
           );
           expect(grant.applied, true);
-          final outcome = await resumed.timeout(const Duration(seconds: 5));
+          final outcome = await resumed.timeout(_stateLimit);
           if (restartError != null) {
             Error.throwWithStackTrace(restartError!, restartStack!);
           }
@@ -532,6 +535,8 @@ void main() {
           );
         }
       },
+      // Above _stateLimit, so a missing state reports itself by name.
+      timeout: const Timeout(Duration(seconds: 90)),
     );
   }
 }

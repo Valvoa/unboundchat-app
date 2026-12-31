@@ -17,6 +17,7 @@ import '../../core/storage/shared_secure_storage.dart';
 import '../../core/config/agent_test_config.dart';
 import '../../core/config/supabase_public_key.dart';
 import '../debug_control/network_simulator.dart';
+import 'desktop_preferences.dart';
 part 'secure_auth_callback_intent.dart';
 part 'secure_auth_bootstrap.dart';
 
@@ -184,11 +185,13 @@ class SecureSupabaseAuthStorage extends LocalStorage
   }
 
   Future<void> _removeLegacyValue(String key) async {
-    if (!_preferences.containsKey(key)) return;
-    final removed = await _preferences.remove(key);
-    if (!removed || _preferences.containsKey(key)) {
-      throw StateError('Failed to remove plaintext auth storage');
+    if (_preferences.containsKey(key)) {
+      final removed = await _preferences.remove(key);
+      if (!removed || _preferences.containsKey(key)) {
+        throw StateError('Failed to remove plaintext auth storage');
+      }
     }
+    if (key == legacySessionKey) await DesktopPreferences.eraseUnreadable();
   }
 
   Future<void> _purgeLegacyValue(String key) async {

@@ -21,6 +21,7 @@ import 'package:unboundchat/features/agent/data/repositories/agent_workspace_rep
 import 'package:unboundchat/features/agent/domain/agent_calendar_event_draft.dart';
 import 'package:unboundchat/features/agent/domain/agent_email_draft.dart';
 
+import '../../../../../helpers/controlled_deadline_clock.dart';
 import '../../../../../helpers/test_database.dart';
 
 class _FakePathProviderPlatform extends Fake
@@ -208,12 +209,14 @@ void main() {
       const channel = MethodChannel('dev.fluttercommunity.plus/share');
       final paths = <String>[];
       final pendingShare = Completer<String>();
+      final secondOpened = Completer<void>();
       final messenger =
           TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
       messenger.setMockMethodCallHandler(channel, (call) async {
         final args = call.arguments as Map;
         expect(args['subject'], 'report.pdf');
         paths.add((args['paths'] as List).single as String);
+        if (paths.length == 2) secondOpened.complete();
         return paths.length == 1 ? 'shared' : pendingShare.future;
       });
       addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
@@ -240,7 +243,7 @@ void main() {
           dialogTitle: 'Export',
         ),
       );
-      await _waitFor(() => paths.length == 2);
+      await secondOpened.future;
       final firstPath = paths.first;
       final secondPath = paths.last;
       final firstBytes = await File(firstPath).readAsBytes();
@@ -251,11 +254,15 @@ void main() {
         hasLength(1),
         reason: 'An open share has no cleanup deadline',
       );
-      clock.fireNext();
-      await _waitFor(() => !File(firstPath).existsSync());
-      final secondSurvived = await File(secondPath).exists();
-      final firstDirectoryRemoved = !await File(firstPath).parent.exists();
-      pendingShare.complete('shared');
+      try {
+        clock.fireNext();
+        // Recursive deletion can unlink the file before its directory.
+        await _waitFor(() => !File(firstPath).parent.existsSync());
+        expect(await File(secondPath).exists(), isTrue);
+        expect(await File(firstPath).parent.exists(), isFalse);
+      } finally {
+        pendingShare.complete('shared');
+      }
       expect((await second).completed, isTrue);
       expect(firstPath, isNot(secondPath));
       clock.fireNext();
@@ -265,8 +272,6 @@ void main() {
       expect(p.isWithin(cache.path, firstPath), isTrue);
       expect(p.isWithin(cache.path, secondPath), isTrue);
       expect(firstBytes, [1]);
-      expect(secondSurvived, isTrue);
-      expect(firstDirectoryRemoved, isTrue);
       expect(await cache.exists(), isTrue);
     },
   );
@@ -316,16 +321,16 @@ void main() {
 
   test('filters generated artifacts from the live workspace stream', () async {
     final run = await runRepository.createRun(query: 'query', title: 'title');
-    final values = <AsyncValue<List<AgentArtifactEntry>>>[];
-    final subscription = container!.listen(
-      agentArtifactEntriesProvider(run.id),
-      (_, next) => values.add(next),
-      fireImmediately: true,
-    );
-
-    await _waitFor(
-      () => values.any((value) => _entries(value)?.isEmpty ?? false),
-    );
+    final provider = agentArtifactEntriesProvider(run.id);
+    final generated = Completer<List<AgentArtifactEntry>>();
+    final subscription = container!.listen(provider, (_, next) {
+      final entries = next.asData?.value;
+      if (entries != null && entries.isNotEmpty && !generated.isCompleted) {
+        generated.complete(entries);
+      }
+    });
+    addTearDown(subscription.close);
+    expect(await container!.read(provider.future), isEmpty);
     final source = File(p.join(tempRoot.path, 'notes.txt'));
     await source.writeAsString('workspace notes');
     await workspaceRepository.addFileFromPath(
@@ -341,13 +346,21 @@ void main() {
       mimeType: 'text/markdown',
     );
 
-    await _waitFor(() => values.any((value) => _entries(value)?.length == 1));
-    final entry = _entries(values.last)!.single;
-    expect(entry.fileName, 'report.md');
-    expect(entry.previewKind, AgentArtifactPreviewKind.markdown);
-    expect(entry.isGenerated, isTrue);
-    expect(entry.canPreview, isTrue);
-    subscription.close();
+    void checkReport(AgentArtifactEntry entry) {
+      expect(entry.fileName, 'report.md');
+      expect(entry.previewKind, AgentArtifactPreviewKind.markdown);
+      expect(entry.isGenerated, isTrue);
+      expect(entry.canPreview, isTrue);
+    }
+
+    final emitted = (await generated.future).single;
+    checkReport(emitted);
+    await container!.pump();
+    final state = container!.read(provider);
+    expect(state, isA<AsyncData<List<AgentArtifactEntry>>>());
+    final current = state.asData!.value.single;
+    expect(current.id, emitted.id);
+    checkReport(current);
   });
 
   test('formats supported previews and redacts unsafe host details', () async {
@@ -559,8 +572,7 @@ void main() {
       content: 'export me',
       mimeType: 'text/plain',
     );
-    // The picker outlives the storage budget several times over; the budget
-    // is still generous enough for the in-memory lookup under machine load.
+    final clock = ControlledDeadlineClock();
     final port = _SlowTransferPort(const Duration(milliseconds: 600));
     final controller = AgentArtifactsController(
       repository: _ScriptedWorkspaceRepository(
@@ -571,11 +583,17 @@ void main() {
       storageBudget: const Duration(milliseconds: 200),
     );
 
-    final result = await controller.exportArtifact(
-      runId: run.id,
-      fileId: artifact.id,
-      dialogTitle: 'Save artifact',
+    final export = clock.run(
+      () => controller.exportArtifact(
+        runId: run.id,
+        fileId: artifact.id,
+        dialogTitle: 'Save artifact',
+      ),
     );
+
+    await port.opened.future;
+    clock.elapse(port.delay);
+    final result = await export;
 
     // The picker waits for a human; only the storage read is time-boxed.
     expect(port.invoked, isTrue);
@@ -902,6 +920,7 @@ class _SlowTransferPort implements AgentArtifactTransferPort {
   _SlowTransferPort(this.delay);
 
   final Duration delay;
+  final opened = Completer<void>();
   bool invoked = false;
 
   @override
@@ -913,6 +932,7 @@ class _SlowTransferPort implements AgentArtifactTransferPort {
     Rect? sharePositionOrigin,
   }) async {
     invoked = true;
+    opened.complete();
     await Future<void>.delayed(delay);
     return const AgentArtifactTransferResult(
       status: AgentArtifactTransferStatus.completed,
@@ -942,18 +962,10 @@ class _FakeTransferPort implements AgentArtifactTransferPort {
   }
 }
 
+/// Waits for real file work. A full machine may take long over it, so only the
+/// time limit of the test itself ends a wait for something that never comes.
 Future<void> _waitFor(bool Function() condition) async {
-  for (var i = 0; i < 40; i++) {
-    if (condition()) return;
+  while (!condition()) {
     await Future<void>.delayed(const Duration(milliseconds: 25));
   }
-  throw TimeoutException('Timed out waiting for provider update');
-}
-
-List<AgentArtifactEntry>? _entries(AsyncValue<List<AgentArtifactEntry>> value) {
-  return value.when(
-    data: (entries) => entries,
-    error: (_, _) => null,
-    loading: () => null,
-  );
 }

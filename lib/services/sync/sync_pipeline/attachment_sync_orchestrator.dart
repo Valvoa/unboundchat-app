@@ -59,6 +59,7 @@ class AttachmentSyncOrchestrator {
   DateTime? _lastOrphanCleanup;
   String? get _activeRunId => AttachmentSyncOperation.current?.runId;
   final bool Function() _ownerCanTransfer;
+  final Future<bool> Function()? _syncIsOff;
   final void Function() Function(Future<void> Function())? _registerStop;
   final _active = <AttachmentSyncOperation>{};
   void Function()? _detachStop;
@@ -76,8 +77,10 @@ class AttachmentSyncOrchestrator {
     SyncIdentityGuard? ownershipGuard,
     bool Function()? ownerCanTransfer,
     void Function() Function(Future<void> Function())? registerStop,
+    Future<bool> Function()? syncIsOff,
     SyncTimeouts timeouts = const SyncTimeouts(),
   }) : _timeouts = timeouts,
+       _syncIsOff = syncIsOff,
        _ownerCanTransfer = ownerCanTransfer ?? _alwaysAdmitted,
        _registerStop = registerStop,
        _db = db,
@@ -141,6 +144,7 @@ class AttachmentSyncOrchestrator {
             _supabase.auth.currentSession,
           ),
       runId,
+      _syncIsOff,
     );
     _detachStop ??= _registerStop?.call(_stopBeforePartitionClose);
     _active.add(operation);
@@ -226,6 +230,7 @@ class AttachmentSyncOrchestrator {
   void setEnabled(bool enabled) {
     if (_enabled == enabled) return;
     _enabled = enabled;
+    _attachmentSyncService?.releaseUploads();
     AppLogger.instance.event(
       LogEvents.syncAttachmentSettingObserved,
       fields: {'enabled': LogValue.flag(enabled)},
@@ -428,6 +433,7 @@ class AttachmentSyncOrchestrator {
       // Without this, devices that pulled the message before the
       // attachment was uploaded won't know to re-sync.
       if (allowWrites && attachmentResult.uploadedCount > 0) {
+        await AttachmentSyncOperation.requireSyncOn();
         await _realtime.incrementVersion();
         AttachmentSyncOperation.requireCurrent();
       }
@@ -435,6 +441,7 @@ class AttachmentSyncOrchestrator {
       // Committed uploads are durable even when other attachment items remain
       // pending. Notify replicas before reporting the phase as incomplete.
       if (allowWrites && attachmentResult.uploadedCount > 0) {
+        await AttachmentSyncOperation.requireSyncOn();
         await _realtime.incrementVersion();
         AttachmentSyncOperation.requireCurrent();
       }

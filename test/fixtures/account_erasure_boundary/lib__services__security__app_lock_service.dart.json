@@ -11,7 +11,7 @@
   },
   "lib/services/security/app_lock_service.dart#AppLockService.setPin#1": {
     "member": "setPin",
-    "digest": "05209429d73a710404f118674710b01562464b2b9cc225538a746ab9907f5985",
+    "digest": "4f923432217fbcd869a1bccd22fc70185148932c146fe863d935f15588c298b3",
     "classifications": []
   },
   "lib/services/security/app_lock_service.dart#AppLockService.unlock#1": {

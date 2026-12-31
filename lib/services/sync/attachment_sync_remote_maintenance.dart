@@ -276,6 +276,7 @@ extension AttachmentSyncRemoteMaintenance on AttachmentSyncService {
         .map((row) => Map<String, dynamic>.from(row as Map))
         .toList(growable: false);
     if (pending.isEmpty) return 0;
+    await AttachmentSyncOperation.requireSyncOn();
 
     final elapsed = Stopwatch()..start();
     AppLogger.instance.event(
@@ -445,6 +446,18 @@ extension AttachmentSyncRemoteMaintenance on AttachmentSyncService {
   /// Called when attachment sync is disabled to free up storage
   /// Messages remain synced - only attachment files are removed
   Future<DeleteAllAttachmentsResult> deleteAllRemoteAttachments() async {
+    var deleted = false;
+    _uploadsHeld = true;
+    try {
+      final result = await _deleteAllRemoteAttachments();
+      deleted = result.success;
+      return result;
+    } finally {
+      _uploadsHeld = deleted;
+    }
+  }
+
+  Future<DeleteAllAttachmentsResult> _deleteAllRemoteAttachments() async {
     final ownerId = _ownedUserId();
     if (!_auth.isAuthenticated) {
       return DeleteAllAttachmentsResult(
@@ -458,6 +471,12 @@ extension AttachmentSyncRemoteMaintenance on AttachmentSyncService {
         LogEvents.syncAttachmentCycleStarted,
         fields: {'step': LogValue.token('remote_delete_all')},
       );
+
+      // A file already being sent must land first, or it outlives this.
+      await _uploadUnderWay
+          // log-hygiene: ignore The upload phase reports its own failure or cancellation.
+          ?.onError<Object>((_, _) {})
+          .timeout(_timeouts.cycle);
 
       // Enumerate immutable row identities and revisions before mutating. Each
       // tombstone is conditional on that revision, so a concurrent update is
@@ -962,6 +981,7 @@ extension AttachmentSyncRemoteMaintenance on AttachmentSyncService {
   /// Increment sync_version on server after successful upload
   /// This notifies other devices that new attachments are available
   Future<void> _incrementSyncVersion({String? runId}) async {
+    await AttachmentSyncOperation.requireSyncOn();
     final userId = _ownedUserId();
     final requestId = _uuid.v4();
 

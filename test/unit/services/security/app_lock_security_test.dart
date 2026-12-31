@@ -7,11 +7,17 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+// The platform fake distinguishes persisted preferences from the local cache.
+// ignore: depend_on_referenced_packages
+import 'package:shared_preferences_platform_interface/shared_preferences_platform_interface.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
+import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/security/app_lock_service.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
 import 'package:unboundchat/services/sync/crypto_isolate.dart'
     as crypto_isolate;
+
+import '../../../helpers/app_lock_startup_cases.dart';
 
 const _testArgon2idParameters = crypto_isolate.Argon2idParameters(
   memoryKiB: 64,
@@ -86,6 +92,27 @@ void _expectNoPlaintextPin(Object? value, List<String> pins) {
         expect(value, isNot(numericPin));
       }
     }
+  }
+}
+
+const _activationKey = 'app_lock_pin_setup_activation_previous_mode';
+
+final class _InterruptedModeStore extends InMemorySharedPreferencesStore {
+  _InterruptedModeStore({required this.refuseRemoval})
+    : super.withData({'flutter.$_activationKey': AppLockMode.disabled.index});
+
+  final bool refuseRemoval;
+
+  @override
+  Future<bool> remove(String key) async {
+    if (refuseRemoval && key == 'flutter.$_activationKey') return false;
+    return super.remove(key);
+  }
+
+  @override
+  Future<bool> setValue(String valueType, String key, Object value) async {
+    if (!refuseRemoval && key == 'flutter.app_lock_mode') return false;
+    return super.setValue(valueType, key, value);
   }
 }
 
@@ -756,6 +783,9 @@ void main() {
   });
 
   test('a completed save in disabled mode is not reused later', () async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_mode': AppLockMode.disabled.index,
+    });
     final pair = createService();
     await waitUntilResolved(pair.container);
 
@@ -874,6 +904,470 @@ void main() {
       },
     );
   }
+
+  for (final scenario in lockStartupCases()) {
+    test('startup after ${scenario.name}', () async {
+      final storage = SecureStorageService(
+        localDataIdentity: LocalDataIdentity.authenticated('first'),
+        argon2idParameters: _testArgon2idParameters,
+      );
+      if (scenario.verifier) {
+        await storage.saveAppLockPinVerifier('123456');
+        await storage.writeAppLockPinThrottle(
+          failedAttempts: 3,
+          nextAllowedAt: now.add(const Duration(seconds: 4)),
+        );
+      }
+      SharedPreferences.setMockInitialValues({...scenario.preferences});
+      final pair = createService(identity: scenario.identity);
+      await waitForStartupAppLock(
+        pair.container,
+      ).timeout(const Duration(seconds: 3));
+      expect(pair.service.settings.mode, scenario.expected);
+      final enabled = scenario.expected != AppLockMode.disabled;
+      expect(pair.service.isLocked, enabled);
+      expect(pair.container.read(isAppLockedProvider), enabled);
+      final retained = enabled && scenario.verifier;
+      expect(await storage.hasAppLockPinVerifier(), retained);
+      expect(
+        (await storage.readAppLockPinThrottle())?.failedAttempts,
+        retained ? 3 : null,
+      );
+      if (scenario.expected == AppLockMode.pin) {
+        expect(await pair.service.getPinLength(), 6);
+        expect(
+          await pair.service.unlock(biometricAuthenticated: true),
+          isFalse,
+        );
+        expect(await pair.service.unlock(pin: '123456'), isFalse);
+        expect(pair.service.blockedPinRetryDelay, const Duration(seconds: 4));
+        now = now.add(const Duration(seconds: 4));
+        expect(await pair.service.unlock(pin: '123456'), isTrue);
+        expect(await storage.readAppLockPinThrottle(), isNull);
+      }
+    });
+  }
+
+  test('the stored PIN remains consistent across restarts', () async {
+    final initial = createService();
+    await waitForStartupAppLock(initial.container);
+    await initial.service.setPin('123456', forSetup: true);
+    await initial.service.setMode(AppLockMode.pin);
+    await initial.service.setMode(AppLockMode.biometric);
+    SharedPreferences.setMockInitialValues({});
+    for (var start = 0; start < 2; start++) {
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.settings.mode, AppLockMode.pin);
+      expect(pair.service.isLocked, isTrue);
+      expect(await pair.service.unlock(), isFalse);
+      expect(await pair.service.unlock(pin: '123456'), isTrue);
+    }
+  });
+
+  for (final withPin in [false, true]) {
+    test('startup retries a protected read (PIN: $withPin)', () async {
+      if (withPin) {
+        await SecureStorageService(
+          argon2idParameters: _testArgon2idParameters,
+        ).saveAppLockPinVerifier('123456');
+      }
+      final logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      failReadKey = 'app_lock_pin_verifier_v1';
+      final pair = createService();
+      await expectLater(
+        waitForStartupAppLock(
+          pair.container,
+        ).timeout(const Duration(seconds: 3)),
+        throwsA(isA<SecureStorageException>()),
+      );
+      expect(pair.container.read(isAppLockedProvider), isTrue);
+      expect(pair.container.read(isAppLockResolvedProvider), isFalse);
+      expect(await pair.service.unlock(), isFalse);
+      expect(await pair.service.hasPin(), isFalse);
+      expect(secureStore.containsKey('app_lock_pin_verifier_v1'), withPin);
+      expect(
+        logs,
+        contains(contains('storage.secure_storage_key_check.degraded')),
+      );
+      failReadKey = null;
+      await waitForStartupAppLock(
+        pair.container,
+      ).timeout(const Duration(seconds: 3));
+      expect(pair.container.read(isAppLockedProvider), withPin);
+    });
+  }
+
+  test(
+    'first setup stopped before activation does not lock a new installation',
+    () async {
+      final initial = createService();
+      await waitForStartupAppLock(initial.container);
+      expect(await initial.service.setPin('123456', forSetup: true), isTrue);
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.isLocked, isFalse);
+      expect(await pair.service.verifyPin('123456'), isFalse);
+    },
+  );
+
+  test('cancelling the first setup clears the staged PIN', () async {
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(await pair.service.setPin('123456', forSetup: true), isTrue);
+    expect(secureStore.containsKey('app_lock_pin_verifier_v1'), isTrue);
+    await pair.service.discardUnconfirmedPinSetup();
+    expect(secureStore, isEmpty);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.containsKey('app_lock_pin_requires_fresh_setup'), isFalse);
+
+    SharedPreferences.setMockInitialValues({});
+    final next = createService();
+    await waitForStartupAppLock(next.container);
+    expect(next.service.isLocked, isFalse);
+    expect(await next.service.hasPin(), isFalse);
+  });
+
+  test('checking PIN availability preserves an active device PIN', () async {
+    final storage = SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    );
+    await storage.saveAppLockPinVerifier('123456');
+    await storage.writeAppLockPinThrottle(
+      failedAttempts: 2,
+      nextAllowedAt: now.add(const Duration(seconds: 2)),
+    );
+    final records = Map.of(secureStore);
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    await pair.service.discardUnconfirmedPinSetup();
+    expect(await pair.service.hasPin(), isTrue);
+    expect(secureStore, records);
+    expect(pair.service.isLocked, isTrue);
+    now = now.add(const Duration(seconds: 2));
+    expect(await pair.service.unlock(pin: '123456'), isTrue);
+  });
+
+  test('checking PIN availability preserves the wait time', () async {
+    final storage = SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    );
+    await storage.writeAppLockPinThrottle(
+      failedAttempts: 2,
+      nextAllowedAt: now.add(const Duration(seconds: 2)),
+    );
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(await pair.service.hasPin(), isFalse);
+    expect((await storage.readAppLockPinThrottle())?.failedAttempts, 2);
+    expect(pair.service.isLocked, isFalse);
+  });
+
+  test('existing PIN uses the change flow', () async {
+    final storage = SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    );
+    await storage.saveAppLockPinVerifier('123456');
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    await expectLater(
+      pair.service.setMode(AppLockMode.disabled),
+      throwsStateError,
+    );
+    expect(await pair.service.setPin('654321', forSetup: true), isFalse);
+    expect(await pair.service.unlock(pin: '123456'), isTrue);
+  });
+
+  for (final mode in [null, -1]) {
+    test('legacy PIN migrates on first unlock (mode $mode)', () async {
+      final hash = sha256.convert(utf8.encode('2468')).toString();
+      SharedPreferences.setMockInitialValues({
+        'app_lock_mode': ?mode,
+        'app_lock_pin_hash': hash,
+        'app_lock_pin_length': 4,
+      });
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.settings.mode, AppLockMode.pin);
+      expect(pair.service.isLocked, isTrue);
+      expect(await pair.service.unlock(pin: '0000'), isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.get('app_lock_pin_hash'), hash);
+      expect(secureStore.containsKey('app_lock_pin_verifier_v1'), isFalse);
+      now = now.add(const Duration(seconds: 1));
+      expect(await pair.service.unlock(pin: '2468'), isTrue);
+      expect(prefs.get('app_lock_pin_hash'), isNull);
+      expect(secureStore.containsKey('app_lock_pin_verifier_v1'), isTrue);
+    });
+  }
+
+  for (final length in <Object?>[null, 3, 7, '6', 6.0]) {
+    test('legacy PIN requires a valid length ($length)', () async {
+      final hash = sha256.convert(utf8.encode('123456')).toString();
+      SharedPreferences.setMockInitialValues({
+        'app_lock_pin_hash': hash,
+        'app_lock_pin_length': ?length,
+      });
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(await pair.service.getPinLength(), 4);
+      expect(pair.service.isLocked, isFalse);
+      expect(pair.service.settings.mode, AppLockMode.disabled);
+      expect(await pair.service.hasPin(), isFalse);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.get('app_lock_pin_hash'), hash);
+    });
+  }
+
+  test('PIN reads agree on a non-boolean setup flag', () async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_requires_fresh_setup': 'false',
+    });
+    await SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    ).saveAppLockPinVerifier('123456');
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(pair.service.isLocked, isTrue);
+    expect(await pair.service.hasPin(), isTrue);
+    expect(await pair.service.getPinLength(), 6);
+    expect(await pair.service.unlock(pin: '123456'), isTrue);
+  });
+
+  test('PIN setup accepts an unspecified mode stored as a double', () async {
+    SharedPreferences.setMockInitialValues({'app_lock_mode': 1.0});
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(await pair.service.setPin('123456', forSetup: true), isTrue);
+    await pair.service.setMode(AppLockMode.pin);
+    expect(await pair.service.verifyPin('123456'), isTrue);
+  });
+
+  for (final record in [
+    0.0,
+    2.0,
+    '0',
+    -1,
+    AppLockMode.pin.index,
+    AppLockMode.values.length + AppLockMode.pin.index,
+    AppLockMode.values.length * 2,
+  ]) {
+    test('PIN startup ignores invalid activation record $record', () async {
+      SharedPreferences.setMockInitialValues({
+        'app_lock_pin_setup_activation_previous_mode': record,
+      });
+      await SecureStorageService(
+        argon2idParameters: _testArgon2idParameters,
+      ).saveAppLockPinVerifier('123456');
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.isLocked, isTrue);
+      expect(await pair.service.unlock(pin: '123456'), isTrue);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt('app_lock_mode', AppLockMode.pin.index);
+      final next = createService();
+      await waitForStartupAppLock(next.container);
+      expect(
+        next.container.read(appLockServiceProvider).appPinAvailable,
+        isTrue,
+      );
+    });
+  }
+
+  for (final rollback in [false, true]) {
+    test(
+      'startup clears staged setup before reuse (rollback $rollback)',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          if (rollback)
+            'app_lock_pin_setup_activation_previous_mode':
+                AppLockMode.values.length + AppLockMode.disabled.index
+          else
+            'app_lock_pin_requires_fresh_setup': true,
+        });
+        secureStore['app_lock_pin_verifier_v1'] = '{';
+        await SecureStorageService().writeAppLockPinThrottle(
+          failedAttempts: 2,
+          nextAllowedAt: now.add(const Duration(seconds: 2)),
+        );
+        final pair = createService();
+        await waitForStartupAppLock(
+          pair.container,
+        ).timeout(const Duration(seconds: 3));
+        expect(pair.service.isLocked, isFalse);
+        expect(secureStore, isEmpty);
+        final prefs = await SharedPreferences.getInstance();
+        expect(
+          prefs.containsKey('app_lock_pin_setup_activation_previous_mode'),
+          isFalse,
+        );
+        expect(prefs.containsKey('app_lock_pin_requires_fresh_setup'), isFalse);
+        expect(await pair.service.hasPin(), isFalse);
+        expect(await pair.service.setPin('654321', forSetup: true), isTrue);
+        await pair.service.setMode(AppLockMode.pin);
+        final next = createService();
+        await waitForStartupAppLock(next.container);
+        expect(next.service.isLocked, isTrue);
+        expect(await next.service.unlock(pin: '654321'), isTrue);
+      },
+    );
+  }
+
+  test('checking PIN availability retries staged cleanup', () async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_requires_fresh_setup': true,
+    });
+    final logs = <String>[];
+    AppLogger.instance.installSessionSink(logs.add);
+    addTearDown(AppLogger.instance.clearSessionSink);
+    failDeleteKey = 'app_lock_pin_verifier_v1';
+    secureStore[failDeleteKey!] = '{';
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(pair.service.isLocked, isFalse);
+    expect(secureStore.containsKey(failDeleteKey), isTrue);
+    final prefs = await SharedPreferences.getInstance();
+    expect(prefs.get('app_lock_pin_requires_fresh_setup'), isTrue);
+    expect(
+      logs,
+      contains(contains('storage.secure_storage_key_check.degraded')),
+    );
+    failDeleteKey = null;
+    expect(await pair.service.hasPin(), isFalse);
+    expect(secureStore, isEmpty);
+    expect(prefs.containsKey('app_lock_pin_requires_fresh_setup'), isFalse);
+  });
+
+  test('rollback alone retains staged status', () async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_setup_activation_previous_mode':
+          AppLockMode.values.length + AppLockMode.disabled.index,
+    });
+    await SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    ).saveAppLockPinVerifier('123456');
+    final pair = createService();
+    await waitForStartupAppLock(pair.container);
+    expect(pair.service.isLocked, isFalse);
+    expect(await pair.service.verifyPin('123456'), isFalse);
+    await pair.service.setMode(AppLockMode.biometric);
+    final next = createService();
+    await waitForStartupAppLock(next.container);
+    expect(next.service.settings.mode, AppLockMode.biometric);
+    expect(next.service.isLocked, isTrue);
+  });
+
+  test(
+    'first activation with the setup flag removed uses the confirmed PIN',
+    () async {
+      final initial = createService();
+      await waitForStartupAppLock(initial.container);
+      expect(await initial.service.setPin('123456', forSetup: true), isTrue);
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.setInt(
+        'app_lock_pin_setup_activation_previous_mode',
+        AppLockMode.disabled.index,
+      );
+      await prefs.remove('app_lock_pin_requires_fresh_setup');
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.isLocked, isTrue);
+      expect(await pair.service.unlock(pin: '123456'), isTrue);
+    },
+  );
+
+  for (final previous in [AppLockMode.disabled, AppLockMode.biometric]) {
+    test('biometric choice keeps the confirmed PIN after $previous', () async {
+      SharedPreferences.setMockInitialValues({_activationKey: previous.index});
+      await SecureStorageService(
+        argon2idParameters: _testArgon2idParameters,
+      ).saveAppLockPinVerifier('123456');
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.settings.mode, AppLockMode.pin);
+      expect(await pair.service.unlock(pin: '123456'), isTrue);
+      await pair.service.setMode(AppLockMode.biometric);
+      final next = createService();
+      await waitForStartupAppLock(next.container);
+      expect(next.service.isLocked, isTrue);
+      expect(next.service.settings.mode, AppLockMode.biometric);
+      expect(
+        next.container.read(appLockServiceProvider).appPinAvailable,
+        isTrue,
+      );
+      expect(await next.service.verifyPin('123456'), isTrue);
+    });
+  }
+
+  for (final refuseRemoval in [true, false]) {
+    test(
+      'interrupted biometric choice retains PIN mode (removal refused $refuseRemoval)',
+      () async {
+        final original = SharedPreferencesStorePlatform.instance;
+        final store = _InterruptedModeStore(refuseRemoval: refuseRemoval);
+        SharedPreferencesStorePlatform.instance = store;
+        SharedPreferences.resetStatic();
+        addTearDown(() {
+          SharedPreferencesStorePlatform.instance = original;
+          SharedPreferences.resetStatic();
+        });
+        await SecureStorageService(
+          argon2idParameters: _testArgon2idParameters,
+        ).saveAppLockPinVerifier('123456');
+        final pair = createService();
+        await waitForStartupAppLock(pair.container);
+        expect(await pair.service.unlock(pin: '123456'), isTrue);
+        await expectLater(
+          pair.service.setMode(AppLockMode.biometric),
+          throwsStateError,
+        );
+        expect(pair.service.settings.mode, AppLockMode.pin);
+        final persisted = await store.getAll();
+        expect(persisted.containsKey('flutter.app_lock_mode'), isFalse);
+        expect(persisted.containsKey('flutter.$_activationKey'), refuseRemoval);
+        SharedPreferences.resetStatic();
+        final next = createService();
+        await waitForStartupAppLock(next.container);
+        expect(next.service.settings.mode, AppLockMode.pin);
+        expect(next.service.isLocked, isTrue);
+        expect(await next.service.unlock(pin: '123456'), isTrue);
+      },
+    );
+  }
+
+  test('two starts retain the same attempt count and deadline', () async {
+    final storage = SecureStorageService(
+      argon2idParameters: _testArgon2idParameters,
+    );
+    await storage.saveAppLockPinVerifier('123456');
+    final deadline = now.add(const Duration(seconds: 4));
+    await storage.writeAppLockPinThrottle(
+      failedAttempts: 3,
+      nextAllowedAt: deadline,
+    );
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_setup_activation_previous_mode':
+          AppLockMode.biometric.index,
+    });
+    for (var start = 0; start < 2; start++) {
+      final pair = createService();
+      await waitForStartupAppLock(pair.container);
+      expect(pair.service.isLocked, isTrue);
+      expect(await pair.service.unlock(pin: '123456'), isFalse);
+      expect(pair.service.blockedPinRetryDelay, deadline.difference(now));
+      final throttle = await storage.readAppLockPinThrottle();
+      expect(throttle?.failedAttempts, 3);
+      expect(throttle?.nextAllowedAt, deadline);
+      now = now.add(const Duration(seconds: 1));
+      if (start == 1) {
+        now = deadline;
+        expect(await pair.service.unlock(pin: '123456'), isTrue);
+        expect(await storage.readAppLockPinThrottle(), isNull);
+      }
+    }
+  });
 
   test('wrong PIN delay survives service restart', () async {
     var pair = createService();

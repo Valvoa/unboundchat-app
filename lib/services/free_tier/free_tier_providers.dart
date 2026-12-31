@@ -168,6 +168,12 @@ final freeTierAdmissionProvider = FutureProvider<String?>((ref) async {
     LogEvents.authFreeTierAdmissionTrace,
     fields: {'state': LogValue.token('loading')},
   );
+  var disposed = false;
+  Timer? retryTimer;
+  ref.onDispose(() {
+    disposed = true;
+    retryTimer?.cancel();
+  });
   var retryAfter = const Duration(seconds: 30);
   var refusalRetryAfter = InteractionBudgets.admissionRefusalRetryAfter;
 
@@ -216,11 +222,11 @@ final freeTierAdmissionProvider = FutureProvider<String?>((ref) async {
         error is _FreeTierAdmissionFailure &&
         error.stage == _FreeTierAdmissionStage.refused;
     _recordAdmissionRefusal(ref, refused: refused);
-    final retryTimer = Timer(
+    if (disposed) return null;
+    retryTimer = Timer(
       refused ? refusalRetryAfter : retryAfter,
       ref.invalidateSelf,
     );
-    ref.onDispose(retryTimer.cancel);
     return null;
   }
 });
@@ -399,27 +405,39 @@ class FreeTierRetryBackoff {
   /// A confirmed answer gives the next outage a short first retry again.
   void reset() => _step = 0;
 
-  /// The provider read owns its timer, so invalidation also cancels the retry.
-  void schedule(Ref ref, {required String phase, void Function()? retry}) {
-    if (!ref.mounted) return;
-    final delay = _delays[_step];
-    if (_step < _delays.length - 1) _step++;
-    AppLogger.instance.event(
-      LogEvents.authFreeTierRetryDegraded,
-      fields: {
-        'phase': LogValue.token(phase),
-        'retryAfterSeconds': LogValue.count(delay.inSeconds),
-      },
-    );
-    final timer = Timer(delay, () {
-      if (!ref.read(isOnlineProvider)) return;
-      AppLogger.instance.event(
-        LogEvents.authFreeTierRetryStarted,
-        fields: {'phase': LogValue.token(phase)},
-      );
-      (retry ?? ref.invalidateSelf)();
+  /// Bind before the first await. A paused, invalidated build can still
+  /// report mounted until the next build replaces its Ref.
+  void Function() retryForBuild(
+    Ref ref, {
+    required String phase,
+    void Function()? retry,
+  }) {
+    var disposed = false;
+    Timer? timer;
+    ref.onDispose(() {
+      disposed = true;
+      timer?.cancel();
     });
-    ref.onDispose(timer.cancel);
+    return () {
+      if (disposed) return;
+      final delay = _delays[_step];
+      if (_step < _delays.length - 1) _step++;
+      AppLogger.instance.event(
+        LogEvents.authFreeTierRetryDegraded,
+        fields: {
+          'phase': LogValue.token(phase),
+          'retryAfterSeconds': LogValue.count(delay.inSeconds),
+        },
+      );
+      timer = Timer(delay, () {
+        if (!ref.read(isOnlineProvider)) return;
+        AppLogger.instance.event(
+          LogEvents.authFreeTierRetryStarted,
+          fields: {'phase': LogValue.token(phase)},
+        );
+        (retry ?? ref.invalidateSelf)();
+      });
+    };
   }
 }
 
@@ -430,6 +448,7 @@ final freeTierStatusProvider = FutureProvider<FreeTierStatus>((ref) async {
     return FreeTierStatus.unavailable();
   }
   final backoff = ref.watch(freeTierRetryBackoffProvider('status'));
+  final scheduleRetry = backoff.retryForBuild(ref, phase: 'status');
   FreeTierStatus? settledStatus;
   ref.listen<bool>(isOnlineProvider, (previous, online) {
     if (previous == false &&
@@ -467,7 +486,7 @@ final freeTierStatusProvider = FutureProvider<FreeTierStatus>((ref) async {
   // second timer would only re-read its cached null capability.
   if (admissionNotReady) return status;
   if (status.availability == FreeTierAvailability.unknown) {
-    backoff.schedule(ref, phase: 'status');
+    scheduleRetry();
   } else {
     backoff.reset();
   }

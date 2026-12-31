@@ -641,6 +641,10 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
 
     final BackupEncryptionKeyMaterial? keyMaterial;
     if (encryptionState.isEncryptionEnabled) {
+      if (!encryptionState.hasEncryptionKey) {
+        if (mounted) await _toggleEncryption(context, true, encryptionState);
+        return;
+      }
       keyMaterial = await encryptionNotifier.getEncryptionKey();
 
       if (keyMaterial == null) {
@@ -1229,6 +1233,7 @@ class _BackupSettingsScreenState extends ConsumerState<BackupSettingsScreen> {
     final choice = await showAppDialog<_RemoteDestinationDeleteChoice>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.removeBackupDestination(providerName)),
         content: Text(
           backupCount == null

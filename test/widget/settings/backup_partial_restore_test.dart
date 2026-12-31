@@ -26,6 +26,8 @@ import 'package:unboundchat/shared/widgets/backup_restore_completion_host.dart';
 import 'package:unboundchat/shared/widgets/open_rail/kit/cta_button.dart';
 import 'package:unboundchat/shared/widgets/open_rail/kit/pill_chip.dart';
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/mock_settings_backup_controller.dart';
 import '../../helpers/test_app.dart';
 
@@ -38,7 +40,38 @@ const _privateTitle = 'Synthetic private conversation sentinel';
 final _l10n = AppLocalizationsEn();
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   setUp(() async => initTestPreferences());
+
+  testWidgets('omitted attachment counts scroll above the restore action', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      createTestApp(
+        overrides: const [],
+        child: const BackupRestoreCompletionHost(child: Scaffold()),
+      ),
+    );
+    final container = ProviderScope.containerOf(
+      tester.element(find.byType(BackupRestoreCompletionHost)),
+    );
+    final pending = container.read(pendingBackupRestoreProvider.notifier);
+    await pending.run(
+      () async => RestoreResult.partial(
+        summary: const RestorePartialSummary(
+          restoredAttachmentCount: 2,
+          omittedSharedBasenameCount: 1,
+          omittedMissingPayloadCount: 1,
+        ),
+      ),
+    );
+    pending.presentationClosed(container.read(pendingBackupRestoreProvider)!);
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.restoreComplete), findsOneWidget);
+    await expectDialogScroll(tester, keyboard: 280);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
 
   for (final ending in _Ending.values) {
     testWidgets('imported partial restore resolves $ending', (tester) async {

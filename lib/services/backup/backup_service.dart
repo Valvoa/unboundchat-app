@@ -34,6 +34,7 @@ import '../logging/app_logger.dart';
 import '../logging/log_events.dart';
 import '../logging/log_fields.dart';
 import '../retention/restored_chats_hold.dart';
+import '../storage/desktop_preferences.dart';
 import '../storage/secure_storage_service.dart';
 import '../storage/secure_storage_provider.dart';
 import '../sync/sync_providers.dart';
@@ -76,26 +77,28 @@ class _SharedPreferencesBackupStore implements BackupPreferenceStore {
   Object? get(String key) => _preferences.get(key);
 
   @override
-  Future<bool> remove(String key) => _preferences.remove(key);
+  Future<bool> remove(String key) =>
+      DesktopPreferences.restore(() => _preferences.remove(key));
 
   @override
   Future<bool> setBool(String key, bool value) =>
-      _preferences.setBool(key, value);
+      DesktopPreferences.restore(() => _preferences.setBool(key, value));
 
   @override
   Future<bool> setDouble(String key, double value) =>
-      _preferences.setDouble(key, value);
+      DesktopPreferences.restore(() => _preferences.setDouble(key, value));
 
   @override
-  Future<bool> setInt(String key, int value) => _preferences.setInt(key, value);
+  Future<bool> setInt(String key, int value) =>
+      DesktopPreferences.restore(() => _preferences.setInt(key, value));
 
   @override
   Future<bool> setString(String key, String value) =>
-      _preferences.setString(key, value);
+      DesktopPreferences.restore(() => _preferences.setString(key, value));
 
   @override
   Future<bool> setStringList(String key, List<String> value) =>
-      _preferences.setStringList(key, value);
+      DesktopPreferences.restore(() => _preferences.setStringList(key, value));
 }
 
 enum BackupRestoreCrashPoint {
@@ -334,8 +337,21 @@ class BackupService {
     Map<String, Object?>? rollForwardPreimage,
     bool keepReportingRefusal = false,
   }) => ThemePreferenceFormat.serialize(() async {
+    // Only the desktop store publishes queued edits as one durable map.
+    // Settle each group before deciding consent or advancing the journal.
+    final batch =
+        store is _SharedPreferencesBackupStore &&
+        DesktopPreferences.isRegistered;
+    final pending = <Future<bool>>[];
+    Future<void> settle() async {
+      final results = await Future.wait(pending);
+      pending.clear();
+      _requirePreferenceMutation(results.every((saved) => saved));
+    }
+
     for (final entry in values.entries) {
       final reporting = entry.key == BackupReportingChoice.key;
+      if (reporting && pending.isNotEmpty) await settle();
       final keepNo =
           reporting && keepReportingRefusal && store.get(entry.key) == false;
       final value = keepNo
@@ -351,11 +367,16 @@ class BackupService {
           store.get(BackupReportingChoice.explicitYesKey) != null) {
         continue;
       }
-      final success = value == null
-          ? await store.remove(entry.key)
-          : await _setPreferenceValue(store, entry.key, value);
-      _requirePreferenceMutation(success);
+      final save = value == null
+          ? store.remove(entry.key)
+          : _setPreferenceValue(store, entry.key, value);
+      if (batch && !reporting) {
+        pending.add(save);
+      } else {
+        _requirePreferenceMutation(await save);
+      }
     }
+    if (pending.isNotEmpty) await settle();
   });
 
   _BackupOperationContext _beginOperation() {

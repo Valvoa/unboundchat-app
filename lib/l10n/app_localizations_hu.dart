@@ -4041,6 +4041,14 @@ class AppLocalizationsHu extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVÁT';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'A Pro csomaggal a fiók adatai automatikusan szinkronizálódnak. Ide tartoznak a csevegések, projektek, készségek, emlékek, a munkaterület fájljai, a beállítások, az API-kulcsok és egyéb adatok. A csevegésekhez csatolt képek és fájlok csak akkor szinkronizálódnak, ha a „Csatolmányok szinkronizálása” funkciót is bekapcsolod. A csevegések és projektek munkaterületein tárolt másolatok enélkül is szinkronizálódnak. A tartalmat feltöltés előtt ez az eszköz titkosítja. A használati és költségadatokat nem titkosítja. Ha kikapcsolva hagyod ezt a beállítást, a szinkronizálás csak akkor indul el, ha megnyomod a „Szinkronizálás most” gombot, vagy újra bejelentkezel ebbe a fiókba.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'A fiók szinkronizálása Pro előfizetéssel';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Az e-mailes fiók létrehozása külön fiókot hoz létre. Ez a névtelen fiók és az adatai a helyreállítási kifejezéssel ezen vagy egy másik eszközön továbbra is elérhetők.';
 
@@ -6011,7 +6019,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'A csatolmány szinkronizálás kikapcsolása törli az összes csatolmányt a felhőből. Az üzeneteid szinkronizálva maradnak. Ez nem vonható vissza.';
+      'Ha kikapcsolod ezt a beállítást, az üzeneteidhez csatolt képek és fájlok törlődnek a felhőből. A csevegések és projektek munkaterületein minden megmarad, beleértve a csatolmányok másolatait is. Amíg a „Felhő szinkronizálás” be van kapcsolva, a munkaterületeken lévő új fájlok és másolatok továbbra is titkosított tartalommal töltődnek fel. Az üzeneteid is tovább szinkronizálódnak. Ez nem vonható vissza.';
 
   @override
   String get deleteBackup => 'Mentés törlése';
@@ -8753,6 +8761,10 @@ class AppLocalizationsHu extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'A „Szinkronizálás most” gomb bekapcsolja a „Felhő szinkronizálás” funkciót a teljes fiókban. Ide tartoznak a csevegések, projektek, készségek, emlékek, a munkaterület fájljai, a beállítások, az API-kulcsok és egyéb adatok. A tartalmat feltöltés előtt ez az eszköz titkosítja. A használati és költségadatokat nem titkosítja.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Az importált adatok helyben vannak tárolva. Szinkronizálja őket most a fiók titkosított felhőbeli munkaterületével?';
 
@@ -9674,6 +9686,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get onboardingNoAccountRequired => 'A kezdéshez nincs szükség fiókra.';
 
   @override
+  String get onboardingOpenSource =>
+      'Nyílt forráskód. Nézd meg a kódot, vagy kapcsolódj be.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return '$current. oldal / $total';
   }
@@ -9727,6 +9743,19 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API-kulcs';
+
+  @override
+  String get openSourceNewsBody =>
+      'Ez az a szöveg, amelyből az alkalmazás felépül. Mostantól bárki megnézheti, hogyan működik az alkalmazás, jelenthet egy hibát, vagy segíthet a fejlesztésében. A csevegéseid nem részei a kódnak, és nincs semmi teendőd.';
+
+  @override
+  String get openSourceNewsCode => 'A kód megtekintése';
+
+  @override
+  String get openSourceNewsHelp => 'Hogyan segíthetsz';
+
+  @override
+  String get openSourceNewsTitle => 'Az UnboundChat kódja mostantól nyilvános';
 
   @override
   String openSourceUrl(String url) {
@@ -13420,6 +13449,9 @@ class AppLocalizationsHu extends AppLocalizations {
       'Hangjelzések lejátszása küldéskor, fogadáskor és egyéb műveleteknél';
 
   @override
+  String get sourceCode => 'Forráskód';
+
+  @override
   String get sourceLabel => 'Forrás';
 
   @override
@@ -13642,6 +13674,10 @@ class AppLocalizationsHu extends AppLocalizations {
   String get startupStartFresh => 'Újrakezdés ezen az eszközön…';
 
   @override
+  String get startupStartFreshAccount =>
+      'Az UnboundChat nem tudja megnyitni ennek a fióknak a helyi adatait.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Minden, ami mentésben van: állítsd vissza itt: $settings › $backup';
   }
@@ -13658,6 +13694,10 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Újrakezdés';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Az eszköz kulcstárolója sérült. A rendszer kijelentkeztet a fiókodból, és újra meg kell adnod a mentett API-kulcsokat. A régi fájl megmarad.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13849,7 +13889,7 @@ class AppLocalizationsHu extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Képek és fájlok belevétele a szinkronizálásba';
+      'Az üzeneteidben lévő képek és fájlok szinkronizálása';
 
   @override
   String get syncBackToPassphrase => 'Vissza a jelszóhoz';

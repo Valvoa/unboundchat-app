@@ -18,20 +18,26 @@ import 'runtime_activity_labels.dart';
 
 final _runProblemsProvider = FutureProvider.autoDispose
     .family<List<AgentTraceRecord>, (String, int, bool)>((ref, key) async {
+      var disposed = false;
+      Timer? refresh;
+      ref.onDispose(() {
+        disposed = true;
+        refresh?.cancel();
+      });
       final records = await ref.watch(agentTraceReaderProvider).forRun(key.$1);
       final age = DateTime.now().difference(
         DateTime.fromMicrosecondsSinceEpoch(key.$2),
       );
       // Trace batches can flush just after the run snapshot. Keep an open
       // detail sheet current, then stop polling once the terminal trace lands.
-      if (key.$3 ||
-          (!age.isNegative &&
-              age < const Duration(seconds: 15) &&
-              !records.any(
-                (record) => record.kind == AgentTraceKind.runEnded,
-              ))) {
-        final refresh = Timer(const Duration(seconds: 2), ref.invalidateSelf);
-        ref.onDispose(refresh.cancel);
+      if (!disposed &&
+          (key.$3 ||
+              (!age.isNegative &&
+                  age < const Duration(seconds: 15) &&
+                  !records.any(
+                    (record) => record.kind == AgentTraceKind.runEnded,
+                  )))) {
+        refresh = Timer(const Duration(seconds: 2), ref.invalidateSelf);
       }
       return [
         for (final record in records)

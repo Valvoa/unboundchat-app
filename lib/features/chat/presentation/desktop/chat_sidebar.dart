@@ -35,6 +35,8 @@ import '../../../../services/sync/sync_providers.dart';
 import '../../../../services/sync/sync_service.dart' show SyncState;
 import '../../../../shared/widgets/async_value_view.dart';
 import '../../../../shared/widgets/logged_detail.dart';
+import '../../../../shared/providers/open_source_news_provider.dart';
+import '../../../../shared/widgets/open_source_news_card.dart';
 import '../../../../shared/widgets/upgrade_nudge_banner.dart';
 import '../../../../shared/widgets/sync_locked_banner.dart';
 import '../../../settings/presentation/widgets/sync_auth_dialog.dart';
@@ -490,10 +492,12 @@ class _SidebarUpgradeNudge extends ConsumerWidget {
             unawaited(showSyncUnlockPrompt(context: context, ref: ref)),
       );
     }
-    return const Padding(
-      padding: EdgeInsets.symmetric(horizontal: AppSpacing.s),
-      child: UpgradeNudgeBanner(),
-    );
+    // The news card is in the list below; one card at a time.
+    if (ref.watch(openSourceNewsProvider).value !=
+        OpenSourceNewsCardState.absent) {
+      return const SizedBox.shrink();
+    }
+    return const UpgradeNudgeBanner(sidebar: true);
   }
 }
 
@@ -713,11 +717,26 @@ class _SidebarBodyState extends ConsumerState<_SidebarBody> {
         .applyItems(widget.items, widget.conversations)
         .length;
     final byId = {for (final c in widget.conversations) c.id: c};
+    final showNews =
+        ref.watch(openSourceNewsProvider).value ==
+        OpenSourceNewsCardState.shown;
 
     return FocusTraversalGroup(
       policy: OrderedTraversalPolicy(),
       child: CustomScrollView(
         slivers: [
+          // Scrolls with the list: large text must not push the chats out.
+          if (showNews)
+            const SliverToBoxAdapter(
+              child: OpenSourceNewsCard(
+                margin: EdgeInsets.fromLTRB(
+                  AppSpacing.m,
+                  0,
+                  AppSpacing.m,
+                  AppSpacing.s,
+                ),
+              ),
+            ),
           SliverToBoxAdapter(
             child: Padding(
               padding: const EdgeInsets.symmetric(

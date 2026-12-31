@@ -10,6 +10,7 @@ import 'package:unboundchat/core/config/accent_presets.dart';
 import 'package:unboundchat/core/config/app_chroma.dart';
 import 'package:unboundchat/core/config/motion.dart';
 import 'package:unboundchat/shared/widgets/open_rail/animated_ub_logo.dart';
+import 'package:unboundchat/shared/widgets/open_rail/pixel_fx_host.dart';
 import 'package:unboundchat/shared/widgets/open_rail/ub_logo_geometry.dart';
 import 'package:unboundchat/shared/widgets/open_rail/ub_logo_painter.dart';
 import 'package:unboundchat/shared/widgets/unbound_logo.dart';
@@ -190,7 +191,9 @@ void main() {
     await tester.pumpWidget(
       const MaterialApp(
         home: Scaffold(
-          body: Center(child: AnimatedUbLogo(dimension: 300, alive: true)),
+          body: PixelFxHost(
+            child: Center(child: AnimatedUbLogo(dimension: 300, alive: true)),
+          ),
         ),
       ),
     );

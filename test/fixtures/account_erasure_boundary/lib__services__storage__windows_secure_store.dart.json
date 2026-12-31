@@ -1,0 +1,33 @@
+{
+  "lib/services/storage/windows_secure_store.dart#WindowsSecureStore.delete#1": {
+    "member": "delete",
+    "digest": "2aaa2641d2acf45cd5b5ff829473025bfc67e3cd94a90b84c76e0bcf89f41b1a",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/windows_secure_store.dart#WindowsSecureStore.deleteAll#1": {
+    "member": "deleteAll",
+    "digest": "0263c1706549bf19898fc77f5d6be4807482d34ac018161cb6d5789b5f854bca",
+    "classifications": []
+  },
+  "lib/services/storage/windows_secure_store.dart#WindowsSecureStore.read#1": {
+    "member": "delete",
+    "digest": "c0642ceb5596a4fb9db838ddb59232ee7a9176b7044a1331e2ad8fde5c8b8ca5",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  },
+  "lib/services/storage/windows_secure_store.dart#WindowsSecureStore.readAll#1": {
+    "member": "deleteAll",
+    "digest": "80fc921e3b84826b5a62a36076ecbeb9698d8563e7723b07093b2ce64a7ec4bd",
+    "classifications": []
+  },
+  "lib/services/storage/windows_secure_store.dart#WindowsSecureStore.write#1": {
+    "member": "delete",
+    "digest": "5a173cbf6584282c24276278f7efb2c3e8a92f9b51cdae31e3343a27b898d18e",
+    "classifications": [
+      "opaque key: parameter"
+    ]
+  }
+}

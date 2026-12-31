@@ -78,10 +78,17 @@ void main() {
     buildNumber: '565',
     buildSignature: '',
   );
+  _exerciseLostKey(windows: false);
+  _exerciseLostKey(windows: true);
+}
+
+void _exerciseLostKey({required bool windows}) {
   const channel = MethodChannel('plugins.it_nomads.com/flutter_secure_storage');
 
   testWidgets(
-    'lost key with user data preserves bytes and retries the real open path',
+    windows
+        ? 'Windows recovery checks the database before moving the store'
+        : 'lost key with user data preserves bytes and retries the real open path',
     (tester) async {
       // Same startup seam as interrupted_first_run_test. No Android power-cut
       // claim: the channel models a key write lost after a successful reply.
@@ -169,6 +176,8 @@ void main() {
         ready.dispose();
       });
 
+      final keyFile = File('${root.path}/flutter_secure_storage.dat');
+      final previous = File('${keyFile.path}.unreadable');
       late File file;
       late List<int> original;
       await tester.runAsync(() async {
@@ -196,6 +205,10 @@ void main() {
         final keyName = SecureDatabaseEncryptionKeyStore()
             .physicalKeyForTesting(const LocalDataIdentity.guest());
         expect(secure.remove(keyName), isNotNull);
+        if (windows) {
+          await keyFile.create();
+          await previous.writeAsBytes([1, 2]);
+        }
       });
       final cold = process();
       await tester.pumpWidget(
@@ -209,8 +222,11 @@ void main() {
       var attempts = 0;
       await tester.runAsync(() async {
         observation = owner
-            .wait('local_data', () {
+            .wait('local_data', () async {
               attempts++;
+              if (windows) {
+                await startup.checkWindowsStoreBeforeAuth(cold);
+              }
               return boot(cold);
             })
             .then<void>((_) {
@@ -247,6 +263,10 @@ void main() {
       }
       await tester.runAsync(() async {
         expect(await file.readAsBytes(), original);
+        if (windows) {
+          expect(await keyFile.length(), 0);
+          expect(await previous.readAsBytes(), [1, 2]);
+        }
       });
       expect(
         logs.where(
@@ -258,10 +278,86 @@ void main() {
         hasLength(3),
       );
       expect(ready.value, isFalse);
-      await tester.tap(find.text('Start fresh on this device…'));
-      await tester.pumpAndSettle();
-      expect(find.text('Start fresh on this device?'), findsOneWidget);
-      await tester.tap(find.text('Start fresh'));
+      Future<void> confirm() async {
+        await tester.tap(find.text('Start fresh on this device…'));
+        await tester.pumpAndSettle();
+        expect(find.text('Start fresh on this device?'), findsOneWidget);
+        expect(
+          find.textContaining(
+            'The key store of this device is damaged. You will be signed out, and saved API keys have to be entered again. The old file is kept.',
+          ),
+          windows ? findsOneWidget : findsNothing,
+        );
+        await tester.tap(find.text('Start fresh'));
+      }
+
+      if (windows) {
+        for (final plaintext in [if (Platform.isLinux) false, true]) {
+          await tester.runAsync(() async {
+            if (plaintext) {
+              await file.writeAsString('SQLite format 3\u0000');
+            } else {
+              expect(
+                (await Process.run('chmod', ['000', file.path])).exitCode,
+                0,
+              );
+            }
+          });
+          final firstLog = logs.length;
+          await confirm();
+          for (var i = 0; i < 1000 && !ready.value; i++) {
+            await tester.runAsync(
+              () => Future<void>.delayed(const Duration(milliseconds: 10)),
+            );
+            await tester.pump(const Duration(milliseconds: 10));
+            if (logs
+                .skip(firstLog)
+                .any(
+                  (line) =>
+                      line.contains('storage.local_data_set_aside.failed'),
+                )) {
+              break;
+            }
+          }
+          await tester.pumpAndSettle();
+          expect(ready.value, isFalse);
+          expect(find.textContaining('nothing was changed'), findsOneWidget);
+          await tester.runAsync(() async {
+            if (!plaintext) {
+              expect(
+                (await Process.run('chmod', ['600', file.path])).exitCode,
+                0,
+              );
+            }
+            expect(await keyFile.exists(), isTrue);
+            expect(await keyFile.length(), 0);
+            expect(await previous.readAsBytes(), [1, 2]);
+            expect(await File('${previous.path}.1').exists(), isFalse);
+            expect(
+              await Directory('${file.parent.path}/set-aside').exists(),
+              isFalse,
+            );
+            expect(await File('${file.path}.set-aside.json').exists(), isFalse);
+            if (plaintext) {
+              expect(await file.readAsString(), 'SQLite format 3\u0000');
+              await file.writeAsBytes(original);
+            } else {
+              expect(await file.readAsBytes(), original);
+            }
+          });
+          expect(
+            logs
+                .skip(firstLog)
+                .singleWhere(
+                  (line) =>
+                      line.contains('storage.local_data_set_aside.failed'),
+                ),
+            contains('filesMoved=0'),
+          );
+        }
+      }
+
+      await confirm();
       for (var i = 0; i < 1000 && !ready.value; i++) {
         await tester.runAsync(
           () => Future<void>.delayed(const Duration(milliseconds: 10)),
@@ -281,6 +377,11 @@ void main() {
         expect(saved, hasLength(1));
         expect(await saved.single.readAsBytes(), original);
         expect(await file.readAsBytes(), isNot(original));
+        if (windows) {
+          expect(await previous.readAsBytes(), [1, 2]);
+          expect(await File('${previous.path}.1').length(), 0);
+          expect(await keyFile.exists(), isFalse);
+        }
       });
       final failures = logs
           .where(

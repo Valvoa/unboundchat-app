@@ -428,6 +428,7 @@ class S3BackupProvider extends BaseCloudProvider
             id: key,
             fileName: p.basename(key),
             createdAt: modified ?? DateTime.now(),
+            creationTimeKnown: modified != null,
             fileSize: size ?? 0,
             providerType: CloudProviderType.s3,
           ),

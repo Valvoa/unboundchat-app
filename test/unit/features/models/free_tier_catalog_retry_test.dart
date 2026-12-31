@@ -1009,6 +1009,41 @@ void main() {
       },
     );
   }
+  testWidgets('paused quota read cannot schedule a retry after invalidation', (
+    tester,
+  ) async {
+    await SettlementTimerProbe(tester.pump).run((clock) async {
+      final pending = Completer<FreeTierStatus>();
+      final status = _StatusService();
+      var calls = 0;
+      when(() => status.getStatus()).thenAnswer((_) async {
+        calls++;
+        if (calls == 1) return pending.future;
+        return calls == 2 ? FreeTierStatus.unknown() : FreeTierStatus.zero();
+      });
+      final container = containerFor(status);
+      addTearDown(container.dispose);
+      final listener = container.listen(freeTierStatusProvider, (_, _) {});
+      await clock.flushMicrotasks();
+      expect(calls, 1);
+      listener.pause();
+      container.invalidate(freeTierStatusProvider);
+      pending.complete(FreeTierStatus.unknown());
+      await clock.flushMicrotasks();
+      expect(calls, 1);
+      expect(clock.pendingTimers, isEmpty);
+      listener.resume();
+      await container.read(freeTierStatusProvider.future);
+      expect(calls, 2);
+      expect(clock.pendingTimers.single.duration, const Duration(seconds: 5));
+      await clock.elapse(const Duration(seconds: 5));
+      await clock.flushMicrotasks();
+      expect(calls, 3);
+      expect(clock.pendingTimers, isEmpty);
+      expect(tester.takeException(), isNull);
+    });
+  });
+
   testWidgets(
     'unknown backoff is 5, 15, 60, 300, 300 seconds and cancels on dispose',
     (tester) async {

@@ -45,6 +45,22 @@ void main() {
     return file;
   }
 
+  test(
+    'project and workspace uploads preserve the referenced filename',
+    () async {
+      final file = await File(
+        '${root.path}/reference.png',
+      ).writeAsBytes([255, 216, 255, 224]);
+      final previous = FilePickerPlatform.instance;
+      addTearDown(() => FilePickerPlatform.instance = previous);
+      FilePickerPlatform.instance = _Picker([
+        PlatformFile(path: file.path, name: 'reference.png', size: 4),
+      ]);
+      final picked = await FilePickerService().pickProjectFiles();
+      expect(picked.single.name, 'reference.png');
+    },
+  );
+
   test('an xlsx file is refused for its type', () async {
     final file = await sized('report.xlsx', 3);
     final rejections = <AttachmentRejection>[];

@@ -138,6 +138,7 @@ class _AnonymousAccountTile extends ConsumerWidget {
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (dialogContext) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.yourRecoveryPhrase),
         content: Text(
           '${l10n.anonymousEmailCreatesSeparateAccount}\n\n'

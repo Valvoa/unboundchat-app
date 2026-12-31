@@ -44,6 +44,11 @@
     "digest": "86d239187dbce7ae79433a0456068096dc26265a6a39852ae963be371519f1e0",
     "classifications": []
   },
+  "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._finishCommittedRestore#1": {
+    "member": "_holdChatsOfOlderRestore",
+    "digest": "942741a0b98fc78d5de69d89ccdd75920b1f4d6cc8e5259068c87d7a35c45873",
+    "classifications": []
+  },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._persistMediaPhase#1": {
     "member": "_saveReceipt",
     "digest": "c8f463a49a1d194b17d70d482d8582d4dde37b3981ab1d9570693d1bdfffa591",
@@ -65,38 +70,43 @@
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#1": {
-    "member": "_holdChatsOfOlderRestore",
-    "digest": "5ca6da53757015b20c2260060a3d7d1e5917cc47d55d3271209a32bed40d875b",
+    "member": "_finishCommittedRestore",
+    "digest": "4b34afd8c265545d0e6ff97054a42b1cac7f24028049c0ea144f424a1faf6c31",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#2": {
     "member": "_ensurePortableRecovery",
-    "digest": "82fd5db1c1d5a5e18844726711aabafd153fb61cb961f239ed99ce119155ffc9",
+    "digest": "a9d304a5cf3f722a31a19aa553fb6ce08ae4347f07ef3f7b0c6f9deddd0775be",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#3": {
     "member": "_persistMediaPhase",
-    "digest": "0f97fb46a039014fa06caefd73c62075a00910e6335f15c5016f3755dbda3822",
+    "digest": "cd51ba3cf3caa05fef10c69f318e9e36eb8ec04916229fec15d28dbacf52aae0",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#4": {
-    "member": "_persistMediaPhase",
-    "digest": "0f97fb46a039014fa06caefd73c62075a00910e6335f15c5016f3755dbda3822",
+    "member": "_commitOlderInstall",
+    "digest": "59fa455bb16e543f1142142d339b66bcf98dc3455e6d9c739591f1ff78845488",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#5": {
     "member": "_persistMediaPhase",
-    "digest": "0f97fb46a039014fa06caefd73c62075a00910e6335f15c5016f3755dbda3822",
+    "digest": "cd51ba3cf3caa05fef10c69f318e9e36eb8ec04916229fec15d28dbacf52aae0",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#6": {
-    "member": "_holdChatsOfOlderRestore",
-    "digest": "5ca6da53757015b20c2260060a3d7d1e5917cc47d55d3271209a32bed40d875b",
+    "member": "_persistMediaPhase",
+    "digest": "cd51ba3cf3caa05fef10c69f318e9e36eb8ec04916229fec15d28dbacf52aae0",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#7": {
     "member": "_holdChatsOfOlderRestore",
-    "digest": "5ca6da53757015b20c2260060a3d7d1e5917cc47d55d3271209a32bed40d875b",
+    "digest": "5e8951d62d5188677438278f016a74457d768f9f291b50e4d25498da0087fb4a",
+    "classifications": []
+  },
+  "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._recoverPendingRestoreOwned#8": {
+    "member": "_holdChatsOfOlderRestore",
+    "digest": "5e8951d62d5188677438278f016a74457d768f9f291b50e4d25498da0087fb4a",
     "classifications": []
   },
   "lib/services/backup/backup_service_restore_transaction.dart#_BackupRestoreTransactions._saveReceipt#1": {

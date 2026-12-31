@@ -510,7 +510,7 @@ final class _ProfileTransport extends http.BaseClient {
   Future<http.StreamedResponse> send(http.BaseRequest request) async {
     final (body, status) = switch (request.url.path) {
       '/auth/v1/logout' => ('', 204),
-      '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v3' => ('true', 200),
+      '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v4' => ('"ok"', 200),
       '/rest/v1/user_sync_profiles' => (
         '[{"encryption_salt":"fixture-salt","is_deleted":false,"reset_generation":0,"sync_version":0}]',
         200,

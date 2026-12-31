@@ -8,6 +8,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/core/local_data/local_data_partition_controller.dart';
 import 'package:unboundchat/services/privacy/privacy_settings_provider.dart';
+import 'package:unboundchat/services/helpers/helper_model_notifier.dart';
 import 'package:unboundchat/services/privacy/ai_transfer_client_admission.dart';
 import 'package:unboundchat/services/subscription/subscription_providers.dart';
 
@@ -15,6 +16,70 @@ import '../../../helpers/service_failure_logs.dart';
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  for (final identity in [
+    const LocalDataIdentity.guest(),
+    LocalDataIdentity.authenticated('first'),
+  ]) {
+    ProviderContainer open() {
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      container
+          .read(localDataIdentityProvider.notifier)
+          .setForTesting(identity);
+      return container;
+    }
+
+    test(
+      'lost settings guard ZDR for ${identity.kind.name} until chosen',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'desktop_settings_lost_v1': true,
+        });
+        final container = open();
+        final notifier = container.read(privacySettingsProvider.notifier);
+        await notifier.waitForLoad();
+        expect(container.read(zdrEnabledProvider), isTrue);
+        await notifier.setZdrEnabled(false);
+        final prefs = await LocalDataPreferences.getInstance(identity);
+        expect(prefs.getBool('privacy_zdr_enabled'), isFalse);
+        expect(
+          (await open().read(privacySettingsProvider.notifier).waitForLoad())
+              .zdrEnabled,
+          isFalse,
+        );
+      },
+    );
+    test(
+      'lost settings disable remote audio for ${identity.kind.name} until chosen',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'desktop_settings_lost_v1': true,
+        });
+        final container = open();
+        final notifier = container.read(helperModelSettingsProvider.notifier);
+        await notifier.waitForLoad();
+        final settings = container.read(helperModelSettingsProvider);
+        expect(settings.chatNamingEnabled, isTrue);
+        expect(settings.audioPlaybackEnabled, isFalse);
+        expect(settings.audioTranscriptionEnabled, isFalse);
+        await notifier.setAudioTranscriptionEnabled(true);
+        await notifier.setAudioPlaybackEnabled(true);
+        final prefs = await LocalDataPreferences.getInstance(identity);
+        expect(prefs.getBool('helper_transcription_enabled'), isTrue);
+        expect(prefs.getBool('helper_playback_enabled'), isTrue);
+        final reopened = open();
+        await reopened.read(helperModelSettingsProvider.notifier).waitForLoad();
+        expect(
+          reopened.read(helperModelSettingsProvider).audioPlaybackEnabled,
+          isTrue,
+        );
+        expect(
+          reopened.read(helperModelSettingsProvider).audioTranscriptionEnabled,
+          isTrue,
+        );
+      },
+    );
+  }
   for (final decision in EntitlementDecision.values) {
     test(
       'saved ZDR stays restrictive while loading for ${decision.name}',

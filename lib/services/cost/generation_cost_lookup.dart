@@ -17,6 +17,9 @@ enum GenerationCostLookupOutcome {
   /// The lookup returned a settled zero for a model known to be free.
   freeModelZero,
 
+  /// This reply has no generation endpoint. Only streamed usage can bill it.
+  unavailable,
+
   /// No usable bill. The cost stays unknown and is never read as zero.
   unresolved,
 
@@ -28,6 +31,7 @@ enum GenerationCostLookupOutcome {
     lookupBill => 'lookup_bill',
     streamedUsageFallback => 'streamed_usage_fallback',
     freeModelZero => 'free_model_zero',
+    unavailable => 'lookup_unavailable',
     unresolved => 'lookup_exhausted',
     abandoned => 'abandoned',
   };
@@ -66,6 +70,7 @@ abstract final class GenerationCostLookup {
 
   /// Polls [lookup] for [generationId] and applies the settlement rule.
   ///
+  /// When [lookupAvailable] is false, only a streamed bill can settle.
   /// [lookup] receives the 1-based attempt number. Null means not indexed.
   /// Failed or timed-out waits are logged and leave the cost unknown.
   /// [delay] waits between lookups within the same total deadline.
@@ -74,6 +79,7 @@ abstract final class GenerationCostLookup {
   /// settlement taken from [streamedUsage].
   static Future<GenerationCostLookupResult> poll({
     required String generationId,
+    required bool lookupAvailable,
     required Future<GenerationInfo?> Function(int attempt) lookup,
     required Future<void> Function(Duration) delay,
     required String modelId,
@@ -89,6 +95,12 @@ abstract final class GenerationCostLookup {
       return GenerationCostLookupResult(
         GenerationCostLookupOutcome.streamedUsageFallback,
         streamed,
+      );
+    }
+
+    if (!lookupAvailable) {
+      return const GenerationCostLookupResult(
+        GenerationCostLookupOutcome.unavailable,
       );
     }
 

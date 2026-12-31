@@ -3843,6 +3843,13 @@ class AppLocalizationsJa extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'プライベート';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Pro では、このアカウントのチャット、プロジェクト、スキル、記憶、ワークスペースファイル、設定、APIキーなどのデータが自動的に同期されます。チャットに添付した画像やファイルは、「添付ファイルを同期」もオンにした場合にのみ同期されます。チャットやプロジェクトのワークスペースに保存されたコピーは、この設定がオフでも同期されます。コンテンツはアップロード前にこのデバイスで暗号化されますが、使用状況と費用の記録は暗号化されません。このオプションをオフのままにすると、「今すぐ同期」を押すか、このアカウントに再度サインインするまで同期は始まりません。';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'Proでこのアカウントを同期';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'メールアカウントを作成すると、別のアカウントが作成されます。この匿名アカウントとそのデータには、この端末または別の端末でリカバリーフレーズを使って引き続きアクセスできます。';
 
@@ -5745,7 +5752,7 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      '添付ファイルの同期をオフにすると、クラウドからすべての添付ファイルが削除されます。メッセージは同期されたままになります。この操作は元に戻せません。';
+      'オフにすると、メッセージに添付した画像とファイルがクラウドから削除されます。チャットやプロジェクトのワークスペースにあるものは、これらの添付ファイルのコピーも含めてすべて残ります。クラウド同期がオンの間は、ワークスペースの新しいファイルやコピーも内容が暗号化されたうえで引き続きアップロードされます。メッセージも引き続き同期されます。この操作は元に戻せません。';
 
   @override
   String get deleteBackup => 'バックアップを削除';
@@ -8335,6 +8342,10 @@ class AppLocalizationsJa extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '「今すぐ同期」を押すと、このアカウント全体のクラウド同期が有効になります。チャット、プロジェクト、スキル、記憶、ワークスペースファイル、設定、APIキーなどのデータが対象です。コンテンツはアップロード前にこのデバイスで暗号化されますが、使用状況と費用の記録は暗号化されません。';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'インポートしたデータはローカルに保存されています。今すぐこのアカウントの暗号化クラウドワークスペースに同期しますか？';
 
@@ -9216,6 +9227,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get onboardingNoAccountRequired => '始めるのにアカウントは不要です。';
 
   @override
+  String get onboardingOpenSource => 'オープンソースです。コードを見たり、開発に参加したりできます。';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return '$totalページ中$currentページ';
   }
@@ -9268,6 +9282,19 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter APIキー';
+
+  @override
+  String get openSourceNewsBody =>
+      'コードは、アプリのもとになっている文章です。アプリの仕組みを見たり、問題を報告したり、改善を手伝ったりすることが、誰でもできるようになりました。あなたのチャットは含まれていません。何もする必要はありません。';
+
+  @override
+  String get openSourceNewsCode => 'コードを見る';
+
+  @override
+  String get openSourceNewsHelp => '協力する方法';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChatのコードが公開されました';
 
   @override
   String openSourceUrl(String url) {
@@ -12810,6 +12837,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get soundEffectsDescription => '送信、受信、その他のアクションに対して音声キューを再生';
 
   @override
+  String get sourceCode => 'ソースコード';
+
+  @override
   String get sourceLabel => 'ソース';
 
   @override
@@ -13023,6 +13053,9 @@ class AppLocalizationsJa extends AppLocalizations {
   String get startupStartFresh => 'このデバイスで新しく始める…';
 
   @override
+  String get startupStartFreshAccount => 'UnboundChat はこのアカウントのローカルデータを開けません。';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'バックアップ内のすべてのデータ：$settings › $backupで復元';
   }
@@ -13039,6 +13072,10 @@ class AppLocalizationsJa extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => '最初からやり直す';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'このデバイスのキーストアが破損しています。アカウントからログアウトされ、保存済みの API キーを再入力する必要があります。古いファイルは保持されます。';
 
   @override
   String get startupStartFreshFailed =>
@@ -13221,7 +13258,7 @@ class AppLocalizationsJa extends AppLocalizations {
       '同期済みの添付ファイルを削除できませんでした。もう一度お試しください。';
 
   @override
-  String get syncAttachmentsDescription => '同期に画像とファイルを含める';
+  String get syncAttachmentsDescription => 'メッセージ内の画像とファイルを同期する';
 
   @override
   String get syncBackToPassphrase => 'パスフレーズに戻る';

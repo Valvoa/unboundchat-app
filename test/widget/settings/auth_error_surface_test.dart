@@ -1095,6 +1095,7 @@ void _stubAnonymousSetup(
       email: _credentials.email,
       password: _credentials.password,
       salt: _credentials.encryptionSalt,
+      syncChosen: false,
     ),
   ).thenAnswer((_) async {});
 }

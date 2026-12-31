@@ -26,7 +26,7 @@ const recoveryChatSyncId = '00000000-0000-4000-8000-000000000002';
 const recoveryChatTitle = 'Recovery fixture chat';
 const recoveryMessageBody = 'SENTINEL-BODY-7f3a';
 const recoverySalt = 'SENTINEL-SALT-7f3a';
-const bootstrapRpc = 'bootstrap_sync_ciphertext_session_v3';
+const bootstrapRpc = 'bootstrap_sync_ciphertext_session_v4';
 const pendingResetRpc = 'is_own_sync_encryption_reset_pending';
 const profileTable = 'user_sync_profiles';
 
@@ -176,7 +176,7 @@ SupabaseClient _recordHttpRequests(
           },
         };
       case 'POST /rest/v1/rpc/$bootstrapRpc':
-        body = true;
+        body = 'ok';
       case 'POST /rest/v1/rpc/$pendingResetRpc':
         body = client.isEncryptionResetPending;
       case 'GET /rest/v1/$profileTable':

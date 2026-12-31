@@ -60,6 +60,7 @@ class _DeviceManagementSectionState
                 icon: AppIcons.attachFile,
                 title: l10n.syncAttachments,
                 subtitle: l10n.syncAttachmentsDescription,
+                subtitleMaxLines: null,
                 value: ref.watch(attachmentSyncEnabledProvider),
                 onChanged: ref.watch(settingsPrivacyControllerProvider)
                     ? null
@@ -141,6 +142,7 @@ class _DeviceManagementSectionState
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         icon: Icon(
           AppIcons.deleteForever,
           color: context.chroma.danger,

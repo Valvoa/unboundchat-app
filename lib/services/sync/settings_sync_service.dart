@@ -20,6 +20,7 @@ import '../logging/app_logger.dart';
 import '../logging/log_events.dart';
 import '../logging/log_fields.dart';
 import '../retention/chat_retention_provider.dart';
+import '../storage/secure_storage_provider.dart';
 import '../subscription/subscription_providers.dart';
 import 'api_key_sync_service.dart';
 import 'bounded_postgrest.dart';
@@ -29,6 +30,7 @@ import 'sync_encryption_service.dart';
 import 'sync_identity_guard.dart';
 import 'sync_log.dart';
 import 'sync_providers.dart';
+import 'sync_scheduler_consent.dart';
 import 'settings_batch_recovery.dart';
 
 export 'settings_sync_exceptions.dart'
@@ -1376,7 +1378,8 @@ class SettingsSyncOrchestrator {
         );
         return (pushed: false, pulled: true, error: null);
       } else {
-        if (preparePush != null && !await preparePush(cloudData)) {
+        if (await _syncIsOff(settingsType) ||
+            preparePush != null && !await preparePush(cloudData)) {
           return (pushed: false, pulled: false, error: null);
         }
         // Only push if content has actually changed

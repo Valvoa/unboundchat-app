@@ -99,7 +99,10 @@ class _RecoveryPhraseEntryScreenState
         email: credentials.email,
         password: credentials.password,
       );
-      if (!result.success && handoff != null) {
+      if (!result.success && handoff != null && pendingActions.isMounted) {
+        if (pendingActions.retainForStartFresh(handoff, result.errorCode)) {
+          return;
+        }
         pendingActions.undoRecoveryHandoff(handoff);
       }
       if (!route.mounted) return;

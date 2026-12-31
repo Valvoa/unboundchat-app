@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased, rebind } from "../support/ports";
 import { expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { join, resolve } from "node:path";
@@ -52,9 +53,11 @@ for (const enrollment of ["ambient-cli", "direct-helper"]) {
           const frame = JSON.parse(line);
           if (frame.control === "restart") {
             expect(running.status().bindings[0]!.queuedToHermes).toBe(2);
+            const endpoints = [running.listenUrl, ...running.status().bindings.flatMap(b => b.mcpUrl ? [b.mcpUrl] : [])];
             const port = new URL(running.listenUrl).port;
             await running.stop();
-            running = await core.startConnector({ ...config, listen: { host: "127.0.0.1", port: Number(port) } });
+            assertReleased(endpoints);
+            running = await rebind(() => core.startConnector({ ...config, listen: { host: "127.0.0.1", port: Number(port) } }));
             restarts++;
             child.stdin.write('{"control":"restarted"}\n');
           } else {

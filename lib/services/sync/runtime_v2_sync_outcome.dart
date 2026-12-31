@@ -3,7 +3,10 @@ import 'sync_types.dart';
 
 /// Runtime parents must settle before legacy chats; dependent rows follow
 /// legacy messages and attachment publication within the same pull horizon.
-enum RuntimeV2SyncPhase { parents, dependents }
+///
+/// A push splits [parents]: chats need their [projects], while no chat needs
+/// [skills], so a long skill queue goes up after what the person wrote.
+enum RuntimeV2SyncPhase { parents, projects, skills, dependents }
 
 /// Content-free outcome of one bounded runtime phase.
 final class RuntimeV2SyncOutcome {

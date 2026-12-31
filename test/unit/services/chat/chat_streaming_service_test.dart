@@ -6077,6 +6077,45 @@ void main() {
       return budget;
     }
 
+    test(
+      'proxy polling reports a missing bill once and keeps the hold',
+      () async {
+        // Another configured provider can make the session use the polling
+        // path even though this OpenRouter client uses the free proxy.
+        when(() => mockOpenRouter.isFreeTier).thenReturn(true);
+        when(
+          () => mockSecureStorage.getApiKey(ApiProvider.openRouter),
+        ).thenAnswer((_) async => null);
+        final waits = <Duration>[];
+        costPollDelay = (delay) async => waits.add(delay);
+        final lines = <String>[];
+        AppLogger.instance.installSessionSink(lines.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        final budget = await failStreamWith(
+          StateError('stream interrupted'),
+          before: const [
+            StreamingChunk(content: 'partial', generationId: 'proxy-held'),
+          ],
+        );
+        expect(waits, isEmpty);
+        verifyNever(() => mockOpenRouter.getGenerationInfo(any()));
+        expect(budget.reservations.keys, contains('proxy-held'));
+        expect(recordedBudgetCosts, isEmpty);
+        final terminal = lines.where(
+          (line) => line.contains('event=chat.generation_cost_fetch.degraded'),
+        );
+        expect(terminal, hasLength(1));
+        expect(terminal.single, contains('phase=lookup_unavailable'));
+        expect(terminal.single, contains('hasInfo=false'));
+        expect(terminal.single, contains('reason=streamed_cost_missing'));
+        expect(lines.join(), isNot(contains('lookup_exhausted')));
+        expect(
+          lines.join(),
+          isNot(contains('event=chat.generation_cost_poll.degraded')),
+        );
+      },
+    );
+
     test('a refused transfer releases its dispatched hold', () async {
       final budget = await failStreamWith(
         const AiTransferAdmissionException(

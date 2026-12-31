@@ -4058,6 +4058,14 @@ class AppLocalizationsCs extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'SOUKROMÝ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'S tarifem Pro se data tohoto účtu synchronizují automaticky. Patří mezi ně chaty, projekty, dovednosti, vzpomínky, soubory pracovního prostoru, nastavení, API klíče a další data. Obrázky a soubory připojené k chatům se synchronizují, jen když zapnete i možnost „Synchronizovat přílohy“. Kopie uložené v pracovních prostorech chatů a projektů se synchronizují i bez ní. Obsah se před nahráním na tomto zařízení šifruje. Záznamy o využití a nákladech se nešifrují. Pokud tuto možnost nezapnete, synchronizace začne, až stisknete „Synchronizovat nyní“ nebo se k tomuto účtu znovu přihlásíte.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Synchronizovat tento účet s tarifem Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Vytvořením účtu s e-mailem vznikne samostatný účet. Tento anonymní účet a jeho data zůstanou dostupné pomocí obnovovací fráze na tomto nebo jiném zařízení.';
 
@@ -6030,7 +6038,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Vypnutí synchronizace příloh smaže všechny vaše přílohy z cloudu. Vaše zprávy zůstanou synchronizovány. Tuto akci nelze vrátit zpět.';
+      'Vypnutím této možnosti smažete z cloudu obrázky a soubory připojené ke zprávám. V pracovních prostorech chatů a projektů zůstane vše včetně kopií těchto příloh. Dokud je zapnutá možnost „Cloudová synchronizace“, nové soubory a kopie v pracovních prostorech se dál nahrávají se zašifrovaným obsahem. Vaše zprávy se také budou dál synchronizovat. Tuto akci nelze vrátit zpět.';
 
   @override
   String get deleteBackup => 'Smazat zálohu';
@@ -8772,6 +8780,10 @@ class AppLocalizationsCs extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Stisknutím „Synchronizovat nyní“ zapnete funkci Cloudová synchronizace pro celý tento účet. Zahrnuje chaty, projekty, dovednosti, vzpomínky, soubory pracovního prostoru, nastavení, API klíče a další data. Obsah se před nahráním na tomto zařízení šifruje. Záznamy o využití a nákladech se nešifrují.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Importovaná data jsou uložená místně. Chcete je nyní synchronizovat do šifrovaného cloudového pracovního prostoru tohoto účtu?';
 
@@ -9690,6 +9702,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Pro začátek není potřeba účet.';
 
   @override
+  String get onboardingOpenSource =>
+      'Otevřený zdrojový kód. Prohlédněte si kód nebo se zapojte.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Stránka $current z $total';
   }
@@ -9743,6 +9759,19 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'API klíč OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Je to text, ze kterého se aplikace sestavuje. Kdokoli se teď může podívat, jak aplikace funguje, nahlásit problém nebo ji pomoci vylepšit. Vaše chaty jeho součástí nejsou a nemusíte nic dělat.';
+
+  @override
+  String get openSourceNewsCode => 'Zobrazit kód';
+
+  @override
+  String get openSourceNewsHelp => 'Jak pomoci';
+
+  @override
+  String get openSourceNewsTitle => 'Kód UnboundChatu je teď veřejný';
 
   @override
   String openSourceUrl(String url) {
@@ -13490,6 +13519,9 @@ class AppLocalizationsCs extends AppLocalizations {
       'Přehrávat zvukové signály při odesílání, přijímání a dalších akcích';
 
   @override
+  String get sourceCode => 'Zdrojový kód';
+
+  @override
   String get sourceLabel => 'Zdroj';
 
   @override
@@ -13711,6 +13743,10 @@ class AppLocalizationsCs extends AppLocalizations {
   String get startupStartFresh => 'Začít znovu na tomto zařízení…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat nemůže otevřít místní data tohoto účtu.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Vše ze zálohy: obnovte v $settings › $backup';
   }
@@ -13727,6 +13763,10 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Začít znovu';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Úložiště klíčů tohoto zařízení je poškozené. Dojde k odhlášení z účtu a uložené klíče API bude nutné zadat znovu. Původní soubor zůstane zachován.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13917,7 +13957,7 @@ class AppLocalizationsCs extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Zahrnout obrázky a soubory do synchronizace';
+      'Synchronizovat obrázky a soubory ve zprávách';
 
   @override
   String get syncBackToPassphrase => 'Zpět k heslu';

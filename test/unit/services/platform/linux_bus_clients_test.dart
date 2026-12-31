@@ -92,6 +92,9 @@ class _UPower extends Fake with _Client implements UPowerClient {
 
 class _Device extends Fake implements UPowerDevice {
   @override
+  bool get isPresent => true;
+
+  @override
   double get percentage => 77;
 
   @override

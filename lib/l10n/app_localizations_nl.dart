@@ -4033,6 +4033,14 @@ class AppLocalizationsNl extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVÉ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Met Pro worden de gegevens van dit account automatisch gesynchroniseerd. Dit omvat chats, projecten, vaardigheden, herinneringen, werkruimtebestanden, instellingen, API-sleutels en meer. Afbeeldingen en bestanden die als bijlage aan chats zijn toegevoegd, worden alleen gesynchroniseerd als je ook ‘Bijlagen synchroniseren’ inschakelt. Kopieën in de werkruimten van chats en projecten worden ook gesynchroniseerd als deze optie uitstaat. De inhoud wordt vóór het uploaden op dit apparaat versleuteld. Gebruiks- en kostengegevens worden niet versleuteld. Als je deze optie uit laat staan, begint de synchronisatie pas wanneer je op ‘Nu synchroniseren’ drukt of je opnieuw aanmeldt bij dit account.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Dit account synchroniseren met Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Als je een e-mailaccount maakt, wordt een afzonderlijk account aangemaakt. Dit anonieme account en de gegevens blijven met je herstelzin toegankelijk op dit of een ander apparaat.';
 
@@ -6010,7 +6018,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Het uitschakelen van bijlagesynchronisatie verwijdert al je bijlagen uit de cloud. Je berichten blijven gesynchroniseerd. Dit kan niet ongedaan worden gemaakt.';
+      'Als je dit uitschakelt, worden de afbeeldingen en bestanden die als bijlage aan je berichten zijn toegevoegd uit de cloud verwijderd. Alles in de werkruimten van chats en projecten blijft daar staan, ook kopieën van die bijlagen. Zolang Cloud-synchronisatie aanstaat, worden nieuwe bestanden en kopieën in werkruimten nog steeds met versleutelde inhoud geüpload. Je berichten blijven ook gesynchroniseerd. Dit kan niet ongedaan worden gemaakt.';
 
   @override
   String get deleteBackup => 'Back-up verwijderen';
@@ -8767,6 +8775,10 @@ class AppLocalizationsNl extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Met ‘Nu synchroniseren’ schakel je Cloud-synchronisatie in voor dit hele account. Dit omvat chats, projecten, vaardigheden, herinneringen, werkruimtebestanden, instellingen, API-sleutels en meer. De inhoud wordt vóór het uploaden op dit apparaat versleuteld. Gebruiks- en kostengegevens worden niet versleuteld.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'De geïmporteerde gegevens zijn lokaal opgeslagen. Wil je ze nu synchroniseren met de versleutelde cloudwerkruimte van dit account?';
 
@@ -9687,6 +9699,10 @@ class AppLocalizationsNl extends AppLocalizations {
       'Geen account nodig om te beginnen.';
 
   @override
+  String get onboardingOpenSource =>
+      'Open broncode. Bekijk de code of doe mee.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Pagina $current van $total';
   }
@@ -9740,6 +9756,19 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API-sleutel';
+
+  @override
+  String get openSourceNewsBody =>
+      'Dit is de tekst waaruit de app is opgebouwd. Iedereen kan nu zien hoe de app werkt, een probleem melden of helpen de app te verbeteren. Je chats horen daar niet bij en je hoeft niets te doen.';
+
+  @override
+  String get openSourceNewsCode => 'Bekijk de code';
+
+  @override
+  String get openSourceNewsHelp => 'Hoe je kunt helpen';
+
+  @override
+  String get openSourceNewsTitle => 'De code van UnboundChat is nu openbaar';
 
   @override
   String openSourceUrl(String url) {
@@ -13443,6 +13472,9 @@ class AppLocalizationsNl extends AppLocalizations {
       'Speel audiosignalen af voor versturen, ontvangen en andere acties';
 
   @override
+  String get sourceCode => 'Broncode';
+
+  @override
   String get sourceLabel => 'Bron';
 
   @override
@@ -13665,6 +13697,10 @@ class AppLocalizationsNl extends AppLocalizations {
   String get startupStartFresh => 'Opnieuw beginnen op dit apparaat…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat kan de lokale gegevens van dit account niet openen.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Alles in een back-up: herstel het via $settings › $backup';
   }
@@ -13681,6 +13717,10 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Opnieuw beginnen';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'De sleutelopslag van dit apparaat is beschadigd. Je wordt uitgelogd en moet je opgeslagen API-sleutels opnieuw invoeren. Het oude bestand blijft bewaard.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13871,7 +13911,7 @@ class AppLocalizationsNl extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Afbeeldingen en bestanden opnemen in synchronisatie';
+      'Afbeeldingen en bestanden in je berichten synchroniseren';
 
   @override
   String get syncBackToPassphrase => 'Terug naar wachtwoordzin';

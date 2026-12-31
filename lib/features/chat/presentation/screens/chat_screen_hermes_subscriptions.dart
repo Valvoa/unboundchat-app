@@ -64,6 +64,9 @@ extension _HermesSubscriptionLifecycle on _HermesChatScreenState {
               owner.statusLeaseCoordinator,
               _hermesScope.statusLeaseCoordinator,
             )) {
+          if ((_transientStatus == null) != (status == null)) {
+            AmbientMotion.wake(context);
+          }
           _transientStatus = status;
           _transientStatusRevision.value++;
         }

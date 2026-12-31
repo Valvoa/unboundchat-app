@@ -22,14 +22,33 @@ this device are not uploaded either.
 The chats that did not sync exist only there. Export the important ones or make
 a backup.
 
-### An account with 12 words does not start to sync by itself
+### An account with 12 words may not start to sync by itself
 
 **What happens.** You create an account with a 12-word recovery phrase on your
-first device. Cloud Sync shows "Sync disabled", and nothing is uploaded.
+first device. In version 1.5.255 and earlier, Cloud Sync then shows "Sync
+disabled", and your chats are not uploaded by themselves, even with Pro.
+
+Version 1.5.256 lets you choose when you create the account. With **Sync this
+account with Pro** on, sync can start by itself once you have Pro. It may still
+wait for you: for an answer about your guest chats, for a confirmation, or for
+another try after an error. Until then some or all of your chats may not be in
+the cloud. So check it as described below.
+
+If you leave the choice off, your chats are not uploaded until you press **Sync
+Now** or sign in to this account again. The update does not turn sync on for an
+account that you already have.
 
 **What to do.** Open Settings → Data → Cloud Sync (on a phone, Settings →
-Advanced Settings → Data → Cloud Sync) and press **Sync Now** once.
-Do this before you rely on the cloud copy or set up a second device.
+Advanced Settings → Data → Cloud Sync) and look at what it shows, also if you
+turned the choice on. If it shows **Retry** or **Sync Now**, press it. If it is
+syncing already, let it finish. If the app asks you something, answer it. Wait
+until it shows "Sync complete" or "All synced". New files in your messages are
+uploaded only if **Sync Attachments** is on. Copies saved in a chat or project
+workspace can be uploaded even when it is off.
+
+This message alone does not prove that everything is in the cloud. Before you
+erase or give away the first device, open your chats on the second one, check
+that they and the attachments you need are there, and keep a backup.
 
 ### A new device may ask for a passphrase you never made
 
@@ -157,8 +176,9 @@ provider there, or turn it off.
 without uninstalling the app. In older versions a restore can turn **Auto-delete
 Old Chats** on again, and it can fail or lose chats. If the update is not
 available to you yet, wait for it. If you cannot wait, write to us at
-https://unboundchat.net/support/ before restoring or reopening. See the next two
-entries.
+https://unboundchat.net/support/ before restoring or reopening. See the entries
+"After a restore, older versions can delete old chats" and "Restoring a backup
+can fail or lose chats in older versions".
 
 **Before you restore.** A restore replaces the chats on your device. Copy every
 backup you need out of all folders and connected storage UnboundChat uses: it
@@ -190,11 +210,44 @@ policy](https://unboundchat.net/privacy/)).
 clear its data, sign out, or restore again yet. Keep a separate copy of the
 backup file. Close the app completely: on a computer, choose **Quit** from its
 tray or menu bar icon, if shown; on Android, press **Force stop** in the system
-settings under Apps. If you cannot save that copy without reopening the app,
-keep it closed and write to us. If auto-delete may be on from the backup or
-Cloud Sync, write to us before you open the app, also where an entry below tells
-you to open it. Otherwise, update an older version; if you cannot yet, keep the
-app closed, and wait or write to us. Then follow the entry that fits.
+settings under Apps. If the app says that it is still working, choose **Stop and
+quit** and wait until it has closed. If you cannot save that copy without
+reopening the app, keep it closed and write to us. If auto-delete may be on from
+the backup or Cloud Sync, write to us before you open the app, also where an
+entry below tells you to open it. Otherwise, update an older version; if you
+cannot yet, keep the app closed, and wait or write to us. Then follow the entry
+that fits.
+
+### After "Start fresh", older versions delete your earlier backups
+
+**What happens.** When the app cannot open your data, it can offer **Start
+fresh**. It then opens empty. If automatic backups are on, it can go on making
+them. In version 1.5.255 and earlier, the automatic cleanup counts these new
+backups together with your earlier ones and deletes the oldest, also in
+connected storage. After a few new backups, all the earlier ones can be gone.
+They can be the only copy of your previous chats.
+
+Version 1.5.256 has a fix: its automatic cleanup is made to keep the backups
+from before **Start fresh**, also if you pressed it in an older version. We
+tested this with a folder on the computer and with S3 storage, but not with
+Google Drive. Still keep a copy of every important backup in another place that
+UnboundChat does not use.
+
+**What to do.** Update the app to version 1.5.256 or later before you press
+**Start fresh**. If that version is not available to you yet, do not press
+**Start fresh**: keep the app closed, and wait or write to us. If you already
+pressed it in an older version, go in this order:
+
+1. Close the app completely: on a computer, choose **Quit** from its tray or
+   menu bar icon, if shown; on Android, press **Force stop** in the system
+   settings under Apps. If the app says that it is still working, choose **Stop
+   and quit** and wait until it has closed. Do not open it again before step 3
+   is done. While an older version is open, its next backup can delete your last
+   earlier one.
+2. Copy your earlier backups out of all folders and connected storage that
+   UnboundChat uses. If you cannot do this without the app, keep it closed and
+   write to us.
+3. Update the app to version 1.5.256 or later. Then you can open it.
 
 ### After a restore, older versions can delete old chats
 
@@ -294,7 +347,7 @@ app or clear its data, because that can delete the chats that are still there.
 storage stops answering, and the restore ends with an error. The account is then
 signed out, and you restore a backup as a guest or in another account without
 closing the app in between. The app can then delete the copy that it kept of the
-first account's previous chats. This can happen in version 1.5.255 and earlier,
+first account's previous chats. This can happen in version 1.5.256 and earlier,
 and there is no fix yet. We found this in the code and have not seen it happen.
 
 **Your chats.** The first account then opens with the chats from the backup.
@@ -315,7 +368,7 @@ backup instead. If chats are missing, keep the backup file and write to us.
 
 **What happens.** During a restore, another program keeps the file with your
 chats open and also blocks its deletion. The app then shows "UnboundChat
-couldn't start". This happens in version 1.5.255 and earlier, and there is no
+couldn't start". This happens in version 1.5.256 and earlier, and there is no
 fix yet.
 
 **Your chats.** In our 6 tests of this case in version 1.5.254, the previous

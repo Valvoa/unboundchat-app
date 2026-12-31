@@ -5,7 +5,7 @@ import '../logging/log_fields.dart';
 import 'attachment_download_failure.dart';
 import 'attachment_sync_operation.dart';
 import 'attachment_sync_service.dart'
-    show AttachmentSyncFailure, isAttachmentCycleTimeout;
+    show AttachmentCycleResult, AttachmentSyncFailure, isAttachmentCycleTimeout;
 import 'remote_blob_store.dart';
 import 'runtime_v2_sync_service.dart';
 import 'sync_auth_service.dart';
@@ -91,6 +91,17 @@ class RealtimeSyncTrigger {
   /// Reset realtime reconnection state (call when network is restored).
   void resetRealtimeRetries() => _realtime.resetRetries();
 
+  /// The running sync may have read before this notice's rows landed, so one
+  /// more pull follows it, however many notices came meanwhile.
+  Future<void> _pullOnceIdle() async {
+    if (_realtime.pullOwed) return;
+    _realtime.pullOwed = true;
+    await _state.waitUntilIdle();
+    final owed = _realtime.pullOwed && _ownershipGuard.permitsSync;
+    _realtime.pullOwed = false;
+    if (owed) await triggerPull();
+  }
+
   /// Run a pull cycle in response to a realtime version-increase notification.
   /// Includes attachment sync and post-sync callback to match the full
   /// sync behaviour.
@@ -113,6 +124,7 @@ class RealtimeSyncTrigger {
           ),
         },
       );
+      if (!_reconciliationPending() && !_isWiping) await _pullOnceIdle();
       return;
     }
 
@@ -170,7 +182,10 @@ class RealtimeSyncTrigger {
 
       // Also sync attachments if enabled and battery allows.
       // Skip on low battery to preserve power during realtime updates.
-      final attachmentCycle = await _attachments.runForRealtime(runId: runId);
+      // Sync may have gone off while the rows came in; transfers also upload.
+      final attachmentCycle = await _explicitlyDisabled('realtime_pull')
+          ? const AttachmentCycleResult.skipped()
+          : await _attachments.runForRealtime(runId: runId);
       attachmentCycle.requireSuccessful();
       if (runtime != null) {
         runtimeResult = runtimeResult.combine(
@@ -178,6 +193,7 @@ class RealtimeSyncTrigger {
         );
       }
 
+      if (await _explicitlyDisabled('realtime_pull')) return;
       await _postSync.runCallbackForRealtime();
       final cleanupPending =
           await runtime?.refreshRemoteCleanupPendingCount() ?? 0;
@@ -190,6 +206,7 @@ class RealtimeSyncTrigger {
       );
       final repairRequiredCount = await _queueManager.getRepairRequiredCount();
       final damaged = result.isDegraded || runtimeResult.failedCount > 0;
+      if (await _explicitlyDisabled('realtime_pull')) return;
       _state.setStatus(
         _state.currentStatus.copyWith(
           remainingWork: remainingWork,

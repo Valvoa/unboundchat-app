@@ -41,6 +41,35 @@ Map<String, String> _v1DefaultPermissionsJson() {
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
+  test(
+    'lost settings require approval until the first autonomy choice',
+    () async {
+      SharedPreferences.setMockInitialValues({
+        'desktop_settings_lost_v1': true,
+      });
+      final container = ProviderContainer();
+      addTearDown(container.dispose);
+      final notifier = container.read(agentChatSettingsProvider.notifier);
+      await notifier.waitForLoad();
+      final settings = container.read(agentChatSettingsProvider);
+      expect(settings.autonomy, AgentAutonomyMode.askEveryTime);
+      expect(
+        settings.modeFor(AgentPermissionCategory.connectorExternalWrite),
+        AgentPermissionMode.askFirst,
+      );
+      await notifier.updateAutonomy(AgentAutonomyMode.semiAutonomous);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.getString(_storageKey), isNotNull);
+      final reopened = ProviderContainer();
+      addTearDown(reopened.dispose);
+      await reopened.read(agentChatSettingsProvider.notifier).waitForLoad();
+      expect(
+        reopened.read(agentChatSettingsProvider).autonomy,
+        AgentAutonomyMode.semiAutonomous,
+      );
+    },
+  );
+
   test('subscribed readiness updates after a fresh guarded load', () async {
     SharedPreferences.setMockInitialValues({});
     final preferences = await SharedPreferences.getInstance();

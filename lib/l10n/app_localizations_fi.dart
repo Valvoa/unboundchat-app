@@ -4029,6 +4029,14 @@ class AppLocalizationsFi extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'YKSITYINEN';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Pro-tilauksella tämän tilin tiedot synkronoituvat automaattisesti. Niihin kuuluvat keskustelut, projektit, taidot, muistot, työtilan tiedostot, asetukset, API-avaimet ja muut tiedot. Keskusteluihin liitetyt kuvat ja tiedostot synkronoituvat vain, jos otat käyttöön myös asetuksen ”Synkronoi liitteet”. Keskustelujen ja projektien työtiloihin tallennetut kopiot synkronoituvat myös ilman tätä asetusta. Sisältö salataan tällä laitteella ennen lähetystä. Käyttö- ja kustannustietoja ei salata. Jos et ota tätä asetusta käyttöön, synkronointi alkaa vasta, kun painat ”Synkronoi nyt” tai kirjaudut tälle tilille uudelleen.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Synkronoi tämä tili Pro-tilauksella';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Sähköpostitilin luominen tekee erillisen tilin. Tämä anonyymi tili ja sen tiedot säilyvät käytettävissä palautuslauseellasi tällä tai toisella laitteella.';
 
@@ -6008,7 +6016,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Liitteiden synkronoinnin poistaminen käytöstä poistaa kaikki liitteesi pilvestä. Viestisi pysyvät synkronoituina. Tätä ei voi kumota.';
+      'Jos poistat tämän asetuksen käytöstä, viesteihisi liitetyt kuvat ja tiedostot poistetaan pilvestä. Kaikki keskustelujen ja projektien työtiloissa oleva sisältö säilyy siellä, myös näiden liitteiden kopiot. Kun Pilvisynkronointi on käytössä, työtilojen uudet tiedostot ja kopiot lähetetään edelleen pilveen sisältö salattuna. Myös viestiesi synkronointi jatkuu. Tätä ei voi kumota.';
 
   @override
   String get deleteBackup => 'Poista varmuuskopio';
@@ -8740,6 +8748,10 @@ class AppLocalizationsFi extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Kun painat ”Synkronoi nyt”, Pilvisynkronointi otetaan käyttöön koko tilillä. Se kattaa keskustelut, projektit, taidot, muistot, työtilan tiedostot, asetukset, API-avaimet ja muut tiedot. Sisältö salataan tällä laitteella ennen lähetystä. Käyttö- ja kustannustietoja ei salata.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Tuodut tiedot on tallennettu paikallisesti. Synkronoidaanko ne nyt tämän tilin salattuun pilvityötilaan?';
 
@@ -9652,6 +9664,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Aloittamiseen ei tarvita tiliä.';
 
   @override
+  String get onboardingOpenSource =>
+      'Avointa lähdekoodia. Katso koodia tai tule mukaan.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Sivu $current/$total';
   }
@@ -9705,6 +9721,19 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API-avain';
+
+  @override
+  String get openSourceNewsBody =>
+      'Se on teksti, josta sovellus rakennetaan. Kuka tahansa voi nyt katsoa, miten sovellus toimii, ilmoittaa ongelmasta tai auttaa parantamaan sovellusta. Chattisi eivät ole osa koodia, eikä sinun tarvitse tehdä mitään.';
+
+  @override
+  String get openSourceNewsCode => 'Katso koodia';
+
+  @override
+  String get openSourceNewsHelp => 'Näin voit auttaa';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChatin koodi on nyt julkinen';
 
   @override
   String openSourceUrl(String url) {
@@ -13398,6 +13427,9 @@ class AppLocalizationsFi extends AppLocalizations {
       'Toista äänimerkit lähetettäessä, vastaanotettaessa ja muissa toiminnoissa';
 
   @override
+  String get sourceCode => 'Lähdekoodi';
+
+  @override
   String get sourceLabel => 'Lähde';
 
   @override
@@ -13620,6 +13652,10 @@ class AppLocalizationsFi extends AppLocalizations {
   String get startupStartFresh => 'Aloita alusta tällä laitteella…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat ei voi avata tämän tilin paikallisia tietoja.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Kaikki varmuuskopiossa oleva: palauta kohdassa $settings › $backup';
   }
@@ -13636,6 +13672,10 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Aloita alusta';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Tämän laitteen avainsäilö on vioittunut. Sinut kirjataan ulos, ja sinun on syötettävä tallennetut API-avaimet uudelleen. Vanha tiedosto säilytetään.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13827,7 +13867,7 @@ class AppLocalizationsFi extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Sisällytä kuvat ja tiedostot synkronointiin';
+      'Synkronoi viestiesi kuvat ja tiedostot';
 
   @override
   String get syncBackToPassphrase => 'Takaisin salalauseeseen';

@@ -31,6 +31,7 @@ Future<void> showDiagnosticLogExport(
   final mode = await showAppDialog<LogExportMode>(
     context: context,
     builder: (context) => AlertDialog(
+      scrollable: true,
       title: Text(l10n.exportLogs),
       content: Column(
         mainAxisSize: MainAxisSize.min,

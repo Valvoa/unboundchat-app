@@ -165,6 +165,7 @@ class FakeSupabaseAdapter extends Mock implements SupabaseClient {
   String ciphertextMigrationStatus;
   String aadCiphertextMigrationStatus;
   Map<String, dynamic>? completedCiphertextMigration;
+  String? bootstrapCode;
   bool ciphertextBootstrapCalled = false;
   final List<int> attachmentBlobFinalizationBatchSizes = [];
   final Map<String, int> bootstrapInventorySelectCounts = {};
@@ -387,14 +388,18 @@ class FakeSupabaseAdapter extends Mock implements SupabaseClient {
     }
 
     if (fn == 'bootstrap_sync_ciphertext_session' ||
-        fn == 'bootstrap_sync_ciphertext_session_v3') {
+        fn == 'bootstrap_sync_ciphertext_session_v3' ||
+        fn == 'bootstrap_sync_ciphertext_session_v4') {
       ciphertextBootstrapCalled = true;
-      return execute(
-        () async =>
-            (ciphertextMigrationStatus != 'wait' &&
-                    aadCiphertextMigrationStatus != 'wait')
-                as T,
-      );
+      return execute(() async {
+        final admitted =
+            ciphertextMigrationStatus != 'wait' &&
+            aadCiphertextMigrationStatus != 'wait';
+        if (fn == 'bootstrap_sync_ciphertext_session_v4') {
+          return (bootstrapCode ?? (admitted ? 'ok' : 'lease_busy')) as T;
+        }
+        return admitted as T;
+      });
     }
     if (fn == 'activate_argon2id_sync_write_capability' ||
         fn == 'activate_argon2id_sync_write_capability_v3') {

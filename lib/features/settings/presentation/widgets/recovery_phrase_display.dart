@@ -87,6 +87,24 @@ class _RecoveryPhraseDisplayState extends ConsumerState<RecoveryPhraseDisplay>
     widget.onCopied?.call();
   }
 
+  SliverGridDelegateWithFixedCrossAxisCount _wordGrid(
+    BuildContext context,
+    double width,
+  ) {
+    // Scale the 120 dp minimum word cell with the phrase so large text
+    // wraps the grid before a recovery word would be shortened.
+    final fontSize = AppTypography.mono.fontSize!;
+    final scale = MediaQuery.textScalerOf(context).scale(fontSize) / fontSize;
+    const gap = 8.0;
+    final columns = ((width + gap) / (120 * scale + gap)).floor();
+    return SliverGridDelegateWithFixedCrossAxisCount(
+      crossAxisCount: columns.clamp(1, width >= 540 ? 3 : 2),
+      mainAxisSpacing: gap,
+      crossAxisSpacing: gap,
+      mainAxisExtent: 40,
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final c = context.chroma;
@@ -108,17 +126,11 @@ class _RecoveryPhraseDisplayState extends ConsumerState<RecoveryPhraseDisplay>
                 padding: const EdgeInsets.all(16),
                 child: LayoutBuilder(
                   builder: (context, constraints) {
-                    final columns = constraints.maxWidth >= 540 ? 3 : 2;
                     return GridView.builder(
                       shrinkWrap: true,
                       padding: EdgeInsets.zero,
                       physics: const NeverScrollableScrollPhysics(),
-                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: columns,
-                        mainAxisSpacing: 8,
-                        crossAxisSpacing: 8,
-                        mainAxisExtent: 40,
-                      ),
+                      gridDelegate: _wordGrid(context, constraints.maxWidth),
                       itemCount: widget.words.length,
                       itemBuilder: (context, index) => AnimatedBuilder(
                         animation: _reveal,
@@ -179,7 +191,11 @@ class _RecoveryPhraseDisplayState extends ConsumerState<RecoveryPhraseDisplay>
                             size: 18,
                           ),
                           const SizedBox(width: AppSpacing.s),
-                          Text(_isBlurred ? l10n.showPhrase : l10n.hidePhrase),
+                          Flexible(
+                            child: Text(
+                              _isBlurred ? l10n.showPhrase : l10n.hidePhrase,
+                            ),
+                          ),
                         ],
                       ),
                     ),
@@ -193,7 +209,7 @@ class _RecoveryPhraseDisplayState extends ConsumerState<RecoveryPhraseDisplay>
                           children: [
                             const Icon(AppIcons.copy, size: 18),
                             const SizedBox(width: AppSpacing.s),
-                            Text(l10n.copyAll),
+                            Flexible(child: Text(l10n.copyAll)),
                           ],
                         ),
                       ),
@@ -244,7 +260,7 @@ class _WordCard extends StatelessWidget {
                 child: Row(
                   children: [
                     SizedBox(
-                      width: 22,
+                      width: MediaQuery.textScalerOf(context).scale(22),
                       child: Text(
                         '$index',
                         style: AppTypography.metaMono.copyWith(

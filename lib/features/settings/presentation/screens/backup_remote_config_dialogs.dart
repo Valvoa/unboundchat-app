@@ -758,7 +758,12 @@ class _RemoteConfigShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 560),
+      // The dialog frame leaves the height unbounded; its MediaQuery holds the
+      // height that is really free, and the scroll view needs that bound.
+      constraints: BoxConstraints(
+        maxWidth: 560,
+        maxHeight: MediaQuery.sizeOf(context).height,
+      ),
       child: Padding(
         padding: const EdgeInsets.all(AppSpacing.l),
         child: SingleChildScrollView(
@@ -840,7 +845,11 @@ class _DialogActions extends StatelessWidget {
               else
                 const Icon(AppIcons.cloudSync, size: 15),
               const SizedBox(width: 6),
-              Text(testing ? l10n.testingConnection : l10n.testConnection),
+              Flexible(
+                child: Text(
+                  testing ? l10n.testingConnection : l10n.testConnection,
+                ),
+              ),
             ],
           ),
         ),
@@ -854,12 +863,14 @@ class _DialogActions extends StatelessWidget {
             children: [
               const Icon(AppIcons.check, size: 15, color: Colors.white),
               const SizedBox(width: 6),
-              Text(
-                l10n.saveDestination,
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontFamily: AppTypography.fontFamily,
-                  fontWeight: FontWeight.w600,
+              Flexible(
+                child: Text(
+                  l10n.saveDestination,
+                  style: const TextStyle(
+                    color: Colors.white,
+                    fontFamily: AppTypography.fontFamily,
+                    fontWeight: FontWeight.w600,
+                  ),
                 ),
               ),
             ],
@@ -1054,7 +1065,7 @@ class _AdvancedSection extends StatelessWidget {
                 size: 16,
               ),
               const SizedBox(width: 6),
-              Text(l10n.advancedOptions),
+              Flexible(child: Text(l10n.advancedOptions)),
             ],
           ),
         ),

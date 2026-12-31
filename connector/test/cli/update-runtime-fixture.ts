@@ -1,13 +1,13 @@
 // SPDX-License-Identifier: MIT
-import { networkInterfaces, tmpdir } from 'node:os';
+import { tmpdir } from 'node:os';
 import { afterEach, expect } from "bun:test";
 import { Database } from "bun:sqlite";
 import { LocalMailbox } from "../../src/e2e/mailbox";
-import { randomBytes, randomInt, generateKeyPairSync, createHash, sign as releaseSign } from "node:crypto";
+import { randomBytes, generateKeyPairSync, createHash, sign as releaseSign } from "node:crypto";
 import { chmod, chown, copyFile, mkdir, mkdtemp, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { join } from "node:path";
-import { existsSync, readFileSync } from "node:fs";
-import { createServer } from "node:net";
+import { readFileSync } from "node:fs";
+import { freePort } from "../support/ports";
 import type { ConnectorConfig } from "../../src/core/api";
 import { DeliveryStore } from "../../src/core/store";
 import { E2EStore } from "../../src/e2e/store";
@@ -22,41 +22,6 @@ import { updateInstalled } from "../../src/cli/update";
 
 const cleanups = new Set<() => Promise<void>>();
 afterEach(async () => { for (const cleanup of cleanups) { await cleanup(); cleanups.delete(cleanup); } }, 30000);
-
-const pickedPorts = new Set<number>();
-
-/** Up to 50 new random numbers which the system never assigns by itself. */
-function* randomPorts() {
-  const path = "/proc/sys/net/ipv4/ip_local_port_range";
-  const [low, high] = (existsSync(path) ? readFileSync(path, "utf8") : "32768 65535").trim().split(/\s+/).map(Number);
-  for (let attempt = 0; attempt < 50; attempt++) {
-    const port = randomInt(10000, 32768);
-    if ((port >= low! && port <= high!) || pickedPorts.has(port)) continue;
-    pickedPorts.add(port);
-    yield port;
-  }
-}
-
-/** False when the number is in use; a wildcard host covers every address of its family. */
-function canListen(options: { host: string; port: number; ipv6Only?: boolean }) {
-  return new Promise<boolean>((resolve, reject) => {
-    const server = createServer();
-    server.once("error", (error: NodeJS.ErrnoException) => error.code === "EADDRINUSE" ? resolve(false) : reject(error));
-    server.listen({ ...options, exclusive: true }, () => server.close(error => error ? reject(error) : resolve(true)));
-  });
-}
-
-/**
- * Doctor fails on a listener with the same number on any address. Another
- * process that asks the system for any port can get such a number even while
- * this one is held on loopback, so the number must come from outside that range.
- */
-export async function freePort(candidates: Iterable<number> = randomPorts()) {
-  const ipv6 = Object.values(networkInterfaces()).some(addresses => addresses?.some(address => address.family === "IPv6"));
-  for (const port of candidates)
-    if (await canListen({ host: "0.0.0.0", port }) && (!ipv6 || await canListen({ host: "::", port, ipv6Only: true }))) return port;
-  throw Error("test_port_unavailable");
-}
 
 /** The real entrypoint and runtime, bundled with only the release version changed. */
 export async function binary(version: string, interpreter = process.execPath, fault?: { boundary: string; marker: string }) {

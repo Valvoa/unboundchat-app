@@ -94,6 +94,11 @@ class AttachmentSyncService {
   /// Whether a cloud data wipe is in progress
   /// When true, upload operations are blocked to prevent re-uploading deleted data
   bool _isWiping = false;
+  Future<void>? _uploadUnderWay;
+
+  /// Set from "delete every cloud file" until the attachment switch changes.
+  bool _uploadsHeld = false;
+  void releaseUploads() => _uploadsHeld = false;
 
   /// Set wiping state - blocks upload operations when true
   void setWiping(bool wiping) {
@@ -920,12 +925,12 @@ class AttachmentSyncService {
             }
           }
 
-          await _uploadAttachment(
+          await (_uploadUnderWay = _uploadAttachment(
             attachment,
             pending.parentSyncId,
             attachmentSyncId,
             runId: runId,
-          );
+          )).whenComplete(() => _uploadUnderWay = null);
           _verifyOwner(ownerId);
 
           uploaded++;
@@ -1129,6 +1134,7 @@ class AttachmentSyncService {
     _verifyOwner(userId);
     final generation = await _readUploadGeneration();
     _verifyOwner(userId);
+    await AttachmentSyncOperation.requireSyncOn(uploadsHeld: _uploadsHeld);
     storagePath = await _putGenerationBlob(
       userId,
       storagePath,
@@ -1413,6 +1419,7 @@ class AttachmentSyncService {
     String syncId,
     int expectedRevision,
   ) async {
+    await AttachmentSyncOperation.requireSyncOn();
     final ownerId = _ownedUserId();
     final metadata = await _rewrapAttachmentMetadataForRevision(
       syncId: syncId,

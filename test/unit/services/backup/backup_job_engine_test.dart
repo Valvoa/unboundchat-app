@@ -1,15 +1,20 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:unboundchat/core/local_data/local_data_set_aside.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/core/database/database.dart';
 import 'package:unboundchat/core/utils/app_directories.dart';
+import 'package:unboundchat/features/settings/presentation/providers/backup_provider.dart'
+    show foregroundBackupHooksProvider;
 import 'package:unboundchat/services/backup/backup_file_service.dart';
 import 'package:unboundchat/services/backup/backup_encryption_service.dart';
 import 'package:unboundchat/services/backup/backup_job_context.dart';
@@ -19,6 +24,8 @@ import 'package:unboundchat/services/backup/backup_scheduler.dart';
 import 'package:unboundchat/services/backup/backup_run_ledger.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/backup/cloud_providers/cloud_provider.dart';
+import 'package:unboundchat/services/storage/desktop_preferences.dart';
+import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
 import 'package:unboundchat/services/sync/crypto_isolate.dart' as crypto;
 
@@ -68,6 +75,504 @@ void main() {
     PathProviderPlatform.instance = oldPaths;
     await root.delete(recursive: true);
   });
+
+  Future<void> startFresh(
+    LocalDataIdentity identity, {
+    String? laterArtifact,
+  }) async {
+    final db = await AppDatabase.getDatabaseFile(identity: identity);
+    await db.writeAsString('unreadable');
+    await db.setLastModified(DateTime.utc(2026, 1, 1));
+    if (laterArtifact != null) {
+      final moved = File('${db.path}$laterArtifact');
+      if (laterArtifact.isNotEmpty) await moved.writeAsString('sidecar');
+      await moved.setLastModified(DateTime.utc(2026, 1, 10));
+    }
+    await LocalDataSetAside(clock: () => DateTime.utc(2026, 1, 2)).run(
+      database: db,
+      identity: identity,
+      appVersion: 'test',
+      reason: 'missing_key',
+    );
+    AppDirectories.clearCache();
+  }
+
+  test(
+    'After damaged settings and Start fresh, scheduling keeps encryption and older copies',
+    () async {
+      final f = _Fixture();
+      final files = BackupFileService(identity: f.identity);
+      final old = await files.saveBackupFile(
+        Uint8List(1),
+        'before.unboundbackup',
+      );
+      await old.setLastModified(DateTime.utc(2026, 1, 1));
+      await File('${root.path}/shared_preferences.json').writeAsString('{');
+      SharedPreferences.setMockInitialValues({});
+      DesktopPreferences.register();
+      expect((await SharedPreferences.getInstance()).settingsLost, isTrue);
+      await startFresh(f.identity);
+
+      final storage = MockSecureStorageService();
+      when(() => storage.localDataIdentity).thenReturn(f.identity);
+      when(
+        () => storage.hasBackupEncryptionKey(),
+      ).thenAnswer((_) async => true);
+      when(
+        () => storage.ensureBackupEncryptionVerifier(),
+      ).thenAnswer((_) async {});
+      when(() => storage.ensureBackupV2KeyMaterial()).thenAnswer((_) async {});
+      when(
+        () => storage.getBackupEncryptionKeyMaterial(),
+      ).thenAnswer((_) async => _key);
+      final container = ProviderContainer(
+        overrides: [secureStorageProvider.overrideWithValue(storage)],
+      );
+      addTearDown(container.dispose);
+      container
+          .read(localDataIdentityProvider.notifier)
+          .setForTesting(f.identity);
+      f.encryption = container
+          .read(foregroundBackupHooksProvider)
+          .readEncryption();
+
+      f.settings = f.settings.copyWith(keepBackupCount: 1);
+      final previous = await files.saveBackupFile(
+        Uint8List(1),
+        await files.generateBackupFileName(),
+      );
+      await previous.setLastModified(DateTime.utc(2026, 1, 5));
+      when(
+        () => f.operations.createBackup(
+          keyMaterial: _key,
+          options: const BackupOptions(
+            includeApiKeys: true,
+            includeAttachments: true,
+            includeSettings: true,
+          ),
+        ),
+      ).thenAnswer((_) async {
+        final latest = await files.saveBackupFile(
+          Uint8List(1),
+          await files.generateBackupFileName(),
+        );
+        return BackupResult.success(filePath: latest.path);
+      });
+      when(
+        () => f.operations.cleanupLocal(1),
+      ).thenAnswer((_) => files.cleanupOldBackups(1));
+      await f.run();
+      expect(f.publications, 1);
+      expect(f.encryption!.readState().isEncryptionEnabled, isTrue);
+      verify(() => storage.getBackupEncryptionKeyMaterial()).called(1);
+      expect(await old.exists(), isTrue);
+      expect(await previous.exists(), isFalse);
+    },
+  );
+
+  for (final suffix in ['', '-wal', '.encryption-rollback-journal']) {
+    test(
+      'A slow clock at Start fresh respects the last write of database$suffix',
+      () async {
+        await startFresh(
+          const LocalDataIdentity.guest(),
+          laterArtifact: suffix,
+        );
+        final service = BackupFileService();
+        final copies = <File>[];
+        for (final day in [10, 11, 12]) {
+          final copy = await service.saveBackupFile(
+            Uint8List(1),
+            await service.generateBackupFileName(),
+          );
+          await copy.setLastModified(DateTime.utc(2026, 1, day));
+          copies.add(copy);
+        }
+        await service.cleanupOldBackups(0);
+        expect(await Future.wait(copies.map((file) => file.exists())), [
+          true,
+          true,
+          false,
+        ]);
+      },
+    );
+  }
+
+  test('A foreign WAL identifies an unreadable generation', () async {
+    final other = await AppDatabase.getDatabaseFile(
+      identity: LocalDataIdentity.authenticated('other'),
+    );
+    final folder = await Directory(
+      '${other.parent.path}/set-aside/2026-01-02T00-00-00-000Z',
+    ).create(recursive: true);
+    await File('${folder.path}/${other.uri.pathSegments.last}-wal').create();
+    await File('${folder.path}/receipt.json').writeAsString('{');
+    final service = BackupFileService();
+    final copy = await service.saveBackupFile(
+      Uint8List(1),
+      await service.generateBackupFileName(),
+    );
+    await service.cleanupOldBackups(0);
+    expect(await copy.exists(), isFalse);
+  });
+
+  for (final identity in [
+    const LocalDataIdentity.guest(),
+    LocalDataIdentity.authenticated('a'),
+  ]) {
+    test(
+      'Start fresh protects default and custom copies for ${identity.safeLabel}',
+      () async {
+        await startFresh(identity);
+        final service = BackupFileService(identity: identity);
+        final custom = '${root.path}/custom';
+        final files = <File>[];
+        for (final day in [1, 2, 4, 5]) {
+          final file = await service.saveBackupFile(
+            Uint8List(1),
+            await service.generateBackupFileName(),
+            customPath: day.isEven ? custom : null,
+          );
+          await file.setLastModified(DateTime.utc(2026, 1, day));
+          files.add(file);
+        }
+        await service.cleanupOldBackups(1, customPath: custom);
+        expect(await Future.wait(files.map((file) => file.exists())), [
+          true,
+          true,
+          false,
+          true,
+        ]);
+        await service.deleteLocalBackup(files.first.path);
+        expect(await files.first.exists(), isFalse);
+      },
+    );
+  }
+
+  test('Start fresh protects scheduled remote copies', () async {
+    final f = _Fixture(remote: true);
+    await startFresh(f.identity);
+    final name = await BackupFileService(
+      identity: f.identity,
+    ).generateBackupFileName();
+    when(() => f.cloud.listBackups()).thenAnswer(
+      (_) async => [
+        CloudBackupInfo(
+          id: 'future',
+          fileName: name,
+          createdAt: DateTime.now().add(const Duration(days: 1)),
+          fileSize: 1,
+        ),
+        CloudBackupInfo(
+          id: 'uncertain',
+          fileName: name,
+          createdAt: DateTime.now(),
+          creationTimeKnown: false,
+          fileSize: 1,
+        ),
+        CloudBackupInfo(
+          id: 'reuploaded',
+          fileName: name.replaceFirst(
+            RegExp(r'\d{8}_\d{6}(?=_)'),
+            '20250101_120000',
+          ),
+          createdAt: DateTime.utc(2026, 1, 13),
+          fileSize: 1,
+        ),
+        for (var i = 12; i >= 1; i--)
+          CloudBackupInfo(
+            id: '$i',
+            fileName: name,
+            createdAt: DateTime.utc(2026, 1, i),
+            fileSize: 1,
+          ),
+      ],
+    );
+    final deleted = <String>[];
+    when(() => f.cloud.deleteBackup(any())).thenAnswer((call) async {
+      deleted.add(call.positionalArguments.single as String);
+    });
+    await f.run();
+    expect(deleted, [
+      for (var i = 12 - f.settings.keepBackupCount; i > 3; i--) '$i',
+    ]);
+  });
+
+  test('Start fresh protects mobile copies', () async {
+    const identity = LocalDataIdentity.guest();
+    await startFresh(identity);
+    final service = BackupFileService();
+    final old = await service.saveBackupFile(
+      Uint8List(1),
+      await service.generateBackupFileName(),
+    );
+    await old.setLastModified(DateTime.utc(2026, 1, 1));
+    await service.saveBackupFile(
+      Uint8List(1),
+      await service.generateBackupFileName(),
+    );
+    final foreign = await service.saveBackupFile(
+      Uint8List(1),
+      await BackupFileService(
+        identity: LocalDataIdentity.authenticated('other'),
+      ).generateBackupFileName(),
+    );
+    await foreign.setLastModified(DateTime.utc(2026, 1, 5));
+    final operations = _Operations();
+    when(
+      () => operations.createBackup(
+        keyMaterial: _key,
+        options: const BackupOptions(
+          includeApiKeys: true,
+          includeAttachments: true,
+          includeSettings: true,
+        ),
+        customPath: null,
+        onProgress: null,
+      ),
+    ).thenAnswer(
+      (_) async => BackupResult.success(
+        filePath: 'new',
+        backupContentCreatedAt: DateTime.now(),
+      ),
+    );
+    when(
+      () => operations.cleanupLocal(1),
+    ).thenAnswer((_) => service.cleanupOldBackups(1));
+    await (await SharedPreferences.getInstance()).setString(
+      'pending_scheduled_backup',
+      'pending',
+    );
+    expect(
+      await BackupJobEngine().executeMobileCompatibility(
+        identity: identity,
+        keyMaterial: _key,
+        backupService: operations,
+        shouldRunBackup: () async => true,
+        getSettings: () async => const ScheduledBackupSettings(
+          enabled: true,
+          targets: {BackupTarget.local},
+          keepBackupCount: 1,
+        ),
+        completePendingBackup: (_) async => true,
+        updateLastBackupTime: (_) async {},
+        onConfirmedFailure: (_) async => fail('failed'),
+      ),
+      isTrue,
+    );
+    verify(() => operations.cleanupLocal(1)).called(1);
+    expect(await old.exists(), isTrue);
+    expect(await foreign.exists(), isTrue);
+  });
+
+  for (final leftover in ['', 'foreign.sqlite-wal']) {
+    test('An abandoned generation with "$leftover" permits cleanup', () async {
+      final folder = await AppDirectories.getDatabaseDirectory();
+      final generation = await Directory(
+        '${folder.path}/set-aside/2026-01-02T00-00-00-000Z',
+      ).create(recursive: true);
+      if (leftover.isNotEmpty) {
+        await File('${generation.path}/$leftover').writeAsString('old');
+      }
+      final service = BackupFileService();
+      final copy = await service.saveBackupFile(
+        Uint8List(1),
+        await service.generateBackupFileName(),
+      );
+      await service.cleanupOldBackups(0);
+      expect(await copy.exists(), isFalse);
+    });
+  }
+
+  for (final suffix in [
+    '-wal',
+    '-shm',
+    '-journal',
+    '.encryption-staging-wal',
+    '.encryption-rollback',
+  ]) {
+    test(
+      'A receiptless generation with our $suffix prevents cleanup',
+      () async {
+        final db = await AppDatabase.getDatabaseFile();
+        final generation = await Directory(
+          '${db.parent.path}/set-aside/2026-01-02T00-00-00-000Z',
+        ).create(recursive: true);
+        await File(
+          '${generation.path}/${db.uri.pathSegments.last}$suffix',
+        ).writeAsString('old');
+        final service = BackupFileService();
+        final copy = await service.saveBackupFile(
+          Uint8List(1),
+          await service.generateBackupFileName(),
+        );
+        await service.cleanupOldBackups(0);
+        expect(await copy.exists(), isTrue);
+      },
+    );
+  }
+
+  test(
+    'An unreadable receipt without owner evidence prevents cleanup',
+    () async {
+      final folder = await AppDirectories.getDatabaseDirectory();
+      final receipt = await File(
+        '${folder.path}/set-aside/2026-01-02T00-00-00-000Z/receipt.json',
+      ).create(recursive: true);
+      await receipt.writeAsString('{');
+      final service = BackupFileService();
+      final copy = await service.saveBackupFile(
+        Uint8List(1),
+        await service.generateBackupFileName(),
+      );
+      await service.cleanupOldBackups(0);
+      expect(await copy.exists(), isTrue);
+    },
+  );
+
+  test(
+    'Start fresh ignores another partition and fails closed on damage',
+    () async {
+      const guest = LocalDataIdentity.guest();
+      await startFresh(guest);
+      final account = BackupFileService(
+        identity: LocalDataIdentity.authenticated('other'),
+      );
+      final other = await account.saveBackupFile(
+        Uint8List(1),
+        await account.generateBackupFileName(),
+      );
+      await other.setLastModified(DateTime.utc(2025));
+      await account.cleanupOldBackups(0);
+      expect(await other.exists(), isFalse);
+      final folder = await AppDirectories.getDatabaseDirectory();
+      final receipt = await folder
+          .list(recursive: true)
+          .firstWhere((e) => e.path.endsWith('receipt.json'));
+      await File(receipt.path).writeAsString('PRIVATE_CONTENT');
+      final unaffected = await account.saveBackupFile(
+        Uint8List(1),
+        await account.generateBackupFileName(),
+      );
+      await account.cleanupOldBackups(0);
+      expect(await unaffected.exists(), isFalse);
+      final service = BackupFileService();
+      final copy = await service.saveBackupFile(
+        Uint8List(1),
+        await service.generateBackupFileName(),
+      );
+      final lines = <String>[];
+      AppLogger.instance.installSessionSink(lines.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      await service.cleanupOldBackups(0);
+      expect(await copy.exists(), isTrue);
+      expect(
+        lines.where((line) => line.contains('event=backup.retention.degraded')),
+        hasLength(1),
+      );
+      expect(lines.join(), isNot(contains('PRIVATE_CONTENT')));
+    },
+  );
+  test(
+    'Unreadable generation skips both targets after successful publication',
+    () async {
+      final f = _Fixture(remote: true);
+      await startFresh(f.identity);
+      final folder = await AppDirectories.getDatabaseDirectory();
+      final receipt = await folder
+          .list(recursive: true)
+          .firstWhere((e) => e.path.endsWith('receipt.json'));
+      await receipt.delete();
+      final lines = <String>[];
+      AppLogger.instance.installSessionSink(lines.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      await f.run();
+      expect(f.publications, 1);
+      expect(f.cleanups, 0);
+      verifyNever(() => f.cloud.listBackups());
+      expect(
+        lines.where((line) => line.contains('event=backup.retention.degraded')),
+        hasLength(1),
+      );
+    },
+  );
+  for (final fresh in [true, false]) {
+    test(
+      'Copied archive uses its original date after Start fresh=$fresh',
+      () async {
+        if (fresh) await startFresh(const LocalDataIdentity.guest());
+        final files = BackupFileService();
+        final name = (await files.generateBackupFileName()).replaceFirst(
+          RegExp(r'\d{8}_\d{6}(?=_)'),
+          '20250101_120000',
+        );
+        final old = await files.saveBackupFile(Uint8List(1), name);
+        await old.setLastModified(DateTime.utc(2026, 1, 6));
+        final newCopy = await files.saveBackupFile(
+          Uint8List(1),
+          await files.generateBackupFileName(),
+        );
+        await newCopy.setLastModified(DateTime.utc(2026, 1, 5));
+        await files.cleanupOldBackups(1);
+        expect(await old.exists(), isTrue);
+        expect(await newCopy.exists(), fresh);
+        await files.cleanupOldBackups(0);
+        expect(await old.exists(), fresh);
+      },
+    );
+  }
+
+  test(
+    'Owned names order copied files and invalid dates stay protected',
+    () async {
+      await startFresh(const LocalDataIdentity.guest());
+      final service = BackupFileService();
+      final copies = <File>[];
+      for (final day in ['20260105', '20260104', '20260231', '20250101']) {
+        final file = await service.saveBackupFile(
+          Uint8List(1),
+          (await service.generateBackupFileName()).replaceFirst(
+            RegExp(r'\d{8}_\d{6}(?=_)'),
+            '${day}_120000',
+          ),
+        );
+        await file.setLastModified(DateTime.utc(2026, 3, 1 + copies.length));
+        copies.add(file);
+      }
+      await service.cleanupOldBackups(1);
+      expect(await Future.wait(copies.map((file) => file.exists())), [
+        true,
+        false,
+        true,
+        true,
+      ]);
+    },
+  );
+
+  test(
+    'The clock margin protects 23 and 24 hours but counts 25 hours',
+    () async {
+      await startFresh(const LocalDataIdentity.guest());
+      SharedPreferences.setMockInitialValues({});
+      final service = BackupFileService();
+      final copies = <File>[];
+      for (final hour in [23, 24, 25, 26]) {
+        final file = await service.saveBackupFile(
+          Uint8List(1),
+          await service.generateBackupFileName(),
+        );
+        await file.setLastModified(DateTime.utc(2026, 1, 2, hour));
+        copies.add(file);
+      }
+      await service.cleanupOldBackups(1);
+      expect(await Future.wait(copies.map((file) => file.exists())), [
+        true,
+        true,
+        false,
+        true,
+      ]);
+    },
+  );
   boundaryTests();
   pipelineTests();
   compatibilityTests();
@@ -217,6 +722,7 @@ class _Fixture {
   late ScheduledBackupSettings settings;
   String? marker = 'pending';
   bool entitled = true;
+  BackupJobEncryption? encryption;
   bool encryptionEnabled = true;
   bool hasKey = true;
   bool authenticated = true;
@@ -268,6 +774,7 @@ class _Fixture {
       readSettings: () => settings,
       readEncryption: () {
         encryptionReads++;
+        if (encryption case final resolved?) return resolved;
         return BackupJobEncryption(
           waitForResolution: () async {
             await encryptionWait?.future;

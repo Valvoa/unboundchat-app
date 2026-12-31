@@ -15,6 +15,12 @@ import '../logging/log_events.dart';
 import '../logging/log_fields.dart';
 import 'sync_log.dart';
 
+/// Ends a running cycle before its next send once device sync is off or its
+/// switch cannot be read. Whoever throws it has already published the status.
+const deviceSyncStopped = AsyncOperationCancelledException(
+  'device_sync_disabled',
+);
+
 /// Sync status
 enum SyncState {
   /// Not syncing, idle
@@ -549,6 +555,13 @@ class SyncResult {
 
   /// Whether the run completed while leaving rows unapplied.
   bool get isDegraded => success && quarantined.isNotEmpty;
+
+  /// The reason, when the server refused this account's writes altogether.
+  String? get writeDenial => switch (error) {
+    SyncBlockReason.subscriptionRequired ||
+    SyncBlockReason.serverWriteDenied => error,
+    _ => null,
+  };
 
   factory SyncResult.success({
     SyncRemainingWork remainingWork = const SyncRemainingWork(),

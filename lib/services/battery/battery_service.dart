@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:io' show SocketException;
 
 import 'package:battery_plus/battery_plus.dart';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart' show PlatformException;
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,14 +86,34 @@ class BatteryInfo {
       'saver: $isBatterySaverEnabled, available: $isAvailable)';
 }
 
+/// Why this device is expected to have no battery information.
+enum _Absence {
+  /// Linux without UPower or without a system bus.
+  service,
+
+  /// The system answers that it has no battery, or none it can read.
+  battery,
+}
+
+/// One subscription to battery changes and the bus client behind it.
+class _BatteryWatch {
+  final clients = LinuxBusClients();
+  late final Zone zone;
+  StreamSubscription<BatteryState>? subscription;
+}
+
 /// Service for monitoring battery state
 class BatteryService with WidgetsBindingObserver {
   final Battery _battery;
   BatteryInfo _lastKnownInfo = const BatteryInfo(isAvailable: false);
-  StreamSubscription<BatteryState>? _stateSubscription;
+  _BatteryWatch? _watch;
   bool _initialized = false;
   bool _suspended = false;
   bool _disposed = false;
+
+  /// What the last query found missing; null after an answer or a failure.
+  _Absence? _absence;
+  bool _absenceReported = false;
   Timer? _refreshTimer;
   WidgetsBinding? _binding;
   Future<void>? _refresh;
@@ -159,10 +181,15 @@ class BatteryService with WidgetsBindingObserver {
       _listen();
 
       _initialized = true;
+      if (_absence != null) _absenceReported = true;
       AppLogger.instance.event(
         LogEvents.performanceBatteryInitializationObserved,
         fields: {
           'available': LogValue.flag(_lastKnownInfo.isAvailable),
+          if (_absence case final absence?)
+            'reason': LogValue.token(
+              absence == _Absence.service ? 'service_absent' : 'no_battery',
+            ),
           if (_lastKnownInfo.level case final level?)
             'level': LogValue.number(level),
           'charging': LogValue.flag(_lastKnownInfo.isCharging),
@@ -176,16 +203,7 @@ class BatteryService with WidgetsBindingObserver {
       // Battery not available on this device (common on desktops)
       _lastKnownInfo = const BatteryInfo(isAvailable: false);
       _listening.remove(this);
-      final stateSubscription = _stateSubscription;
-      if (stateSubscription != null) {
-        runDetachedAction(
-          event: LogEvents.performanceBatteryStateStreamDegraded,
-          within: InteractionBudgets.storage,
-          fields: {'phase': LogValue.token('subscription_cleanup')},
-          action: stateSubscription.cancel,
-        );
-      }
-      _stateSubscription = null;
+      _endWatch(LogValue.token('subscription_cleanup'));
       _initialized = true;
       AppLogger.instance.event(
         LogEvents.performanceBatteryInitializationObserved,
@@ -196,42 +214,106 @@ class BatteryService with WidgetsBindingObserver {
   }
 
   void _listen() {
-    // Listen for battery state changes
-    _stateSubscription = _battery.onBatteryStateChanged.listen(
-      (_) => _updateBatteryInfo(),
-      onError: (e) {
-        AppLogger.instance.event(
-          LogEvents.performanceBatteryStateStreamDegraded,
-          error: e,
-        );
-      },
-    );
+    // Without the service only the poll runs; it subscribes once one answers.
+    if (_absence != _Absence.service) _subscribe();
     _refreshTimer = Timer.periodic(const Duration(minutes: 1), (_) {
       unawaited(_updateBatteryInfo());
     });
     _listening.add(this);
   }
 
+  /// Listens for battery state changes, in a zone this service owns.
+  ///
+  /// The Linux plugin connects in an unawaited `onListen`, so a failed connect
+  /// never reaches the stream: it escapes into the listening zone. Such a
+  /// subscription is dead; the next answered poll opens a new one.
+  void _subscribe() {
+    final watch = _watch = _BatteryWatch();
+    runZonedGuarded(
+      () {
+        watch.zone = Zone.current;
+        watch.subscription = watch.clients
+            .batteryChanges(_battery)
+            .listen(
+              (_) => _updateBatteryInfo(),
+              // log-hygiene: ignore silent only for an absence already reported
+              onError: _reportStreamFailure,
+            );
+      },
+      (error, stackTrace) {
+        _reportStreamFailure(error, stackTrace);
+        if (!identical(watch, _watch)) return;
+        if (isLinuxBusMissing(error)) watch.clients.abandon();
+        _endWatch(LogValue.token('subscription_cleanup'));
+      },
+    );
+  }
+
+  /// Cancels the current watch, then closes its bus client: the Linux plugin
+  /// does not hear of the cancel. The cancel message leaves before this returns.
+  /// With a [phase], a cancel that never finishes is reported under it.
+  void _endWatch([LogValue? phase]) {
+    final watch = _watch;
+    if (watch == null) return;
+    _watch = null;
+    // In the zone of the watch, which also owns what a late connect leaks.
+    watch.zone.run(() {
+      if (watch.subscription case final subscription?) {
+        if (phase == null) {
+          unawaited(subscription.cancel());
+        } else {
+          runDetachedAction(
+            event: LogEvents.performanceBatteryStateStreamDegraded,
+            within: InteractionBudgets.storage,
+            fields: {'phase': phase},
+            action: subscription.cancel,
+          );
+        }
+      }
+      watch.clients.close(LogEvents.performanceBatteryStateStreamDegraded);
+    });
+  }
+
+  void _reportStreamFailure(Object error, StackTrace stackTrace) {
+    if (isLinuxServiceAbsent(error)) {
+      _reportAbsence(_Absence.service);
+      return;
+    }
+    AppLogger.instance.event(
+      LogEvents.performanceBatteryStateStreamDegraded,
+      error: error,
+      stackTrace: stackTrace,
+    );
+  }
+
+  /// An absence is expected, so it is one quiet event per start. Before
+  /// [initialize] ends, its own event carries the reason.
+  void _reportAbsence(_Absence absence) {
+    if (!_initialized || _absenceReported) return;
+    _absenceReported = true;
+    AppLogger.instance.event(
+      LogEvents.performanceBatteryStateObserved,
+      fields: {
+        'reason': LogValue.token(
+          absence == _Absence.service ? 'service_absent' : 'no_battery',
+        ),
+      },
+    );
+  }
+
   void _suspend() {
+    if (_refreshTimer == null) return;
     _refreshTimer?.cancel();
     _refreshTimer = null;
-    final subscription = _stateSubscription;
-    if (subscription == null) return;
-    _stateSubscription = null;
     _suspended = true;
     _generation++;
     _refresh = null;
     // The cancel message leaves now, ahead of the retirement reply.
-    runDetachedAction(
-      event: LogEvents.performanceBatteryStateStreamDegraded,
-      within: InteractionBudgets.storage,
-      fields: {'phase': LogValue.token('engine_retirement')},
-      action: subscription.cancel,
-    );
+    _endWatch(LogValue.token('engine_retirement'));
   }
 
   void _resume() {
-    if (!_suspended || _stateSubscription != null) return;
+    if (!_suspended || _watch != null) return;
     _suspended = false;
     _listen();
     runDetachedAction(
@@ -303,14 +385,49 @@ class BatteryService with WidgetsBindingObserver {
         },
       ),
     );
-    return result.future.whenComplete(
-      () => clients.close(LogEvents.performanceBatteryInfoUpdateDegraded),
-    );
+    return result.future
+        .onError<SocketException>((error, stackTrace) {
+          clients.abandon();
+          Error.throwWithStackTrace(error, stackTrace);
+        }, test: isLinuxBusMissing)
+        .whenComplete(
+          () => clients.close(LogEvents.performanceBatteryInfoUpdateDegraded),
+        );
+  }
+
+  /// The battery level, or null when the system answers that it has no battery.
+  Future<int?> _queryLevel() async {
+    try {
+      return await _platformQuery((bus) => bus.batteryLevel(_battery));
+    } on PlatformException {
+      if (defaultTargetPlatform != TargetPlatform.windows) rethrow;
+      // The Windows plugin refuses a level both when GetSystemPowerStatus
+      // fails and when that call reports no readable battery. The saver query
+      // is the same call without the battery test: it fails in the first case,
+      // and that failure is the one to report.
+      await _platformQuery((_) => _battery.isInBatterySaveMode);
+      return null;
+    }
+  }
+
+  /// Publishes that no battery information is available.
+  void _publishUnavailable(_Absence? absence) {
+    _absence = absence;
+    if (absence != null) _reportAbsence(absence);
+    _lastKnownInfo = const BatteryInfo(isAvailable: false);
+    _updates.add(_lastKnownInfo);
   }
 
   Future<void> _queryBatteryInfo(int generation) async {
     try {
-      final level = await _platformQuery((bus) => bus.batteryLevel(_battery));
+      final level = await _queryLevel();
+      if (level == null) {
+        if (_disposed || _suspended || generation != _generation) return;
+        // The service answered: a battery inserted later signals a change.
+        if (_refreshTimer != null && _watch == null) _subscribe();
+        _publishUnavailable(_Absence.battery);
+        return;
+      }
       final state = await _platformQuery((bus) => bus.batteryState(_battery));
 
       // Battery saver mode only available on mobile
@@ -332,6 +449,8 @@ class BatteryService with WidgetsBindingObserver {
       }
 
       if (_disposed || _suspended || generation != _generation) return;
+      _absence = null;
+      if (_refreshTimer != null && _watch == null) _subscribe();
       final previousInfo = _lastKnownInfo;
       _lastKnownInfo = BatteryInfo(
         level: level,
@@ -387,20 +506,22 @@ class BatteryService with WidgetsBindingObserver {
         }
       }
     } catch (e) {
-      AppLogger.instance.event(
-        LogEvents.performanceBatteryInfoUpdateDegraded,
-        fields: {
-          ...failureReasonFields(
-            e,
-            fallbackCode: AppErrorCode.boundedOperationFailed,
-          ),
-          'timedOut': LogValue.flag(failureIsTimedOut(e)),
-        },
-        error: e,
-      );
+      final absent = isLinuxServiceAbsent(e);
+      if (!absent) {
+        AppLogger.instance.event(
+          LogEvents.performanceBatteryInfoUpdateDegraded,
+          fields: {
+            ...failureReasonFields(
+              e,
+              fallbackCode: AppErrorCode.boundedOperationFailed,
+            ),
+            'timedOut': LogValue.flag(failureIsTimedOut(e)),
+          },
+          error: e,
+        );
+      }
       if (_disposed || _suspended || generation != _generation) return;
-      _lastKnownInfo = const BatteryInfo(isAvailable: false);
-      _updates.add(_lastKnownInfo);
+      _publishUnavailable(absent ? _Absence.service : null);
     }
   }
 
@@ -419,8 +540,7 @@ class BatteryService with WidgetsBindingObserver {
     _refreshTimer = null;
     unawaited(_updates.close());
     _listening.remove(this);
-    _stateSubscription?.cancel();
-    _stateSubscription = null;
+    _endWatch();
     _suspended = false;
     _initialized = false;
   }

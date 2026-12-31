@@ -178,6 +178,7 @@ class _SyncConflictsScreenState extends ConsumerState<SyncConflictsScreen> {
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.resolveAllConflicts),
         content: Text(l10n.resolveAllConflictsWarning),
         actions: [

@@ -3,7 +3,10 @@ import 'dart:async';
 import 'dart:math';
 
 import 'package:flutter/material.dart';
-import 'package:flutter_riverpod/flutter_riverpod.dart' show AsyncData;
+import 'package:flutter/rendering.dart' show RenderParagraph;
+import 'package:unboundchat/l10n/app_localizations.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart'
+    show AsyncData, Consumer;
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
@@ -15,7 +18,11 @@ import 'package:unboundchat/features/settings/presentation/screens/auth_method_s
 import 'package:unboundchat/features/settings/presentation/screens/email_auth_screen.dart';
 import 'package:unboundchat/features/settings/presentation/screens/recovery_phrase_entry_screen.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/anon_email_display_dialog.dart';
+import 'package:unboundchat/features/settings/presentation/widgets/sync_hero.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/recovery_phrase_confirm_dialog.dart';
+import 'package:unboundchat/features/settings/presentation/widgets/legacy_guest_workspace_offer.dart';
+import 'package:unboundchat/services/sync/sync_providers.dart'
+    show isAnonymousSyncAccountProvider;
 import 'package:unboundchat/features/subscription/presentation/widgets/subscription_api_key_required_sheet.dart';
 import 'package:unboundchat/features/subscription/presentation/screens/device_management_screen.dart';
 import 'package:unboundchat/features/subscription/data/providers/device_management_provider.dart';
@@ -24,6 +31,7 @@ import 'package:unboundchat/features/tip_jar/data/tip_product.dart';
 import 'package:unboundchat/features/tip_jar/presentation/providers/tip_jar_providers.dart';
 import 'package:unboundchat/features/tip_jar/presentation/screens/tip_jar_sheet.dart';
 import 'package:unboundchat/services/anon_auth/anon_auth_providers.dart';
+import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/sync/auth/sync_sign_in_service.dart';
 import 'package:unboundchat/shared/utils/app_overlays.dart';
 
@@ -204,6 +212,148 @@ void main() {
     Brightness.light,
     DesignGoldenFormFactor.mobile,
   );
+
+  for (final (brightness, language) in [
+    (Brightness.light, 'en'),
+    (Brightness.dark, 'en'),
+    (Brightness.light, 'fr'),
+    (Brightness.light, 'el'),
+    (Brightness.light, 'ar'),
+  ]) {
+    testWidgets(
+      'Cloud Sync scope at 320 dp and double text ${brightness.name} $language',
+      (tester) async {
+        const mobile = DesignGoldenFormFactor.mobile;
+        prepareDesignGoldenViewport(tester, mobile);
+        tester.view.physicalSize = const Size(640, 1520);
+        final locale = Locale(language);
+        final l10n = lookupAppLocalizations(locale);
+        await pumpDesignGolden(
+          tester,
+          home: Scaffold(
+            body: ListView(
+              children: [
+                SyncHero(
+                  enabled: false,
+                  busy: false,
+                  status: l10n.syncNotConfigured,
+                  onSyncNow: () {},
+                  showAccountScope: true,
+                ),
+              ],
+            ),
+          ),
+          locale: locale,
+          brightness: brightness,
+          formFactor: mobile,
+          textScale: 2,
+        );
+        final scope = find.text(l10n.legacyGuestWorkspaceSyncAccountScope);
+        expect(
+          tester.renderObject<RenderParagraph>(scope).didExceedMaxLines,
+          isFalse,
+        );
+        expect(tester.getRect(scope).left, greaterThanOrEqualTo(0));
+        expect(tester.getRect(scope).right, lessThanOrEqualTo(320));
+        expect(find.text(l10n.syncNow).hitTestable(), findsOneWidget);
+        if (language == 'en') {
+          await expectLater(
+            find.byType(SyncHero),
+            matchesGoldenFile(
+              'goldens/anonCloudSync_${brightness.name}_mobile.png',
+            ),
+          );
+        }
+      },
+    );
+  }
+
+  for (final (anonymous, enabled, language) in [
+    (true, false, 'en'),
+    (true, true, 'en'),
+    (false, false, 'en'),
+    (true, false, 'fr'),
+    (true, false, 'el'),
+    (true, false, 'ar'),
+    (true, null, 'en'),
+  ]) {
+    testWidgets(
+      'Guest sync scope anonymous=$anonymous enabled=$enabled $language',
+      (tester) async {
+        const mobile = DesignGoldenFormFactor.mobile;
+        prepareDesignGoldenViewport(tester, mobile);
+        final narrow = language != 'en';
+        final lines = <String>[];
+        if (enabled == null) {
+          AppLogger.instance.installSessionSink(lines.add);
+          addTearDown(AppLogger.instance.clearSessionSink);
+        }
+        final locale = Locale(language);
+        final l10n = lookupAppLocalizations(locale);
+        if (narrow) tester.view.physicalSize = const Size(640, 1520);
+        await pumpDesignGolden(
+          tester,
+          home: Consumer(
+            builder: (context, ref, _) => Scaffold(
+              body: TextButton(
+                onPressed: () =>
+                    showLegacyGuestSyncConfirmation(context: context, ref: ref),
+                child: const Text('Import'),
+              ),
+            ),
+          ),
+          locale: locale,
+          textScale: narrow ? 2 : 1,
+          brightness: Brightness.light,
+          formFactor: mobile,
+          retry: (_, _) => null,
+          overrides: [
+            isAnonymousSyncAccountProvider.overrideWithValue(anonymous),
+            syncUnlockEnablementProvider.overrideWith((_) async {
+              if (enabled == null) throw StateError('unreadable choice');
+              return enabled
+                  ? SyncUnlockEnablement.enabled
+                  : SyncUnlockEnablement.disabled;
+            }),
+          ],
+        );
+        await tester.tap(find.text('Import'));
+        await tester.pumpAndSettle();
+        expect(find.text(l10n.legacyGuestWorkspaceSyncTitle), findsOneWidget);
+        final scope = find.textContaining(
+          l10n.legacyGuestWorkspaceSyncAccountScope,
+        );
+        if (narrow) {
+          expect(
+            tester.renderObject<RenderParagraph>(scope).didExceedMaxLines,
+            isFalse,
+          );
+          expect(tester.getRect(scope).left, greaterThanOrEqualTo(0));
+          expect(tester.getRect(scope).right, lessThanOrEqualTo(320));
+          await Scrollable.ensureVisible(tester.element(scope), alignment: 1);
+          await tester.pumpAndSettle();
+          expect(tester.getBottomLeft(scope).dy, lessThanOrEqualTo(760));
+          expect(find.text(l10n.syncNow).hitTestable(), findsOneWidget);
+          expect(find.text(l10n.keepLocal).hitTestable(), findsOneWidget);
+        } else if (enabled == null) {
+          expect(scope, findsOneWidget);
+          expect(lines, contains(contains('phase=read_sync_choice')));
+        } else if (anonymous && !enabled) {
+          expect(
+            l10n.legacyGuestWorkspaceSyncAccountScope,
+            'Sync Now turns on Cloud Sync for this whole account: chats, projects, skills, memories, workspace files, settings, API keys and more. Contents are encrypted on this device before upload; usage and cost records are not.',
+          );
+          expect(scope, findsOneWidget);
+          await expectLater(
+            find.byType(AlertDialog),
+            matchesGoldenFile('goldens/anonGuestSync_light_mobile.png'),
+          );
+        } else {
+          expect(scope, findsNothing);
+        }
+      },
+    );
+  }
 
   testWidgets('auth method light phone RTL golden', (tester) async {
     prepareDesignGoldenViewport(tester, DesignGoldenFormFactor.mobile);

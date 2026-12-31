@@ -13,6 +13,7 @@ import 'package:unboundchat/core/config/platform_ui.dart';
 import 'package:unboundchat/core/config/motion.dart';
 import 'package:unboundchat/core/config/theme.dart';
 import 'package:unboundchat/core/database/database_encryption.dart';
+import 'package:unboundchat/core/errors/exceptions.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/features/onboarding/presentation/widgets/startup_retry_boundary.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/dialog_primitives.dart';
@@ -93,6 +94,38 @@ void main() {
     PlatformUI.debugIsDesktopOverride = null;
     AppLogger.instance.clearSessionSink();
   });
+
+  for (final code in [
+    AppErrorCode.remoteAccountDeletionPending,
+    AppErrorCode.localAccountDeletionCutoverFailed,
+    AppErrorCode.startupFailed,
+  ]) {
+    testWidgets('account deletion message on startup retry for $code', (
+      tester,
+    ) async {
+      var retries = 0;
+      await _pump(tester, errorCode: code, retry: () => retries++);
+      final l = AppLocalizations.of(
+        tester.element(find.byType(StartupRetryBoundary)),
+      )!;
+      final ordinary = code == AppErrorCode.startupFailed;
+      expect(
+        find.text(l.startupNothingDeleted),
+        ordinary ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text(l.startupFailedFact),
+        ordinary ? findsOneWidget : findsNothing,
+      );
+      expect(
+        find.text(l.syncAccountWipeHandlingFailed),
+        ordinary ? findsNothing : findsOneWidget,
+      );
+      await tester.tap(find.text('Try again'));
+      await tester.pumpAndSettle();
+      expect(retries, 1);
+    });
+  }
 
   for (final brightness in Brightness.values) {
     for (final reason in [

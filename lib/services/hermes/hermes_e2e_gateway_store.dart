@@ -4,6 +4,7 @@ import 'dart:convert';
 
 import 'hermes_binding_migration_registry.dart';
 
+import 'package:flutter/foundation.dart' show visibleForTesting;
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 
 import '../../core/local_data/local_data_identity.dart';
@@ -59,6 +60,11 @@ final class HermesE2eGatewayStore {
   final void Function() requireCurrent;
   final void Function(String)? onEnrolled;
   static final _routeChanges = StreamController<String>.broadcast();
+
+  /// Whether any route observer remains attached to the shared stream.
+  @visibleForTesting
+  static bool get hasRouteListeners => _routeChanges.hasListener;
+
   static final _profileChanges = StreamController<String>.broadcast();
   static final _queues = <String, Future<void>>{};
   static final _generations = <String, int>{};

@@ -2,6 +2,7 @@
 import 'dart:async';
 
 import 'package:unboundchat/core/errors/exceptions.dart';
+import 'package:unboundchat/l10n/app_localizations.dart';
 import 'package:unboundchat/services/logging/failure_diagnostics.dart';
 import 'package:unboundchat/services/logging/log_events.dart';
 import 'package:unboundchat/services/logging/log_fields.dart';
@@ -21,8 +22,11 @@ import 'package:unboundchat/core/database/tables.dart' show SyncOperation;
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/features/settings/data/providers/settings_sync_controller.dart';
 import 'package:unboundchat/features/settings/presentation/screens/sync_settings_screen.dart';
+import 'package:unboundchat/features/settings/presentation/widgets/legacy_guest_workspace_offer.dart';
+import 'package:unboundchat/services/local_data/legacy_guest_workspace_service.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/initial_sync_choice_dialog.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/sync_hero.dart';
+import 'package:unboundchat/features/settings/presentation/widgets/sync_unlock_prompt_host.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/settings_row.dart';
 import 'package:unboundchat/features/support/presentation/widgets/contact_developer_sheet.dart';
 import 'package:unboundchat/services/sync/sync_providers.dart'
@@ -34,13 +38,18 @@ import 'package:unboundchat/services/sync/sync_encryption_service.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
 import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/shared/providers/connectivity_provider.dart';
+import 'package:unboundchat/shared/providers/pending_identity_action.dart';
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/mock_services.dart';
 import '../../helpers/deployment_fixtures.dart';
 import '../../helpers/settings_account_authority.dart';
+import '../../helpers/sync_switch_on.dart';
 import '../_harness/scenario_harness.dart';
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   setUpAll(() {
     registerFallbackValue(
       SettingsGenerationReauthentication(
@@ -58,6 +67,38 @@ void main() {
       await initTestPreferences();
     });
     tearDown(() => BackendBuildProfile.debugSelectedOverride = null);
+
+    testWidgets('Cloud Sync and the banner share one unlock dialog', (
+      tester,
+    ) async {
+      final controller = _promptController();
+      when(
+        controller.getCloudAccountState,
+      ).thenAnswer((_) async => SyncCloudAccountState.current);
+      when(controller.getStoredSalt).thenAnswer((_) async => Uint8List(16));
+      when(controller.isLockedOut).thenAnswer((_) async => false);
+      when(controller.getFailedDecryptionAttempts).thenAnswer((_) async => 0);
+      when(() => controller.maxDecryptionAttempts).thenReturn(10);
+      late WidgetRef scope;
+      await _pumpPromptScreen(
+        tester,
+        controller,
+        child: Consumer(
+          builder: (_, ref, _) {
+            scope = ref;
+            return const SyncSettingsScreen();
+          },
+        ),
+      );
+      await tester.pump(const Duration(milliseconds: 600));
+      await tester.pump();
+      expect(find.byType(SyncPassphraseDialog), findsOneWidget);
+      expect(
+        await showSyncUnlockPrompt(context: scope.context, ref: scope),
+        SyncUnlockPromptResult.alreadyOpen,
+      );
+      await drainAnimations(tester);
+    });
 
     testWidgets('cut 1 successor enters while the old prompt read is held', (
       tester,
@@ -798,6 +839,7 @@ void main() {
         );
         final pendingSetup = jsonEncode({
           'version': 1,
+          'syncChosen': true,
           'email': 'derived@anon.unboundchat.app',
           'password': 'phrase-derived-password',
           'salt': base64Encode(salt),
@@ -838,6 +880,7 @@ void main() {
             syncAuthProvider.overrideWithValue(auth),
             secureStorageProvider.overrideWithValue(storage),
             syncEncryptionProvider.overrideWith(() => encryption),
+            ...activationOverrides(auth, MockSyncService()),
           ],
         );
         addTearDown(container.dispose);
@@ -2345,6 +2388,332 @@ void main() {
       await drainAnimations(tester);
     });
 
+    for (final ready in [true, false]) {
+      testWidgets('Cloud Sync after Keep Local asks again, ready=$ready', (
+        tester,
+      ) async {
+        final fixture = StagedAnonymousAccount();
+        final identity = LocalDataIdentity.authenticated(fixture.auth.userId!);
+        final controller = _promptController();
+        when(() => controller.setSyncEnabled(true)).thenAnswer((_) async {});
+        when(controller.pullApiKeysAndInvalidate).thenAnswer((_) async => true);
+        when(
+          controller.subscribeToRealtimeUpdates,
+        ).thenAnswer((_) async => true);
+        var starts = 0;
+        late final ProviderContainer container;
+        container = await _pumpPromptScreen(
+          tester,
+          controller,
+          ready: ready,
+          overrides: [
+            syncAuthProvider.overrideWithValue(fixture.auth),
+            secureStorageProvider.overrideWithValue(fixture.storage),
+            isAnonymousSyncAccountProvider.overrideWithValue(true),
+            isSyncInProgressProvider.overrideWithValue(false),
+            syncEnabledProvider.overrideWith((_) async => false),
+            deviceSyncAdmissionProvider.overrideWith((_) async => false),
+            syncUnlockEnablementProvider.overrideWith(
+              (_) async => SyncUnlockEnablement.unset,
+            ),
+            syncUnlockControllerProvider.overrideWithValue(
+              SyncUnlockController(
+                controller,
+                startBackgroundSync: () => starts++,
+              ),
+            ),
+            legacyGuestWorkspaceSyncConfirmerProvider.overrideWithValue(
+              () async {
+                await container
+                    .read(localDataSyncConfirmationProvider.notifier)
+                    .confirm(identity);
+                return const LegacyGuestSyncConfirmationResult(
+                  outcome: LegacyGuestSyncConfirmationOutcome.confirmed,
+                  enqueuedCount: 1,
+                );
+              },
+            ),
+          ],
+        );
+        container
+            .read(localDataIdentityProvider.notifier)
+            .setForTesting(identity);
+        await tester.pumpAndSettle();
+        for (final answer in ['Keep Local', 'Sync Now']) {
+          expect(
+            container.read(localDataSyncConfirmationProvider).isRequired,
+            isTrue,
+          );
+          expect(find.text('Set Up Encryption'), findsNothing);
+          final action = find.text(ready ? 'Sync Now' : 'Retry');
+          expect(action, findsOneWidget);
+          await tester.ensureVisible(action);
+          await tester.tap(action);
+          await tester.pumpAndSettle();
+          expect(find.text('Sync imported data?'), findsOneWidget);
+          verifyNever(() => controller.setSyncEnabled(any()));
+          verifyNever(() => controller.sync(userRequested: true));
+          expect(starts, 0);
+          await tester.tap(
+            find.descendant(
+              of: find.byType(AlertDialog),
+              matching: find.text(answer),
+            ),
+          );
+          await tester.pumpAndSettle();
+        }
+        expect(
+          container.read(localDataSyncConfirmationProvider).isRequired,
+          isFalse,
+        );
+        verify(() => controller.setSyncEnabled(true)).called(1);
+        expect(starts, ready ? 1 : 0);
+        expect(find.byType(SyncPassphraseDialog), findsNothing);
+      });
+    }
+
+    for (final state in ['staged', 'unreadable', 'other account', 'ready']) {
+      testWidgets('failed Guest check on a 12-word account: $state', (
+        tester,
+      ) async {
+        final fixture = StagedAnonymousAccount();
+        final auth = fixture.auth;
+        final controller = _promptController();
+        final identity = LocalDataIdentity.authenticated(auth.userId!);
+        final outcome = ValueNotifier<GuestChoiceOutcome?>((
+          identity: identity,
+          failed: true,
+        ));
+        addTearDown(outcome.dispose);
+        final ready = state == 'ready';
+        var inspections = 0;
+        if (state == 'other account') {
+          when(() => auth.userEmail).thenReturn('other@anon.unboundchat.app');
+        }
+        final lines = <String>[];
+        AppLogger.instance.installSessionSink(lines.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        final pending = Completer<String?>();
+        final journal = await fixture.storage
+            .readPendingAnonymousAccountSetup();
+        when(
+          fixture.storage.readPendingAnonymousAccountSetup,
+        ).thenAnswer((_) => pending.future);
+        final container = await _pumpPromptScreen(
+          tester,
+          controller,
+          ready: ready,
+          overrides: [
+            syncAuthProvider.overrideWithValue(auth),
+            secureStorageProvider.overrideWithValue(fixture.storage),
+            isAnonymousSyncAccountProvider.overrideWithValue(true),
+            legacyGuestWorkspaceDetectionProvider.overrideWith((_) async {
+              inspections++;
+              return const LegacyGuestWorkspaceDetection.completed(
+                LegacyGuestWorkspaceChoice.importCompleted,
+              );
+            }),
+            isSyncInProgressProvider.overrideWithValue(false),
+            syncEnabledProvider.overrideWith((_) async => false),
+            deviceSyncAdmissionProvider.overrideWith((_) async => false),
+            syncUnlockEnablementProvider.overrideWith(
+              (_) async => SyncUnlockEnablement.disabled,
+            ),
+          ],
+          child: GuestChoiceScope(
+            outcome: outcome,
+            child: const SyncSettingsScreen(),
+          ),
+        );
+        container
+            .read(localDataIdentityProvider.notifier)
+            .setForTesting(identity);
+        await container
+            .read(localDataSyncConfirmationProvider.notifier)
+            .activate(identity);
+        expect(
+          container.read(localDataSyncConfirmationProvider).isRequired,
+          isFalse,
+        );
+        await tester.pump();
+        expect(find.text('Set Up Encryption'), findsNothing);
+        if (state == 'unreadable') {
+          pending.completeError(StateError('storage unavailable'));
+        } else {
+          pending.complete(ready ? null : journal);
+        }
+        await tester.pump();
+        await tester.pump(const Duration(milliseconds: 350));
+        if (ready) {
+          expect(find.text('Sync error'), findsNothing);
+          await tester.tap(find.text('Sync Now'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+          expect(find.text('Sync error'), findsOneWidget);
+          verifyNever(() => controller.setSyncEnabled(any()));
+          verifyNever(() => controller.sync(userRequested: true));
+        } else if (state == 'unreadable') {
+          expect(find.text('Set Up Encryption'), findsNothing);
+          expect(find.text('Retry'), findsOneWidget);
+          expect(
+            lines,
+            contains(
+              allOf(
+                contains(
+                  'event=${LogEvents.settingsPendingAnonymousSetupFailed.id}',
+                ),
+                contains('state=inspect_failed'),
+              ),
+            ),
+          );
+        } else if (state == 'staged') {
+          expect(find.text('Set Up Encryption'), findsNothing);
+          expect(find.text('Sync error'), findsOneWidget);
+          expect(find.text('Retry'), findsOneWidget);
+          verifyNever(controller.resumePendingAnonymousEncryptionSetup);
+          final listener = container.listen(
+            legacyGuestWorkspaceDetectionProvider,
+            (_, _) {},
+          );
+          addTearDown(listener.close);
+          expect(inspections, 1);
+          await tester.ensureVisible(find.text('Retry'));
+          await tester.tap(find.text('Retry'));
+          await tester.pump();
+          await tester.pump(const Duration(milliseconds: 350));
+          expect(inspections, 2);
+          verifyNever(controller.resumePendingAnonymousEncryptionSetup);
+          outcome.value = (identity: identity, failed: false);
+          await tester.ensureVisible(find.text('Retry'));
+          await tester.tap(find.text('Retry'));
+          await tester.pump();
+          verify(controller.resumePendingAnonymousEncryptionSetup).called(1);
+        } else {
+          expect(find.text('Set Up Encryption'), findsOneWidget);
+        }
+        expect(find.byType(SyncPassphraseDialog), findsNothing);
+        await drainAnimations(tester);
+      });
+    }
+
+    for (final (stored, joining, interruption) in [
+      (null, false, null),
+      (true, false, null),
+      (false, false, null),
+      (null, true, null),
+      (false, false, 'write'),
+      (false, false, 'closed'),
+    ]) {
+      testWidgets(
+        'Sync Now on a stored value of $stored for a 12-word account, joining=$joining, Guest=$interruption',
+        (tester) async {
+          final controller = _promptController();
+          final auth = MockSyncAuthService()
+            ..stubEncryptionIdentityOperation(owner: 'account');
+          bool? value = stored;
+          final setup = joining ? Completer<bool>() : null;
+          when(
+            () => controller.activeAnonymousSetup,
+          ).thenAnswer((_) => setup?.future);
+          when(
+            auth.readSyncEnabledRaw,
+          ).thenAnswer((_) async => value?.toString());
+          when(
+            controller.resetFailedDecryptionAttempts,
+          ).thenAnswer((_) async {});
+          when(
+            () => controller.setSyncEnabled(true),
+          ).thenAnswer((_) async => value = true);
+          Future<bool> yes(Invocation _) async => true;
+          when(controller.pullApiKeysAndInvalidate).thenAnswer(yes);
+          when(controller.subscribeToRealtimeUpdates).thenAnswer(yes);
+          when(
+            () => controller.sync(userRequested: true),
+          ).thenAnswer((_) async => const SettingsSyncResult(success: true));
+          if (interruption != null) {
+            when(() => auth.userId).thenReturn('account');
+            await _interruptGuestSync(tester, controller, auth, interruption);
+            expect(value, isFalse);
+            verifyNever(() => controller.sync(userRequested: true));
+            verifyNever(controller.subscribeToRealtimeUpdates);
+            when(
+              () => controller.setSyncEnabled(true),
+            ).thenAnswer((_) async => value = true);
+          }
+          final container = await _pumpPromptScreen(
+            tester,
+            controller,
+            child: ProviderScope(
+              overrides: [
+                syncUnlockControllerProvider.overrideWithValue(
+                  SyncUnlockController(
+                    controller,
+                    startBackgroundSync: () => fail('duplicate sync'),
+                  ),
+                ),
+                syncAuthProvider.overrideWithValue(auth),
+                isAnonymousSyncAccountProvider.overrideWithValue(true),
+                isSyncEncryptionReadyProvider.overrideWithValue(true),
+                isSyncReadyProvider.overrideWithValue(true),
+                isSyncInProgressProvider.overrideWithValue(false),
+                syncEnabledProvider.overrideWith((_) async => value ?? false),
+                deviceSyncAdmissionProvider.overrideWith(
+                  (_) async => value != false,
+                ),
+                syncUnlockEnablementProvider.overrideWith(
+                  (_) async => switch (stored) {
+                    true => SyncUnlockEnablement.enabled,
+                    false => SyncUnlockEnablement.disabled,
+                    null => SyncUnlockEnablement.unset,
+                  },
+                ),
+              ],
+              child: const SyncSettingsScreen(),
+            ),
+          );
+          expect(
+            find.text(stored == true ? 'Sync enabled' : 'Sync disabled'),
+            findsWidgets,
+          );
+          final disclosure = find.text(
+            lookupAppLocalizations(
+              const Locale('en'),
+            ).legacyGuestWorkspaceSyncAccountScope,
+          );
+          expect(disclosure, stored == true ? findsNothing : findsOneWidget);
+          if (stored != true) {
+            expect(
+              tester.getTopLeft(disclosure).dy,
+              greaterThan(tester.getBottomLeft(find.text('Sync Now')).dy),
+            );
+          }
+          expect(value, stored);
+          expect(find.byType(SyncPassphraseDialog), findsNothing);
+          await tester.tap(find.text('Sync Now'));
+          await tester.pump();
+          if (setup != null) {
+            verifyNever(() => controller.sync(userRequested: true));
+            value = true;
+            container.invalidate(syncEnabledProvider);
+            setup.complete(true);
+            await tester.pump();
+            verifyNever(() => controller.setSyncEnabled(any()));
+            verifyNever(controller.subscribeToRealtimeUpdates);
+          }
+          await tester.pump(const Duration(milliseconds: 300));
+          expect(value, isTrue);
+          if (stored == true) {
+            verifyNever(() => controller.setSyncEnabled(any()));
+          }
+          verifyNever(controller.resetFailedDecryptionAttempts);
+          expect(find.text('Sync enabled'), findsWidgets);
+          expect(disclosure, findsNothing);
+          verify(() => controller.sync(userRequested: true)).called(1);
+          await drainAnimations(tester);
+        },
+      );
+    }
+
     for (final signOutBehavior in ['throws', 'times out']) {
       testWidgets(
         '$signOutBehavior sign-out preserves local sync state, reports the '
@@ -2533,6 +2902,7 @@ void main() {
 
         await tester.tap(find.text('Change Passphrase'));
         await tester.pump();
+        await expectDialogScroll(tester);
         await tester.tap(
           find.widgetWithText(FilledButton, 'Change Passphrase'),
         );
@@ -3241,6 +3611,90 @@ class _MockSettingsSyncController extends Mock
   }
 }
 
+Future<void> _interruptGuestSync(
+  WidgetTester tester,
+  SettingsSyncController controller,
+  MockSyncAuthService auth,
+  String interruption,
+) async {
+  final lines = <String>[];
+  AppLogger.instance.installSessionSink(lines.add);
+  addTearDown(AppLogger.instance.clearSessionSink);
+  final identity = LocalDataIdentity.authenticated('account');
+  final confirmed = Completer<void>();
+  late final ProviderContainer container;
+  container = ProviderContainer(
+    overrides: [
+      settingsSyncControllerProvider.overrideWithValue(controller),
+      syncAuthProvider.overrideWithValue(auth),
+      isAnonymousSyncAccountProvider.overrideWithValue(true),
+      syncUnlockEnablementProvider.overrideWith(
+        (_) async => SyncUnlockEnablement.disabled,
+      ),
+      isSyncReadyProvider.overrideWithValue(false),
+      legacyGuestWorkspaceSyncConfirmerProvider.overrideWithValue(() async {
+        await container
+            .read(localDataSyncConfirmationProvider.notifier)
+            .confirm(identity);
+        if (interruption == 'closed') await confirmed.future;
+        return const LegacyGuestSyncConfirmationResult(
+          outcome: LegacyGuestSyncConfirmationOutcome.confirmed,
+          enqueuedCount: 1,
+        );
+      }),
+    ],
+  );
+  addTearDown(container.dispose);
+  container.read(localDataIdentityProvider.notifier).setForTesting(identity);
+  when(
+    () => controller.setSyncEnabled(true),
+  ).thenThrow(StateError('write failed'));
+  await tester.pumpWidget(
+    UncontrolledProviderScope(
+      container: container,
+      child: MaterialApp(
+        localizationsDelegates: AppLocalizations.localizationsDelegates,
+        supportedLocales: AppLocalizations.supportedLocales,
+        home: Consumer(
+          builder: (context, ref, _) => Scaffold(
+            body: TextButton(
+              onPressed: () =>
+                  showLegacyGuestSyncConfirmation(context: context, ref: ref),
+              child: const Text('Guest'),
+            ),
+          ),
+        ),
+      ),
+    ),
+  );
+  await tester.tap(find.text('Guest'));
+  await tester.pumpAndSettle();
+  await tester.tap(find.text('Sync Now'));
+  await tester.pump();
+  await tester.pump(const Duration(milliseconds: 350));
+  expect(container.read(localDataSyncConfirmationProvider).isRequired, isFalse);
+  if (interruption == 'closed') {
+    await tester.pumpWidget(const SizedBox.shrink());
+    confirmed.complete();
+    await tester.pump();
+    verifyNever(() => controller.setSyncEnabled(true));
+  } else {
+    expect(find.text('Sync error'), findsOneWidget);
+    expect(
+      lines,
+      contains(
+        allOf(
+          contains(
+            'event=${LogEvents.settingsLegacyGuestWorkspacePromptDegraded.id}',
+          ),
+          contains('phase=enable_sync'),
+        ),
+      ),
+    );
+    await tester.pumpWidget(const SizedBox.shrink());
+  }
+}
+
 _MockSettingsSyncController _promptController({bool pending = false}) {
   final controller = _MockSettingsSyncController();
   when(
@@ -3261,6 +3715,8 @@ Future<ProviderContainer> _pumpPromptScreen(
   SettingsSyncController controller, {
   Widget child = const SyncSettingsScreen(),
   bool Function()? authenticated,
+  bool ready = false,
+  List<Override> overrides = const [],
 }) async {
   await pumpScreen(
     tester,
@@ -3270,10 +3726,11 @@ Future<ProviderContainer> _pumpPromptScreen(
       isSyncAuthenticatedProvider.overrideWith(
         (_) => authenticated?.call() ?? true,
       ),
-      isSyncEncryptionReadyProvider.overrideWithValue(false),
-      isSyncReadyProvider.overrideWithValue(false),
+      isSyncEncryptionReadyProvider.overrideWithValue(ready),
+      isSyncReadyProvider.overrideWithValue(ready),
       hasSyncSaltProvider.overrideWith((_) async => false),
       hasPendingSyncEncryptionIdentityProvider.overrideWith((_) async => false),
+      ...overrides,
     ],
   );
   return ProviderScope.containerOf(

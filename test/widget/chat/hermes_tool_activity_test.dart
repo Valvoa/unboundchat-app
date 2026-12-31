@@ -11,7 +11,7 @@ import 'package:unboundchat/core/database/database.dart' show Message;
 import 'package:unboundchat/core/database/tables.dart';
 import 'package:unboundchat/features/chat/domain/hermes_tool_activity.dart';
 import 'package:unboundchat/features/chat/presentation/providers/chat_providers.dart'
-    show chatNowProvider;
+    show chatClockProvider;
 import 'package:unboundchat/features/chat/presentation/widgets/bubbles/text_only_code_block.dart';
 import 'package:unboundchat/features/chat/presentation/widgets/hermes_message_actions.dart';
 import 'package:unboundchat/features/chat/presentation/widgets/hermes_message_history.dart';
@@ -108,7 +108,7 @@ Widget _body(
 List<Override> _goldenOverrides() => [
   // Match the day the PNGs were captured. Both this and createdAt are local
   // dates, so the label stays YESTERDAY in every host time zone.
-  chatNowProvider.overrideWithValue(DateTime(2026, 9, 19, 12)),
+  chatClockProvider.overrideWithValue(() => DateTime(2026, 9, 19, 12)),
 ];
 
 void main() {

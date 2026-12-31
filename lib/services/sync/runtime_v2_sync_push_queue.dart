@@ -1,6 +1,15 @@
 // SPDX-License-Identifier: MIT
 part of 'runtime_v2_sync_service.dart';
 
+const _maxBatchRows = 20;
+
+/// The server repository sets no size limit for one write. This keeps a batch
+/// small enough for a slow uplink within the client's own write timeout.
+const _maxBatchBytes = 128 * 1024;
+
+/// What a row's columns take besides its encrypted data.
+const _rowOverheadBytes = 400;
+
 extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
   /// Pushes bounded pages through the account's single server write owner.
   ///
@@ -14,6 +23,7 @@ extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
     String type,
     Set<String> heldParents,
     void Function(int)? onDefer,
+    Future<bool> Function()? beforeBatch,
   ) async {
     var pushed = 0;
     var failed = 0;
@@ -22,6 +32,7 @@ extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
     String? writeBlock;
     var afterId = 0;
     int? throughId;
+    pages:
     while (true) {
       _owner();
       var rawCount = 0;
@@ -62,6 +73,7 @@ extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
           localOnly++;
           reportRuntimeV2LocalOnly(type, row.id, error.errorCode);
         } catch (error) {
+          if (identical(error, deviceSyncStopped)) rethrow;
           if (onDefer != null && syncPushRefreshFailure(error) != null) rethrow;
           failed++;
           writeBlock ??= serverWriteBlockReason(
@@ -87,9 +99,24 @@ extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
       // mutations from this owner reject one another with 55P03; keep each row
       // through its acknowledgement before admitting the next. A deadline also
       // stops admission while the outstanding write's outcome is unknown.
-      for (final row in pending) {
+      for (var next = 0; next < pending.length;) {
+        if (beforeBatch != null && !await beforeBatch()) break pages;
+        final batch = _nextBatch(type, pending, next);
+        next += batch.length;
         try {
-          await pushRow(row);
+          final sent = await _pushNewRows(type, [
+            for (final row in batch)
+              if (!heldParents.contains(row.parentSyncId)) row,
+          ], rethrowRefresh: onDefer != null);
+          if (sent == null) {
+            failed += batch.length;
+            heldParents.addAll(batch.map((row) => row.syncId).nonNulls);
+            continue;
+          }
+          pushed += sent.length;
+          for (final row in batch) {
+            if (!sent.contains(row.id)) await pushRow(row);
+          }
         } catch (error, stackTrace) {
           if (onDefer == null) rethrow;
           final refresh = syncPushRefreshFailure(error);
@@ -115,5 +142,107 @@ extension _RuntimeV2SyncPushQueue on RuntimeV2SyncService {
       localOnlyCount: localOnly,
       writeBlockReason: writeBlock,
     );
+  }
+
+  /// The rows from [start] that share requests: skills and their files, whose
+  /// queue is long after a first sync. Any other row goes alone, as does one
+  /// whose last group did not get through.
+  List<_RuntimeV2Pending> _nextBatch(
+    String type,
+    List<_RuntimeV2Pending> pending,
+    int start,
+  ) {
+    final batch = <_RuntimeV2Pending>[];
+    bool alone(_RuntimeV2Pending row) =>
+        !type.startsWith('agent_skill') || _sendAlone.contains(row.syncId);
+    var bytes = 0;
+    for (final row in pending.skip(start).take(_maxBatchRows)) {
+      bytes +=
+          SyncEncryptionService.encryptedLength(row.payload) +
+          _rowOverheadBytes;
+      if (batch.isNotEmpty && (alone(row) || bytes > _maxBatchBytes)) break;
+      batch.add(row);
+      if (alone(row)) break;
+    }
+    return batch;
+  }
+
+  /// Creates those of [rows] the server does not hold yet in one write.
+  ///
+  /// Returns the local IDs whose own ciphertext was read back. The write is
+  /// all or nothing and skips a row that appeared meanwhile, so every other
+  /// row is left to [_pushRow]. Null means the write got no answer: nothing is
+  /// acknowledged or repeated, and the next cycle finds out by reading.
+  Future<Set<int>?> _pushNewRows(
+    String type,
+    List<_RuntimeV2Pending> rows, {
+    required bool rethrowRefresh,
+  }) async {
+    final sent = <int>{};
+    final fresh = {
+      for (final row in rows)
+        if (!row.deleted && await _storedSyncId(type, row.id) == row.syncId)
+          ?row.syncId: row,
+    };
+    if (fresh.length < 2) return sent;
+    final owner = _owner();
+    final table = _runtimeV2Table(type);
+    Future<List<Map<String, dynamic>>> stored() => _remoteRead(
+      _supabase
+          .from(table)
+          .select('sync_id,nonce,revision')
+          .eq('user_id', owner)
+          .inFilter('sync_id', fresh.keys.toList()),
+      type,
+    );
+    var writing = false;
+    _sendAlone.addAll(fresh.keys);
+    try {
+      for (final row in await stored()) {
+        fresh.remove(row['sync_id']);
+        _sendAlone.remove(row['sync_id']);
+      }
+      if (fresh.isEmpty) return sent;
+      final writes = {
+        for (final MapEntry(key: syncId, value: row) in fresh.entries)
+          syncId: await _wireRow(row, owner, syncId, null),
+      };
+      _owner();
+      writing = true;
+      await _remoteWrite(
+        _supabase
+            .from(table)
+            .upsert(
+              writes.values.toList(),
+              onConflict: 'user_id,sync_id',
+              ignoreDuplicates: true,
+            ),
+        type,
+      );
+      writing = false;
+      _sendAlone.removeAll(writes.keys);
+      for (final ack in await stored()) {
+        final id = ack['sync_id'] as String;
+        if (ack['nonce'] != writes[id]?['nonce'] || ack['revision'] != 1) {
+          continue;
+        }
+        await _ackRow(fresh[id]!, id, 1);
+        sent.add(fresh[id]!.id);
+      }
+    } on SyncOwnershipException {
+      rethrow;
+    } on BoundedRemoteTimeout {
+      rethrow;
+    } catch (error) {
+      if (rethrowRefresh && syncPushRefreshFailure(error) != null) rethrow;
+      // Only the database or an HTTP refusal says that nothing was written.
+      final unknown =
+          writing &&
+          (error is! PostgrestException ||
+              RegExp(r'^5\d\d$').hasMatch(error.code ?? '500'));
+      reportRuntimeV2BatchNotSent(type, fresh.length, error, unknown: unknown);
+      if (unknown) return null;
+    }
+    return sent;
   }
 }

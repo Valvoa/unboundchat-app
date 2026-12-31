@@ -1100,15 +1100,10 @@ class AgentRunCostRecordResult {
 }
 
 /// Polls OpenRouter until asynchronous generation billing is finalized.
+/// A streamed bill settles at once. Free-tier replies have no lookup. A paid
+/// zero settles only for a model known to be free. Missing bills stay unknown.
 ///
-/// Applies [GenerationCostLookup], the rule the chat path uses too: only a
-/// positive lookup cost or known-free zero settles early; after the backoff the
-/// cost streamed in the reply's usage chunk settles the generation; a zero
-/// settles only for a model known to be free; anything else stays unknown and
-/// is never read as zero.
-///
-/// Exposed so the bounded retry contract can be regression-tested without
-/// constructing the full production provider graph.
+/// Exposed so tests can cover the bounded retries without the provider graph.
 class AgentGenerationInfoPoller {
   AgentGenerationInfoPoller({Future<void> Function(Duration)? delay})
     : _delay = delay ?? _defaultDelay;
@@ -1132,6 +1127,7 @@ class AgentGenerationInfoPoller {
   }) async {
     var attempts = 0;
     final result = await GenerationCostLookup.poll(
+      lookupAvailable: !service.isFreeTier,
       generationId: generationId,
       lookup: (attempt) async {
         attempts = attempt;
@@ -1151,14 +1147,19 @@ class AgentGenerationInfoPoller {
       modelIsFree: modelIsFree,
       streamedUsage: streamedUsage,
     );
-    if (result.outcome == GenerationCostLookupOutcome.unresolved) {
-      // Only unresolved costs are degraded. "Not indexed yet" responses
-      // are expected and deliberately not logged per attempt.
+    final unavailable =
+        result.outcome == GenerationCostLookupOutcome.unavailable;
+    if (unavailable ||
+        result.outcome == GenerationCostLookupOutcome.unresolved) {
+      // Report a missing bill once: no lookup here, or retries exhausted.
       AppLogger.instance.event(
         LogEvents.agentGenerationCostPollDegraded,
         fields: {
           'phase': LogValue.token(result.outcome.phase),
           'attempt': LogValue.count(attempts),
+          if (unavailable) 'reason': LogValue.token('streamed_cost_missing'),
+          if (unavailable)
+            'generationId': LogValue.ref(LogRef.opaque(generationId)),
         },
       );
     }

@@ -157,6 +157,8 @@ class CloudTtsService {
         .read(engagementAnalyticsServiceProvider)
         .recordFeatureDetached('voice_output');
 
+    await _ref.read(helperModelSettingsProvider.notifier).waitForLoad();
+    if (!current()) return null;
     final settings = _ref.read(helperModelSettingsProvider);
 
     AppLogger.instance.event(

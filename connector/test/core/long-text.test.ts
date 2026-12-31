@@ -133,24 +133,44 @@ test("a mid-message buttons fence never ends a part, with CRLF lines or a closer
   }
 });
 
+/** Processor milliseconds of the best of five runs, so that a busy machine does not decide. */
+function cost(work: () => unknown): number {
+  let best = Infinity;
+  for (let run = 0; run < 5; run++) {
+    const started = process.cpuUsage();
+    work();
+    const used = process.cpuUsage(started);
+    best = Math.min(best, (used.user + used.system) / 1000);
+  }
+  return best;
+}
+
+/** Twice the input costs about twice the time, a quadratic scan four times.
+ * Below 60 ms nobody waits and the ratio would only measure noise. */
+function growth(work: (input: string) => unknown, full: string, half: string): string {
+  const ms = cost(() => work(full));
+  if (ms >= 1000) return `${Math.round(ms)} ms`;
+  const ratio = ms < 60 ? 0 : ms / cost(() => work(half));
+  return ratio < 3 ? "linear" : `${ratio.toFixed(1)} times for twice the input`;
+}
+
 test("the split stays linear on whitespace runs, math blocks, many buttons fences and long marker or table lines", () => {
   const buttons = "```buttons\n[]\n```\na b c d e f g h i j\n";
-  const backticks = "```" + "`".repeat(119_990) + "\rx";
-  const cases: [string, string, (plan: StockSplit | null) => void][] = [
+  const backticks = (n: number) => "```" + "`".repeat(n - 10) + "\rx";
+  const cases: [string, (n: number) => string, (plan: StockSplit | null) => void][] = [
     // Too long to be an opener, so it is prose with no boundary: grapheme cuts.
-    ["a backtick line with a lone CR before its end", backticks, plan => expect(plan!.parts.join("")).toBe(backticks)],
-    ["a table delimiter row with a long space run", "|\n|-" + " ".repeat(119_990) + "x", plan => expect(plan!.parts).toEqual(["|\n|-", "x"])],
+    ["a backtick line with a lone CR before its end", backticks, plan => expect(plan!.parts.join("")).toBe(backticks(120_000))],
+    ["a table delimiter row with a long space run", n => "|\n|-" + " ".repeat(n - 10) + "x", plan => expect(plan!.parts).toEqual(["|\n|-", "x"])],
     // A whitespace run longer than one event with no cut before it has no representable part.
-    ["spaces then a letter", " ".repeat(119_990) + "x", plan => expect(plan).toBeNull()],
-    ["spaces then a line end", " ".repeat(119_990) + "\n", plan => expect(plan).toBeNull()],
-    ["$$ pairs up to the cap", "$$\n$$\n".repeat(20_000), plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
-    ["buttons fences up to the cap", buttons.repeat(Math.floor(119_000 / buttons.length)) + "end", plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
-    ["one word per space", "a ".repeat(60_000), plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
+    ["spaces then a letter", n => " ".repeat(n - 10) + "x", plan => expect(plan).toBeNull()],
+    ["spaces then a line end", n => " ".repeat(n - 10) + "\n", plan => expect(plan).toBeNull()],
+    ["$$ pairs up to the cap", n => "$$\n$$\n".repeat(n / 6), plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
+    ["buttons fences up to the cap", n => buttons.repeat(Math.floor((n - 1000) / buttons.length)) + "end", plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
+    ["one word per space", n => "a ".repeat(n / 2), plan => expect(plan!.parts.length).toBeGreaterThanOrEqual(12)],
   ];
   for (const [name, text, check] of cases) {
-    const started = performance.now(), plan = planStockSplit(text), ms = performance.now() - started;
-    expect({ name, ms: ms < 100 ? "under 100 ms" : `${Math.round(ms)} ms` }).toEqual({ name, ms: "under 100 ms" });
-    check(plan);
+    expect({ name, growth: growth(planStockSplit, text(120_000), text(60_000)) }).toEqual({ name, growth: "linear" });
+    check(planStockSplit(text(120_000)));
   }
 }, 120000);
 
@@ -224,10 +244,10 @@ test("every regex of the splitter stays linear on its worst input at the content
     const regex = declared.get(name)!;
     for (const [k, input] of inputs.entries()) {
       expect(input.length).toBeGreaterThanOrEqual(119_990);
-      const started = performance.now();
-      void (regex.global ? [...input.matchAll(regex)] : regex.exec(input));
-      const ms = performance.now() - started;
-      expect({ name, k, ms: ms < 100 ? "under 100 ms" : `${Math.round(ms)} ms` }).toEqual({ name, k, ms: "under 100 ms" });
+      // Half of the filler; the start and the last characters decide the match.
+      const half = input.slice(0, 60_000) + input.slice(-10);
+      const work = (text: string) => void (regex.global ? [...text.matchAll(regex)] : regex.exec(text));
+      expect({ name, k, growth: growth(work, input, half) }).toEqual({ name, k, growth: "linear" });
     }
   }
 }, 120000);
@@ -257,9 +277,9 @@ test("the delimiter row scan stays fast on the replaced expression's worst input
     "|" + "-".repeat(119_990) + " x", "   " + " ".repeat(119_990) + "x", "| :-: " + "| :-: ".repeat(19_998) + "x"];
   for (const [k, input] of inputs.entries()) {
     expect(input.length).toBeGreaterThanOrEqual(119_990);
-    const started = performance.now(), accepted = isDelimiterRow(input), ms = performance.now() - started;
-    expect({ k, ms: ms < 100 ? "under 100 ms" : `${Math.round(ms)} ms` }).toEqual({ k, ms: "under 100 ms" });
-    expect({ k, accepted }).toEqual({ k, accepted: DELIMITER_ROW.test(input) });
+    const half = input.slice(0, 60_000) + input.slice(-10);
+    expect({ k, growth: growth(isDelimiterRow, input, half) }).toEqual({ k, growth: "linear" });
+    expect({ k, accepted: isDelimiterRow(input) }).toEqual({ k, accepted: DELIMITER_ROW.test(input) });
   }
   // Rows at the cap that are accepted, with and without edge pipes.
   for (const row of ["|" + "-|".repeat(59_995), "| :-: ".repeat(20_000), ":" + "-".repeat(119_998) + ":"])

@@ -1,7 +1,7 @@
 {
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#1": {
     "member": "initialize",
-    "digest": "17d81467f4accaa8c5ba2867140b5a595e996f423c2749037187414e4e12c8a6",
+    "digest": "cdacf5d0a50020e539b6b1849f6a9bb339e423cf0fbf216e051696c892d01cce",
     "classifications": []
   },
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._init#2": {
@@ -21,7 +21,7 @@
   },
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._recalculate#1": {
     "member": "_recoverJournal",
-    "digest": "ad28d94692708cbbb49f47a381eb9e752f4cc175090202033dd76bf1cfd1a11b",
+    "digest": "25fd7c379447cfe20334b3d1525c0beb58e5472023d26d24c26863e0bb1c4a23",
     "classifications": []
   },
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reconcileCommitted#1": {
@@ -46,7 +46,7 @@
   },
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reserveAdmission#1": {
     "member": "_recoverJournal",
-    "digest": "7b2cab130e6cd9eb167de48b8eabe8260ab62a3b23e995a984e947e669b55f64",
+    "digest": "599c0a3315397b25327981b83632592c769e8537f4535c7bf9a78a95c0b3d8ee",
     "classifications": []
   },
   "lib/features/settings/data/providers/budget_provider.dart#BudgetNotifier._reserveAdmission#2": {

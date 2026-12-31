@@ -3,6 +3,7 @@ import 'dart:async';
 
 import 'package:flutter/foundation.dart';
 
+import '../database/database_encryption.dart';
 import '../errors/exceptions.dart';
 import 'local_data_identity.dart';
 
@@ -35,6 +36,7 @@ final class LocalDataPartitionState {
     required this.activeIdentity,
     this.targetIdentity,
     this.errorCode,
+    this.accountFailure,
   });
 
   factory LocalDataPartitionState.ready(LocalDataIdentity identity) {
@@ -72,12 +74,14 @@ final class LocalDataPartitionState {
     required LocalDataIdentity activeIdentity,
     required LocalDataIdentity targetIdentity,
     required String errorCode,
+    DatabaseEncryptionException? accountFailure,
   }) {
     return LocalDataPartitionState._(
       status: LocalDataPartitionStatus.error,
       activeIdentity: activeIdentity,
       targetIdentity: targetIdentity,
       errorCode: errorCode,
+      accountFailure: accountFailure,
     );
   }
 
@@ -88,6 +92,11 @@ final class LocalDataPartitionState {
   /// Stable error category when available; otherwise a sanitized exception
   /// type. Never contains an id, path, key, or provider-supplied error message.
   final String? errorCode;
+
+  /// Only the reason and owning identity survive the failed rebuild.
+  final DatabaseEncryptionException? accountFailure;
+  bool get canStartFresh =>
+      accountFailure?.reason == DatabaseEncryptionReason.missingKey;
 
   bool get isReady => status == LocalDataPartitionStatus.ready;
 }

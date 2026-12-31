@@ -14,6 +14,7 @@ import 'package:unboundchat/core/database/database.dart';
 import 'package:unboundchat/core/database/database_provider.dart';
 import 'package:unboundchat/core/database/tables.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
+import 'package:unboundchat/core/local_data/local_data_set_aside.dart';
 import 'package:unboundchat/core/local_data/local_data_partition_controller.dart';
 import 'package:unboundchat/features/hermes/hermes_media.dart';
 import 'package:unboundchat/features/settings/data/providers/settings_backup_controller.dart';
@@ -243,6 +244,7 @@ Future<void> _restoreArchive(
   bool cloud = false,
   bool changesInput = false,
   int? expectedManifestAttachmentCount,
+  DateTime? resetAt,
   Completer<bool?>? lateApproval,
 }) async {
   final lines = <String>[];
@@ -266,6 +268,20 @@ Future<void> _restoreArchive(
       identity,
       useProductionHooks: true,
     );
+    final files = BackupFileService(identity: identity);
+    File? protected;
+    if (resetAt != null) {
+      final db = await AppDatabase.getDatabaseFile(identity: identity);
+      await db.writeAsString('lost');
+      await LocalDataSetAside(clock: () => resetAt).run(
+        database: db,
+        identity: identity,
+        appVersion: 'test',
+        reason: 'missing_key',
+      );
+      protected = await files.saveBackupFile(Uint8List(1), 'old.unboundbackup');
+      await protected.setLastModified(DateTime.utc(2023));
+    }
     final sentinel = await insertTestConversation(
       fixture.container.read(databaseProvider),
       title: 'destination sentinel',
@@ -314,6 +330,10 @@ Future<void> _restoreArchive(
                   cancellationToken: cancellationToken,
                   confirmPartialRestore: confirm,
                 );
+      if (protected != null) {
+        await files.cleanupOldBackups(0);
+        expect(await protected.exists(), isTrue);
+      }
       lateApproval?.complete(true);
       if (changesInput) {
         expect(await backup.file.readAsBytes(), isNot(initially));
@@ -691,6 +711,7 @@ void main() {
     bool cloud = false,
     bool changesInput = false,
     int? expectedManifestAttachmentCount,
+    DateTime? resetAt,
     bool holdApproval = false,
   }) {
     test(description, () async {
@@ -714,6 +735,7 @@ void main() {
           cloud: cloud,
           changesInput: changesInput,
           expectedManifestAttachmentCount: expectedManifestAttachmentCount,
+          resetAt: resetAt,
           lateApproval: holdApproval ? lateApproval : null,
         ),
       );
@@ -727,6 +749,18 @@ void main() {
     ProviderContainer _,
   ) async => fail('A complete restore requires no decision');
 
+  // The fixture manifest is dated January 2025.
+  for (final year in [2024, 2026]) {
+    for (final partial in [true, false]) {
+      restoreTest(
+        'A 2025 restore (partial=$partial) keeps copies protected since $year',
+        [unique, if (partial) absent],
+        resetAt: DateTime.utc(year),
+        expectedRestoredIndexes: partial ? [0] : null,
+        decide: partial ? (_, _, _, _) async => true : unexpectedDecision,
+      );
+    }
+  }
   restoreTest('restores a v1 attachment with a unique basename', [
     unique,
   ], decide: unexpectedDecision);

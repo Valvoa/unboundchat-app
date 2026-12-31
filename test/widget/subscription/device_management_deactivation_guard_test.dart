@@ -11,6 +11,7 @@ import 'package:unboundchat/features/subscription/presentation/screens/device_ma
 import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/subscription/device_management_service.dart'
     show DeviceManagementService;
+import 'package:unboundchat/shared/widgets/open_rail/open_corner.dart';
 
 import '../../helpers/test_app.dart';
 
@@ -82,6 +83,34 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('sign-out buttons are reachable with large text on a phone', (
+    tester,
+  ) async {
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(360, 640);
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.reset);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    final service = _MockDeviceManagementService();
+    when(
+      () => service.deactivateDevice('remote-device'),
+    ).thenAnswer((_) async {});
+    await tester.pumpWidget(
+      _app(service, onLoadDevices: () => [_remoteDevice]),
+    );
+    await tester.pumpAndSettle();
+    await tester.ensureVisible(find.byIcon(AppIcons.logout));
+    await tester.tap(find.byIcon(AppIcons.logout));
+    await tester.pumpAndSettle();
+    await tester.drag(find.byType(OpenCornerBox).last, const Offset(0, -900));
+    await tester.pumpAndSettle();
+    final confirm = find.text('Sign Out').last;
+    expect(tester.getRect(confirm).bottom, lessThan(616));
+    await tester.tap(confirm.hitTestable());
+    await tester.pumpAndSettle();
+    verify(() => service.deactivateDevice('remote-device')).called(1);
+  });
 
   testWidgets(
     'deactivation timeout shows guidance, refreshes, and clears dialog busy',

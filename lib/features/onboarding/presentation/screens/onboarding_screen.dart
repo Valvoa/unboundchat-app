@@ -6,6 +6,7 @@ import 'dart:math' as math;
 import 'dart:ui' as ui;
 
 import 'package:flutter/foundation.dart';
+import 'package:flutter/gestures.dart' show DragStartBehavior;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -30,6 +31,7 @@ import '../../../../services/logging/log_events.dart';
 import '../../../../services/logging/log_fields.dart';
 import '../../../../services/storage/secure_storage_service.dart';
 import '../../../../shared/utils/guarded_action.dart';
+import '../../../../shared/providers/open_source_news_provider.dart';
 import '../../../../shared/utils/legal_document_launcher.dart';
 import '../../../../shared/widgets/app_canvas.dart';
 import '../../../../shared/widgets/app_feedback.dart';
@@ -52,11 +54,14 @@ final onboardingPreferencesLoaderProvider =
       (_) => SharedPreferences.getInstance,
     );
 
-/// Persists only the content-free first-run flag and checks store acceptance.
+/// Only the first-run flag determines whether onboarding can finish.
 final onboardingCompletionWriterProvider =
     Provider<Future<bool> Function(SharedPreferences)>(
-      (_) =>
-          (prefs) => prefs.setBool('onboarding_completed', true),
+      (_) => (prefs) {
+        final completion = prefs.setBool('onboarding_completed', true);
+        unawaited(OpenSourceNews.markSeen(prefs));
+        return completion;
+      },
     );
 
 /// Provider to check if onboarding has been completed.
@@ -729,6 +734,12 @@ class _OnboardingScreenState extends ConsumerState<_OnboardingFlow>
                             )
                           : PageView.builder(
                               controller: _pages,
+                              // Count the initial horizontal movement even when
+                              // the welcome copy can also scroll vertically.
+                              dragStartBehavior:
+                                  current == OnboardingPageKind.welcome
+                                  ? DragStartBehavior.down
+                                  : DragStartBehavior.start,
                               physics: AppMotion.reduce(context)
                                   ? const NeverScrollableScrollPhysics()
                                   : null,

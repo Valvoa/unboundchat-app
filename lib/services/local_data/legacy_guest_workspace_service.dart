@@ -1041,7 +1041,8 @@ final class LegacyGuestWorkspaceService {
     return _LegacyGuestBackupCarryover(
       configuration: configuration,
       encryptionEnabled:
-          preferences.getBool(_backupEncryptionEnabledKey) ?? false,
+          preferences.getBool(_backupEncryptionEnabledKey) ??
+          preferences.settingsLost,
       scheduledSettings: readScheduledBackupSettingsForIdentity(
         preferences,
         const LocalDataIdentity.guest(),
@@ -2440,7 +2441,13 @@ final class LegacyGuestWorkspaceService {
     final hasInstalledMarker = await _hasInstalledImportMarker();
     final choice = await getChoice();
     if (!hasInstalledMarker) {
-      if ((choice == LegacyGuestWorkspaceChoice.importRequested ||
+      // Block uploads until this partition has proved there is no import.
+      final preferences = await _preferences();
+      final provisional =
+          preferences.settingsLost &&
+          !preferences.containsKey(_pendingConfirmationKey);
+      if ((provisional ||
+              choice == LegacyGuestWorkspaceChoice.importRequested ||
               choice == LegacyGuestWorkspaceChoice.automaticImportRequested) &&
           await _syncConfirmationIsRequired()) {
         await _clearRequiredSyncConfirmation();
@@ -2483,7 +2490,7 @@ final class LegacyGuestWorkspaceService {
   Future<bool> _syncConfirmationIsRequired() async {
     final callback = _isSyncConfirmationRequired;
     if (callback != null) return callback();
-    return (await _preferences()).getBool(_pendingConfirmationKey) == true;
+    return (await _preferences()).requiresUploadConfirmation(_targetIdentity);
   }
 
   Future<void> _markSyncConfirmationRequired() async {
@@ -2507,11 +2514,7 @@ final class LegacyGuestWorkspaceService {
       await callback();
       return;
     }
-    final preferences = await _preferences();
-    final removed = await preferences.remove(_pendingConfirmationKey);
-    if (!removed && preferences.containsKey(_pendingConfirmationKey)) {
-      throw StateError('Failed to clear sync-confirmation gate');
-    }
+    await (await _preferences()).clearUploadConfirmation(_targetIdentity);
   }
 
   Future<File> _ensureLegacySnapshot(File guestFile) async {

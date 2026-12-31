@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -9,6 +10,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unboundchat/core/config/interaction_budgets.dart';
 import 'package:unboundchat/core/database/database.dart';
 import 'package:unboundchat/core/database/database_encryption.dart';
 import 'package:unboundchat/core/database/database_provider.dart';
@@ -20,10 +22,18 @@ import 'package:unboundchat/features/onboarding/presentation/screens/onboarding_
 import 'package:unboundchat/features/tasks/data/tasks_providers.dart';
 import 'package:unboundchat/features/tasks/data/tasks_repository.dart';
 import 'package:unboundchat/main.dart' as startup;
+import 'package:unboundchat/services/analytics/analytics_service.dart';
+import 'package:unboundchat/services/background/hermes_background_send_provider.dart';
 import 'package:unboundchat/services/backup/backup_service.dart';
 import 'package:unboundchat/services/local_data/startup_wait_controller.dart';
+import 'package:unboundchat/services/logging/app_logger.dart';
+import 'package:unboundchat/services/security/app_lock_service.dart';
+import 'package:unboundchat/services/storage/desktop_preferences.dart';
+import 'package:unboundchat/services/storage/secure_storage_service.dart';
+import 'package:unboundchat/shared/widgets/lock_overlay.dart';
 
 import '../../../helpers/test_data_builders.dart';
+import '../../../helpers/test_database.dart';
 
 class _Paths extends PathProviderPlatform {
   _Paths(this.root);
@@ -54,6 +64,8 @@ void main() {
   late PathProviderPlatform oldPaths;
   late Map<String, String> secure;
   Completer<String?>? heldRead;
+  Completer<void>? firstPinRead;
+  (String, String)? refused;
 
   setUp(() async {
     root = await Directory.systemTemp.createTemp('cold_start_fixtures_');
@@ -62,14 +74,24 @@ void main() {
     AppDirectories.clearCache();
     secure = {};
     heldRead = null;
+    firstPinRead = null;
+    refused = null;
     SharedPreferences.setMockInitialValues({'app_locale': 'en'});
     TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
         .setMockMethodCallHandler(_channel, (call) async {
           final args = (call.arguments as Map).cast<String, dynamic>();
           final key = args['key'] as String;
+          if ((call.method, key) == refused) {
+            throw PlatformException(code: 'unavailable');
+          }
           switch (call.method) {
             case 'read':
               if (heldRead != null) return heldRead!.future;
+              if (key == 'app_lock_pin_verifier_v1' && firstPinRead != null) {
+                final read = firstPinRead!;
+                firstPinRead = null;
+                await read.future;
+              }
               return secure[key];
             case 'write':
               secure[key] = args['value'] as String;
@@ -91,13 +113,28 @@ void main() {
     await root.delete(recursive: true);
   });
 
-  ProviderContainer process() {
+  ProviderContainer process({
+    AppLogger? backgroundLogger,
+    DateTime Function()? clock,
+  }) {
     final backup = _Backup();
     when(() => backup.recoverPendingRestore()).thenAnswer((_) async {});
     return ProviderContainer(
       overrides: [
         backupServiceProvider.overrideWithValue(backup),
         tasksRepositoryProvider.overrideWithValue(_Tasks()),
+        if (clock != null)
+          appLockServiceProvider.overrideWith(
+            () => AppLockService(clock: clock),
+          ),
+        if (backgroundLogger != null) ...[
+          hermesBackgroundSendPlatformProvider.overrideWithValue(
+            TargetPlatform.android,
+          ),
+          hermesBackgroundSendLoggerProvider.overrideWithValue(
+            backgroundLogger,
+          ),
+        ],
       ],
     );
   }
@@ -118,6 +155,330 @@ void main() {
   String keyName() => SecureDatabaseEncryptionKeyStore().physicalKeyForTesting(
     const LocalDataIdentity.guest(),
   );
+
+  void deviceAuthentication(bool supported) {
+    const channel = MethodChannel('plugins.flutter.io/local_auth');
+    final messenger =
+        TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+    messenger.setMockMethodCallHandler(
+      channel,
+      (call) async =>
+          call.method == 'getAvailableBiometrics' ? <String>[] : supported,
+    );
+    addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
+  }
+
+  for (final (damaged, supported, expected) in [
+    (true, true, AppLockMode.biometric),
+    (true, false, AppLockMode.disabled),
+    (false, true, AppLockMode.disabled),
+  ]) {
+    test(
+      'device authentication available=$supported, settings reset=$damaged',
+      () async {
+        deviceAuthentication(supported);
+        await File(
+          '${root.path}/shared_preferences.json',
+        ).writeAsString(damaged ? '{' : '{}');
+        SharedPreferences.resetStatic();
+        DesktopPreferences.register();
+        final prefs = await SharedPreferences.getInstance();
+        expect(prefs.settingsLost, damaged);
+        final cold = ProviderContainer.test();
+        await waitForStartupAppLock(cold);
+        expect(cold.read(appLockSettingsProvider).mode, expected);
+        expect(
+          cold.read(isAppLockedProvider),
+          expected != AppLockMode.disabled,
+        );
+        expect(prefs.containsKey('app_lock_mode'), isFalse);
+        if (expected == AppLockMode.biometric) {
+          final lock = cold.read(appLockServiceProvider.notifier);
+          expect(await lock.unlock(biometricAuthenticated: true), isTrue);
+          await lock.setMode(AppLockMode.disabled);
+          await prefs.reload();
+          expect(prefs.getInt('app_lock_mode'), AppLockMode.disabled.index);
+          final next = ProviderContainer.test();
+          await waitForStartupAppLock(next);
+          expect(next.read(isAppLockedProvider), isFalse);
+        }
+      },
+    );
+  }
+
+  group('database directory at startup', () {
+    late Directory data;
+    late SharedPreferences preferences;
+    final storage = SecureStorageService();
+    late List<String> logs;
+
+    setUp(() async {
+      preferences = await SharedPreferences.getInstance();
+      data = await AppDirectories.getDatabaseDirectory();
+      await storage.saveAppLockPinVerifier('123456');
+      await storage.writeAppLockPinThrottle(
+        failedAttempts: 3,
+        nextAllowedAt: DateTime.utc(2030),
+      );
+      logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+    });
+
+    Future<void> expectDrain() async {
+      const codec = StandardMethodCodec();
+      final reply = await TestDefaultBinaryMessengerBinding
+          .instance
+          .defaultBinaryMessenger
+          .handlePlatformMessage(
+            hermesBackgroundSendChannel.name,
+            codec.encodeMethodCall(const MethodCall('drain')),
+            null,
+          );
+      expect(codec.decodeEnvelope(reply!), isTrue);
+    }
+
+    test(
+      'a late PIN read lets background startup continue before setup',
+      () async {
+        final reply = firstPinRead = Completer<void>();
+        final file = await File('${root.path}/send.log').create();
+        final cold = process(
+          backgroundLogger: AppLogger.forTesting(logFile: file),
+        );
+        final owner = StartupWaitController();
+        addTearDown(() async {
+          if (!reply.isCompleted) reply.complete();
+          owner.dispose();
+          await close(cold);
+        });
+
+        await clearPreviousInstallPin(
+          preferences,
+        ).timeout(InteractionBudgets.storage + const Duration(seconds: 2));
+        expect(firstPinRead, isNull);
+        expect(
+          logs.where(
+            (line) =>
+                line.contains('timedOut=true') && line.contains('app_lock_pin'),
+          ),
+          hasLength(1),
+        );
+        await owner.wait(
+          'local_data',
+          () => startup.initializeStartupLocalDataIdentity(
+            cold,
+            allowPersistedFallback: false,
+            allowBackgroundRecovery: true,
+          ),
+        );
+        cold.read(hermesBackgroundSendProvider);
+        await expectDrain();
+
+        final slow = Completer<void>();
+        owner.addListener(() {
+          if (owner.state == StartupWaitState.slow && !slow.isCompleted) {
+            slow.complete();
+          }
+        });
+        final lock = owner.wait(
+          'app_lock',
+          () => waitForStartupAppLock(cold),
+          within: const Duration(milliseconds: 100),
+        );
+        await slow.future.timeout(const Duration(seconds: 3));
+        expect(cold.read(isAppLockResolvedProvider), isFalse);
+        reply.complete();
+        await lock.timeout(const Duration(seconds: 3));
+        expect(cold.read(isAppLockedProvider), isFalse);
+        expect(await storage.hasAppLockPinVerifier(), isFalse);
+        expect(await storage.readAppLockPinThrottle(), isNull);
+
+        final service = cold.read(appLockServiceProvider.notifier);
+        expect(await service.setPin('654321', forSetup: true), isTrue);
+        await service.setMode(AppLockMode.pin);
+        final next = ProviderContainer.test();
+        await waitForStartupAppLock(next);
+        expect(
+          await next
+              .read(appLockServiceProvider.notifier)
+              .unlock(pin: '654321'),
+          isTrue,
+        );
+      },
+    );
+
+    test('headless send registers despite a PIN read error', () async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final file = await File('${root.path}/send.log').create();
+      final headless = ProviderContainer.test(
+        overrides: [
+          databaseProvider.overrideWithValue(db),
+          hermesBackgroundSendPlatformProvider.overrideWithValue(
+            TargetPlatform.android,
+          ),
+          hermesBackgroundSendLoggerProvider.overrideWithValue(
+            AppLogger.forTesting(logFile: file),
+          ),
+        ],
+      );
+      refused = ('read', 'app_lock_pin_verifier_v1');
+      await clearPreviousInstallPin(preferences);
+      expect(headless.exists(appLockServiceProvider), isFalse);
+      headless.read(hermesBackgroundSendProvider);
+      await expectLater(
+        waitForStartupAppLock(headless),
+        throwsA(isA<SecureStorageException>()),
+      );
+      await expectDrain();
+    });
+
+    testWidgets('a new installation opens after creating its first database', (
+      tester,
+    ) async {
+      final first = process();
+      await tester.runAsync(() async {
+        await clearPreviousInstallPin(preferences);
+        expect(first.exists(appLockServiceProvider), isFalse);
+        await boot(first);
+        await waitForStartupAppLock(first);
+        expect(await (await AppDatabase.getDatabaseFile()).exists(), isTrue);
+        expect(first.read(appLockSettingsProvider).mode, AppLockMode.disabled);
+        expect(await storage.hasAppLockPinVerifier(), isFalse);
+        expect(await storage.readAppLockPinThrottle(), isNull);
+        expect(
+          logs.where((line) => line.contains('clear_previous_install_pin')),
+          hasLength(1),
+        );
+      });
+      await tester.pumpWidget(
+        MaterialApp(
+          home: LockOverlay(
+            locked: first.read(isAppLockedProvider),
+            lock: (_) => const Text('PIN'),
+            child: const Text('Home'),
+          ),
+        ),
+      );
+      expect(find.text('PIN'), findsNothing);
+      expect(find.text('Home'), findsOneWidget);
+      await tester.runAsync(() => close(first));
+    });
+
+    Future<void> expectPinRetained() async {
+      final cold = ProviderContainer.test();
+      await waitForStartupAppLock(cold);
+      expect(cold.read(appLockSettingsProvider).mode, AppLockMode.pin);
+      expect(cold.read(isAppLockedProvider), isTrue);
+      expect(await storage.hasAppLockPinVerifier(), isTrue);
+      expect((await storage.readAppLockPinThrottle())?.failedAttempts, 3);
+    }
+
+    test('device authentication keeps the PIN and delay', () async {
+      deviceAuthentication(true);
+      SharedPreferences.resetStatic();
+      DesktopPreferences.register();
+      final saved = await SharedPreferences.getInstance();
+      await saved.setInt('app_lock_mode', AppLockMode.pin.index);
+      final first = process();
+      await boot(first);
+      await insertTestConversation(first.read(databaseProvider), title: 'kept');
+      await close(first);
+
+      final file = File('${root.path}/shared_preferences.json');
+      await file.writeAsString('{', flush: true);
+      SharedPreferences.resetStatic();
+      DesktopPreferences.register();
+      final recovered = await SharedPreferences.getInstance();
+      expect(await File('${file.path}.unreadable').readAsString(), '{');
+      expect(recovered.settingsLost, isTrue);
+      expect(jsonDecode(await file.readAsString()), {
+        'flutter.$desktopSettingsLostKey': true,
+      });
+
+      var now = DateTime.utc(2030).subtract(const Duration(seconds: 5));
+      final cold = process(clock: () => now);
+      addTearDown(() => close(cold));
+      await clearPreviousInstallPin(recovered);
+      expect(logs, isNot(contains(contains('clear_previous_install_pin'))));
+      await boot(cold);
+      await waitForStartupAppLock(cold);
+      expect(cold.read(appLockSettingsProvider).mode, AppLockMode.pin);
+      expect(cold.read(isAppLockedProvider), isTrue);
+      final lock = cold.read(appLockServiceProvider.notifier);
+      expect(await lock.unlock(pin: '123456'), isFalse);
+      final delay = await storage.readAppLockPinThrottle();
+      expect(delay?.failedAttempts, 3);
+      expect(delay?.nextAllowedAt, DateTime.utc(2030));
+      now = DateTime.utc(2030);
+      expect(await lock.unlock(pin: '123456'), isTrue);
+      expect(cold.read(isAppLockedProvider), isFalse);
+      final db = cold.read(databaseProvider);
+      expect((await db.select(db.conversations).get()).single.title, 'kept');
+    });
+
+    test('a saved mode skips cleanup even with an empty directory', () async {
+      await preferences.setInt('app_lock_mode', AppLockMode.pin.index);
+      await clearPreviousInstallPin(preferences);
+      await expectPinRetained();
+    });
+
+    for (final name in [
+      'chatapp.sqlite',
+      'chatapp.account.${LocalDataIdentity.authenticated('other').namespace}.sqlite',
+      'chatapp.sqlite-wal',
+      'chatapp.sqlite.restore-staged',
+      'chatapp.sqlite.restore-rollback',
+      'chatapp.sqlite.restore-journal.1',
+      'chatapp.sqlite.set-aside.json',
+      'set-aside/previous/chatapp.sqlite',
+    ]) {
+      test('keeps the device PIN with $name', () async {
+        await File('${data.path}/$name').create(recursive: true);
+        await clearPreviousInstallPin(preferences);
+        await expectPinRetained();
+      });
+    }
+
+    test('directory errors preserve the PIN', () async {
+      await data.delete();
+      await File(data.path).create();
+      await clearPreviousInstallPin(preferences);
+      expect(
+        logs,
+        contains(contains('storage.secure_storage_key_check.degraded')),
+      );
+      await expectPinRetained();
+    });
+
+    for (final (key, restart) in [
+      ('app_lock_pin_throttle_v1', false),
+      ('app_lock_pin_verifier_v1', false),
+      ('app_lock_pin_verifier_v1', true),
+    ]) {
+      test('finish cleanup at $key (restart $restart)', () async {
+        refused = ('delete', key);
+        await clearPreviousInstallPin(preferences);
+        expect(await storage.hasAppLockPinVerifier(), isTrue);
+        expect(
+          logs,
+          contains(contains('storage.secure_storage_key_check.degraded')),
+        );
+        refused = null;
+        if (restart) {
+          SharedPreferences.resetStatic();
+          await clearPreviousInstallPin(await SharedPreferences.getInstance());
+        }
+        await File('${data.path}/chatapp.sqlite').create();
+        final cold = ProviderContainer.test();
+        await waitForStartupAppLock(cold);
+        expect(cold.read(isAppLockedProvider), isFalse);
+        expect(await storage.hasAppLockPinVerifier(), isFalse);
+        expect(await storage.readAppLockPinThrottle(), isNull);
+      });
+    }
+  });
 
   testWidgets('normal first run and second cold launch keep the same guest', (
     tester,
@@ -153,6 +514,90 @@ void main() {
       await close(second);
     });
   });
+
+  for (final damage in ['empty', 'truncated', 'binary']) {
+    testWidgets('$damage desktop settings allow chats and a clean restart', (
+      tester,
+    ) async {
+      await tester.runAsync(() async {
+        final first = process();
+        await boot(first);
+        await insertTestConversation(
+          first.read(databaseProvider),
+          title: 'kept',
+        );
+        final savedKey = secure[keyName()];
+        await close(first);
+
+        final file = File('${root.path}/shared_preferences.json');
+        final bytes = switch (damage) {
+          'empty' => <int>[],
+          'binary' => [0xff, 0x80],
+          _ => utf8.encode('{"flutter.analytics_enabled":true,'),
+        };
+        await file.writeAsBytes(bytes);
+        final logs = <String>[];
+        AppLogger.instance.installSessionSink(logs.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        final temp = File('${file.path}.tmp');
+        await temp.writeAsString('{"flutter.analytics_enabled":true}');
+        var reports = 0;
+        for (final restarted in [false, true]) {
+          SharedPreferences.setMockInitialValues({});
+          DesktopPreferences.register();
+          final analytics = AnalyticsService(
+            emitRemotely: true,
+            rpc: (_, _) async {
+              reports++;
+              return 'recorded';
+            },
+            authBootstrap: () async => null,
+          );
+          final cold = process();
+          try {
+            await analytics.bootstrapAuth();
+            expect(analytics.telemetryChoice, TelemetryChoiceState.unanswered);
+            expect(analytics.isEnabled, isFalse);
+            expect(await boot(cold), const LocalDataIdentity.guest());
+            await analytics.initialize();
+            await analytics.logEvent('app_started');
+            await analytics.flushForTesting();
+            expect(analytics.telemetryChoice, TelemetryChoiceState.unanswered);
+            expect(analytics.isEnabled, isFalse);
+            expect(
+              await cold.read(onboardingCompletedProvider.future),
+              restarted,
+            );
+            if (!restarted) {
+              await cold
+                  .read(onboardingNotifierProvider.notifier)
+                  .completeOnboarding();
+            }
+            expect(
+              cold.read(localDataPartitionAccessProvider),
+              LocalDataPartitionAccess.ready,
+            );
+            final db = cold.read(databaseProvider);
+            expect(
+              (await db.select(db.conversations).get()).single.title,
+              'kept',
+            );
+            expect(secure[keyName()], savedKey);
+          } finally {
+            analytics.dispose();
+            await close(cold);
+          }
+        }
+        expect(reports, 0);
+        expect(temp.existsSync(), isFalse);
+        expect(
+          logs.where((line) => line.contains('reason=invalid_preferences')),
+          hasLength(1),
+        );
+        expect(await File('${file.path}.unreadable').readAsBytes(), bytes);
+      });
+    });
+  }
 
   for (final savedKey in [false, true]) {
     testWidgets('saved finish, no database, key persisted=$savedKey resumes', (
@@ -313,6 +758,7 @@ void main() {
     );
     await tester.pump(const Duration(seconds: 6));
     await tester.pumpAndSettle();
+    expect(find.text('Nothing has been deleted'), findsOneWidget);
     expect(find.text('Try again'), findsOneWidget);
     expect(attempts, 1);
     await tester.tap(find.byKey(const ValueKey('startup_retry')));

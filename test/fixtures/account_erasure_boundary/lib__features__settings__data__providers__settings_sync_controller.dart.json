@@ -1,7 +1,7 @@
 {
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._initializeAndStoreEncryptionIdentity#1": {
     "member": "_resumePendingEncryptionIdentity",
-    "digest": "6d924a76543aa636721d7ed91e90af937bba3c1fd021175c24f6ce8a3f8f2bc2",
+    "digest": "8da8d65ae60ec9e90f49375575bbe796ea1619263caae0b7f8984a761b03b23d",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._initializeAndStoreEncryptionIdentity#2": {
@@ -10,28 +10,33 @@
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._resumePendingAnonymousEncryptionSetup#1": {
-    "member": "_resumePendingEncryptionIdentity",
-    "digest": "d516d9cace3a20772b4a4bf312150eb14ea29df4ae72b2704062dbb809bf81c4",
+    "member": "setSyncEnabled",
+    "digest": "a593ee708eb277d1d61ea5decdc7f1da69bd57d9788f3a8770547e09f9a489ec",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._resumePendingAnonymousEncryptionSetup#2": {
+    "member": "_resumePendingEncryptionIdentity",
+    "digest": "7d3f44591c1b1eccb924ed0fb039c86d93120f6234690964b90a6adf6dd5bde0",
+    "classifications": []
+  },
+  "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._resumePendingAnonymousEncryptionSetup#3": {
     "member": "_initializeAndStoreEncryptionIdentity",
-    "digest": "a4c3ad0fbbf142f54f2ba8b4141accb5cb1ca4eb7676de3eb0d81ac0a0cb97eb",
+    "digest": "23a7c60cfddc9d5b770ca312d6f301bb34bef5c0f24cd5b68f0ff1774e2cf54b",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._resumePendingEncryptionIdentity#1": {
     "member": "retryPendingEncryptionIdentity",
-    "digest": "fdb9106b8b4a21fef43cf39295d453f0a15e8203a5746d93a55106989eb2c9ec",
+    "digest": "95f23903d187e23bb386d0b1602d7cc1d76f40be4acba9dc07854e0a54cabfda",
     "classifications": []
   },
-  "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._runPendingAnonymousEncryptionSetup#1": {
+  "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._runAnonymousSetup#1": {
     "member": "_resumePendingAnonymousEncryptionSetup",
-    "digest": "fac2f56de7aa130404e277e19007bd0b009628b81e72af05a44d9cb33be8692e",
+    "digest": "89cf63998c438941e321a2fdb26e807b61bd11273f168bf17add086104e53823",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController._storeCurrentEncryptionIdentity#1": {
     "member": "storeEncryptionIdentity",
-    "digest": "e58c5a1b346393847d946a96d7e7d152c7fe89fb495546844745525338f95c0d",
+    "digest": "271ffcd2df504512b00bc1e01ea848740f63a31e9c317e16e0d992df26960f6f",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.applyGenerationCloudWins#1": {
@@ -43,57 +48,57 @@
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.completeLocalAccountReset#1": {
     "member": "setSyncEnabled",
-    "digest": "419fac711a859fa72bd2520026ede6467fc066ab6aa612237a1aa36df99c5dc0",
+    "digest": "5f4b0e06cb8122465dd81bf17c5ff6cec456b2996dbec16267550369cfb1a0ce",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.getCloudAccountState#1": {
     "member": "getCloudAccountState",
-    "digest": "339b79a87073ee4ceb83271935e77c946d0237a6d99e4bc56a77477e805f97ed",
+    "digest": "c8cbbae22134914819b417a8c4c7bf8f6eaf3ff21d074c5f949c9637476682ff",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.initializeAndStoreEncryptionIdentity#1": {
     "member": "_initializeAndStoreEncryptionIdentity",
-    "digest": "856d7a216f361878c9f0220da6b3119e4b452ea6de88fc8c473c1e18fd1bdb7b",
+    "digest": "b7014ddc025d15a844d3d98b7b41b4c8f69de11c35be7253a371729e973870c0",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.resumePendingAnonymousEncryptionSetup#1": {
-    "member": "_runPendingAnonymousEncryptionSetup",
-    "digest": "903d7e5d5eb0d78af1b0eb76815ab3bd48ba03ee11a5247e43d72717d5fa4e6d",
+    "member": "_runAnonymousSetup",
+    "digest": "1b1b9b6f10aa4ea3d570743572011d4a994207cf1a28b65f2f620c9dc18db339",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.resumePendingEncryptionIdentity#1": {
     "member": "_resumePendingEncryptionIdentity",
-    "digest": "1a70923961b3222f132fd375399d3d1c7e214fe09bb70feadeb21b78b1caed3c",
+    "digest": "5ddfba2f17fedd3f908bb0034436561562e28dd4d330ee73b204f1b9b3497bc8",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.setAttachmentSyncEnabled#1": {
     "member": "setAttachmentSyncEnabled",
-    "digest": "f9198193189711f22aef36f02351485a96fd2c0f2a09c47ca37b377e22dbe806",
+    "digest": "3328ddbff0594e6fcf51a755635f1be7f592f9723f62072ebe12e14a755b493a",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.setSyncEnabled#1": {
     "member": "setSyncEnabled",
-    "digest": "f9481ee53e7e399e8b9834ab5a7efe729fafdbd5a3ac82ef74dd93bcb2861865",
+    "digest": "97ee9b1cd5ad7604d12dacc1b1c327c58a98ccebb9544a880d90a4507771fd0c",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.stagePendingAnonymousEncryptionSetup#1": {
     "member": "writePendingAnonymousAccountSetup",
-    "digest": "8c6047c55178a2e0ddbdafe26fd983e5d329eb77448d53c1b9c5f3d19fc0e20f",
+    "digest": "e681aa06ff034d95835e3a8c9d7614b34c67f23f93620fdcbae9ce7e99923545",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.storeCurrentEncryptionIdentity#1": {
     "member": "_storeCurrentEncryptionIdentity",
-    "digest": "92369afa4c7b219cbf720716e0731c51c332a98075dbd30399031eb05084b4d3",
+    "digest": "0d74c9f93117fbe441ae7942684b3c46384bb75c15cc9ad6bac4884b9dccc9a7",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SettingsSyncController.storeEncryptionIdentity#1": {
     "member": "storeEncryptionIdentity",
-    "digest": "9e072440ddca766b629def8e019cc2395667cc67cebeff3fd67d614ac3bc49c0",
+    "digest": "ab744a57e7a6a2ab4c2316a9183ce9e5dc73da52c8c0ea843c8c86b6ff34c9a4",
     "classifications": []
   },
   "lib/features/settings/data/providers/settings_sync_controller.dart#SyncUnlockController.completeVerifiedUnlock#1": {
     "member": "setSyncEnabled",
-    "digest": "282eef9487b95723efe0d8f39ceca8bfcb141297bc224ec6ffdf960aa58e1fa3",
+    "digest": "5a60f3540e21ee03dc864c3cfb7a97748cf28cb4301daea27ad797b16addc72c",
     "classifications": []
   }
 }

@@ -122,6 +122,7 @@ class PostSyncHooks {
   final SyncAuthService _auth;
   final SyncHealthMonitor _healthMonitor;
 
+  final Future<void> Function()? _requireSyncOn;
   Future<void> Function()? _onSyncComplete;
   DateTime? _lastQueueCleanupAt;
 
@@ -132,8 +133,10 @@ class PostSyncHooks {
     required SyncQueueManager queueManager,
     required SyncAuthService auth,
     required SyncHealthMonitor healthMonitor,
+    Future<void> Function()? requireSyncOn,
     SyncTimeouts timeouts = const SyncTimeouts(),
   }) : _timeouts = timeouts,
+       _requireSyncOn = requireSyncOn,
        _db = db,
        _supabase = supabase,
        _state = state,
@@ -168,6 +171,7 @@ class PostSyncHooks {
   /// retryable client state cannot be presented as a subscription denial.
   Future<SyncResult> finalize(SyncRunSummary summary) async {
     summary.attachmentCycle.requireSuccessful();
+    await _requireSyncOn?.call();
     // Reset failed decryption attempts on successful sync
     // (if we got here without encryption errors, passphrase is correct)
     if (summary.totalPulled > 0) {
@@ -281,6 +285,8 @@ class PostSyncHooks {
     }
 
     final repairRequiredCount = await _queueManager.getRepairRequiredCount();
+    // The settings above take a while; "off" must not end as "complete".
+    await _requireSyncOn?.call();
     _setFinalStatus(
       summary,
       remainingWork,

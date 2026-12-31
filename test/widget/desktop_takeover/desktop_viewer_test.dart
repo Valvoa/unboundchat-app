@@ -8,6 +8,7 @@ import 'package:unboundchat/features/desktop_takeover/domain/desktop_viewer.dart
 import 'viewer_fixture.dart';
 import 'package:unboundchat/features/desktop_takeover/presentation/desktop_viewer_screen.dart';
 import 'package:unboundchat/l10n/app_localizations.dart';
+import 'package:unboundchat/shared/widgets/open_rail/open_corner.dart';
 
 Future<void> pumpFrames(WidgetTester tester) async {
   // The approval surface has a deliberate ambient loop. Advance through the
@@ -141,6 +142,24 @@ void main() {
     await pumpFrames(tester);
     expect(viewer.releases, 1);
   });
+  testWidgets('confirmation buttons are reachable with large text on a phone', (
+    tester,
+  ) async {
+    final viewer = Viewer()..set(DesktopViewerState.watch);
+    addTearDown(viewer.dispose);
+    await host(tester, viewer, size: const Size(360, 640), scale: 2);
+    await tester.ensureVisible(find.text('Take over'));
+    await tester.tap(find.text('Take over'));
+    await pumpFrames(tester);
+    await tester.drag(find.byType(OpenCornerBox).last, const Offset(0, -900));
+    await pumpFrames(tester);
+    final confirm = find.text('Take over').last;
+    expect(tester.getRect(confirm).bottom, lessThan(616));
+    await tester.tap(confirm.hitTestable());
+    await pumpFrames(tester);
+    expect(viewer.approvals, 1);
+  });
+
   testWidgets('Tab and Enter open confirmation; Escape keeps Watch', (
     tester,
   ) async {

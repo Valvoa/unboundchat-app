@@ -14,6 +14,7 @@ import 'package:nm/nm.dart';
 import 'package:unboundchat/shared/providers/connectivity_provider.dart';
 import 'package:unboundchat/shared/providers/connectivity_monitor.dart';
 import 'package:unboundchat/services/sync/supabase_connectivity_service.dart';
+import '../../../helpers/controlled_deadline_clock.dart';
 import '../../../helpers/service_failure_logs.dart';
 
 class _Connectivity extends Fake implements SupabaseConnectivityService {}
@@ -701,88 +702,124 @@ void main() {
     },
   );
 
-  for (final platformStatus in [NetworkStatus.offline]) {
-    test(
-      'offline snapshot recovers without a platform event: $platformStatus',
-      () async {
-        final logs = captureServiceFailureLogs();
-        var checks = 0;
-        final container = ProviderContainer(
-          overrides: [
-            platformConnectivityStreamProvider.overrideWith(
-              (_) => Stream.value(platformStatus),
-            ),
-            connectivityCheckProvider.overrideWithValue(() async {
-              checks++;
-              return checks == 1 ? NetworkStatus.offline : NetworkStatus.online;
-            }),
-          ],
-        );
-        addTearDown(container.dispose);
-        final sub = container.listen(connectivityStreamProvider, (_, _) {});
-        addTearDown(sub.close);
-        await Future<void>.delayed(const Duration(milliseconds: 30));
-        expect(
-          container.read(connectivityStreamProvider).asData?.value,
-          NetworkStatus.offline,
-        );
-        await Future<void>.delayed(const Duration(milliseconds: 3100));
-        expect(
-          container.read(connectivityStreamProvider).asData?.value,
-          NetworkStatus.online,
-        );
-        expect(checks, greaterThanOrEqualTo(2));
-        expect(
-          logs.any(
-            (line) =>
-                line.contains('event=api.connectivity_offline.degraded') &&
-                line.contains(
-                  'source=${platformStatus == NetworkStatus.offline ? 'platform_stream' : 'startup'}',
-                ),
-          ),
-          isTrue,
-        );
-        expect(
-          logs.any(
-            (line) =>
-                line.contains('event=api.connectivity_offline.ok') &&
-                line.contains('source=offline_timer') &&
-                line.contains('durationMs='),
-          ),
-          isTrue,
-        );
-      },
-    );
-  }
-  test('connected platform recovers after one failed snapshot', () async {
-    var checks = 0;
-    final container = ProviderContainer(
-      overrides: [
-        platformConnectivityStreamProvider.overrideWith(
-          (_) => Stream.value(NetworkStatus.online),
-        ),
-        connectivityCheckProvider.overrideWithValue(() async {
-          checks++;
-          return checks == 2 ? NetworkStatus.offline : NetworkStatus.online;
-        }),
-      ],
-    );
-    addTearDown(container.dispose);
-    final sub = container.listen(connectivityStreamProvider, (_, _) {});
-    addTearDown(sub.close);
-    await Future<void>.delayed(const Duration(milliseconds: 30));
-    await container.read(connectivityMonitorProvider).refresh('send');
-    await Future<void>.delayed(const Duration(milliseconds: 30));
+  Future<void> advanceToRetry(
+    ControlledDeadlineClock clock,
+    ProviderContainer container,
+    int Function() probeCount,
+  ) async {
+    const tick = Duration(milliseconds: 1);
+    final initialChecks = probeCount();
+    expect(ConnectivityMonitor.retryInterval, const Duration(seconds: 3));
+    clock.elapse(ConnectivityMonitor.retryInterval - tick);
+    await Future<void>.delayed(Duration.zero);
+    expect(probeCount(), initialChecks);
     expect(
       container.read(connectivityStreamProvider).asData?.value,
       NetworkStatus.offline,
     );
-    await Future<void>.delayed(const Duration(milliseconds: 3100));
+    clock.elapse(tick);
+    await Future<void>.delayed(Duration.zero);
+    expect(probeCount(), initialChecks + 1);
     expect(
       container.read(connectivityStreamProvider).asData?.value,
       NetworkStatus.online,
     );
-    expect(checks, 3);
+    // Keep the original observation window after the retry fires.
+    clock.elapse(const Duration(milliseconds: 100));
+    await Future<void>.delayed(Duration.zero);
+    expect(probeCount(), initialChecks + 1);
+  }
+
+  for (final platformStatus in [NetworkStatus.offline]) {
+    test(
+      'offline snapshot recovers without a platform event: $platformStatus',
+      () async {
+        final clock = ControlledDeadlineClock();
+        await clock.run(() async {
+          final logs = captureServiceFailureLogs();
+          var checks = 0;
+          final container = ProviderContainer(
+            overrides: [
+              platformConnectivityStreamProvider.overrideWith(
+                (_) => Stream.value(platformStatus),
+              ),
+              connectivityCheckProvider.overrideWithValue(() async {
+                checks++;
+                return checks == 1
+                    ? NetworkStatus.offline
+                    : NetworkStatus.online;
+              }),
+            ],
+          );
+          addTearDown(container.dispose);
+          final sub = container.listen(connectivityStreamProvider, (_, _) {});
+          addTearDown(sub.close);
+          await Future<void>.delayed(Duration.zero);
+          expect(
+            container.read(connectivityStreamProvider).asData?.value,
+            NetworkStatus.offline,
+          );
+          await advanceToRetry(clock, container, () => checks);
+          expect(
+            container.read(connectivityStreamProvider).asData?.value,
+            NetworkStatus.online,
+          );
+          expect(checks, greaterThanOrEqualTo(2));
+          expect(
+            logs.any(
+              (line) =>
+                  line.contains('event=api.connectivity_offline.degraded') &&
+                  line.contains(
+                    'source=${platformStatus == NetworkStatus.offline ? 'platform_stream' : 'startup'}',
+                  ),
+            ),
+            isTrue,
+          );
+          expect(
+            logs.any(
+              (line) =>
+                  line.contains('event=api.connectivity_offline.ok') &&
+                  line.contains('source=offline_timer') &&
+                  line.contains('durationMs='),
+            ),
+            isTrue,
+          );
+        });
+      },
+    );
+  }
+  test('connected platform recovers after one failed snapshot', () async {
+    final clock = ControlledDeadlineClock();
+    await clock.run(() async {
+      var checks = 0;
+      final container = ProviderContainer(
+        overrides: [
+          platformConnectivityStreamProvider.overrideWith(
+            (_) => Stream.value(NetworkStatus.online),
+          ),
+          connectivityCheckProvider.overrideWithValue(() async {
+            checks++;
+            return checks == 2 ? NetworkStatus.offline : NetworkStatus.online;
+          }),
+        ],
+      );
+      addTearDown(container.dispose);
+      final sub = container.listen(connectivityStreamProvider, (_, _) {});
+      addTearDown(sub.close);
+      await Future<void>.delayed(Duration.zero);
+      await container.read(connectivityMonitorProvider).refresh('send');
+      await Future<void>.delayed(Duration.zero);
+      expect(
+        container.read(connectivityStreamProvider).asData?.value,
+        NetworkStatus.offline,
+      );
+      await advanceToRetry(clock, container, () => checks);
+      expect(
+        container.read(connectivityStreamProvider).asData?.value,
+        NetworkStatus.online,
+      );
+      expect(checks, 3);
+    });
   });
 
   test(

@@ -17,6 +17,7 @@ class SyncHero extends StatefulWidget {
     required this.busy,
     required this.status,
     this.onSyncNow,
+    this.showAccountScope = false,
     super.key,
   });
 
@@ -24,6 +25,7 @@ class SyncHero extends StatefulWidget {
   final bool busy;
   final String status;
   final VoidCallback? onSyncNow;
+  final bool showAccountScope;
 
   @override
   State<SyncHero> createState() => _SyncHeroState();
@@ -125,6 +127,15 @@ class _SyncHeroState extends State<SyncHero>
                     : const Icon(AppIcons.sync, size: 16),
                 label: Text(widget.busy ? l10n.syncing : l10n.syncNow),
               ),
+              if (widget.showAccountScope && !widget.enabled) ...[
+                const SizedBox(height: AppSpacing.s),
+                Text(
+                  l10n.legacyGuestWorkspaceSyncAccountScope,
+                  style: AppTypography.supporting.copyWith(
+                    color: c.textTertiary,
+                  ),
+                ),
+              ],
             ],
           ],
         ),

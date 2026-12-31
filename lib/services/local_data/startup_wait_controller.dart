@@ -36,6 +36,8 @@ final class StartupWaitController extends ChangeNotifier {
       ? (_error as DatabaseEncryptionException).reason.token
       : _error is LoggableError
       ? (_error as LoggableError).errorCode
+      : _recovery?.state.accountDeletionStarted == true
+      ? AppErrorCode.accountDeletionFailed
       : AppErrorCode.startupFailed;
 
   /// The startup future can still be waiting after recovery has settled.

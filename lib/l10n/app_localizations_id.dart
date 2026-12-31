@@ -3994,6 +3994,14 @@ class AppLocalizationsId extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIBADI';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Dengan Pro, data akun ini disinkronkan secara otomatis, termasuk obrolan, proyek, keterampilan, memori, file ruang kerja, pengaturan, kunci API, dan lainnya. Gambar dan file yang dilampirkan ke obrolan hanya disinkronkan jika Anda juga mengaktifkan “Sinkronkan Lampiran”. Salinan yang disimpan di ruang kerja obrolan dan proyek tetap disinkronkan meski opsi ini dinonaktifkan. Konten dienkripsi di perangkat ini sebelum diunggah. Catatan penggunaan dan biaya tidak dienkripsi. Jika opsi ini tetap nonaktif, sinkronisasi baru dimulai saat Anda menekan “Sinkronkan Sekarang” atau masuk lagi ke akun ini.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Sinkronkan akun ini dengan Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Membuat akun dengan email akan membuat akun terpisah. Akun anonim ini dan datanya tetap dapat diakses dengan frasa pemulihan Anda di perangkat ini atau perangkat lain.';
 
@@ -5963,7 +5971,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Menonaktifkan sinkronisasi lampiran akan menghapus semua lampiran Anda dari cloud. Pesan Anda akan tetap disinkronkan. Ini tidak dapat dibatalkan.';
+      'Jika Anda menonaktifkan opsi ini, gambar dan file yang dilampirkan ke pesan Anda akan dihapus dari cloud. Semua yang ada di ruang kerja obrolan dan proyek tetap di sana, termasuk salinan lampiran tersebut. Selama Sinkronisasi Cloud aktif, file dan salinan baru di ruang kerja tetap diunggah setelah isinya dienkripsi. Pesan Anda juga akan tetap disinkronkan. Tindakan ini tidak dapat dibatalkan.';
 
   @override
   String get deleteBackup => 'Hapus Cadangan';
@@ -8683,6 +8691,10 @@ class AppLocalizationsId extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Menekan “Sinkronkan Sekarang” akan mengaktifkan Sinkronisasi Cloud untuk seluruh akun ini, termasuk obrolan, proyek, keterampilan, memori, file ruang kerja, pengaturan, kunci API, dan lainnya. Konten dienkripsi di perangkat ini sebelum diunggah. Catatan penggunaan dan biaya tidak dienkripsi.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Data yang diimpor disimpan secara lokal. Sinkronkan sekarang ke ruang kerja cloud terenkripsi milik akun ini?';
 
@@ -9593,6 +9605,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Tidak perlu akun untuk memulai.';
 
   @override
+  String get onboardingOpenSource =>
+      'Sumber terbuka. Lihat kode atau ikut berkontribusi.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Halaman $current dari $total';
   }
@@ -9646,6 +9662,19 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Kunci API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Kode adalah teks yang menjadi bahan pembuatan aplikasi. Kini siapa pun dapat melihat cara kerja aplikasi, melaporkan masalah, atau membantu memperbaikinya. Obrolan Anda tidak termasuk di dalamnya, dan Anda tidak perlu melakukan apa pun.';
+
+  @override
+  String get openSourceNewsCode => 'Lihat kode';
+
+  @override
+  String get openSourceNewsHelp => 'Cara membantu';
+
+  @override
+  String get openSourceNewsTitle => 'Kode UnboundChat kini terbuka untuk umum';
 
   @override
   String openSourceUrl(String url) {
@@ -13309,6 +13338,9 @@ class AppLocalizationsId extends AppLocalizations {
       'Putar isyarat audio untuk kirim, terima, dan tindakan lainnya';
 
   @override
+  String get sourceCode => 'Kode sumber';
+
+  @override
   String get sourceLabel => 'Sumber';
 
   @override
@@ -13528,6 +13560,10 @@ class AppLocalizationsId extends AppLocalizations {
   String get startupStartFresh => 'Mulai baru di perangkat ini…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat tidak dapat membuka data lokal akun ini.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Semua yang ada dalam cadangan: pulihkan di $settings › $backup';
   }
@@ -13544,6 +13580,10 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Mulai dari awal';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Penyimpanan kunci di perangkat ini rusak. Anda akan keluar dari akun dan harus memasukkan kembali kunci API yang tersimpan. File lama tetap disimpan.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13735,7 +13775,7 @@ class AppLocalizationsId extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Sertakan gambar dan file dalam sinkronisasi';
+      'Sinkronkan gambar dan file dalam pesan Anda';
 
   @override
   String get syncBackToPassphrase => 'Kembali ke frasa sandi';

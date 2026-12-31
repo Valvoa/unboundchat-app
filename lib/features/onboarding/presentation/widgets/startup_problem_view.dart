@@ -6,6 +6,7 @@ import '../../../../core/config/app_icons.dart';
 import '../../../../core/config/platform_ui.dart';
 import '../../../../core/config/spacing.dart';
 import '../../../../core/config/typography.dart';
+import '../../../../core/errors/exceptions.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../shared/widgets/open_rail/kit/cta_button.dart';
 import '../../../../shared/widgets/open_rail/open_corner.dart';
@@ -175,10 +176,15 @@ class StartupProblemView extends StatelessWidget {
         style: AppTypography.stubBody.copyWith(color: c.textSecondary),
       ),
       const SizedBox(height: 16),
-      _StartupFact(
-        title: l.startupNothingDeleted,
-        subtitle: lostKey ? l.startupLostKeyFact : l.startupFailedFact,
-      ),
+      if (code == AppErrorCode.accountDeletionFailed ||
+          code == AppErrorCode.localAccountDeletionCutoverFailed ||
+          code == AppErrorCode.remoteAccountDeletionPending)
+        Text(l.syncAccountWipeHandlingFailed, style: AppTypography.stubBody)
+      else
+        _StartupFact(
+          title: l.startupNothingDeleted,
+          subtitle: lostKey ? l.startupLostKeyFact : l.startupFailedFact,
+        ),
       if (restartRequired) ...[
         if (_isIos(context)) ...[
           const SizedBox(height: 12),

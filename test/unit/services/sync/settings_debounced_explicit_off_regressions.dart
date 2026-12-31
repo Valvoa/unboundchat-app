@@ -270,4 +270,73 @@ void _registerDebouncedConsentRegressions() {
       }
     });
   }
+
+  for (final unreadable in [false, true]) {
+    test('settings after the one being sent stay here '
+        'unreadable=$unreadable', () async {
+      final db = createTestDatabase();
+      addTearDown(db.close);
+      final settings = _MockSettingsSyncService();
+      final keys = _MockApiKeySyncService();
+      final storage = MockSecureStorageService();
+      var on = true;
+      when(() => storage.read('sync_enabled')).thenAnswer((_) async {
+        if (!on && unreadable) throw StateError('fixture keyring');
+        return '$on';
+      });
+      when(
+        keys.pushApiKeysWithResult,
+      ).thenAnswer((_) async => ApiKeyPushResult.unchanged);
+      when(settings.pullModelSettings).thenAnswer((_) async => null);
+      when(settings.pullWebSearchSettings).thenAnswer((_) async => null);
+      when(settings.pullHelperModelSettings).thenAnswer((_) async => null);
+      when(settings.pullChatRetentionSettings).thenAnswer((_) async => null);
+      when(settings.pullSystemPrompts).thenAnswer((_) async => null);
+      when(() => settings.pushWebSearchSettings(any())).thenAnswer((_) async {
+        on = false;
+        return true;
+      });
+      when(
+        () => settings.pushHelperModelSettings(any()),
+      ).thenAnswer((_) async => true);
+      when(
+        () => settings.pushChatRetentionSettings(any()),
+      ).thenAnswer((_) async => true);
+      when(
+        () => settings.pushSystemPrompts(any()),
+      ).thenAnswer((_) async => true);
+      final container = ProviderContainer(
+        overrides: [
+          secureStorageProvider.overrideWithValue(storage),
+          settingsSyncServiceProvider.overrideWithValue(settings),
+          apiKeySyncServiceProvider.overrideWithValue(keys),
+          systemPromptRepositoryProvider.overrideWithValue(
+            SystemPromptRepository(db),
+          ),
+          syncAccessProvider.overrideWithValue(true),
+          syncIdentityGuardProvider.overrideWithValue(
+            SyncIdentityGuard(
+              identity: LocalDataIdentity.authenticated('user-1'),
+              currentSupabaseUserId: () => 'user-1',
+            ),
+          ),
+        ],
+      );
+      addTearDown(container.dispose);
+      final orchestrator = container.read(settingsSyncOrchestratorProvider);
+
+      final stopped = await orchestrator.syncAllSettings();
+
+      verify(() => settings.pushWebSearchSettings(any())).called(1);
+      verifyNever(() => settings.pushHelperModelSettings(any()));
+      verifyNever(() => settings.pushChatRetentionSettings(any()));
+      verifyNever(() => settings.pushSystemPrompts(any()));
+      expect(stopped.success, !unreadable);
+
+      on = true;
+      expect((await orchestrator.syncAllSettings()).success, isTrue);
+      verify(() => settings.pushHelperModelSettings(any())).called(1);
+      verify(() => settings.pushChatRetentionSettings(any())).called(1);
+    });
+  }
 }

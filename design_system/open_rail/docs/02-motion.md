@@ -9,6 +9,8 @@ Easing names:
 
 Durations use the `AppMotion` tokens where they exist. Anything else is listed as a literal.
 
+The open-corner pixels, ambient field and floating logo share one window clock that runs for six seconds after a screen or card appears or returns, the app or window comes forward, the pointer enters the window, a press, scroll or keystroke occurs, or a reply starts or ends. Each occasion extends motion without resetting the picture, with a 900 ms ease-out to rest, all three corner pixels still visible, and a 400 ms ease-in from the same positions on waking.
+
 **Reduced motion (applies to every row):**
 - Durations become 0.
 - Particles (burst, trail, rain) are not spawned.
@@ -24,7 +26,7 @@ In Flutter, read `MediaQuery.of(context).disableAnimations` once in a `MotionPol
 |---|---|---|---|
 | A1 | **Rail draw** | First appearance of an intro logo: onboarding (all sizes), first view of the list or sidebar header, empty-state logos | Each of the 7 rail stroke layers animates dash offset 1 → 0 with the path length normalised to 1. **1000ms out.** All layers run in sync |
 | A2 | **Pixel pop** | Same as A1 | Each pixel group (sorted order *i*, see `logo-geometry.json`) goes from opacity 0, translate(−60, +60) in artwork units, scale 0 about its own centre, to identity. **550ms spring, delay 600ms + i×38ms.** 24 pixels, so the last starts at ~1.47s |
-| A3 | **Alive float** | Large logos: onboarding art (300px), lock screen, stubs, pull indicator | Each pixel loops translate (0,0) → (+12, −16) → (0,0) in artwork units. **6000ms easeInOut, infinite**, phase offset −0.41s×i. When A2 is also active, the float starts 2s later with the same phase |
+| A3 | **Alive float** | Large logos: onboarding art (300px), lock screen, stubs, pull indicator | Each pixel loops translate (0,0) → (+12, −16) → (0,0) in artwork units. **6000ms easeInOut, while the clock runs**, phase offset −0.41s×i. When A2 is also active, the float starts 2s later with the same phase |
 | A4 | **Hop** | Single click or tap on an interactive logo | Pixels jump translate(+28, −40) at 40% and settle. **600ms spring, stagger 18ms×i** |
 | A5 | **Replay** | Double-click an interactive logo, or Motion lab | Re-runs A1 and A2 |
 | A6 | **Scatter (egg)** | Press and hold an interactive logo for **600ms** | Every pixel gets a random translate in [−450, 450] per axis and a random rotation in ±110°. It moves over **1000ms spring**, holds, and after **1500ms** returns over another 1000ms spring. The loops (A3/A4) are suspended while scattered. Also fires burst C1 (n 22, spread size×1.4, max 6px) at the logo centre |
@@ -35,7 +37,7 @@ Interactive logos (A4–A6) are the list header, the sidebar header, the collaps
 
 | # | Name | Trigger | Spec |
 |---|---|---|---|
-| B1 | **Open corner, rest** | Always | Border drawn on all sides except a `gap`×`gap` square at the top-trailing corner. The three gap pixels float: translate (0,0) → (+3, −3) → (0,0) over **5000ms easeInOut, infinite**, phases 0 / −1.6s / −3.2s |
+| B1 | **Open corner, rest** | Always | Border drawn on all sides except a `gap`×`gap` square at the top-trailing corner. The three gap pixels float: translate (0,0) → (+3, −3) → (0,0) over **5000ms easeInOut, while the clock runs**, phases 0 / −1.6s / −3.2s |
 | B2 | **Open corner, focus/hot** | Composer focused, pending approval card, "hot" surfaces | `gap` animates 22 → 30 (**320ms out**). Border color goes `borderStrong` → `accentBorder` (**120ms**). Pixel opacity goes to 1. Reverse on blur |
 | B3 | **Rail grow** | An item becomes selected, active or hovered (desktop) | 3px bar at the start edge, inset 8 top/bottom, radius 3 on the end side. scaleY 0 → 1 about its centre, **320ms spring** |
 | B4 | **Rail spark** | Same as B3 (selected rows only) | A 3×3 accent square starts at the rail top (y 4) and moves (+12, −10) while fading 1 → 0. **800ms out, delay 120ms**, once |

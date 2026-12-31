@@ -1,7 +1,12 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:io';
 
 import 'package:battery_plus/battery_plus.dart';
+// ignore: depend_on_referenced_packages
+import 'package:battery_plus_platform_interface/battery_plus_platform_interface.dart';
+// ignore: depend_on_referenced_packages
+import 'package:dbus/dbus.dart';
 import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/widgets.dart';
@@ -10,6 +15,21 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:unboundchat/core/config/interaction_budgets.dart';
 import 'package:unboundchat/services/battery/battery_service.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
+// ignore: depend_on_referenced_packages
+import 'package:upower/upower.dart';
+
+import '../../../helpers/fake_upower_bus.dart';
+
+/// Waits for [reached] instead of a fixed time, so a busy machine is only slow.
+Future<void> _until(bool Function() reached) async {
+  final elapsed = Stopwatch()..start();
+  while (!reached()) {
+    if (elapsed.elapsed > const Duration(seconds: 10)) {
+      throw StateError('The expected state was not reached');
+    }
+    await Future<void>.delayed(const Duration(milliseconds: 20));
+  }
+}
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -277,6 +297,365 @@ void main() {
     expect(zoneErrors, isEmpty);
     slow.dispose();
   });
+
+  test('a Linux desktop without a battery has none, a laptop follows its '
+      'battery', () async {
+    final bus = await FakeUPowerBus.start(battery: false);
+    final before = await bus.connections();
+    final zoneErrors = <Object>[];
+    final desktop = BatteryService();
+    addTearDown(desktop.dispose);
+    final started = Completer<void>();
+    runZonedGuarded(
+      () => unawaited(desktop.initialize().then(started.complete)),
+      (error, _) => zoneErrors.add(error),
+    );
+    await started.future;
+    await desktop.getBatteryInfo();
+    expect(desktop.lastKnownInfo.isAvailable, isFalse);
+    expect(desktop.lastKnownInfo.level, isNull);
+    expect(desktop.lastKnownInfo.shouldSkipAttachmentSync, isFalse);
+    expect(desktop.lastKnownInfo.shouldReduceSyncAggressiveness, isFalse);
+    expect(logs.where((line) => line.contains('event=performance.battery_')), [
+      allOf(
+        contains('event=performance.battery_initialization.observed'),
+        contains('available=false'),
+        contains('reason=no_battery'),
+      ),
+    ]);
+    // The change listener connects on its own; its connection ends the setup.
+    await bus.settle(before + 1);
+
+    // No poll runs in this time: the change signal alone brings the battery.
+    Future<BatteryInfo> next(bool available) => desktop.changes
+        .firstWhere((info) => info.isAvailable == available)
+        .timeout(const Duration(seconds: 5));
+    await bus.insertBattery(5);
+    final inserted = await next(true);
+    expect(inserted.level, 5);
+    expect(inserted.shouldSkipAttachmentSync, isTrue);
+    expect(inserted.shouldReduceSyncAggressiveness, isTrue);
+
+    await bus.removeBattery();
+    final removed = await next(false);
+    expect(removed.level, isNull);
+    expect(removed.shouldSkipAttachmentSync, isFalse);
+    expect(zoneErrors, isEmpty);
+    expect(logs.join('\n'), isNot(contains('.degraded')));
+  }, skip: Platform.isWindows ? 'needs a unix socket' : false);
+
+  for (final (platform, powerStatusReadable, quiet) in [
+    (TargetPlatform.windows, true, true),
+    (TargetPlatform.windows, false, false),
+    (TargetPlatform.android, true, false),
+  ]) {
+    testWidgets('${platform.name}: a refused level with a '
+        '${powerStatusReadable ? 'readable' : 'failed'} power status is '
+        '${quiet ? 'no battery' : 'a failure'}', (tester) async {
+      debugDefaultTargetPlatformOverride = platform;
+      messenger.setMockMethodCallHandler(methods, (call) async {
+        // The Windows plugin gives both calls this text; the code is the
+        // last thread error and proves nothing.
+        if (call.method == 'getBatteryLevel' ||
+            (call.method == 'isInBatterySaveMode' && !powerStatusReadable)) {
+          throw PlatformException(
+            code: '1008',
+            message: 'GetSystemPowerStatus() failed',
+          );
+        }
+        return call.method == 'isInBatterySaveMode' ? false : 'unknown';
+      });
+      await service.initialize();
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(minutes: 1));
+      }
+      expect(service.lastKnownInfo.isAvailable, isFalse);
+      final log = logs.join('\n');
+      expect(
+        'performance.battery_info_update.degraded'.allMatches(log),
+        hasLength(quiet ? 0 : 4),
+      );
+      expect('reason=no_battery'.allMatches(log), hasLength(quiet ? 1 : 0));
+      service.dispose();
+      debugDefaultTargetPlatformOverride = null;
+    });
+  }
+
+  test(
+    'every ended watch closes its bus connection',
+    () async {
+      final bus = await FakeUPowerBus.start();
+      final before = await bus.connections();
+      final zoneErrors = <Object>[];
+      final finished = Completer<void>();
+      runZonedGuarded(() {
+        unawaited(
+          () async {
+            for (var cycle = 0; cycle < 3; cycle++) {
+              final watching = BatteryService();
+              await watching.initialize();
+              await bus.settle(before + 1);
+              expect(watching.lastKnownInfo.level, 55);
+
+              await bus.leave();
+              await watching.getBatteryInfo();
+              expect(watching.lastKnownInfo.isAvailable, isFalse);
+              await bus.comeBack();
+              await watching.getBatteryInfo();
+              expect(watching.lastKnownInfo.level, 55);
+
+              BatteryService.suspendForEngineRetirement();
+              await bus.settle(before);
+              BatteryService.resumeAfterEngineReattach();
+              await bus.settle(before + 1);
+
+              watching.dispose();
+              await bus.settle(before);
+            }
+          }().whenComplete(finished.complete),
+        );
+      }, (error, _) => zoneErrors.add(error));
+      await finished.future;
+      expect(zoneErrors, isEmpty);
+      expect(logs.join('\n'), isNot(contains('.degraded')));
+    },
+    skip: Platform.isWindows ? 'needs a unix socket' : false,
+  );
+
+  test(
+    'a watch that fails to start closes its bus connection',
+    () async {
+      final bus = await FakeUPowerBus.start();
+      final before = await bus.connections();
+      // The query's two clients are answered, then the service is gone.
+      bus.leaveBeforeClient(3);
+      final racing = BatteryService();
+      await racing.initialize();
+      await _until(() => logs.join('\n').contains('reason=service_absent'));
+      await bus.settle(before);
+      expect(racing.lastKnownInfo.level, 55);
+      racing.dispose();
+    },
+    skip: Platform.isWindows ? 'needs a unix socket' : false,
+  );
+
+  group('without a Linux battery service', () {
+    late List<Object> zoneErrors;
+    setUp(() => zoneErrors = []);
+
+    Iterable<String> batteryLogs() =>
+        logs.where((line) => line.contains('event=performance.battery_'));
+
+    /// Starts [target] and leaves escaped errors in [zoneErrors].
+    Future<void> start(BatteryService target) {
+      final started = Completer<void>();
+      runZonedGuarded(
+        () => unawaited(target.initialize().then(started.complete)),
+        (error, _) => zoneErrors.add(error),
+      );
+      return started.future;
+    }
+
+    for (final hasBus in [true, false]) {
+      test(
+        'the real plugin on a ${hasBus ? 'bus without UPower' : 'missing bus'} '
+        'gives one quiet event',
+        () async {
+          final directory = Directory.systemTemp.createTempSync('battery-bus-');
+          addTearDown(() => directory.deleteSync(recursive: true));
+          var address = DBusAddress.unix(path: '${directory.path}/missing');
+          if (hasBus) {
+            final server = DBusServer();
+            addTearDown(server.close);
+            address = await server.listenAddress(
+              DBusAddress.unix(path: '${directory.path}/bus'),
+            );
+          }
+          final clients = <_BusClient>[];
+          final previous = BatteryPlatform.instance;
+          addTearDown(() => BatteryPlatform.instance = previous);
+          BatteryPlatform.instance = BatteryPlusLinuxPlugin()
+            ..createClient = () {
+              final client = _BusClient(DBusClient(address));
+              clients.add(client);
+              return client;
+            };
+          final absent = BatteryService();
+          addTearDown(absent.dispose);
+
+          await start(absent);
+          await absent.getBatteryInfo();
+          await _until(
+            () =>
+                clients.length == 2 &&
+                clients.every((client) => client.closed == hasBus) &&
+                batteryLogs().isNotEmpty,
+          );
+
+          expect(zoneErrors, isEmpty);
+          expect(absent.lastKnownInfo.isAvailable, isFalse);
+          expect(absent.lastKnownInfo.shouldSkipAttachmentSync, isFalse);
+          expect(batteryLogs(), [
+            allOf(
+              contains('event=performance.battery_initialization.observed'),
+              contains('available=false'),
+              contains('reason=service_absent'),
+            ),
+          ]);
+          // Closing a client that never got a socket would never finish.
+          expect(clients, hasLength(2));
+          for (final client in clients) {
+            expect(client.closed, hasBus);
+          }
+          for (final client in clients) {
+            if (hasBus) await client.bus.close();
+          }
+        },
+        skip: Platform.isWindows ? 'needs a unix socket' : false,
+      );
+    }
+
+    testWidgets('a service that appears later is used from the next poll', (
+      tester,
+    ) async {
+      final battery = _ScriptedBattery()..queryError = _serviceUnknown();
+      final late = BatteryService(battery: battery);
+      unawaited(start(late));
+      await tester.pump();
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pump(const Duration(minutes: 1));
+      expect(late.lastKnownInfo.isAvailable, isFalse);
+      expect(battery.listens, 0);
+      expect(batteryLogs(), hasLength(1));
+
+      battery.queryError = null;
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pump();
+      expect(late.lastKnownInfo.level, 55);
+      expect(battery.listens, 1);
+
+      battery.level = 7;
+      battery.changes.add(BatteryState.discharging);
+      await tester.pump();
+      expect(late.lastKnownInfo.shouldSkipAttachmentSync, isTrue);
+      expect(zoneErrors, isEmpty);
+      late.dispose();
+    });
+
+    testWidgets('a service that disappears is one quiet event', (tester) async {
+      final battery = _ScriptedBattery();
+      final leaving = BatteryService(battery: battery);
+      unawaited(start(leaving));
+      await tester.pump();
+      expect(leaving.lastKnownInfo.level, 55);
+      logs.clear();
+
+      battery.queryError = _serviceUnknown();
+      battery.changes.addError(_serviceUnknown());
+      for (var i = 0; i < 3; i++) {
+        await tester.pump(const Duration(minutes: 1));
+      }
+      expect(leaving.lastKnownInfo.isAvailable, isFalse);
+      expect(batteryLogs(), [
+        allOf(
+          contains('event=performance.battery_state.observed'),
+          contains('reason=service_absent'),
+        ),
+      ]);
+      expect(zoneErrors, isEmpty);
+      leaving.dispose();
+    });
+
+    testWidgets('a change stream that leaks the absence is opened again', (
+      tester,
+    ) async {
+      final battery = _ScriptedBattery()..listenLeak = _serviceUnknown();
+      final racing = BatteryService(battery: battery);
+      unawaited(start(racing));
+      await tester.pump();
+      expect(zoneErrors, isEmpty);
+      expect(batteryLogs().join('\n'), isNot(contains('.degraded')));
+      expect(
+        batteryLogs().where((line) => line.contains('reason=service_absent')),
+        hasLength(1),
+      );
+
+      battery.listenLeak = null;
+      await tester.pump(const Duration(minutes: 1));
+      await tester.pump();
+      expect(battery.listens, 2);
+      expect(battery.changes.hasListener, isTrue);
+      racing.dispose();
+    });
+
+    testWidgets('an unexpected change stream failure stays visible', (
+      tester,
+    ) async {
+      final battery = _ScriptedBattery()..listenLeak = StateError('dbus');
+      final broken = BatteryService(battery: battery);
+      unawaited(start(broken));
+      await tester.pump();
+      expect(zoneErrors, isEmpty);
+      expect(
+        batteryLogs().where(
+          (line) =>
+              line.contains('event=performance.battery_state_stream.degraded'),
+        ),
+        [contains('errorType=StateError')],
+      );
+      expect(broken.lastKnownInfo.level, 55);
+      broken.dispose();
+    });
+  });
+}
+
+DBusServiceUnknownException _serviceUnknown() => DBusServiceUnknownException(
+  DBusMethodErrorResponse('org.freedesktop.DBus.Error.ServiceUnknown'),
+);
+
+class _BusClient extends UPowerClient {
+  _BusClient(this.bus) : super(bus: bus);
+
+  final DBusClient bus;
+  bool closed = false;
+
+  @override
+  Future<void> close() {
+    closed = true;
+    return super.close();
+  }
+}
+
+/// A battery whose query and change stream fail on demand. [listenLeak] escapes
+/// into the listening zone, as from the Linux plugin's unawaited connect.
+class _ScriptedBattery implements Battery {
+  Object? queryError;
+  Object? listenLeak;
+  int level = 55;
+  int listens = 0;
+  late final changes = StreamController<BatteryState>.broadcast(
+    onListen: () {
+      listens++;
+      if (listenLeak case final error?) {
+        unawaited(Future<void>.error(error));
+      }
+    },
+  );
+
+  @override
+  Future<int> get batteryLevel async {
+    if (queryError case final error?) throw error;
+    return level;
+  }
+
+  @override
+  Future<BatteryState> get batteryState async => BatteryState.discharging;
+
+  @override
+  Future<bool> get isInBatterySaveMode async => false;
+
+  @override
+  Stream<BatteryState> get onBatteryStateChanged => changes.stream;
 }
 
 /// A battery whose platform side never answers, as on Linux without a system

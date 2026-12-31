@@ -117,6 +117,10 @@ void main() {
         encryptedFingerprint.toString(),
       );
     },
+    // Under a second of work, but its durable SQLite writes wait for the disk:
+    // a merge-gate host was measured standing almost still for 33 seconds
+    // here, and a scenario file is never retried.
+    timeout: const Timeout(Duration(seconds: 90)),
   );
 
   test(

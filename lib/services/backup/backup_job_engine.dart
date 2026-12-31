@@ -27,6 +27,7 @@ import 'backup_encryption_service.dart';
 import 'backup_file_service.dart';
 import 'backup_job_context.dart';
 import 'backup_models.dart';
+import 'backup_retention.dart';
 import 'backup_blob.dart';
 import 'backup_storage_capacity.dart';
 import 'backup_media_stream_codec.dart';

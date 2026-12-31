@@ -95,6 +95,17 @@ final freeTierOpenRouterServiceProvider =
           !BackendBuildProfile.selected.isConfigured) {
         return (service: null, availability: FreeTierAvailability.unavailable);
       }
+      final backoff = ref.watch(
+        freeTierRetryBackoffProvider('catalog_service'),
+      );
+      final scheduleRetry = backoff.retryForBuild(
+        ref,
+        phase: 'catalog_service',
+        retry: () {
+          ref.invalidate(freeTierStatusProvider);
+          ref.invalidateSelf();
+        },
+      );
       final reason = await ref.watch(
         freeTierCatalogAvailabilityReasonProvider.selectAsync(
           (reason) => reason,
@@ -104,9 +115,6 @@ final freeTierOpenRouterServiceProvider =
         return (service: null, availability: FreeTierAvailability.unavailable);
       }
       final identity = ref.watch(localDataIdentityProvider);
-      final backoff = ref.watch(
-        freeTierRetryBackoffProvider('catalog_service'),
-      );
       try {
         // No API key — check if free tier is available
         final status = await bounded(
@@ -184,14 +192,7 @@ final freeTierOpenRouterServiceProvider =
             error: error,
           );
         }
-        backoff.schedule(
-          ref,
-          phase: 'catalog_service',
-          retry: () {
-            ref.invalidate(freeTierStatusProvider);
-            ref.invalidateSelf();
-          },
-        );
+        scheduleRetry();
         return (service: null, availability: FreeTierAvailability.unknown);
       }
     });

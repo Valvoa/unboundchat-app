@@ -20,7 +20,9 @@ import '../../l10n/app_localizations.dart';
 import '../../services/logging/app_logger.dart';
 import '../../services/logging/log_events.dart';
 import '../../services/logging/log_fields.dart';
+import '../../services/subscription/subscription_providers.dart';
 import '../../services/sync/sync_providers.dart';
+import '../providers/connectivity_provider.dart';
 import '../providers/pending_identity_action.dart';
 import 'app_feedback.dart';
 import 'upgrade_gate.dart';
@@ -125,7 +127,26 @@ Future<void> installRecoveredSyncKey(
     };
     if (!context.mounted || accountChanged()) return;
     if (expectedSalt == null) {
-      _logRecoveryKeyObserved('recovery_key_not_applicable');
+      if (accountState != SyncCloudAccountState.current &&
+          accountState != SyncCloudAccountState.setupRequired) {
+        _logRecoveryKeyObserved('recovery_key_not_applicable');
+        return;
+      }
+      // Another device may still be waiting for its Guest decision.
+      await settings.stagePendingAnonymousEncryptionSetup(
+        email: email,
+        password: password,
+        salt: salt,
+        syncChosen: true,
+      );
+      if (!context.mounted || accountChanged()) return;
+      ref.invalidate(hasPendingAnonymousSetupProvider);
+      _logRecoveryKeyObserved('recovery_key_staged');
+      if (guestSyncAllowed(ref) &&
+          ref.read(syncAccessProvider) &&
+          ref.read(isOnlineProvider)) {
+        await settings.resumePendingAnonymousEncryptionSetup();
+      }
       return;
     }
     if (!listEquals(expectedSalt, salt)) {
@@ -286,8 +307,7 @@ Future<void> _continuePendingIdentityAction(
         return;
       }
     } else {
-      // Billing must be able to establish Pro before sync profile creation.
-      // Leave the durable encryption setup for the existing Cloud Sync resumer.
+      // The shell resumes the staged setup when billing grants sync access.
       AppLogger.instance.event(
         LogEvents.uiAnonymousSetupObserved,
         fields: {'phase': LogValue.token('sync_deferred_for_billing')},
@@ -322,6 +342,37 @@ Future<void> _continuePendingIdentityAction(
   }
 }
 
+// A restart or later Pro purchase can leave only the durable setup.
+final _stagedSetupProvider = FutureProvider.autoDispose
+    .family<bool, LocalDataIdentity>((ref, identity) async {
+      final controller = ref.read(settingsSyncControllerProvider);
+      final previous = controller.activeAnonymousSetup;
+      if (previous != null) {
+        // A new connection, entitlement or Guest answer can arrive before
+        // the old request fails. Its success still satisfies this watcher.
+        try {
+          return await previous;
+        } catch (_) {
+          // The controller reported the failure. Only the current watcher
+          // may spend the new opportunity, once, on a fresh attempt.
+          if (!ref.mounted ||
+              ref.isPaused ||
+              ref.read(localDataIdentityProvider) != identity ||
+              ref.read(pendingIdentityAuthenticatedUserIdProvider) !=
+                  identity.userId ||
+              ref.read(localDataPartitionAccessProvider) !=
+                  LocalDataPartitionAccess.ready ||
+              ref.read(localDataSyncConfirmationProvider).isRequired ||
+              !ref.read(isAnonymousSyncAccountProvider) ||
+              !ref.read(syncAccessProvider) ||
+              !ref.read(isOnlineProvider)) {
+            rethrow;
+          }
+        }
+      }
+      return controller.resumePendingAnonymousEncryptionSetup();
+    }, retry: (_, _) => null);
+
 /// Resumes identity-dependent UI work after the account partition is ready.
 class PendingIdentityActionResumer extends ConsumerStatefulWidget {
   const PendingIdentityActionResumer({super.key, required this.child});
@@ -334,14 +385,17 @@ class PendingIdentityActionResumer extends ConsumerStatefulWidget {
 }
 
 class _PendingIdentityActionResumerState
-    extends ConsumerState<PendingIdentityActionResumer> {
+    extends ConsumerState<PendingIdentityActionResumer>
+    with WidgetsBindingObserver {
   PendingIdentityAction? _scheduledAction;
+  LocalDataIdentity? _setupHandoff;
   _RecoveryPromptHold? _recoveryHold;
   final _guestChoice = ValueNotifier<GuestChoiceOutcome?>(null);
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     // The offer below reports while building, so rebuild after that frame.
     _guestChoice.addListener(
       () => WidgetsBinding.instance.addPostFrameCallback((_) {
@@ -352,13 +406,50 @@ class _PendingIdentityActionResumerState
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _recoveryHold?.retire();
     _guestChoice.dispose();
     super.dispose();
   }
 
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state != AppLifecycleState.resumed || !mounted) return;
+    final identity = ref.read(localDataIdentityProvider);
+    final setup = _stagedSetupProvider(identity);
+    if (_setupHandoff == identity) {
+      // Recheck the same eligibility gates as a reconnect.
+      setState(() => _setupHandoff = null);
+    } else if (ref.exists(setup) && ref.read(setup).hasError) {
+      ref.invalidate(setup);
+    }
+  }
+
+  bool _needsSetup(PendingIdentityAction action) =>
+      action.anonymousAccountEmail != null && action.requiresAnonymousSyncSetup;
+
   bool _guestChoiceOpen(PendingIdentityAction action, LocalDataIdentity id) =>
-      action.waitsForGuestChoice(id) && _guestChoice.value?.identity != id;
+      action.waitsForGuestChoice(id)
+      ? _guestChoice.value?.identity != id
+      : _needsSetup(action) && !_canResume(id);
+
+  bool _canResume(LocalDataIdentity id) =>
+      _guestChoice.value == (identity: id, failed: false) &&
+      !ref.read(localDataSyncConfirmationProvider).isRequired;
+
+  void _watchStagedSetup(LocalDataIdentity identity) {
+    if (ref.read(localDataPartitionAccessProvider) ==
+            LocalDataPartitionAccess.ready &&
+        _canResume(identity) &&
+        ref.watch(isAnonymousSyncAccountProvider) &&
+        ref.watch(syncAccessProvider) &&
+        ref.watch(isOnlineProvider)) {
+      if (_setupHandoff != identity) ref.watch(_stagedSetupProvider(identity));
+    } else {
+      // Losing connectivity or entitlement re-arms a failed handoff.
+      _setupHandoff = null;
+    }
+  }
 
   void _updateRecoveryHold(PendingIdentityAction? waiting) {
     final hold = _recoveryHold;
@@ -371,7 +462,8 @@ class _PendingIdentityActionResumerState
 
   /// Whether [claimed] may go on. A recovery leaves nothing, neither its API key
   /// nor its purchase, to another account that signed in meanwhile.
-  bool _beginRecovery(PendingIdentityAction claimed) {
+  bool _beginHandoff(PendingIdentityAction claimed, LocalDataIdentity id) {
+    if (_needsSetup(claimed)) _setupHandoff = id;
     if (!claimed.anonymousAccountRecovery) return true;
     _recoveryHold?.claim();
     if (!claimed.isForAnonymousAccount(ref.read(currentUserProvider)?.email)) {
@@ -393,6 +485,8 @@ class _PendingIdentityActionResumerState
     final access = ref.watch(localDataPartitionAccessProvider);
     final identity = ref.watch(localDataIdentityProvider);
     ref.watch(pendingIdentityAuthenticatedUserIdProvider);
+    ref.watch(localDataSyncConfirmationProvider);
+    if (action == null) _watchStagedSetup(identity);
     final waits = action?.waitsForGuestChoice(identity) ?? false;
     _updateRecoveryHold(waits ? action : null);
 
@@ -424,7 +518,7 @@ class _PendingIdentityActionResumerState
           if (identical(_scheduledAction, action)) _scheduledAction = null;
           return;
         }
-        if (!_beginRecovery(claimed)) return;
+        if (!_beginHandoff(claimed, currentIdentity)) return;
         final apiKeyProvider = claimed.inFlightApiKeyProvider;
         final applied = await _applyInFlightApiKey(ref, claimed);
         if (!applied || !context.mounted) claimed.clearRecoveryCredentials();
@@ -448,6 +542,8 @@ class _PendingIdentityActionResumerState
           return;
         }
         try {
+          if (currentIdentity != ref.read(localDataIdentityProvider)) return;
+          if (_guestChoiceOpen(claimed, currentIdentity)) return;
           await ref.read(pendingIdentityActionContinuationProvider)(
             context,
             ref,

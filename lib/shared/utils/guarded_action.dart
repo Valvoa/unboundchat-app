@@ -44,6 +44,7 @@ Future<T?> runGuardedAction<T>(
   String Function(AppLocalizations l10n)? retryLabel,
   Future<void> Function()? onRetry,
   bool silent = false,
+  bool localOnly = false,
 }) async {
   if (!context.mounted) return null;
   setBusy?.call(true);
@@ -53,6 +54,7 @@ Future<T?> runGuardedAction<T>(
       Future<T>.sync(action),
       within: within,
       onTimeout: event,
+      localOnly: localOnly,
       fields: fields,
     );
 
@@ -60,7 +62,11 @@ Future<T?> runGuardedAction<T>(
     // no longer deliverable, but nothing failed — log it as an observation and
     // return null without showing feedback on a dead context.
     if (!context.mounted) {
-      AppLogger.instance.event(LogEvents.uiActionAbandoned, fields: fields);
+      AppLogger.instance.event(
+        LogEvents.uiActionAbandoned,
+        localOnly: localOnly,
+        fields: fields,
+      );
       return null;
     }
     return result;

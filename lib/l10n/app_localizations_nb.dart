@@ -4014,6 +4014,14 @@ class AppLocalizationsNb extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVAT';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Med Pro synkroniseres dataene på denne kontoen automatisk. Det omfatter samtaler, prosjekter, ferdigheter, minner, arbeidsområdefiler, innstillinger, API-nøkler og mer. Bilder og filer som er lagt ved i samtaler, synkroniseres bare hvis du også slår på «Synkroniser vedlegg». Kopier som er lagret i arbeidsområdene for samtaler og prosjekter, synkroniseres også uten denne innstillingen. Innholdet krypteres på denne enheten før opplasting. Opplysninger om bruk og kostnader krypteres ikke. Hvis du lar dette valget være slått av, starter synkroniseringen først når du trykker på «Synkroniser nå» eller logger på denne kontoen igjen.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Synkroniser denne kontoen med Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Når du oppretter en e-postkonto, opprettes en separat konto. Denne anonyme kontoen og dataene forblir tilgjengelige med gjenopprettingsfrasen på denne eller en annen enhet.';
 
@@ -5984,7 +5992,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Å slå av vedleggssynkronisering vil slette alle vedleggene dine fra skyen. Meldingene dine forblir synkronisert. Dette kan ikke angres.';
+      'Hvis du slår av dette, slettes bilder og filer som er lagt ved i meldingene dine, fra skyen. Alt i arbeidsområdene for samtaler og prosjekter blir værende der, også kopier av disse vedleggene. Så lenge Skysynkronisering er slått på, lastes nye filer og kopier i arbeidsområdene fortsatt opp med kryptert innhold. Meldingene dine synkroniseres også fortsatt. Dette kan ikke angres.';
 
   @override
   String get deleteBackup => 'Slett sikkerhetskopi';
@@ -8728,6 +8736,10 @@ class AppLocalizationsNb extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Når du trykker på «Synkroniser nå», slår du på Skysynkronisering for hele denne kontoen, inkludert samtaler, prosjekter, ferdigheter, minner, arbeidsområdefiler, innstillinger, API-nøkler og mer. Innholdet krypteres på denne enheten før opplasting. Opplysninger om bruk og kostnader krypteres ikke.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'De importerte dataene er lagret lokalt. Vil du synkronisere dem med denne kontoens krypterte skyområde nå?';
 
@@ -9641,6 +9653,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'Du trenger ingen konto for å begynne.';
 
   @override
+  String get onboardingOpenSource => 'Åpen kildekode. Se koden eller bli med.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Side $current av $total';
   }
@@ -9694,6 +9709,19 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API-nøkkel';
+
+  @override
+  String get openSourceNewsBody =>
+      'Dette er teksten appen er bygget av. Alle kan nå se hvordan appen fungerer, rapportere et problem eller hjelpe til med å forbedre den. Samtalene dine er ikke en del av koden, og du trenger ikke å gjøre noe.';
+
+  @override
+  String get openSourceNewsCode => 'Se koden';
+
+  @override
+  String get openSourceNewsHelp => 'Slik kan du hjelpe';
+
+  @override
+  String get openSourceNewsTitle => 'Koden til UnboundChat er nå offentlig';
 
   @override
   String openSourceUrl(String url) {
@@ -13376,6 +13404,9 @@ class AppLocalizationsNb extends AppLocalizations {
       'Spill av lydsignaler for send, motta og andre handlinger';
 
   @override
+  String get sourceCode => 'Kildekode';
+
+  @override
   String get sourceLabel => 'Kilde';
 
   @override
@@ -13597,6 +13628,10 @@ class AppLocalizationsNb extends AppLocalizations {
   String get startupStartFresh => 'Start på nytt på denne enheten…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat kan ikke åpne de lokale dataene til denne kontoen.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Alt i en sikkerhetskopi: gjenopprett det i $settings › $backup';
   }
@@ -13613,6 +13648,10 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Start på nytt';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Nøkkellageret på denne enheten er skadet. Du blir logget ut og må skrive inn de lagrede API-nøklene på nytt. Den gamle filen beholdes.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13804,7 +13843,7 @@ class AppLocalizationsNb extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Inkluder bilder og filer i synkronisering';
+      'Synkroniser bilder og filer i meldingene dine';
 
   @override
   String get syncBackToPassphrase => 'Tilbake til passfrasen';

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import 'dart:async';
 import 'dart:ui' as ui;
 import 'package:unboundchat/l10n/app_localizations_en.dart';
 
@@ -40,6 +41,82 @@ void main() {
     ]) {
       expect(runtimeFaultLabel(l10n, code), l10n.unknownError, reason: code);
     }
+  });
+
+  testWidgets('paused run detail cannot arm a timer after invalidation', (
+    tester,
+  ) async {
+    await SettlementTimerProbe(tester.pump).run((clock) async {
+      final pending = Completer<List<AgentTraceRecord>>();
+      final reader = _Reader([])..pending = pending;
+      final visible = ValueNotifier(true);
+      addTearDown(visible.dispose);
+      await tester.pumpWidget(
+        createTestApp(
+          overrides: [agentTraceReaderProvider.overrideWithValue(reader)],
+          child: ValueListenableBuilder<bool>(
+            valueListenable: visible,
+            builder: (_, enabled, child) =>
+                TickerMode(enabled: enabled, child: child!),
+            child: const RuntimeRunProblems(runId: 'live', active: true),
+          ),
+        ),
+      );
+      final container = ProviderScope.containerOf(
+        tester.element(find.byType(RuntimeRunProblems)),
+        listen: false,
+      );
+      final provider = container
+          .allProviders()
+          .map((entry) => entry.provider)
+          .whereType<FutureProvider<List<AgentTraceRecord>>>()
+          .single;
+      visible.value = false;
+      await tester.pump();
+      container.invalidate(provider);
+      pending.complete([]);
+      await tester.idle();
+      expect(reader.requested, ['live']);
+      expect(
+        clock.pendingTimers.where(
+          (timer) => timer.duration == const Duration(seconds: 2),
+        ),
+        isEmpty,
+      );
+
+      visible.value = true;
+      await tester.pumpAndSettle();
+      expect(reader.requested, hasLength(2));
+      await clock.elapse(const Duration(seconds: 2));
+      await tester.pumpAndSettle();
+      expect(reader.requested, hasLength(3));
+      await tester.pumpWidget(const SizedBox.shrink());
+      await clock.elapse(const Duration(seconds: 3));
+      expect(reader.requested, hasLength(3));
+      expect(tester.takeException(), isNull);
+    });
+  });
+
+  testWidgets('closing run detail during a read leaves no refresh timer', (
+    tester,
+  ) async {
+    final pending = Completer<List<AgentTraceRecord>>();
+    final reader = _Reader([])..pending = pending;
+    await tester.pumpWidget(
+      createTestApp(
+        overrides: [agentTraceReaderProvider.overrideWithValue(reader)],
+        child: const Scaffold(
+          body: RuntimeRunProblems(runId: 'live', active: true),
+        ),
+      ),
+    );
+    expect(reader.requested, ['live']);
+    await tester.pumpWidget(const SizedBox.shrink());
+    pending.complete([]);
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 3));
+    expect(reader.requested, ['live']);
+    expect(tester.takeException(), isNull);
   });
 
   testWidgets(
@@ -300,12 +377,13 @@ AgentTraceRecord _record(
 
 class _Reader implements AgentTraceReader {
   _Reader(this.records);
+  Completer<List<AgentTraceRecord>>? pending;
   final List<AgentTraceRecord> records;
   final requested = <String>[];
   @override
   Future<List<AgentTraceRecord>> forRun(String id) async {
     requested.add(id);
-    return records;
+    return pending?.future ?? records;
   }
 
   @override

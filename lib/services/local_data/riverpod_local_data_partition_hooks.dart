@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: MIT
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -17,6 +19,7 @@ import '../../core/database/restore_open_guard.dart';
 import '../../core/errors/exceptions.dart';
 import '../../core/local_data/departed_account_erasure.dart';
 import '../../core/local_data/local_data_identity.dart';
+import '../../core/local_data/local_data_set_aside.dart';
 import '../../core/local_data/local_data_partition_controller.dart';
 import '../../core/local_data/startup_recovery_controller.dart';
 import '../../core/utils/app_directories.dart';
@@ -52,6 +55,8 @@ import '../helpers/helper_model_notifier.dart';
 import '../privacy/privacy_settings_provider.dart';
 import '../retention/chat_retention_provider.dart';
 import '../settings/agent_semantic_memory_provider.dart';
+import '../storage/desktop_preferences.dart';
+import '../storage/windows_secure_store.dart';
 import '../storage/secure_storage_provider.dart';
 import '../storage/secure_storage_read_cache.dart';
 import '../subscription/subscription_providers.dart';
@@ -66,7 +71,10 @@ import '../voice/audio_recorder_providers.dart' show transcriptionStateProvider;
 /// Optional services are inspected with `exists`. Cold account departure records
 /// a durable cache erase intent without opening the outgoing database.
 final class RiverpodLocalDataPartitionHooks
-    implements LocalDataPartitionHooks, LocalDataCommittedMaintenanceRecovery {
+    implements
+        LocalDataPartitionHooks,
+        LocalDataCommittedMaintenanceRecovery,
+        LocalDataAccountRecovery {
   RiverpodLocalDataPartitionHooks(this._ref);
 
   final Ref _ref;
@@ -133,6 +141,29 @@ final class RiverpodLocalDataPartitionHooks
     if (_ref.exists(syncServiceProvider)) {
       await _ref.read(syncServiceProvider).beginLocalDataPartitionSwitch();
     }
+  }
+
+  @override
+  Future<void> recoverClosedAccount(
+    LocalDataIdentity target, {
+    required bool confirmed,
+    required void Function() checkAuthority,
+  }) async {
+    final file = await AppDatabase.getDatabaseFile(identity: target);
+    final pending = await LocalDataSetAside.hasPending(file);
+    if (!pending && !confirmed) return;
+    final setAside = LocalDataSetAside();
+    if (!pending && !await setAside.keyStillMissing(file, target)) return;
+    final package = pending ? null : await PackageInfo.fromPlatform();
+    await setAside.run(
+      checkAuthority: pending ? null : checkAuthority,
+      database: file,
+      identity: target,
+      reason: pending ? null : 'missing_key',
+      appVersion: package == null
+          ? ''
+          : '${package.version}+${package.buildNumber}',
+    );
   }
 
   @override
@@ -371,6 +402,10 @@ final class RiverpodLocalDataPartitionHooks
     await HermesMediaVault.releaseClosedPartition(identity);
     _closedMediaIdentity = null;
     _unopenableDatabase = null;
+    await Future.wait([
+      DesktopPreferences.eraseUnreadable(requiredForErasure: true),
+      WindowsSecureStore.eraseUnreadable(),
+    ]);
   }
 
   @override
@@ -755,6 +790,7 @@ StartupRecoveryController createStartupAccountRecovery(
         }
         return StartupRecoveryResult(
           StartupRecoveryStatus.paused,
+          accountDeletionStarted: started,
           pausedReason: switch (response.pausedReason) {
             RemoteAccountDeletionPausedReason.inventoryUnqualified =>
               StartupRecoveryPausedReason.inventoryUnqualified,
@@ -792,6 +828,7 @@ StartupRecoveryController createStartupAccountRecovery(
         offline
             ? StartupRecoveryStatus.offline
             : StartupRecoveryStatus.unresolved,
+        accountDeletionStarted: started,
       );
     },
   );
@@ -1074,9 +1111,8 @@ Future<void> eraseLocalDataAccountPreferences(
   }
 }
 
-/// Deletes only files whose basename is canonically derived from the exact
-/// authenticated database basename. The unowned `chatapp.sqlite` Guest
-/// workspace therefore cannot match this account-specific prefix.
+/// Removes live and archived files for the exact account database, its
+/// receipts and empty generations. Guest and other account files remain.
 Future<void> eraseLocalDataAccountDatabaseArtifacts(
   LocalDataIdentity identity, {
   Future<File> Function(LocalDataIdentity identity)? databaseFileResolver,
@@ -1107,26 +1143,97 @@ Future<void> eraseLocalDataAccountDatabaseArtifacts(
     await (encryptionKeyEraser ?? AppDatabase.deleteEncryptionKey)(identity);
     return;
   }
-  final entries = await directory.list(followLinks: false).toList();
-  for (final entry in entries) {
-    if (!belongsToAccount(p.basename(entry.path))) continue;
-    final type = await FileSystemEntity.type(entry.path, followLinks: false);
-    if (type == FileSystemEntityType.file ||
-        type == FileSystemEntityType.link) {
+  bool isAccountFile(FileSystemEntity entry) =>
+      (entry is File || entry is Link) &&
+      belongsToAccount(p.basename(entry.path));
+
+  // A readable receipt identifies its own database, even in a mixed folder.
+  // Only an unreadable one needs evidence from the adjacent database files.
+  Future<bool> belongs(File entry, {required bool hasAccountFile}) async {
+    try {
+      final receipt = jsonDecode(await entry.readAsString());
+      if (receipt is Map && receipt['database'] is String) {
+        return receipt['database'] == baseName;
+      }
+      throw const FormatException('Missing receipt database');
+    } on Exception {
+      AppLogger.instance.event(
+        LogEvents.storagePrivateReadDegraded,
+        fields: {
+          'source': LogValue.token('set_aside_receipt'),
+          'reason': LogValue.token('invalid_receipt'),
+        },
+      );
+      return hasAccountFile;
+    }
+  }
+
+  // Always list again during verification. A still inaccessible directory
+  // cannot block Guest after remote deletion. Log each refusal once.
+  final reported = <String>{};
+  Future<List<FileSystemEntity>?> scan(Directory folder) async {
+    try {
+      return await folder.list(followLinks: false).toList();
+    } on FileSystemException {
+      if (!reported.add(folder.path)) return null;
+      AppLogger.instance.event(
+        LogEvents.storagePrivateReadDegraded,
+        fields: {
+          'source': LogValue.token('set_aside_directory'),
+          'reason': LogValue.token('list_failed'),
+        },
+      );
+      return null;
+    }
+  }
+
+  Future<List<FileSystemEntity>> artifacts({bool includeEmpty = false}) async {
+    final live = await directory.list(followLinks: false).toList();
+    final result = live.where(isAccountFile).toList();
+    final archives = live
+        .whereType<Directory>()
+        .where((folder) => p.basename(folder.path) == 'set-aside')
+        .firstOrNull;
+    if (archives == null) return result;
+    final generations = await scan(archives);
+    if (generations == null) return result;
+    for (final generation in generations.whereType<Directory>()) {
+      final contents = await scan(generation);
+      if (contents == null) continue;
+      final owned = contents.where(isAccountFile).toList();
+      for (final entry in contents.whereType<File>()) {
+        if (p.basename(entry.path) == 'receipt.json' &&
+            await belongs(entry, hasAccountFile: owned.isNotEmpty)) {
+          // Keep the ownership evidence until the receipt is gone.
+          owned.insert(0, entry);
+        }
+      }
+      result.addAll(owned);
+      if (includeEmpty && owned.length == contents.length) {
+        result.add(generation);
+      }
+    }
+    return result;
+  }
+
+  for (final entry in await artifacts(includeEmpty: true)) {
+    if (entry is! Directory) {
       await entry.delete();
+      continue;
+    }
+    try {
+      await entry.delete();
+    } on FileSystemException {
+      AppLogger.instance.event(
+        LogEvents.storageFileJournalDegraded,
+        fields: {
+          'source': LogValue.token('set_aside_directory'),
+          'reason': LogValue.token('delete_failed'),
+        },
+      );
     }
   }
-  var remaining = false;
-  await for (final entry in directory.list(followLinks: false)) {
-    if (!belongsToAccount(p.basename(entry.path))) continue;
-    final type = await FileSystemEntity.type(entry.path, followLinks: false);
-    if (type == FileSystemEntityType.file ||
-        type == FileSystemEntityType.link) {
-      remaining = true;
-      break;
-    }
-  }
-  if (remaining) {
+  if ((await artifacts()).isNotEmpty) {
     throw const FileSystemException('Account database erasure failed');
   }
   await (encryptionKeyEraser ?? AppDatabase.deleteEncryptionKey)(identity);

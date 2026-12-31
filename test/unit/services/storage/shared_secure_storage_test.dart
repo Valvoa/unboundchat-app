@@ -37,6 +37,7 @@ void main() {
       'unboundchat.guest.e2e_v1.gw-private.authority': 'binding_authority',
       'e2e_device_keys_v1': 'device_keys',
       'unboundchat.guest.e2e_gateways_v1': 'gateway_registry',
+      'unboundchat.account.synced_keys_witness_v1': 'unknown',
       'private-unknown-key': 'unknown',
     }.entries) {
       logs.clear();

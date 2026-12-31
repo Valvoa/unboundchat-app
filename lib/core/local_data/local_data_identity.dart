@@ -109,6 +109,7 @@ final class LocalDataPreferences {
   String _key(String logicalKey) =>
       localDataPreferenceKey(identity, logicalKey);
 
+  bool get settingsLost => _preferences.settingsLost;
   Object? get(String key) => _preferences.get(_key(key));
   bool? getBool(String key) => _preferences.getBool(_key(key));
   int? getInt(String key) => _preferences.getInt(_key(key));
@@ -132,6 +133,26 @@ final class LocalDataPreferences {
       _preferences.setString(_key(key), value);
   Future<bool> setStringList(String key, List<String> value) =>
       _preferences.setStringList(_key(key), value);
+}
+
+/// Device-wide. Each partition's first saved choice overrides the fallback.
+const desktopSettingsLostKey = 'desktop_settings_lost_v1';
+
+extension DesktopSettingsRecovery on SharedPreferences {
+  bool get settingsLost => getBool(desktopSettingsLostKey) == true;
+
+  bool requiresUploadConfirmation(LocalDataIdentity identity) =>
+      getBool(localDataSyncConfirmationPreferenceKey(identity)) ?? settingsLost;
+
+  Future<void> clearUploadConfirmation(LocalDataIdentity identity) async {
+    final key = localDataSyncConfirmationPreferenceKey(identity);
+    // Removing the key after a reset would re-arm the gate on every launch.
+    if (settingsLost
+        ? !await setBool(key, false)
+        : !await remove(key) && containsKey(key)) {
+      throw StateError('Failed to clear local sync-confirmation gate');
+    }
+  }
 }
 
 /// Testable asynchronous access to the process-wide preferences store.
@@ -667,10 +688,7 @@ final class SharedPreferencesLocalDataSyncConfirmationPersistence
   Future<bool> isRequired(LocalDataIdentity identity) async {
     if (identity.isGuest) return false;
     final preferences = await SharedPreferences.getInstance();
-    return preferences.getBool(
-          localDataSyncConfirmationPreferenceKey(identity),
-        ) ==
-        true;
+    return preferences.requiresUploadConfirmation(identity);
   }
 
   @override
@@ -689,15 +707,7 @@ final class SharedPreferencesLocalDataSyncConfirmationPersistence
   Future<void> clear(LocalDataIdentity identity) async {
     if (identity.isGuest) return;
     final preferences = await SharedPreferences.getInstance();
-    final removed = await preferences.remove(
-      localDataSyncConfirmationPreferenceKey(identity),
-    );
-    if (!removed &&
-        preferences.containsKey(
-          localDataSyncConfirmationPreferenceKey(identity),
-        )) {
-      throw StateError('Failed to clear local sync-confirmation gate');
-    }
+    await preferences.clearUploadConfirmation(identity);
   }
 }
 

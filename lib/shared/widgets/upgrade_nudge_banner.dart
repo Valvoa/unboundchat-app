@@ -5,6 +5,7 @@ import 'package:unboundchat/l10n/app_localizations.dart';
 
 import '../../core/config/app_icons.dart';
 import '../../core/config/paywall_copy.dart';
+import '../../core/config/platform_ui.dart';
 import '../../core/config/motion.dart';
 import '../../core/navigation/app_routes.dart';
 import '../../core/config/spacing.dart';
@@ -18,7 +19,10 @@ import 'open_rail/open_corner.dart';
 
 /// Inline, dismissible card at the top of the conversations list.
 class UpgradeNudgeBanner extends ConsumerStatefulWidget {
-  const UpgradeNudgeBanner({super.key});
+  const UpgradeNudgeBanner({super.key, this.sidebar = false});
+
+  /// Match the margins of the sidebar search and new chat controls.
+  final bool sidebar;
 
   @override
   ConsumerState<UpgradeNudgeBanner> createState() => _UpgradeNudgeBannerState();
@@ -87,14 +91,16 @@ class _UpgradeNudgeBannerState extends ConsumerState<UpgradeNudgeBanner>
         );
       },
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(
-          AppSpacing.l,
-          AppSpacing.s,
-          AppSpacing.l,
-          4,
-        ),
+        padding:
+            EdgeInsets.symmetric(
+              horizontal: widget.sidebar ? AppSpacing.m : AppSpacing.l,
+            ) +
+            const EdgeInsets.only(top: AppSpacing.s, bottom: AppSpacing.xs),
         child: Interactive(
           style: InteractiveStyle.row,
+          padding: widget.sidebar
+              ? const EdgeInsets.only(bottom: AppSpacing.s)
+              : null,
           onTap: () => _openSubscriptionScreen(context),
           semanticLabel: featureName,
           child: OpenCornerBox(
@@ -102,68 +108,124 @@ class _UpgradeNudgeBannerState extends ConsumerState<UpgradeNudgeBanner>
             borderColor: context.chroma.borderSubtle,
             pixelColor: context.chroma.warning,
             radius: AppRadius.m,
-            padding: const EdgeInsets.symmetric(
-              horizontal: AppSpacing.m,
-              vertical: AppSpacing.m,
+            // The dismiss control owns the trailing inset so edge taps dismiss.
+            padding: const EdgeInsetsDirectional.only(
+              start: AppSpacing.m,
+              top: AppSpacing.m,
+              bottom: AppSpacing.m,
             ),
-            child: Row(
-              children: [
-                Icon(
-                  AppIcons.sparkles,
-                  size: 20,
-                  color: context.chroma.warning,
-                ),
-                const SizedBox(width: AppSpacing.m),
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Text(
-                        featureName,
-                        style: TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 13.5,
-                          fontWeight: FontWeight.w600,
-                          color: context.chroma.textPrimary,
-                        ),
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        trialAvailable
-                            ? l10n.tryProFreeFor30Days
-                            : l10n.unlockAllFeatures,
-                        style: TextStyle(
-                          fontFamily: AppTypography.fontFamily,
-                          fontSize: 12,
-                          color: context.chroma.textSecondary,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                _LearnMoreButton(
-                  label: l10n.learnMore,
-                  onTap: () => _openSubscriptionScreen(context),
-                ),
-                const SizedBox(width: 4),
-                Interactive(
-                  style: InteractiveStyle.iconGhost,
-                  onTap: _dismiss,
-                  semanticLabel: AppLocalizations.of(context)!.delete,
-                  child: SizedBox(
-                    width: 32,
-                    height: 32,
-                    child: Icon(
-                      AppIcons.close,
-                      size: 16,
-                      color: context.chroma.textTertiary,
+            child: _buildContent(context, featureName, trialAvailable),
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget _buildContent(
+    BuildContext context,
+    String featureName,
+    bool trialAvailable,
+  ) {
+    final l10n = AppLocalizations.of(context)!;
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        // The 360 px phone has 272 px left after both row and card padding.
+        final scale = MediaQuery.textScalerOf(context).scale(12) / 12;
+        final narrow = constraints.maxWidth - AppSpacing.m < 272 * scale;
+        final action = _LearnMoreButton(
+          narrow: narrow,
+          label: l10n.learnMore,
+          onTap: () => _openSubscriptionScreen(context),
+        );
+        final copy = Row(
+          crossAxisAlignment: narrow
+              ? CrossAxisAlignment.start
+              : CrossAxisAlignment.center,
+          children: [
+            Icon(AppIcons.sparkles, size: 20, color: context.chroma.warning),
+            const SizedBox(width: AppSpacing.m),
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    featureName,
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 13.5,
+                      fontWeight: FontWeight.w600,
+                      color: context.chroma.textPrimary,
                     ),
                   ),
-                ),
-              ],
+                  const SizedBox(height: 2),
+                  Text(
+                    trialAvailable
+                        ? l10n.tryProFreeFor30Days
+                        : l10n.unlockAllFeatures,
+                    style: TextStyle(
+                      fontFamily: AppTypography.fontFamily,
+                      fontSize: 12,
+                      color: context.chroma.textSecondary,
+                    ),
+                  ),
+                  if (narrow) ...[
+                    const SizedBox(height: AppSpacing.xs),
+                    action,
+                  ],
+                ],
+              ),
             ),
-          ),
+          ],
+        );
+        final dismiss = _dismissButton(context, narrow: narrow);
+        if (narrow) {
+          return Stack(
+            children: [
+              Padding(
+                padding: const EdgeInsetsDirectional.only(
+                  end: AppLayout.hitTarget,
+                ),
+                child: copy,
+              ),
+              PositionedDirectional(
+                top: 0,
+                bottom: 0,
+                end: 0,
+                width: AppLayout.hitTarget,
+                child: dismiss,
+              ),
+            ],
+          );
+        }
+        return Row(
+          children: [
+            Expanded(child: copy),
+            action,
+            const SizedBox(width: 4),
+            dismiss,
+          ],
+        );
+      },
+    );
+  }
+
+  Widget _dismissButton(BuildContext context, {required bool narrow}) {
+    final side = PlatformUI.isDesktop
+        ? AppLayout.iconButton
+        : AppLayout.hitTarget;
+    return Interactive(
+      style: InteractiveStyle.iconGhost,
+      onTap: _dismiss,
+      semanticLabel: AppLocalizations.of(context)!.dismiss,
+      size: narrow ? null : Size(side + AppSpacing.m, side),
+      padding: const EdgeInsetsDirectional.only(end: AppSpacing.m),
+      child: Align(
+        alignment: narrow ? AlignmentDirectional.centerEnd : Alignment.center,
+        child: Icon(
+          AppIcons.close,
+          size: 16,
+          color: context.chroma.textTertiary,
         ),
       ),
     );
@@ -187,45 +249,38 @@ class _UpgradeNudgeBannerState extends ConsumerState<UpgradeNudgeBanner>
   }
 }
 
-class _LearnMoreButton extends StatefulWidget {
+class _LearnMoreButton extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
+  final bool narrow;
 
-  const _LearnMoreButton({required this.label, required this.onTap});
-
-  @override
-  State<_LearnMoreButton> createState() => _LearnMoreButtonState();
-}
-
-class _LearnMoreButtonState extends State<_LearnMoreButton> {
-  bool _hovered = false;
+  const _LearnMoreButton({
+    required this.narrow,
+    required this.label,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return MouseRegion(
-      onEnter: (_) => setState(() => _hovered = true),
-      onExit: (_) => setState(() => _hovered = false),
-      cursor: SystemMouseCursors.click,
-      child: GestureDetector(
-        onTap: widget.onTap,
-        behavior: HitTestBehavior.opaque,
-        child: Container(
-          padding: const EdgeInsets.symmetric(
-            horizontal: AppSpacing.s + 2,
-            vertical: 6,
-          ),
-          decoration: BoxDecoration(
-            color: _hovered ? context.chroma.surfaceRaised : Colors.transparent,
-            borderRadius: BorderRadius.circular(AppRadius.s),
-          ),
-          child: Text(
-            widget.label,
-            style: TextStyle(
-              fontFamily: AppTypography.fontFamily,
-              fontSize: 12,
-              fontWeight: FontWeight.w600,
-              color: context.chroma.accent,
-            ),
+    return Semantics(
+      container: true,
+      button: true,
+      child: Interactive(
+        style: InteractiveStyle.menuItem,
+        onTap: onTap,
+        padding: EdgeInsetsDirectional.fromSTEB(
+          narrow ? 0 : AppSpacing.s + 2,
+          6,
+          AppSpacing.s + 2,
+          6,
+        ),
+        child: Text(
+          label,
+          style: TextStyle(
+            fontFamily: AppTypography.fontFamily,
+            fontSize: 12,
+            fontWeight: FontWeight.w600,
+            color: context.chroma.accent,
           ),
         ),
       ),

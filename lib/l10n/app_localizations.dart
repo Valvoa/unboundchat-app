@@ -6723,6 +6723,18 @@ abstract class AppLocalizations {
   /// **'PRIVATE'**
   String get anonymousAccountPrivateBadge;
 
+  /// Choice before creating a 12-word account. Keep “and more” because the list is intentionally incomplete. Use the existing translations of Pro, Memories, Workspace files, Sync Attachments and Sync Now. State explicitly that usage and cost records are not encrypted on the device.
+  ///
+  /// In en, this message translates to:
+  /// **'With Pro, the data of this account syncs by itself: chats, projects, skills, memories, workspace files, settings, API keys and more. Images and files attached to chats need Sync Attachments too; copies kept in chat and project workspaces sync without it. Contents are encrypted on this device before upload; usage and cost records are not. If you leave this off, sync waits until you press Sync Now or sign in to this account again.'**
+  String get anonymousAccountSyncChoiceBody;
+
+  /// Title of the choice before creating a 12-word account. Pro is a name in the app. Use its existing translation.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync this account with Pro'**
+  String get anonymousAccountSyncChoiceTitle;
+
   /// No description provided for @anonymousEmailCreatesSeparateAccount.
   ///
   /// In en, this message translates to:
@@ -9691,10 +9703,10 @@ abstract class AppLocalizations {
   /// **'Delete Remote Attachments?'**
   String get deleteAttachmentsTitle;
 
-  /// No description provided for @deleteAttachmentsWarning.
+  /// Confirmation when turning off Sync Attachments. Only message attachments are removed from the cloud. All chat and project workspace content stays in the cloud. While Cloud Sync is on, new workspace files and copies upload with encrypted contents. Messages stay synced.
   ///
   /// In en, this message translates to:
-  /// **'Turning off attachment sync will delete all your attachments from the cloud. Your messages will remain synced. This cannot be undone.'**
+  /// **'Turning this off deletes the images and files attached to your messages from the cloud. Everything in chat and project workspaces stays there, including copies of those attachments. While Cloud Sync is on, new workspace files and copies still upload with their contents encrypted. Your messages stay synced too. This cannot be undone.'**
   String get deleteAttachmentsWarning;
 
   /// No description provided for @deleteBackup.
@@ -14167,6 +14179,12 @@ abstract class AppLocalizations {
   /// **'{count} Guest workspace items and any saved backup setup from before sign-in are stored separately.'**
   String legacyGuestWorkspaceSummary(int count);
 
+  /// Guest confirmation and Cloud Sync settings when Sync Now enables sync for the entire account. Keep “and more” because the list is intentionally incomplete. Use the existing translations of Sync Now, Cloud Sync, Memories and Workspace files. Copy the encryption notice from anonymousAccountSyncChoiceBody, including the exception for usage and cost records.
+  ///
+  /// In en, this message translates to:
+  /// **'Sync Now turns on Cloud Sync for this whole account: chats, projects, skills, memories, workspace files, settings, API keys and more. Contents are encrypted on this device before upload; usage and cost records are not.'**
+  String get legacyGuestWorkspaceSyncAccountScope;
+
   /// No description provided for @legacyGuestWorkspaceSyncBody.
   ///
   /// In en, this message translates to:
@@ -15733,6 +15751,12 @@ abstract class AppLocalizations {
   /// **'No account required to begin.'**
   String get onboardingNoAccountRequired;
 
+  /// No description provided for @onboardingOpenSource.
+  ///
+  /// In en, this message translates to:
+  /// **'Open source. See the code or take part.'**
+  String get onboardingOpenSource;
+
   /// Screen reader label for an onboarding page indicator
   ///
   /// In en, this message translates to:
@@ -15828,6 +15852,30 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'OpenRouter API Key'**
   String get openRouterApiKey;
+
+  /// Text of the same card. 'This' is the code from the title. Say that chats are not part of the public code. Do not claim that the app is safer or free.
+  ///
+  /// In en, this message translates to:
+  /// **'This is the text the app is built from. Anyone can now see how the app works, report a problem or help improve it. Your chats are not part of it, and you don\'t need to do anything.'**
+  String get openSourceNewsBody;
+
+  /// Link on the card. Opens the public source code in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'See the code'**
+  String get openSourceNewsCode;
+
+  /// Link on the card. Opens the page that explains how anyone can take part.
+  ///
+  /// In en, this message translates to:
+  /// **'How to help'**
+  String get openSourceNewsHelp;
+
+  /// Title of a card shown once to people who updated the app. For readers who may never have heard of source code: avoid jargon. Public means anyone can read it.
+  ///
+  /// In en, this message translates to:
+  /// **'UnboundChat\'s code is now public'**
+  String get openSourceNewsTitle;
 
   /// Screen-reader label for a citation chip; url is the cited web address.
   ///
@@ -21745,6 +21793,12 @@ abstract class AppLocalizations {
   /// **'Play audio cues for send, receive, and other actions'**
   String get soundEffectsDescription;
 
+  /// Row in Settings, About. Opens the public source code in the browser.
+  ///
+  /// In en, this message translates to:
+  /// **'Source code'**
+  String get sourceCode;
+
   /// No description provided for @sourceLabel.
   ///
   /// In en, this message translates to:
@@ -22123,6 +22177,12 @@ abstract class AppLocalizations {
   /// **'Start fresh on this device…'**
   String get startupStartFresh;
 
+  /// No description provided for @startupStartFreshAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'UnboundChat can\'t open this account\'s local data.'**
+  String get startupStartFreshAccount;
+
   /// Recovery from a backup; use the shipped settings section labels.
   ///
   /// In en, this message translates to:
@@ -22152,6 +22212,12 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'Start fresh'**
   String get startupStartFreshConfirm;
+
+  /// No description provided for @startupStartFreshDeviceKeys.
+  ///
+  /// In en, this message translates to:
+  /// **'The key store of this device is damaged. You will be signed out, and saved API keys have to be entered again. The old file is kept.'**
+  String get startupStartFreshDeviceKeys;
 
   /// No description provided for @startupStartFreshFailed.
   ///
@@ -22462,7 +22528,7 @@ abstract class AppLocalizations {
   /// No description provided for @syncAttachmentsDescription.
   ///
   /// In en, this message translates to:
-  /// **'Include images and files in sync'**
+  /// **'Sync images and files in your messages'**
   String get syncAttachmentsDescription;
 
   /// No description provided for @syncBackToPassphrase.

@@ -31,8 +31,12 @@ import '../../../../shared/widgets/app_feedback.dart';
 import '../../../chat/presentation/providers/chat_providers.dart';
 import '../../data/providers/settings_sync_controller.dart';
 import '../widgets/initial_sync_choice_dialog.dart';
+import '../widgets/legacy_guest_workspace_offer.dart'
+    show showLegacyGuestSyncConfirmation;
 import '../widgets/settings_scaffold.dart';
 import '../widgets/sync_passphrase_dialog.dart';
+import '../widgets/sync_unlock_prompt_host.dart'
+    show syncUnlockPromptCoordinatorProvider;
 import '../widgets/sync_reset_paused_dialog.dart';
 import '../widgets/settings_card.dart';
 import '../widgets/settings_row.dart';
@@ -49,6 +53,64 @@ import 'sync_conflicts_screen.dart';
 import 'package:unboundchat/core/config/app_chroma.dart';
 
 part 'sync_settings_passphrase_flows.dart';
+
+/// The shell resumes a deferred setup when the Guest offer settles.
+bool guestSyncAllowed(WidgetRef ref) {
+  final scope = ref.context.getInheritedWidgetOfExactType<GuestChoiceScope>();
+  return !ref.read(localDataSyncConfirmationProvider).isRequired &&
+      (scope == null ||
+          scope.outcome.value ==
+              (identity: ref.read(localDataIdentityProvider), failed: false));
+}
+
+/// The import gate itself reports sync as off, so use the stored choice.
+Future<bool> guestSyncWouldEnableAccount(WidgetRef ref) async {
+  if (!ref.read(isAnonymousSyncAccountProvider)) return false;
+  try {
+    return await ref.read(syncUnlockEnablementProvider.future) !=
+        SyncUnlockEnablement.enabled;
+  } catch (error, stackTrace) {
+    // When the device choice is unreadable, disclose the full scope.
+    AppLogger.instance.event(
+      LogEvents.settingsLegacyGuestWorkspacePromptDegraded,
+      fields: {'phase': LogValue.token('read_sync_choice')},
+      error: error,
+      stackTrace: stackTrace,
+    );
+    return true;
+  }
+}
+
+/// The explicit Guest confirmation can precede provisioning. In that case
+/// setup will start the first cycle when the account key is verified.
+Future<void> enableConfirmedGuestSync(
+  WidgetRef ref,
+  LocalDataIdentity identity,
+) async {
+  if (!ref.read(isAnonymousSyncAccountProvider) ||
+      ref.read(localDataIdentityProvider) != identity ||
+      ref.read(localDataSyncConfirmationProvider).isRequired) {
+    return;
+  }
+  final auth = ref.read(syncAuthProvider);
+  if (auth.userId != identity.userId) return;
+  final authority = auth.captureAccountOperationAuthority();
+  try {
+    authority.requireCurrent();
+    if (ref.read(isSyncReadyProvider)) {
+      await ref
+          .read(syncUnlockControllerProvider)
+          .completeVerifiedUnlock(
+            authority: authority,
+            resetFailedAttempts: false,
+          );
+    } else {
+      await ref.read(settingsSyncControllerProvider).setSyncEnabled(true);
+    }
+  } finally {
+    await authority.close();
+  }
+}
 
 typedef _SyncSettingsTraceState = ({
   bool authenticated,
@@ -145,20 +207,17 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     final controller = ref.read(settingsSyncControllerProvider);
     _keyRestoreAttempted = false;
     try {
+      bool blocked() =>
+          ref.read(isAnonymousSyncAccountProvider) && !guestSyncAllowed(ref);
+      if (blocked()) return;
       await controller.tryRestoreEncryptionKeyAndPullApiKeys();
-      final resumed = await controller.resumePendingAnonymousEncryptionSetup();
-      if (resumed) {
-        await controller.pullApiKeysAndInvalidate();
-        ref.invalidate(hasPendingSyncEncryptionIdentityProvider);
-        ref.invalidate(hasSyncSaltProvider);
-        ref.invalidate(isSyncEncryptionReadyProvider);
-        ref.invalidate(isSyncReadyProvider);
-      }
+      if (!mounted || blocked()) return;
+      await controller.resumePendingAnonymousEncryptionSetup();
     } catch (error, stackTrace) {
       _encryptionLookupFailed = true;
       // Resume's controller owns its terminal event; restore/pull failures
       // still need this screen's reporting boundary.
-      if (!SettingsSyncController.hasReportedAnonymousSetupFailure(error)) {
+      if (!hasReportedAnonymousSetupFailure(error)) {
         AppLogger.instance.event(
           error is LoggableError &&
                   error.errorCode == AppErrorCode.syncCloudReadOutcomeUnknown
@@ -218,6 +277,24 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     final isEncryptionReady =
         ref.watch(isSyncEncryptionReadyProvider) && !ownedResetPending;
     final isReady = ref.watch(isSyncReadyProvider) && !ownedResetPending;
+    final anonymous =
+        isAuthenticated && ref.watch(isAnonymousSyncAccountProvider);
+    final needsGuestConfirmation =
+        anonymous && ref.watch(localDataSyncConfirmationProvider).isRequired;
+    void confirmGuestSync() {
+      if (ref.read(localDataSyncConfirmationProvider).isRequired) {
+        showLegacyGuestSyncConfirmation(context: context, ref: ref);
+      }
+    }
+
+    final syncChoice = isReady && anonymous
+        ? ref.watch(syncUnlockEnablementProvider).asData?.value
+        : null;
+    final explicitlyOff = syncChoice == SyncUnlockEnablement.disabled;
+    final stagedSetup = anonymous && !isEncryptionReady
+        ? ref.watch(hasPendingAnonymousSetupProvider)
+        : const AsyncData(false);
+    final noStagedSetup = stagedSetup.asData?.value == false;
     final heroSyncStatus = ref.watch(syncPresentationStatusProvider).value;
     final userEmail = ref.watch(syncUserEmailProvider);
     final hasSalt = ref.watch(hasSyncSaltProvider);
@@ -245,6 +322,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
         !_hasShownPassphrasePrompt &&
         !_isAuthInProgress &&
         !_encryptionLookupFailed &&
+        noStagedSetup &&
         hasSaltLoaded &&
         pendingEncryptionIdentity.hasValue &&
         !promptShownThisSession &&
@@ -354,9 +432,14 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
                 : heroSyncStatus == null
                 ? l10n.checkingSyncStatus
                 : syncPresentationLabel(l10n, heroSyncStatus),
-            onSyncNow:
-                isReady &&
-                    (ref.watch(deviceSyncAdmissionProvider).value ?? false)
+            showAccountScope:
+                anonymous && syncChoice != SyncUnlockEnablement.enabled,
+            onSyncNow: isReady && needsGuestConfirmation
+                ? confirmGuestSync
+                : isReady &&
+                      (explicitlyOff ||
+                          (ref.watch(deviceSyncAdmissionProvider).value ??
+                              false))
                 ? () => _syncNow(context)
                 : null,
           ),
@@ -378,7 +461,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
               showAttachmentToggle: isReady,
             ),
             SectionHeader(label: l10n.encryption),
-            if (hasMalformedPendingEncryptionIdentity)
+            if (hasMalformedPendingEncryptionIdentity && noStagedSetup)
               SettingsCard(
                 children: [
                   SettingsRow(
@@ -404,15 +487,18 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
                   ),
                 ],
               )
-            else if (!isEncryptionReady &&
-                (hasSalt.isLoading || (!hasSalt.hasValue && !hasSalt.hasError)))
+            else if (stagedSetup.isLoading ||
+                (!isEncryptionReady &&
+                    (hasSalt.isLoading ||
+                        (!hasSalt.hasValue && !hasSalt.hasError))))
               SettingsCard(
                 children: [
                   SettingsRow(icon: AppIcons.lock, title: l10n.loading),
                 ],
               )
-            else if ((_encryptionLookupFailed &&
-                    !hasPendingEncryptionIdentity) ||
+            else if (stagedSetup.hasError ||
+                stagedSetup.value == true ||
+                (_encryptionLookupFailed && !hasPendingEncryptionIdentity) ||
                 (!isEncryptionReady && hasSalt.hasError))
               SettingsCard(
                 children: [
@@ -423,12 +509,24 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
                     rightText: l10n.retry,
                     semanticLabel: '${l10n.syncError}. ${l10n.retry}',
                     onTap: () {
+                      if (needsGuestConfirmation) return confirmGuestSync();
                       setState(() {
                         _encryptionLookupFailed = false;
                         _hasShownPassphrasePrompt = false;
                       });
                       ref.read(passphrasePromptShownProvider.notifier).state =
                           false;
+                      if (anonymous) {
+                        final guest = context
+                            .getInheritedWidgetOfExactType<GuestChoiceScope>();
+                        final identity = ref.read(localDataIdentityProvider);
+                        retryAnonymousSetupInspection(
+                          ref.container,
+                          retryGuestCheck:
+                              guest?.outcome.value ==
+                              (identity: identity, failed: true),
+                        );
+                      }
                       ref.invalidate(hasSyncSaltProvider);
                       ref.invalidate(syncCloudAccountStateProvider);
                       _tryRestoreEncryptionKey();
@@ -634,6 +732,10 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     if (!mounted) return;
 
     if (needsNewPassphrase) {
+      if (ref.read(isAnonymousSyncAccountProvider) &&
+          ref.read(hasPendingAnonymousSetupProvider).asData?.value != false) {
+        return;
+      }
       await _passphraseFlows._showPassphraseDialog(context, isNewUser: true);
     } else {
       await _passphraseFlows._showPassphraseDialog(
@@ -1019,6 +1121,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     BuildContext context,
     AppLocalizations l10n,
   ) => AlertDialog(
+    scrollable: true,
     icon: Icon(AppIcons.warning, size: 48, color: context.chroma.danger),
     title: Text(l10n.changePassphrase),
     content: Column(
@@ -1182,9 +1285,37 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
     lockNotifier.state = true;
     setState(() => _isSyncing = true);
     var shouldPromptForReauthentication = false;
-
+    SyncAccountOperationAuthority? authority;
     try {
-      final result = await ref
+      if (ref.read(isAnonymousSyncAccountProvider)) {
+        final auth = ref.read(syncAuthProvider);
+        authority = auth.captureAccountOperationAuthority();
+        // A setup may already be activating this key. The tap owns the cycle.
+        final setup = ref
+            .read(settingsSyncControllerProvider)
+            .activeAnonymousSetup;
+        if (setup != null) await setup;
+        authority.requireCurrent();
+        final consent = await auth.readSyncEnabledRaw();
+        authority.requireCurrent();
+        if (!mounted) return;
+        if (!guestSyncAllowed(ref)) {
+          _syncErrorFeedback.show(context, ref, l10n.syncError);
+          return;
+        }
+        if (!ref.read(isSyncReadyProvider)) return;
+        if (consent == null || consent == 'false') {
+          final unlock = ref.read(syncUnlockControllerProvider);
+          await unlock.completeVerifiedUnlock(
+            startBackgroundSync: false,
+            resetFailedAttempts: false,
+            authority: authority,
+          );
+          authority.requireCurrent();
+          container.invalidate(syncEnabledProvider);
+        }
+      }
+      final result = await container
           .read(settingsSyncControllerProvider)
           .sync(userRequested: true);
 
@@ -1291,6 +1422,7 @@ class _SyncSettingsScreenState extends ConsumerState<SyncSettingsScreen> {
       }
     } finally {
       lockNotifier.state = false;
+      await authority?.close();
       if (mounted) {
         setState(() => _isSyncing = false);
       }

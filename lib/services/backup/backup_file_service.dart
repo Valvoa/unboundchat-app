@@ -22,6 +22,7 @@ import '../logging/app_logger.dart';
 import '../logging/log_events.dart';
 import '../logging/log_fields.dart';
 import 'backup_models.dart';
+import 'backup_retention.dart';
 import 'backup_blob.dart';
 import 'backup_storage_capacity.dart';
 import 'backup_workspace_inventory.dart';
@@ -1443,18 +1444,20 @@ class BackupFileService {
     );
   }
 
-  /// Clean up old backups, keeping only the specified count.
-  ///
-  /// When no path is supplied, retention follows this account's configured
-  /// custom backup root.
+  /// Keep the newest eligible copies for this installation and partition
+  /// across the default and configured or supplied custom backup roots.
   Future<void> cleanupOldBackups(int keepCount, {String? customPath}) async {
     final configuredPath = customPath ?? await _configuredCustomBackupPath();
     final backups = await listLocalBackups(customPath: configuredPath);
     if (backups.length <= keepCount) return;
 
-    // Delete oldest backups beyond the keep count
-    for (int i = keepCount; i < backups.length; i++) {
-      await deleteLocalBackup(backups[i].filePath);
+    final marker = await getOrCreateOwnershipMarker(identity: _identity);
+    backups.retainWhere((b) => isOwnedBackupFileName(b.fileName, marker));
+    final policy = await BackupRetention.read(_identity);
+    if (policy == null) return;
+    final ranked = policy.rank(backups, (b) => b.fileName, (b) => b.createdAt);
+    for (final backup in ranked.skip(keepCount)) {
+      await deleteLocalBackup(backup.filePath);
     }
   }
 

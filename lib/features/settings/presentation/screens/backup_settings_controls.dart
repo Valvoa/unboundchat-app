@@ -47,11 +47,17 @@ class _BackupEncryptionControls extends StatelessWidget {
               ? null
               : onToggle,
         ),
-        if (state.isEncryptionEnabled && state.hasEncryptionKey)
+        if (state.isEncryptionEnabled)
           SettingsRow(
             icon: AppIcons.key,
-            title: l10n.changeEncryptionPassword,
-            onTap: transitionInFlight ? null : onChangePassword,
+            title: state.hasEncryptionKey
+                ? l10n.changeEncryptionPassword
+                : l10n.setupEncryptionPassword,
+            onTap: transitionInFlight || state.isLoading || !state.isResolved
+                ? null
+                : state.hasEncryptionKey
+                ? onChangePassword
+                : () => onToggle(true),
           ),
       ],
     );

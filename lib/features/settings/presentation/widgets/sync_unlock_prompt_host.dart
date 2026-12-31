@@ -77,6 +77,7 @@ class SyncUnlockPromptCoordinator
   }
 
   void releaseClaim() {
+    if (!ref.mounted) return;
     state = SyncUnlockPromptCoordination(
       suppressionCount: state.suppressionCount,
     );

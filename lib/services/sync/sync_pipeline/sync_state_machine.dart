@@ -5,8 +5,15 @@ import '../../analytics/sentry_service.dart';
 import '../../logging/app_logger.dart';
 import '../../logging/log_events.dart';
 import '../../logging/log_fields.dart';
+import '../attachment_sync_operation.dart';
 import '../sync_service.dart'
-    show SyncState, SyncStatus, SyncStatusReason, SyncReasonException;
+    show
+        SyncReasonException,
+        SyncResult,
+        SyncState,
+        SyncStatus,
+        SyncStatusReason,
+        deviceSyncStopped;
 
 /// Owns the cross-cutting sync state guards and the broadcast status stream.
 ///
@@ -98,6 +105,8 @@ class SyncStateMachine {
 
   void clearCancelledCycleProgress() {
     final previous = _currentStatus;
+    // The switch, or the failure to read it, ended the cycle and stays shown.
+    if (previous.state case SyncState.disabled || SyncState.error) return;
     setStatus(
       SyncStatus(
         state: SyncState.idle,
@@ -138,5 +147,29 @@ class SyncStateMachine {
   void dispose() {
     _statusController.close();
     _activityController.close();
+  }
+}
+
+extension SyncCycleStop on SyncStateMachine {
+  /// Ends a cycle that was told to stop instead of failing, or returns null.
+  SyncResult? stoppedCycle(Object error, String runId) {
+    if (identical(error, deviceSyncStopped)) return SyncResult(success: false);
+    if (!identical(error, AttachmentSyncOperation.cancelled)) return null;
+    AttachmentSyncOperation.reportCancellation(runId);
+    clearCancelledCycleProgress();
+    return SyncResult.failure('Attachment phase retired');
+  }
+
+  void setConsentUnreadable() {
+    if (currentStatus.state == SyncState.error &&
+        currentStatus.reason == SyncStatusReason.fullSyncFailed) {
+      return;
+    }
+    setStatus(
+      SyncStatus(
+        state: SyncState.error,
+        reason: SyncStatusReason.fullSyncFailed,
+      ),
+    );
   }
 }

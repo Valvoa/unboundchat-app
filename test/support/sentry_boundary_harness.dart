@@ -22,13 +22,18 @@ final class SentryBoundaryHarness {
     SharedPreferences.setMockInitialValues({});
     final analytics = AnalyticsService(emitRemotely: false);
     await analytics.setEnabled(true);
-    final host = _BoundaryService(analytics, this, processor);
+    final host = serviceFor(analytics, processor: processor);
     addTearDown(sentry.Sentry.close);
     addTearDown(host.dispose);
     await host.initialize(() {});
     expect(host.isActive, isTrue);
     return host;
   }
+
+  SentryService serviceFor(
+    AnalyticsService analytics, {
+    sentry.EventProcessor? processor,
+  }) => _BoundaryService(analytics, this, processor);
 
   Future<void> startSdk(
     DiagnosticsPrivacyPolicy policy, {

@@ -527,32 +527,7 @@ extension _RuntimeV2SyncPush on RuntimeV2SyncService {
       }
     }
     final nextRevision = (remoteRevision ?? 0) + 1;
-    final encrypted = await _encryption.encryptJson(
-      row.payload,
-      context: SyncCiphertextContext(
-        ownerUserId: owner,
-        recordType: table,
-        recordId: syncId,
-        revision: nextRevision,
-      ),
-    );
-    final write = <String, Object?>{
-      'user_id': owner,
-      'sync_id': syncId,
-      'encrypted_data': encrypted.encryptedContent,
-      'nonce': encrypted.nonce,
-      'is_deleted': row.deleted,
-      'revision': nextRevision,
-      'base_revision': remoteRevision ?? -1,
-      'updated_at': DateTime.now().toUtc().toIso8601String(),
-      if (type == 'agent_skill_file') 'skill_sync_id': row.parentSyncId,
-      if (type == 'task') 'conversation_sync_id': row.conversationSyncId,
-      if (type == 'workspace_file') ...{
-        'project_sync_id': row.projectSyncId,
-        'conversation_sync_id': row.conversationSyncId,
-        'blob_path': blobPath,
-      },
-    };
+    final write = await _wireRow(row, owner, syncId, remoteRevision, blobPath);
     _owner();
     await _remoteWrite(
       _supabase.from(table).upsert(write, onConflict: 'user_id,sync_id'),
@@ -575,6 +550,44 @@ extension _RuntimeV2SyncPush on RuntimeV2SyncService {
     if (_keepsNoHistory(row)) await _forgetRemoteHistory(syncId);
     await _ackRow(row, syncId, nextRevision);
     return true;
+  }
+
+  /// Encrypts [row] as the write that follows server revision [remote].
+  Future<Map<String, Object?>> _wireRow(
+    _RuntimeV2Pending row,
+    String owner,
+    String syncId,
+    int? remote, [
+    String? blobPath,
+  ]) async {
+    final type = row.type;
+    final revision = (remote ?? 0) + 1;
+    final encrypted = await _encryption.encryptJson(
+      row.payload,
+      context: SyncCiphertextContext(
+        ownerUserId: owner,
+        recordType: _runtimeV2Table(type),
+        recordId: syncId,
+        revision: revision,
+      ),
+    );
+    return {
+      'user_id': owner,
+      'sync_id': syncId,
+      'encrypted_data': encrypted.encryptedContent,
+      'nonce': encrypted.nonce,
+      'is_deleted': row.deleted,
+      'revision': revision,
+      'base_revision': remote ?? -1,
+      'updated_at': DateTime.now().toUtc().toIso8601String(),
+      if (type == 'agent_skill_file') 'skill_sync_id': row.parentSyncId,
+      if (type == 'task') 'conversation_sync_id': row.conversationSyncId,
+      if (type == 'workspace_file') ...{
+        'project_sync_id': row.projectSyncId,
+        'conversation_sync_id': row.conversationSyncId,
+        'blob_path': blobPath,
+      },
+    };
   }
 
   /// Whether [row] is a workspace file that keeps no version history
@@ -906,6 +919,8 @@ extension _RuntimeV2SyncPush on RuntimeV2SyncService {
     final combined = Uint8List(nonce.length + content.length)
       ..setRange(0, nonce.length, nonce)
       ..setRange(nonce.length, nonce.length + content.length, content);
+    // Up to 25 MiB, and reading it took a while.
+    await requireSyncOn?.call();
     _owner();
     return _putGenerationBlob(path, combined);
   }

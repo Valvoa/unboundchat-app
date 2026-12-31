@@ -289,7 +289,7 @@ class PrivacySettingsNotifier extends Notifier<PrivacySettings> {
       // cutover never opens it, so the wait also ends with this build.
       await Future.any([_admission.waitForOpen(_graphGeneration), retired]);
       _requireCurrent(identity, token, revision);
-      final enabled = prefs.getBool(_zdrEnabledKey) ?? false;
+      final enabled = prefs.getBool(_zdrEnabledKey) ?? prefs.settingsLost;
       _resolved = true;
       state = PrivacySettings(
         zdrEnabled: enabled,

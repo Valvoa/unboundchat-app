@@ -52,6 +52,7 @@ class AnonAccountSetupScreen extends ConsumerStatefulWidget {
 class _AnonAccountSetupScreenState
     extends ConsumerState<AnonAccountSetupScreen> {
   bool _hasAcknowledged = false;
+  bool _syncChosen = false;
   bool _phraseRevealed = false;
   bool _isCreating = false;
   _AccountCreationStage _creationStage = _AccountCreationStage.securingPhrase;
@@ -107,6 +108,7 @@ class _AnonAccountSetupScreenState
       _error = null;
       _isCreating = false;
       _hasAcknowledged = false;
+      _syncChosen = false;
       _phraseRevealed = false;
     });
   }
@@ -180,8 +182,8 @@ class _AnonAccountSetupScreenState
           email: credentials.email,
           password: credentials.password,
           salt: credentials.encryptionSalt,
+          syncChosen: _syncChosen,
         );
-
         capturedAuthority.requireCurrent();
         if (!mounted || !presentation.isCurrent) return;
         if (previousIdentityAction case final previous?) {
@@ -250,14 +252,14 @@ class _AnonAccountSetupScreenState
       }
 
       accountCreationSucceeded = true;
-      if (mounted &&
-          (previousIdentityAction?.requiresAnonymousSyncSetup ?? true)) {
+      final billing =
+          previousIdentityAction?.requiresAnonymousSyncSetup == false;
+      if (mounted && !billing && guestSyncAllowed(ref)) {
         await ref
             .read(settingsSyncControllerProvider)
             .resumePendingAnonymousEncryptionSetup();
-      } else if (mounted) {
-        // Keep the staged setup for Cloud Sync. Creating its profile requires
-        // the entitlement that the pending billing action has yet to establish.
+      } else if (mounted && billing) {
+        // The shell resumes the staged setup when billing grants sync access.
         AppLogger.instance.event(
           LogEvents.uiAnonymousSetupObserved,
           fields: {'phase': LogValue.token('sync_deferred_for_billing')},
@@ -452,6 +454,15 @@ class _AnonAccountSetupScreenState
                     title: l10n.saveRecoveryPhrase,
                     subtitle: l10n.saveRecoveryPhraseAcknowledge,
                   ),
+                  const SizedBox(height: AppSpacing.l),
+                  _AcknowledgmentRow(
+                    value: _syncChosen,
+                    onChanged: _isCreating
+                        ? null
+                        : (v) => setState(() => _syncChosen = v),
+                    title: l10n.anonymousAccountSyncChoiceTitle,
+                    subtitle: l10n.anonymousAccountSyncChoiceBody,
+                  ),
                   if (_error != null) ...[
                     const SizedBox(height: AppSpacing.l),
                     _ErrorCard(message: _error!),
@@ -553,9 +564,10 @@ class _AcknowledgmentRow extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final disabled = onChanged == null;
-    return Interactive(
+    final toggle = disabled ? null : () => onChanged!(!value);
+    final row = Interactive(
       style: InteractiveStyle.plan,
-      onTap: disabled ? null : () => onChanged!(!value),
+      onTap: toggle,
       enabled: !disabled,
       semanticLabel: title,
       child: Row(
@@ -611,6 +623,15 @@ class _AcknowledgmentRow extends StatelessWidget {
           ),
         ],
       ),
+    );
+    return Semantics(
+      container: true,
+      checked: value,
+      enabled: !disabled,
+      label: '$title. $subtitle',
+      onTap: toggle,
+      excludeSemantics: true,
+      child: row,
     );
   }
 }

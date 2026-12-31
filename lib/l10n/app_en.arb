@@ -1899,6 +1899,10 @@
   "anonEmailWarning": "Without both this email and your recovery phrase, you cannot sign back in.",
   "anonymousAccount": "Anonymous Account",
   "anonymousAccountPrivateBadge": "PRIVATE",
+  "anonymousAccountSyncChoiceBody": "With Pro, the data of this account syncs by itself: chats, projects, skills, memories, workspace files, settings, API keys and more. Images and files attached to chats need Sync Attachments too; copies kept in chat and project workspaces sync without it. Contents are encrypted on this device before upload; usage and cost records are not. If you leave this off, sync waits until you press Sync Now or sign in to this account again.",
+  "@anonymousAccountSyncChoiceBody": {"description": "Choice before creating a 12-word account. Keep “and more” because the list is intentionally incomplete. Use the existing translations of Pro, Memories, Workspace files, Sync Attachments and Sync Now. State explicitly that usage and cost records are not encrypted on the device."},
+  "anonymousAccountSyncChoiceTitle": "Sync this account with Pro",
+  "@anonymousAccountSyncChoiceTitle": {"description": "Title of the choice before creating a 12-word account. Pro is a name in the app. Use its existing translation."},
   "anonymousEmailCreatesSeparateAccount": "Creating an email account makes a separate account. This anonymous account and its data remain accessible with your recovery phrase on this or another device.",
   "apiBalance": "API Balance",
   "apiKeyCheckRefused": "{provider} refused to check this key, so it wasn't saved. Check the key's status in your {provider} account, or paste a different key.",
@@ -3006,7 +3010,10 @@
     }
   },
   "deleteAttachmentsTitle": "Delete Remote Attachments?",
-  "deleteAttachmentsWarning": "Turning off attachment sync will delete all your attachments from the cloud. Your messages will remain synced. This cannot be undone.",
+  "deleteAttachmentsWarning": "Turning this off deletes the images and files attached to your messages from the cloud. Everything in chat and project workspaces stays there, including copies of those attachments. While Cloud Sync is on, new workspace files and copies still upload with their contents encrypted. Your messages stay synced too. This cannot be undone.",
+  "@deleteAttachmentsWarning": {
+    "description": "Confirmation when turning off Sync Attachments. Only message attachments are removed from the cloud. All chat and project workspace content stays in the cloud. While Cloud Sync is on, new workspace files and copies upload with encrypted contents. Messages stay synced."
+  },
   "deleteBackup": "Delete Backup",
   "deleteBackupConfirm": "Are you sure you want to delete this backup?",
   "deleteConversation": "Delete conversation?",
@@ -4342,6 +4349,8 @@
   "legacyGuestWorkspacePhasePreparing": "Preparing",
   "legacyGuestWorkspaceSummary": "{count} Guest workspace items and any saved backup setup from before sign-in are stored separately.",
   "@legacyGuestWorkspaceSummary": {"placeholders": {"count": {"type": "int"}}},
+  "legacyGuestWorkspaceSyncAccountScope": "Sync Now turns on Cloud Sync for this whole account: chats, projects, skills, memories, workspace files, settings, API keys and more. Contents are encrypted on this device before upload; usage and cost records are not.",
+  "@legacyGuestWorkspaceSyncAccountScope": {"description": "Guest confirmation and Cloud Sync settings when Sync Now enables sync for the entire account. Keep “and more” because the list is intentionally incomplete. Use the existing translations of Sync Now, Cloud Sync, Memories and Workspace files. Copy the encryption notice from anonymousAccountSyncChoiceBody, including the exception for usage and cost records."},
   "legacyGuestWorkspaceSyncBody": "The import is stored locally. Sync it to this account's encrypted cloud workspace now?",
   "legacyGuestWorkspaceSyncTitle": "Sync imported data?",
   "legacyGuestWorkspaceTitle": "Guest workspace",
@@ -4753,6 +4762,7 @@
   "onboardingKeyUnusableTitle": "This device's security key can't be used",
   "@onboardingKeyUnusableTitle": {"description": "Title on Start when the device key record cannot be used."},
   "onboardingNoAccountRequired": "No account required to begin.",
+  "onboardingOpenSource": "Open source. See the code or take part.",
   "onboardingPagePosition": "Page {current} of {total}",
   "@onboardingPagePosition": {"description": "Screen reader label for an onboarding page indicator", "placeholders": {"current": {"type": "String"}, "total": {"type": "String"}}},
   "onboardingStartApiKey": "Or just chat with an API key",
@@ -4770,6 +4780,14 @@
   "openApiKeys": "Open API keys",
   "openPlayStore": "Open Play Store",
   "openRouterApiKey": "OpenRouter API Key",
+  "openSourceNewsBody": "This is the text the app is built from. Anyone can now see how the app works, report a problem or help improve it. Your chats are not part of it, and you don't need to do anything.",
+  "@openSourceNewsBody": {"description": "Text of the same card. 'This' is the code from the title. Say that chats are not part of the public code. Do not claim that the app is safer or free."},
+  "openSourceNewsCode": "See the code",
+  "@openSourceNewsCode": {"description": "Link on the card. Opens the public source code in the browser."},
+  "openSourceNewsHelp": "How to help",
+  "@openSourceNewsHelp": {"description": "Link on the card. Opens the page that explains how anyone can take part."},
+  "openSourceNewsTitle": "UnboundChat's code is now public",
+  "@openSourceNewsTitle": {"description": "Title of a card shown once to people who updated the app. For readers who may never have heard of source code: avoid jargon. Public means anyone can read it."},
   "openSourceUrl": "Open source {url}",
   "@openSourceUrl": {"description": "Screen-reader label for a citation chip; url is the cited web address.", "placeholders": {"url": {"type": "String"}}},
   "openStore": "Open Store",
@@ -6552,6 +6570,8 @@
   "slideToCancel": "Slide left to cancel",
   "soundEffects": "Sound Effects",
   "soundEffectsDescription": "Play audio cues for send, receive, and other actions",
+  "sourceCode": "Source code",
+  "@sourceCode": {"description": "Row in Settings, About. Opens the public source code in the browser."},
   "sourceLabel": "Source",
   "sources": "Sources",
   "sshAddTarget": "Add SSH target",
@@ -6714,6 +6734,7 @@
   "@startupStartFresh": {
     "description": "Approved startup failure recovery copy; no placeholders."
   },
+  "startupStartFreshAccount": "UnboundChat can't open this account's local data.",
   "startupStartFreshBackup": "Anything in a backup: restore it in {settings} › {backup}",
   "@startupStartFreshBackup": {
     "description": "Recovery from a backup; use the shipped settings section labels.",
@@ -6736,6 +6757,7 @@
   "@startupStartFreshConfirm": {
     "description": "Approved startup failure recovery copy; no placeholders."
   },
+  "startupStartFreshDeviceKeys": "The key store of this device is damaged. You will be signed out, and saved API keys have to be entered again. The old file is kept.",
   "startupStartFreshFailed": "Couldn't move the old data aside, so nothing was changed. Share the diagnostic log with the developer.",
   "startupStartFreshLost": "Won't come back",
   "startupStartFreshLostLocal": "Chats and other data that were only on this device",
@@ -6842,7 +6864,7 @@
   "syncAndCloud": "Sync & Cloud",
   "syncAttachments": "Sync Attachments",
   "syncAttachmentsDeleteFailed": "Couldn't delete the synced attachments. Try again.",
-  "syncAttachmentsDescription": "Include images and files in sync",
+  "syncAttachmentsDescription": "Sync images and files in your messages",
   "syncBackToPassphrase": "Back to passphrase",
   "syncChangePassphrasePausedBody": "Changing it wipes the cloud and starts sync fresh, which can leave sync stuck right now, so it is paused while we fix it. Your current passphrase keeps working on all your devices.",
   "syncChangePassphrasePausedTitle": "Changing your passphrase is paused",

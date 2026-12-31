@@ -3997,6 +3997,14 @@ class AppLocalizationsTr extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'ÖZEL';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Pro ile bu hesaptaki veriler otomatik olarak senkronize edilir. Buna sohbetler, projeler, beceriler, anılar, çalışma alanı dosyaları, ayarlar, API anahtarları ve diğer veriler dahildir. Sohbetlere eklenen görüntüler ve dosyalar yalnızca “Ekleri Senkronize Et” seçeneğini de açarsanız senkronize edilir. Sohbet ve proje çalışma alanlarında saklanan kopyalar bu seçenek kapalıyken de senkronize edilir. İçerik, yüklenmeden önce bu cihazda şifrelenir. Kullanım ve maliyet kayıtları şifrelenmez. Bu seçeneği kapalı bırakırsanız senkronizasyon ancak “Şimdi Senkronize Et” düğmesine bastığınızda veya bu hesapta tekrar oturum açtığınızda başlar.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Bu hesabı Pro ile senkronize et';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'E-posta ile hesap oluşturmak ayrı bir hesap oluşturur. Bu anonim hesap ve verileri, kurtarma ifadenizle bu veya başka bir cihazdan erişilebilir olmaya devam eder.';
 
@@ -5963,7 +5971,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Ek senkronizasyonunu kapatmak tüm eklerinizi buluttan silecektir. Mesajlarınız senkronize edilmeye devam edecektir. Bu işlem geri alınamaz.';
+      'Bu seçeneği kapatırsanız mesajlarınıza eklenen görseller ve dosyalar buluttan silinir. Sohbet ve proje çalışma alanlarındaki her şey, bu eklerin kopyaları da dahil olmak üzere orada kalır. Bulut Senkronizasyonu açık olduğu sürece çalışma alanlarındaki yeni dosyalar ve kopyalar, içerikleri şifrelenerek yüklenmeye devam eder. Mesajlarınız da senkronize edilmeye devam eder. Bu işlem geri alınamaz.';
 
   @override
   String get deleteBackup => 'Yedeği Sil';
@@ -8690,6 +8698,10 @@ class AppLocalizationsTr extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '“Şimdi Senkronize Et” düğmesine bastığınızda bu hesabın tamamı için Bulut Senkronizasyonu etkinleştirilir. Buna sohbetler, projeler, beceriler, anılar, çalışma alanı dosyaları, ayarlar, API anahtarları ve diğer veriler dahildir. İçerik, yüklenmeden önce bu cihazda şifrelenir. Kullanım ve maliyet kayıtları şifrelenmez.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'İçe aktarılan veriler yerel olarak saklanıyor. Şimdi bu hesabın şifrelenmiş bulut çalışma alanıyla senkronize edilsin mi?';
 
@@ -9604,6 +9616,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Başlamak için hesap gerekmez.';
 
   @override
+  String get onboardingOpenSource =>
+      'Açık kaynak. Kodu inceleyin veya katkıda bulunun.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Sayfa $current / $total';
   }
@@ -9658,6 +9674,19 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API Anahtarı';
+
+  @override
+  String get openSourceNewsBody =>
+      'Kod, uygulamanın oluşturulduğu metindir. Artık herkes uygulamanın nasıl çalıştığını görebilir, bir sorun bildirebilir veya uygulamayı geliştirmeye yardımcı olabilir. Sohbetleriniz bunun parçası değildir ve bir şey yapmanız gerekmez.';
+
+  @override
+  String get openSourceNewsCode => 'Kodu görün';
+
+  @override
+  String get openSourceNewsHelp => 'Nasıl yardım edilir';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat\'in kodu artık herkese açık';
 
   @override
   String openSourceUrl(String url) {
@@ -13333,6 +13362,9 @@ class AppLocalizationsTr extends AppLocalizations {
       'Gönderme, alma ve diğer işlemler için ses bildirimleri çal';
 
   @override
+  String get sourceCode => 'Kaynak kodu';
+
+  @override
   String get sourceLabel => 'Kaynak';
 
   @override
@@ -13554,6 +13586,10 @@ class AppLocalizationsTr extends AppLocalizations {
   String get startupStartFresh => 'Bu cihazda sıfırdan başla…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat bu hesabın yerel verilerini açamıyor.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Bir yedekte bulunan her şey: $settings › $backup bölümünden geri yükleyin';
   }
@@ -13570,6 +13606,10 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Yeni başlangıç';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Bu cihazın anahtar deposu hasar görmüş. Hesabınızdan çıkış yapılacak ve kayıtlı API anahtarlarını yeniden girmeniz gerekecek. Eski dosya saklanacak.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13762,7 +13802,7 @@ class AppLocalizationsTr extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Senkronizasyona görselleri ve dosyaları dahil et';
+      'Mesajlarınızdaki görselleri ve dosyaları senkronize edin';
 
   @override
   String get syncBackToPassphrase => 'Parolaya dön';

@@ -128,6 +128,7 @@ void main() {
       clock,
     ) async {
       final service = MockOpenRouterService();
+      when(() => service.isFreeTier).thenReturn(false);
       final recorder = container.read(generationCostRecorderProvider);
       var completed = false;
       unawaited(
@@ -179,8 +180,43 @@ void main() {
     },
   );
 
+  test(
+    'proxy helper keeps an unknown hold without polling or recording zero',
+    () async {
+      final service = MockOpenRouterService();
+      when(() => service.isFreeTier).thenReturn(true);
+      final waits = <Duration>[];
+      final recorder = container.read(
+        Provider(
+          (ref) => GenerationCostRecorder(
+            ref,
+            pollDelay: (delay) async => waits.add(delay),
+          ),
+        ),
+      );
+      final lines = <String>[];
+      AppLogger.instance.installSessionSink(lines.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      await recorder.recordOpenRouter(
+        modelId: 'model',
+        metadata: const GenerationCostMetadata(generationId: 'proxy-helper'),
+        service: service,
+      );
+      expect(waits, isEmpty);
+      verifyNever(() => service.getGenerationInfo(any()));
+      expect(await db.select(db.costEvents).get(), isEmpty);
+      expect(budget.recorded, isEmpty);
+      expect(budget.reservations, containsPair('proxy-helper', null));
+      expect(
+        lines.where((line) => line.contains('reason=pricing_unavailable')),
+        hasLength(1),
+      );
+    },
+  );
+
   test('a paid provisional zero stays unknown and keeps its hold', () async {
     final service = MockOpenRouterService();
+    when(() => service.isFreeTier).thenReturn(false);
     when(() => service.getGenerationInfo('zero')).thenAnswer(
       (_) async => GenerationInfo.fromJson({
         'id': 'zero',

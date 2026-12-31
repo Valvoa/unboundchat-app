@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { freePort } from "../support/ports";
 import { expect, test } from "bun:test";
 import { readFile } from "node:fs/promises";
 import { runCli, VERSION } from "../../src/cli/main";
@@ -108,15 +109,7 @@ test("compiled executable shares its embedded version with status and doctor", a
     await new Response(build.stdout).text();
     expect(await build.exited, await buildErrors).toBe(0);
     expect((await invoke(["--version"])).stdout).toContain(`unbound-connector ${VERSION}`);
-    const { createServer } = await import("node:net");
-    const port = await new Promise<number>((resolve, reject) => {
-      const server = createServer(); server.once("error", reject);
-      server.listen(0, "127.0.0.1", () => {
-        const address = server.address();
-        if (!address || typeof address === "string") { server.close(); reject(Error("test_port_unavailable")); return; }
-        server.close(error => error ? reject(error) : resolve(address.port));
-      });
-    });
+    const port = await freePort();
     await writeFile(config, JSON.stringify({ dataDir: join(root, "data"), listen: { host: "127.0.0.1", port } }));
     const service = Bun.spawn([binary, "serve", "--dev-plaintext", "--config", config], { cwd: root, stdout: "pipe", stderr: "pipe" });
     serving = service;

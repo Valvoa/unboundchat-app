@@ -35,6 +35,7 @@ import 'package:upower/upower.dart';
 
 import '../../../helpers/deployment_fixtures.dart';
 import '../../../helpers/mock_services.dart';
+import '../../../helpers/sync_switch_on.dart';
 
 part 'sync_scheduler_explicit_off_regressions.dart';
 
@@ -189,6 +190,40 @@ void main() {
     verifyNever(() => h.service.sync());
     verifyNever(() => h.service.subscribeToRealtimeUpdates());
   });
+
+  for (final choice in [false, null]) {
+    test(
+      'unchosen setup blocks pause, reconnect, resume, timer and realtime, choice=$choice',
+      () async {
+        final fixture = StagedAnonymousAccount(syncChosen: choice);
+        await fixture.controller.resumePendingAnonymousEncryptionSetup();
+        expect(fixture.encryption.password, isNotNull);
+        expect(await fixture.auth.readSyncEnabledRaw(), 'false');
+        // Independent schedulers let both events pass their debounce checks.
+        for (final trigger in ['network_reconnect', 'resume_offline']) {
+          final h = _Harness(
+            online: true,
+            mockQueue: true,
+            consentStorage: fixture.storage,
+          );
+          addTearDown(h.container.dispose);
+          when(
+            h.auth.isSyncEnabled,
+          ).thenAnswer((_) => fixture.auth.isSyncEnabled());
+          when(() => h.lifecycle.isInBackground).thenReturn(false);
+          when(h.service.unsubscribeFromRealtime).thenAnswer((_) async {});
+          await h.scheduler.initialize();
+          verify(h.service.unsubscribeFromRealtime).called(1);
+          expect(await h.scheduler.quickPushSync(), isFalse);
+          await h.scheduler.triggerSyncForTesting(reason: trigger);
+          await h.scheduler.checkAndSyncForTesting();
+          verifyNever(h.connectivity.isSupabaseReachable);
+          verifyNever(h.service.subscribeToRealtimeUpdates);
+          verifyNever(h.service.sync);
+        }
+      },
+    );
+  }
 
   for (final value in <String?>[null, 'false', 'unreadable']) {
     test('startup realtime consent=$value preserves master absence', () async {

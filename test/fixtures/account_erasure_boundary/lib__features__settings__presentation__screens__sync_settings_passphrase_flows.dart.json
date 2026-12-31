@@ -31,17 +31,17 @@
   },
   "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#1": {
     "member": "_handleForgotPassphrase",
-    "digest": "8ceaad06526ab6c8b98bfd0ae2222df2275159f89d526cf289ab2dd1d869e72d",
+    "digest": "2cd8e510526e63c150d0393cad22c02e8088f38383062935b5fd16323b0a3cb0",
     "classifications": []
   },
   "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#2": {
     "member": "_showPassphraseDialog",
-    "digest": "c23dae148b79243a0c12005dd9fa1525b0d822534dd0e119f3a3ff5ebe16f84e",
+    "digest": "051f374fb7c5115a64828813b67029f5463f94a0079a4fe78c88da6d0f45396e",
     "classifications": []
   },
   "lib/features/settings/presentation/screens/sync_settings_passphrase_flows.dart#_SyncSettingsPassphraseFlows._showPassphraseDialog#3": {
     "member": "_applyPassphrase",
-    "digest": "63952fcf27021de5efd04940293c4e8cf76d4ad845367afcf368a026601b8325",
+    "digest": "1cfa93155b0683d1cc0a292087908f2c132b5073b500e09310d97bf1f59422e2",
     "classifications": []
   }
 }

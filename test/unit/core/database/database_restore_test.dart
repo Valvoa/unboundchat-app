@@ -1597,6 +1597,85 @@ void main() {
     },
   );
 
+  test(
+    'recovery accepts the oldest supported schema without migrating it',
+    () async {
+      final file = await AppDatabase.getDatabaseFile();
+      final rollback = File('${file.path}.restore-rollback');
+      await _createMinimalRestoreCandidate(file, schemaVersion: 1);
+      await _createDatabase(rollback, title: 'previous');
+      await _writeInstalledRestoreJournal(file);
+      final before = file.readAsBytesSync();
+
+      await AppDatabase.reconcilePendingRestore(file);
+
+      expect(file.readAsBytesSync(), before);
+      expect(rollback.existsSync(), isFalse);
+    },
+  );
+
+  for (final fault in ['missing messages', 'broken relationships']) {
+    test(
+      'an older schema with $fault keeps both databases and the receipt',
+      () async {
+        final file = await AppDatabase.getDatabaseFile();
+        final rollback = File('${file.path}.restore-rollback');
+        await _createMinimalRestoreCandidate(
+          file,
+          missingMessagesTable: fault == 'missing messages',
+          brokenRelationships: fault == 'broken relationships',
+        );
+        await _createDatabase(rollback, title: 'previous');
+        await _writeInstalledRestoreJournal(file);
+        final receipt = File('${file.path}.restore-journal.1');
+        final before = {
+          for (final f in [file, rollback, receipt]) f: f.readAsBytesSync(),
+        };
+
+        await expectLater(
+          AppDatabase.reconcilePendingRestore(file),
+          throwsA(isA<DatabaseRestoreException>()),
+        );
+
+        for (final entry in before.entries) {
+          expect(entry.key.readAsBytesSync(), entry.value);
+        }
+      },
+    );
+  }
+
+  test(
+    'cross-version fallback never authorizes replacing a damaged main',
+    () async {
+      final file = await AppDatabase.getDatabaseFile();
+      final rollback = File('${file.path}.restore-rollback');
+      await _createMinimalRestoreCandidate(file, orphanIndexPage: true);
+      await _createMinimalRestoreCandidate(rollback);
+      await _writeInstalledRestoreJournal(file);
+      final before = {
+        for (final f in [
+          file,
+          rollback,
+          File('${file.path}.restore-journal.1'),
+        ])
+          f: f.readAsBytesSync(),
+      };
+      await expectLater(
+        AppDatabase.reconcilePendingRestore(file),
+        throwsA(
+          isA<DatabaseRestoreException>().having(
+            (error) => error.recoveryState,
+            'recovery state',
+            DatabaseRestoreRecoveryState.recoveryBlocked,
+          ),
+        ),
+      );
+      for (final entry in before.entries) {
+        expect(entry.key.readAsBytesSync(), entry.value);
+      }
+    },
+  );
+
   test('published restore validation rejects quick-check corruption', () async {
     databaseWorkRunnerForTesting = _countingInlineDatabaseWorkRunner;
     final liveFile = await AppDatabase.getDatabaseFile();

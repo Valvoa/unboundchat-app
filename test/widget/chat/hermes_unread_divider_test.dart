@@ -12,7 +12,7 @@ import 'package:unboundchat/features/chat/presentation/widgets/hermes_message_hi
 import 'package:unboundchat/features/chat/presentation/widgets/hermes_unread_divider.dart';
 
 import 'package:unboundchat/features/chat/presentation/providers/chat_providers.dart'
-    show chatNowProvider;
+    show chatClockProvider;
 
 import 'package:unboundchat/shared/widgets/app_canvas.dart';
 
@@ -154,7 +154,7 @@ void main() {
         tickerModeEnabled: true,
         // Pinned so the day separator above the divider keeps saying
         // "TODAY" long after this baseline was authored.
-        overrides: [chatNowProvider.overrideWithValue(_readThrough)],
+        overrides: [chatClockProvider.overrideWithValue(() => _readThrough)],
         home: AppCanvas(
           child: Scaffold(
             backgroundColor: Colors.transparent,

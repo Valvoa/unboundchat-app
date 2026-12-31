@@ -11,7 +11,14 @@ import '../../../../core/navigation/update_flow_admission.dart';
 import '../../../../services/logging/app_logger.dart';
 import '../../../../services/logging/log_events.dart';
 import '../../../../services/logging/log_fields.dart';
+import '../../../../services/subscription/subscription_providers.dart'
+    show syncAccessProvider;
+import '../../../../services/sync/sync_providers.dart'
+    show isAnonymousSyncAccountProvider;
 import '../../data/providers/settings_service_providers.dart';
+import '../screens/sync_settings_screen.dart'
+    show enableConfirmedGuestSync, guestSyncWouldEnableAccount;
+import '../../../../shared/providers/connectivity_provider.dart';
 import '../../../../shared/providers/pending_identity_action.dart';
 import '../../../../shared/utils/app_overlays.dart';
 import '../../../../shared/widgets/app_feedback.dart';
@@ -20,6 +27,13 @@ import 'sync_unlock_prompt_host.dart';
 
 final legacyGuestWorkspaceLogExporterProvider =
     Provider<Future<void> Function()>((ref) => AppLogger.instance.exportLogs);
+
+// A 12-word account can gain sync access after the local import finishes.
+final _offerAutomaticImportSyncProvider = Provider.autoDispose<bool>(
+  (ref) =>
+      ref.watch(isAnonymousSyncAccountProvider) &&
+      ref.watch(syncAccessProvider),
+);
 
 /// Hosts the post-sign-in Guest-workspace offer and the independent sync gate.
 ///
@@ -49,6 +63,8 @@ class _LegacyGuestWorkspaceOfferState
   String? _automaticImportFailedNamespace;
   String? _ownedMirrorResumeAttemptedNamespace;
   String? _deferredSyncNamespace;
+  String? _failedSyncNamespace;
+  int _reconnects = 0;
   String? _deferredImportNamespace;
   String? _deferredBackupConflictNamespace;
   int _automaticImportProgressPhase = 0;
@@ -58,29 +74,47 @@ class _LegacyGuestWorkspaceOfferState
   String? _settledNamespace;
   String? _keptSeparateNamespace;
 
+  AsyncValue<LegacyGuestWorkspaceDetection>? _watchGuestWorkspace(
+    LocalDataIdentity identity,
+    LocalDataSyncConfirmationState syncConfirmation,
+  ) {
+    if (ref.watch(localDataPartitionAccessProvider) !=
+        LocalDataPartitionAccess.ready) {
+      return null;
+    }
+    final completedChoice = ref.watch(
+      legacyGuestWorkspaceCompletedChoiceProvider(identity),
+    );
+    final detection = completedChoice == null
+        ? _orKeptSeparate(ref.watch(legacyGuestWorkspaceDetectionProvider))
+        : AsyncData(LegacyGuestWorkspaceDetection.completed(completedChoice));
+    if (syncConfirmation.identity == identity && !syncConfirmation.isRequired) {
+      _deferredSyncNamespace = null;
+      _failedSyncNamespace = null;
+    } else if (syncConfirmation.identity == identity) {
+      ref.listen(isOnlineProvider, (wasOnline, online) {
+        if (wasOnline != false || !online) return;
+        _reconnects++;
+        if (_matchesNamespace(_failedSyncNamespace, identity)) {
+          setState(() => _failedSyncNamespace = null);
+        }
+      });
+      if (detection.asData?.value.choice ==
+          LegacyGuestWorkspaceChoice.automaticImportCompleted) {
+        ref.watch(_offerAutomaticImportSyncProvider);
+      }
+    }
+    _scheduleNextAction();
+    return detection;
+  }
+
   @override
   Widget build(BuildContext context) {
     final identity = ref.watch(localDataIdentityProvider);
     if (!identity.isAuthenticated) return widget.child;
 
-    final partitionAccess = ref.watch(localDataPartitionAccessProvider);
     final syncConfirmation = ref.watch(localDataSyncConfirmationProvider);
-    AsyncValue<LegacyGuestWorkspaceDetection>? detection;
-
-    if (identity.isAuthenticated &&
-        partitionAccess == LocalDataPartitionAccess.ready) {
-      final completedChoice = ref.watch(
-        legacyGuestWorkspaceCompletedChoiceProvider(identity),
-      );
-      detection = completedChoice == null
-          ? _orKeptSeparate(ref.watch(legacyGuestWorkspaceDetectionProvider))
-          : AsyncData(LegacyGuestWorkspaceDetection.completed(completedChoice));
-      if (syncConfirmation.identity == identity &&
-          !syncConfirmation.isRequired) {
-        _deferredSyncNamespace = null;
-      }
-      _scheduleNextAction();
-    }
+    final detection = _watchGuestWorkspace(identity, syncConfirmation);
     GuestChoiceScope.report(context, _guestChoiceOutcome(identity, detection));
 
     final resolved = detection?.hasValue == true
@@ -314,7 +348,7 @@ class _LegacyGuestWorkspaceOfferState
   }
 
   Future<void> _showNextPrompt() async {
-    if (_dialogOpen || _automaticImportRunning) return;
+    if (_dialogOpen || _automaticImportRunning || _ownedMirrorPending) return;
     final identity = ref.read(localDataIdentityProvider);
     if (!identity.isAuthenticated ||
         ref.read(localDataPartitionAccessProvider) !=
@@ -372,14 +406,15 @@ class _LegacyGuestWorkspaceOfferState
         // The explicit confirmation remains available. The service emits the
         // privacy-safe failed stage used for support diagnostics.
       } finally {
-        // A rebuild may already have allowed prompts during the wait.
+        // Rebuild to recheck the account and consent before offering upload.
         if (mounted) setState(() => _ownedMirrorPending = false);
       }
-      if (!mounted) return;
+      return;
     }
     if (syncConfirmation.identity == identity &&
         syncConfirmation.isRequired &&
-        !automaticCompletion &&
+        (!automaticCompletion || ref.read(_offerAutomaticImportSyncProvider)) &&
+        !_matchesNamespace(_failedSyncNamespace, identity) &&
         !_matchesNamespace(_deferredSyncNamespace, identity)) {
       if (mounted) {
         setState(() {
@@ -387,17 +422,22 @@ class _LegacyGuestWorkspaceOfferState
           _unlockPromptAllowed = false;
         });
       }
-      var confirmed = false;
+      final bool? confirmed;
+      var startedAt = _reconnects;
       try {
         confirmed = await showLegacyGuestSyncConfirmation(
           context: context,
           ref: ref,
+          onConfirming: () => startedAt = _reconnects,
         );
-        if (!confirmed) _deferredSyncNamespace = identity.namespace;
+        if (confirmed == null && startedAt == _reconnects) {
+          _failedSyncNamespace = identity.namespace;
+        }
+        if (confirmed == false) _deferredSyncNamespace = identity.namespace;
       } finally {
         if (mounted) setState(() => _dialogOpen = false);
       }
-      if (confirmed) _scheduleNextAction();
+      if (confirmed == true) _scheduleNextAction();
       return;
     }
 
@@ -746,6 +786,7 @@ Future<void> showLegacyGuestWorkspaceDetails({
     context: context,
     barrierDismissible: false,
     builder: (complete) => AlertDialog(
+      scrollable: true,
       icon: const Icon(AppIcons.storage),
       title: Text(l10n.legacyGuestWorkspaceTitle),
       content: Text(l10n.legacyGuestWorkspaceConsent(resolved.rowCount)),
@@ -818,18 +859,30 @@ Future<void> showLegacyGuestWorkspaceDetails({
   }
 }
 
-Future<bool> showLegacyGuestSyncConfirmation({
+/// Returns null when confirmation failed, so a reconnect can offer it again.
+Future<bool?> showLegacyGuestSyncConfirmation({
   required BuildContext context,
   required WidgetRef ref,
+  VoidCallback? onConfirming,
 }) async {
   final l10n = AppLocalizations.of(context)!;
+  final identity = ref.read(localDataIdentityProvider);
+  final explain = await guestSyncWouldEnableAccount(ref);
+  if (!context.mounted || ref.read(localDataIdentityProvider) != identity) {
+    return false;
+  }
   final confirm = await _showLegacyGuestDialog<bool>(
     context: context,
     barrierDismissible: false,
     builder: (complete) => AlertDialog(
+      scrollable: true,
       icon: const Icon(AppIcons.cloudUpload),
       title: Text(l10n.legacyGuestWorkspaceSyncTitle),
-      content: Text(l10n.legacyGuestWorkspaceSyncBody),
+      content: Text(
+        explain
+            ? '${l10n.legacyGuestWorkspaceSyncBody}\n\n${l10n.legacyGuestWorkspaceSyncAccountScope}'
+            : l10n.legacyGuestWorkspaceSyncBody,
+      ),
       actions: [
         TextButton(
           onPressed: () => complete(false),
@@ -842,9 +895,17 @@ Future<bool> showLegacyGuestSyncConfirmation({
       ],
     ),
   );
-  if (confirm != true || !context.mounted) return false;
+  if (confirm != true ||
+      !context.mounted ||
+      ref.read(localDataIdentityProvider) != identity ||
+      ref.read(localDataPartitionAccessProvider) !=
+          LocalDataPartitionAccess.ready) {
+    return false;
+  }
 
+  var phase = 'confirm_sync';
   try {
+    onConfirming?.call();
     final result = await ref
         .read(legacyGuestWorkspaceSyncConfirmerProvider)
         .call();
@@ -853,12 +914,22 @@ Future<bool> showLegacyGuestSyncConfirmation({
         context.mounted) {
       AppFeedback.warning(context, l10n.legacyGuestWorkspaceConflict);
     }
-    return result.confirmed;
-  } catch (_) {
+    if (result.confirmed && context.mounted) {
+      phase = 'enable_sync';
+      await enableConfirmedGuestSync(ref, identity);
+    }
+    return result.confirmed ? true : null;
+  } catch (error, stackTrace) {
+    AppLogger.instance.event(
+      LogEvents.settingsLegacyGuestWorkspacePromptDegraded,
+      fields: {'phase': LogValue.token(phase)},
+      error: error,
+      stackTrace: stackTrace,
+    );
     if (context.mounted) {
       AppFeedback.error(context, l10n.syncError);
     }
-    return false;
+    return null;
   }
 }
 

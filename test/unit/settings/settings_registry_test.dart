@@ -50,6 +50,7 @@ const Map<String, String> _manifest = {
   'version': 'section:about',
   'termsOfService': 'section:about',
   'privacyPolicy': 'section:about',
+  'sourceCode': 'section:about',
   'anonymousAccount': 'section:account',
   'mcpServers': 'section:connectors',
   'helperModels': 'section:model_routing',

@@ -1543,14 +1543,14 @@
     },
     {
       "file": "lib/core/database/database_encryption.dart",
-      "declaration": "_hasPlaintextHeader",
+      "declaration": "_readPlaintextHeader",
       "operation": "open",
       "anchor": "file . open ( )",
       "kind": "disk-or-review",
       "classes": [
         "portable-database"
       ],
-      "reason": "Legacy/plain SQLite or portable snapshot boundary; encrypted destination does not protect plain input/rollback. Enclosing entry: _hasPlaintextHeader.handle.",
+      "reason": "Legacy/plain SQLite or portable snapshot boundary; encrypted destination does not protect plain input/rollback. Enclosing entry: _readPlaintextHeader.handle.",
       "disposition": "route",
       "phases": [
         7
@@ -1559,14 +1559,14 @@
     },
     {
       "file": "lib/core/database/database_encryption.dart",
-      "declaration": "_hasPlaintextHeader",
+      "declaration": "_readPlaintextHeader",
       "operation": "read",
       "anchor": "handle . read ( _sqliteHeader . length )",
       "kind": "read",
       "classes": [
         "portable-database"
       ],
-      "reason": "Legacy/plain SQLite or portable snapshot boundary; encrypted destination does not protect plain input/rollback. Enclosing entry: _hasPlaintextHeader.bytes.",
+      "reason": "Legacy/plain SQLite or portable snapshot boundary; encrypted destination does not protect plain input/rollback. Enclosing entry: _readPlaintextHeader.bytes.",
       "disposition": "route",
       "phases": [
         7
@@ -4151,6 +4151,39 @@
       "disposition": "retained",
       "phases": [],
       "ordinal": 2
+    },
+    {
+      "file": "lib/core/local_data/local_data_identity.dart",
+      "declaration": "DesktopSettingsRecovery.clearUploadConfirmation",
+      "operation": "setBool",
+      "anchor": "setBool ( key , false )",
+      "kind": "preference",
+      "keyExpression": "key",
+      "classes": [
+        "private-preferences"
+      ],
+      "reason": "After a desktop preference reset record the cleared upload gate for this exact account. A missing key requires a new import check.",
+      "disposition": "route",
+      "phases": [
+        10
+      ],
+      "preference": {
+        "domain": "legacy_guest_workspace_sync_confirmation_v1.<namespace>",
+        "classification": "private-metadata",
+        "keys": [
+          "legacy_guest_workspace_sync_confirmation_v1.<namespace>"
+        ],
+        "definitions": [
+          "key:lib/core/local_data/local_data_identity.dart:_localDataSyncConfirmationKeyPrefix",
+          "key:lib/core/local_data/local_data_identity.dart:localDataSyncConfirmationPreferenceKey"
+        ],
+        "ownership": "Key builder evidence determines device vs account. local_data_account_v1.<namespace>.<legacyKey> for scoped accounts; Guest uses the unprefixed key.",
+        "note": "No live values. Forwarder approval never approves a new setter caller. Public settings with private fields stay phase 10.",
+        "keyClassifications": {
+          "legacy_guest_workspace_sync_confirmation_v1.<namespace>": "private-metadata"
+        }
+      },
+      "ordinal": 1
     },
     {
       "file": "lib/core/local_data/local_data_identity.dart",
@@ -9151,7 +9184,7 @@
     },
     {
       "file": "lib/features/onboarding/presentation/screens/onboarding_screen.dart",
-      "declaration": "onboardingCompletionWriterProvider",
+      "declaration": "completion",
       "operation": "setBool",
       "anchor": "prefs . setBool ( 'onboarding_completed' , true )",
       "kind": "preference",
@@ -9159,7 +9192,7 @@
       "classes": [
         "safe-preferences"
       ],
-      "reason": "Nonsecret bootstrap/UI/public state at this exact key; no content payload. Enclosing entry: onboardingCompletionWriterProvider.",
+      "reason": "Nonsecret bootstrap/UI/public state at this exact key; no content payload. Enclosing entry: completion.",
       "disposition": "retained",
       "phases": [],
       "preference": {
@@ -13721,6 +13754,20 @@
       "ordinal": 1
     },
     {
+      "file": "lib/services/backup/backup_retention.dart",
+      "declaration": "BackupRetention._generations",
+      "operation": "readAsString",
+      "anchor": "receipt . readAsString ( )",
+      "kind": "read",
+      "classes": [
+        "database-control"
+      ],
+      "reason": "Read the existing set-aside receipt to match the database basename and validate its lost-key reason and timestamp.",
+      "disposition": "retained",
+      "phases": [],
+      "ordinal": 1
+    },
+    {
       "file": "lib/services/backup/backup_run_ledger.dart",
       "declaration": "BackupRunLedger._writeAll",
       "operation": "setString",
@@ -17565,6 +17612,56 @@
     },
     {
       "file": "lib/services/file/file_picker_service.dart",
+      "declaration": "FilePickerService._preserveAndroidPhoto",
+      "operation": "copy",
+      "anchor": "file . copy ( targetPath )",
+      "kind": "disk-or-review",
+      "classes": [
+        "media-scratch"
+      ],
+      "reason": "Keep the resized Android photo in the active account cache before a later pick can overwrite the native picker path.",
+      "disposition": "route",
+      "phases": [
+        11
+      ],
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/file/file_picker_service.dart",
+      "declaration": "FilePickerService.imageFileMetadata",
+      "operation": "openRead",
+      "anchor": "File ( path ) . openRead ( 0 , _headerLimit )",
+      "kind": "read",
+      "classes": [
+        "attachments"
+      ],
+      "reason": "Read only the bounded signature of the selected or converted image to identify its format before import. No file is changed.",
+      "disposition": "route",
+      "phases": [
+        5,
+        8
+      ],
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/file/file_picker_service.dart",
+      "declaration": "FilePickerService.bitmapFileToPng",
+      "operation": "openRead",
+      "anchor": "File ( path ) . openRead ( 0 , limit + 1 )",
+      "kind": "read",
+      "classes": [
+        "attachments"
+      ],
+      "reason": "Read a selected bitmap up to the attachment limit plus one byte for PNG conversion. The original is unchanged.",
+      "disposition": "route",
+      "phases": [
+        5,
+        8
+      ],
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/file/file_picker_service.dart",
       "declaration": "FilePickerService._audioOnlyContainer",
       "operation": "openRead",
       "anchor": "file . openRead ( 0 , 256 * 1024 )",
@@ -19870,6 +19967,20 @@
       "ordinal": 1
     },
     {
+      "file": "lib/services/local_data/riverpod_local_data_partition_hooks.dart",
+      "declaration": "eraseLocalDataAccountDatabaseArtifacts.belongs",
+      "operation": "readAsString",
+      "anchor": "entry . readAsString ( )",
+      "kind": "read",
+      "classes": [
+        "database-control"
+      ],
+      "reason": "Read the archived receipt to verify its database basename. An unreadable receipt is removed only alongside the account's own database files. No key or chat content is stored in the receipt.",
+      "disposition": "retained",
+      "phases": [],
+      "ordinal": 1
+    },
+    {
       "file": "lib/services/logging/app_logger.dart",
       "declaration": "AppLogger._rollLogsOnVersionChange",
       "operation": "setString",
@@ -21176,16 +21287,16 @@
       "ordinal": 2
     },
     {
-      "file": "lib/services/security/app_lock_service.dart",
-      "declaration": "AppLockService._setMode",
+      "file": "lib/services/security/app_lock_pin_security.dart",
+      "declaration": "_AppLockPinSecurity.saveMode",
       "operation": "setInt",
-      "anchor": "prefs . setInt ( _modeKey , mode . index )",
+      "anchor": "preferences . setInt ( AppLockService . _modeKey , mode . index )",
       "kind": "preference",
-      "keyExpression": "_modeKey",
+      "keyExpression": "AppLockService . _modeKey",
       "classes": [
         "safe-preferences"
       ],
-      "reason": "Nonsecret bootstrap/UI/public state at this exact key; no content payload. Enclosing entry: AppLockService._setMode.",
+      "reason": "Nonsecret bootstrap/UI/public state at this exact key; no content payload. Enclosing entry: _AppLockPinSecurity.saveMode.",
       "disposition": "retained",
       "phases": [],
       "preference": {
@@ -21355,6 +21466,56 @@
           "dev_mode_enabled": "safe-bootstrap-public"
         }
       },
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/storage/desktop_store_file.dart",
+      "declaration": "DesktopStoreFile.read",
+      "operation": "readAsBytes",
+      "anchor": "_live . readAsBytes ( )",
+      "kind": "read",
+      "classes": [
+        "private-preferences",
+        "telemetry-preferences",
+        "safe-preferences",
+        "secure-storage"
+      ],
+      "reason": "Read the existing desktop preference JSON or DPAPI ciphertext. If the sibling lock cannot open, read the live snapshot without cleanup or migration. Never treat a read failure as a missing store.",
+      "disposition": "retained",
+      "phases": [],
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/storage/desktop_store_file.dart",
+      "declaration": "DesktopStoreFile._publish",
+      "operation": "writeAsBytes",
+      "anchor": "temporary . writeAsBytes ( bytes , flush : true )",
+      "kind": "disk-or-review",
+      "classes": [
+        "private-preferences",
+        "telemetry-preferences",
+        "safe-preferences",
+        "secure-storage"
+      ],
+      "reason": "Publish desktop preference JSON, preserve damaged preferences for diagnosis or publish Windows DPAPI ciphertext. The flushed sibling is private to the transaction and discarded on next access after interruption.",
+      "disposition": "retained",
+      "phases": [],
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/storage/desktop_store_file.dart",
+      "declaration": "DesktopStoreFile._createPrivate",
+      "operation": "open",
+      "anchor": "open ( path . toNativeUtf8 ( allocator : arena ) , flags , mode )",
+      "kind": "disk-or-review",
+      "classes": [
+        "private-preferences",
+        "telemetry-preferences",
+        "safe-preferences"
+      ],
+      "reason": "Create an empty exclusive Linux preference sibling with owner-only permissions before the first byte. Only DesktopStoreFile._publish writes the settings to it.",
+      "disposition": "retained",
+      "phases": [],
       "ordinal": 1
     },
     {
@@ -22262,6 +22423,20 @@
           "api_key_sync_agreement_v1": "private-metadata"
         }
       },
+      "ordinal": 1
+    },
+    {
+      "file": "lib/services/sync/api_key_sync_reconciliation.dart",
+      "declaration": "_ApiKeyReconciliation._reconcile",
+      "operation": "write",
+      "anchor": "_storage . write ( _witnessKey , witness )",
+      "kind": "sink-or-boundary",
+      "classes": [
+        "secure-storage"
+      ],
+      "reason": "The nonsecret sync marker shares the account's secure storage with its provider keys so it disappears on store loss or account erasure.",
+      "disposition": "retained",
+      "phases": [],
       "ordinal": 1
     },
     {
@@ -25515,6 +25690,36 @@
       "ordinal": 1
     },
     {
+      "file": "lib/shared/providers/open_source_news_provider.dart",
+      "declaration": "OpenSourceNews.markSeen",
+      "operation": "setBool",
+      "anchor": "prefs . setBool ( seenKey , true )",
+      "kind": "preference",
+      "keyExpression": "seenKey",
+      "classes": [
+        "safe-preferences"
+      ],
+      "reason": "Device-local answer to the one-time open source news; no content or identity payload.",
+      "disposition": "retained",
+      "phases": [],
+      "preference": {
+        "domain": "open_source_news_seen",
+        "classification": "safe-bootstrap-public",
+        "keys": [
+          "open_source_news_seen"
+        ],
+        "definitions": [
+          "key:lib/shared/providers/open_source_news_provider.dart:seenKey"
+        ],
+        "ownership": "Device-wide plain nonsecret preference; no account or Guest content.",
+        "note": "Boolean card visibility only; excluded from account sync and backup.",
+        "keyClassifications": {
+          "open_source_news_seen": "safe-bootstrap-public"
+        }
+      },
+      "ordinal": 1
+    },
+    {
       "file": "lib/shared/widgets/markdown_image.dart",
       "declaration": "buildMarkdownImage",
       "operation": "AssistantRemoteImage",
@@ -28380,6 +28585,20 @@
       "status": "source-confirmed"
     },
     {
+      "id": "key:lib/shared/providers/open_source_news_provider.dart:seenKey",
+      "file": "lib/shared/providers/open_source_news_provider.dart",
+      "source": "seenKey = 'open_source_news_seen'",
+      "declaration": "seenKey",
+      "reason": "Exact preference key constant; no live value.",
+      "kind": "key-definition",
+      "classes": [
+        "safe-preferences"
+      ],
+      "disposition": "retained",
+      "phases": [],
+      "status": "source-confirmed"
+    },
+    {
       "id": "key:lib/core/config/theme_provider.dart:_seedColorKey",
       "file": "lib/core/config/theme_provider.dart",
       "source": "_seedColorKey = 'theme_seed_color'",
@@ -28469,7 +28688,7 @@
     {
       "id": "key-call:lib/features/onboarding/presentation/screens/onboarding_screen.dart",
       "file": "lib/features/onboarding/presentation/screens/onboarding_screen.dart",
-      "source": "          (prefs) => prefs.setBool('onboarding_completed', true),",
+      "source": "        final completion = prefs.setBool('onboarding_completed', true);",
       "declaration": "Literal preference key at caller",
       "reason": "Literal preference key at caller; exact source evidence",
       "kind": "key-definition",
@@ -28577,9 +28796,9 @@
     {
       "id": "secure-auth-migration",
       "file": "lib/services/storage/secure_supabase_auth_storage.dart",
-      "source": "  @override\n  Future<void> initialize() => _initialization ??= _initializeRetryable();\n\n  Future<void> _initializeRetryable() async {\n    try {\n      await _initialize();\n    } on Object {\n      // SharedSecureStorage reports native read failures; the startup boundary\n      // reports the failed initialization. Keep its original error retryable.\n      _initialization = null;\n      rethrow;\n    }\n  }\n\n  Future<void> _initialize() async {\n    _preferences = await _legacyPreferences();\n    final journal = await _retrySaveBoot(\n      () => _secretStore.read(SecureAuthCallbackIntentStorage.intentStorageKey),\n    );\n    if (journal == null\n        ? await _retrySaveBoot(_hasSaveEscape)\n        : !_declaresVersionTwo(journal)) {\n      await _reconcileRecoverySave(journal);\n      return;\n    }\n    await _migrateLegacyValue(\n      legacyKey: legacySessionKey,\n      secureKey: sessionStorageKey,\n    );\n    await _reconcileInterruptedAuthCallback();\n    if (journal == null) await _discardOrphanedSavePending();\n  }\n\n  bool _declaresVersionTwo(String raw) {\n    try {\n      final value = jsonDecode(raw);\n      return value is Map<String, dynamic> && value['version'] == 2;\n      // log-hygiene: ignore unidentifiable evidence is reported by recovery Save reconciliation\n    } on FormatException {\n      return false;\n    }\n  }\n\n  Future<T> _retrySaveBoot<T>(Future<T> Function() action) async {\n    Object? firstError;\n    StackTrace? firstStack;\n    for (var attempt = 0; attempt < 3; attempt++) {\n      try {\n        return await action();\n      } on Object catch (error, stack) {\n        firstError ??= error;\n        firstStack ??= stack;\n      }\n    }\n    Error.throwWithStackTrace(firstError!, firstStack!);\n  }\n\n  Future<void> _ensureInitialized() => initialize();\n\n  Future<void> _migrateLegacyValue({\n    required String legacyKey,\n    required String secureKey,\n  }) async {\n    final encryptedValue = await _secretStore.read(secureKey);\n    if (encryptedValue != null) {\n      await _removeLegacyValue(legacyKey);\n      return;\n    }\n\n    final legacyValue = _preferences.getString(legacyKey);\n    if (legacyValue == null) return;\n\n    await _secretStore.write(secureKey, legacyValue);\n    await _removeLegacyValue(legacyKey);\n  }\n\n  Future<void> _removeLegacyValue(String key) async {\n    if (!_preferences.containsKey(key)) return;\n    final removed = await _preferences.remove(key);",
+      "source": "  @override\n  Future<void> initialize() => _initialization ??= _initializeRetryable();\n\n  Future<void> _initializeRetryable() async {\n    try {\n      await _initialize();\n    } on Object {\n      // SharedSecureStorage reports native read failures; the startup boundary\n      // reports the failed initialization. Keep its original error retryable.\n      _initialization = null;\n      rethrow;\n    }\n  }\n\n  Future<void> _initialize() async {\n    _preferences = await _legacyPreferences();\n    final journal = await _retrySaveBoot(\n      () => _secretStore.read(SecureAuthCallbackIntentStorage.intentStorageKey),\n    );\n    if (journal == null\n        ? await _retrySaveBoot(_hasSaveEscape)\n        : !_declaresVersionTwo(journal)) {\n      await _reconcileRecoverySave(journal);\n      return;\n    }\n    await _migrateLegacyValue(\n      legacyKey: legacySessionKey,\n      secureKey: sessionStorageKey,\n    );\n    await _reconcileInterruptedAuthCallback();\n    if (journal == null) await _discardOrphanedSavePending();\n  }\n\n  bool _declaresVersionTwo(String raw) {\n    try {\n      final value = jsonDecode(raw);\n      return value is Map<String, dynamic> && value['version'] == 2;\n      // log-hygiene: ignore unidentifiable evidence is reported by recovery Save reconciliation\n    } on FormatException {\n      return false;\n    }\n  }\n\n  Future<T> _retrySaveBoot<T>(Future<T> Function() action) async {\n    Object? firstError;\n    StackTrace? firstStack;\n    for (var attempt = 0; attempt < 3; attempt++) {\n      try {\n        return await action();\n      } on Object catch (error, stack) {\n        firstError ??= error;\n        firstStack ??= stack;\n      }\n    }\n    Error.throwWithStackTrace(firstError!, firstStack!);\n  }\n\n  Future<void> _ensureInitialized() => initialize();\n\n  Future<void> _migrateLegacyValue({\n    required String legacyKey,\n    required String secureKey,\n  }) async {\n    final encryptedValue = await _secretStore.read(secureKey);\n    if (encryptedValue != null) {\n      await _removeLegacyValue(legacyKey);\n      return;\n    }\n\n    final legacyValue = _preferences.getString(legacyKey);\n    if (legacyValue == null) return;\n\n    await _secretStore.write(secureKey, legacyValue);\n    await _removeLegacyValue(legacyKey);\n  }\n\n  Future<void> _removeLegacyValue(String key) async {\n    if (_preferences.containsKey(key)) {\n      final removed = await _preferences.remove(key);\n      if (!removed || _preferences.containsKey(key)) {\n        throw StateError('Failed to remove plaintext auth storage');\n      }\n    }\n    if (key == legacySessionKey) await DesktopPreferences.eraseUnreadable();\n  }",
       "declaration": "SecureSupabaseAuthStorage legacy migration",
-      "reason": "Secure auth initialization shares its pending attempt and clears only a settled failure for Retry. The protected write still precedes plaintext removal; callback reconciliation completes before availability. Native failures are reported by the shared secure-storage owner and startup boundary.",
+      "reason": "Secure auth initialization shares its pending attempt and clears only a settled failure for Retry. A protected session must already exist or be written before removing the legacy session. Desktop migration then discards the damaged settings copy. Callback reconciliation completes before availability. Native failures are reported by the shared secure-storage owner and startup boundary.",
       "classes": [
         "secure-storage"
       ],
@@ -29290,7 +29509,7 @@
     {
       "id": "set-aside-native-rename",
       "file": "lib/core/local_data/set_aside_file_io.dart",
-      "source": "Future<void> renameSetAsideFile(File source, File destination) async {\n  if (await destination.exists()) {\n    throw StateError('Set-aside destination already exists');\n  }\n  if (!Platform.isWindows) {\n    await source.rename(destination.path);\n    return;\n  }\n  final move = DynamicLibrary.open('kernel32.dll')\n      .lookupFunction<\n        Int32 Function(Pointer<Utf16>, Pointer<Utf16>, Uint32),\n        int Function(Pointer<Utf16>, Pointer<Utf16>, int)\n      >('MoveFileExW');\n  final from = source.path.toNativeUtf16();\n  final to = destination.path.toNativeUtf16();\n  try {\n    // No COPY_ALLOWED or REPLACE_EXISTING: preserve every old generation.\n    if (move(from, to, 0x8) == 0) {\n      throw const FileSystemException('Set-aside durable rename failed');\n    }\n  } finally {\n    calloc.free(from);\n    calloc.free(to);\n  }\n}",
+      "source": "Future<void> renameSetAsideFile(\n  File source,\n  File destination, {\n  void Function()? checkAuthority,\n}) async {\n  if (await destination.exists()) {\n    throw StateError('Set-aside destination already exists');\n  }\n  checkAuthority?.call();\n  if (!Platform.isWindows) {\n    await source.rename(destination.path);\n    return;\n  }\n  final move = DynamicLibrary.open('kernel32.dll')\n      .lookupFunction<\n        Int32 Function(Pointer<Utf16>, Pointer<Utf16>, Uint32),\n        int Function(Pointer<Utf16>, Pointer<Utf16>, int)\n      >('MoveFileExW');\n  final from = source.path.toNativeUtf16();\n  final to = destination.path.toNativeUtf16();\n  try {\n    // No COPY_ALLOWED or REPLACE_EXISTING: preserve every old generation.\n    if (move(from, to, 0x8) == 0) {\n      throw const FileSystemException('Set-aside durable rename failed');\n    }\n  } finally {\n    calloc.free(from);\n    calloc.free(to);\n  }\n}",
       "declaration": "renameSetAsideFile",
       "reason": "Exact native durability boundary for explicit-consent database preservation. Unix directory fsync and same-volume rename; Windows MoveFileExW uses WRITE_THROUGH without overwrite or cross-volume copy. Platform power-loss qualification remains unverified.",
       "kind": "native",

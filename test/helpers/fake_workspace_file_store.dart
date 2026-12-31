@@ -429,6 +429,7 @@ class FakeProjectFilePicker extends FilePickerService {
 
   @override
   Future<List<PickedAttachment>> pickProjectFiles({
+    int maxSourceBytes = FilePickerService.maxProjectFileSize,
     bool allowMultiple = true,
     List<String>? rejectedFiles,
   }) async => next;

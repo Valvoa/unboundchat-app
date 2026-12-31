@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/native.dart';
@@ -7,9 +8,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:unboundchat/main.dart' as startup;
+import 'package:unboundchat/l10n/app_localizations_en.dart';
 import 'package:unboundchat/app.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:path/path.dart' as p;
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
@@ -27,6 +30,7 @@ import 'package:unboundchat/features/settings/data/providers/settings_backup_con
 import 'package:unboundchat/services/backup/backup_scheduler.dart';
 import 'package:unboundchat/services/backup/backup_service.dart';
 import 'package:unboundchat/services/local_data/riverpod_local_data_partition_hooks.dart';
+import 'package:unboundchat/services/local_data/startup_wait_controller.dart';
 import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/services/subscription/subscription_providers.dart';
 import 'package:unboundchat/services/subscription/subscription_sync_service.dart';
@@ -35,6 +39,7 @@ import 'package:unboundchat/services/voice/audio_recorder_providers.dart';
 import 'package:unboundchat/features/tasks/data/tasks_providers.dart';
 import 'package:unboundchat/features/tasks/data/tasks_repository.dart';
 
+import '../../../helpers/local_data_boundary_router_harness.dart';
 import '../../../helpers/mock_secure_storage_service.dart';
 import '../../../helpers/recording_browser_profile_engine.dart';
 import 'package:unboundchat/services/agent/browser/agent_browser_session_service.dart';
@@ -140,10 +145,12 @@ final class _FakePartitionHooks implements LocalDataPartitionHooks {
     this.events, {
     this.failClosedDatabaseErase = false,
     this.onQuiesceSync,
+    this.eraseFiles,
   });
 
   final List<String> events;
   final bool failClosedDatabaseErase;
+  final Future<void> Function()? eraseFiles;
 
   /// Runs after the cold path's first intent read and before any send.
   final void Function()? onQuiesceSync;
@@ -164,6 +171,7 @@ final class _FakePartitionHooks implements LocalDataPartitionHooks {
   @override
   Future<void> eraseClosedAccountDatabase(LocalDataIdentity identity) async {
     events.add('erase-closed');
+    await eraseFiles?.call();
     if (failClosedDatabaseErase) throw const FileSystemException('forced');
   }
 
@@ -2024,6 +2032,310 @@ void main() {
     },
   );
 
+  group('account archive erasure', () {
+    final owner = LocalDataIdentity.authenticated('deleted-account');
+    final baseName = 'chatapp.account.${owner.namespace}.sqlite';
+    late Directory root, generation;
+    late bool keyErased;
+    final logs = <String>[];
+    setUp(() async {
+      keyErased = false;
+      root = await Directory.systemTemp.createTemp('account-archive-');
+      addTearDown(() => root.delete(recursive: true));
+      generation = await Directory(
+        p.join(root.path, 'set-aside', 'old'),
+      ).create(recursive: true);
+      logs.clear();
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+    });
+
+    Future<void> erase() => eraseLocalDataAccountDatabaseArtifacts(
+      owner,
+      databaseFileResolver: (_) async => File(p.join(root.path, baseName)),
+      encryptionKeyEraser: (_) async => keyErased = true,
+    );
+
+    if (Platform.isLinux) {
+      Future<void> restrict(Directory directory, String mode) async {
+        Future<void> chmod(String value) async {
+          final result = await Process.run('chmod', [value, directory.path]);
+          expect(result.exitCode, 0);
+        }
+
+        addTearDown(() => chmod('700'));
+        await chmod(mode);
+      }
+
+      for (final target in ['generation', 'set-aside', 'empty']) {
+        test('denied archive access to $target permits erasure', () async {
+          final live = await File(p.join(root.path, baseName)).create();
+          if (target == 'generation') {
+            await File(p.join(generation.path, 'chatapp.sqlite')).create();
+          }
+          await restrict(
+            target == 'generation' ? generation : generation.parent,
+            target == 'empty' ? '500' : '000',
+          );
+          await erase();
+          expect(keyErased, isTrue);
+          expect(live.existsSync(), isFalse);
+          expect(
+            logs.where((line) => line.contains('source=set_aside_directory')),
+            hasLength(1),
+          );
+        });
+      }
+
+      test(
+        'an unreadable archive permits two launches and another account',
+        () async {
+          await File(p.join(generation.path, baseName)).create();
+          await restrict(generation, '000');
+          final events = <String>[];
+          final intent = _MemoryErasureIntent(null, events);
+          await intent.create(owner);
+          ProviderContainer launch() {
+            final process = _buildContainer(
+              intent: intent,
+              hooks: _FakePartitionHooks(events, eraseFiles: erase),
+            );
+            addTearDown(process.dispose);
+            return process;
+          }
+
+          final first = launch();
+          expect(
+            await resumePendingLocalAccountErasure(
+              first,
+              deleteRemoteAccount:
+                  (_, {required bool retryHermesCleanup}) async {},
+            ),
+            const LocalDataIdentity.guest(),
+          );
+          expect(
+            first.read(localDataPartitionControllerProvider).isReady,
+            isTrue,
+          );
+          expect(intent.value, isNull);
+          expect(keyErased, isTrue);
+          final second = launch();
+          expect(await resumePendingLocalAccountErasure(second), isNull);
+          expect(
+            second
+                .read(localDataPartitionControllerProvider)
+                .activeIdentity
+                .isGuest,
+            isTrue,
+          );
+          final other = LocalDataIdentity.authenticated('second');
+          final switched = await second
+              .read(localDataPartitionControllerProvider.notifier)
+              .switchTo(other);
+          expect(switched.isReady, isTrue);
+          expect(switched.activeIdentity, other);
+          expect(
+            events.where((event) => event == 'erase-closed'),
+            hasLength(1),
+          );
+          expect(
+            logs.where((line) => line.contains('source=set_aside_directory')),
+            hasLength(1),
+          );
+        },
+      );
+
+      test(
+        'verification retries a temporarily unreadable generation',
+        () async {
+          final db = await File(p.join(generation.path, baseName)).create();
+          final guest = await File(
+            p.join(generation.path, 'chatapp.sqlite'),
+          ).create();
+          await restrict(generation, '000');
+          AppLogger.instance.installSessionSink((line) {
+            logs.add(line);
+            if (line.contains('source=set_aside_directory')) {
+              Process.runSync('chmod', ['700', generation.path]);
+            }
+          });
+          await expectLater(erase(), throwsA(isA<FileSystemException>()));
+          expect(db.existsSync(), isTrue);
+          expect(keyErased, isFalse);
+          await erase();
+          expect(db.existsSync(), isFalse);
+          expect(guest.existsSync(), isTrue);
+          expect(keyErased, isTrue);
+        },
+      );
+
+      for (final restart in [false, true]) {
+        testWidgets(
+          'confirmed deletion with a blocked archive, restart=$restart',
+          (tester) async {
+            PackageInfo.setMockInitialValues(
+              appName: 'Test',
+              packageName: 'test',
+              version: '1',
+              buildNumber: '1',
+              buildSignature: '',
+            );
+            final events = <String>[];
+            final intent = _MemoryErasureIntent(null, events);
+            final saved = await intent.create(owner);
+            final db = File(p.join(generation.path, baseName));
+            ProviderContainer launch() => _buildContainer(
+              intent: intent,
+              hooks: _FakePartitionHooks(events, eraseFiles: erase),
+            );
+            final live = launch();
+            addTearDown(live.dispose);
+            await tester.runAsync(() async {
+              await db.create();
+              await restrict(generation, '500');
+              live
+                  .read(localDataIdentityProvider.notifier)
+                  .setForTesting(owner);
+              final result = await live
+                  .read(localDataPartitionControllerProvider.notifier)
+                  .deleteActiveAccountAndSwitchToGuest(
+                    expectedIdentity: owner,
+                    requireConfirmedIntent: true,
+                    deleteRemoteAccount: () async => events.add('confirmed'),
+                    confirmedRemoteIntent: () => saved,
+                    clearAuthStorage: () async {},
+                    finalizeDeletion: () => intent.clear(saved),
+                  );
+              expect(result.errorCode, AppErrorCode.accountDeletionFailed);
+            });
+            expect(events, containsAllInOrder(['confirmed', 'erase-closed']));
+            late final StartupRecoveryController recovery;
+            late final Future<bool> completion;
+            if (restart) {
+              final cold = launch();
+              addTearDown(cold.dispose);
+              recovery = createStartupAccountRecovery(
+                cold,
+                deleteRemoteAccount:
+                    (value, {required bool retryHermesCleanup}) async {
+                      expect(value, saved);
+                      events.add('confirmed again');
+                    },
+              );
+              addTearDown(recovery.dispose);
+              final wait = StartupWaitController()..observeRecovery(recovery);
+              addTearDown(wait.dispose);
+              await tester.runAsync(recovery.retry);
+              expect(recovery.state.status, StartupRecoveryStatus.unresolved);
+              expect(
+                events,
+                containsAllInOrder(['confirmed again', 'erase-closed']),
+              );
+              completion = wait.wait('local_data', () => recovery.whenReady);
+              await tester.pumpWidget(
+                startup.startupLoadingSurface(cold, startup: wait),
+              );
+              await tester.pump(const Duration(seconds: 10));
+              expect(wait.state, StartupWaitState.failed);
+            } else {
+              final harness = LocalDataBoundaryRouterHarness(isError: true);
+              addTearDown(harness.dispose);
+              await tester.pumpWidget(
+                UncontrolledProviderScope(
+                  container: live,
+                  child: harness.app(),
+                ),
+              );
+            }
+            try {
+              await tester.pumpAndSettle();
+              expect(intent.value, saved);
+              expect(db.existsSync(), isTrue);
+              expect(keyErased, isFalse);
+              expect(
+                logs,
+                contains(
+                  allOf(
+                    contains('event=storage.account_deletion_cutover.failed'),
+                    contains('errorCode=account_deletion_failed'),
+                  ),
+                ),
+              );
+              final l = AppLocalizationsEn();
+              expect(
+                find.byKey(const ValueKey('startup_retry')),
+                findsOneWidget,
+              );
+              expect(find.text(l.startupNothingDeleted), findsNothing);
+              expect(find.text(l.startupFailedFact), findsNothing);
+              expect(
+                find.text(l.syncAccountWipeHandlingFailed),
+                findsOneWidget,
+              );
+              expect(
+                logs,
+                contains(
+                  allOf(
+                    contains('event=ui.startup_failure.observed'),
+                    contains('errorCode=account_deletion_failed'),
+                    contains(restart ? 'step=local_data' : 'step=partition'),
+                  ),
+                ),
+              );
+              if (restart) {
+                recovery.setForeground(false);
+                await tester.pumpAndSettle();
+                expect(
+                  find.text(l.syncAccountWipeHandlingFailed),
+                  findsOneWidget,
+                );
+              }
+            } finally {
+              await tester.pumpWidget(const SizedBox.shrink());
+              if (restart) {
+                recovery.invalidate();
+                await tester.pump();
+                expect(await completion, isFalse);
+              }
+            }
+          },
+        );
+      }
+
+      test('denied archive access to an owned file stops erasure', () async {
+        final db = await File(p.join(generation.path, baseName)).create();
+        await restrict(generation, '500');
+        await expectLater(erase(), throwsA(isA<FileSystemException>()));
+        expect(db.existsSync(), isTrue);
+        expect(keyErased, isFalse);
+      });
+    }
+
+    test('an unreadable unrelated receipt does not block erasure', () async {
+      final receipt = await File(
+        p.join(generation.path, 'receipt.json'),
+      ).writeAsBytes([0xff]);
+      final live = await File(p.join(root.path, baseName)).create();
+      await erase();
+      expect(await live.exists(), isFalse);
+      expect(await receipt.readAsBytes(), [0xff]);
+      expect(logs.join(), contains('reason=invalid_receipt'));
+    });
+
+    test('a damaged receipt follows its named account database', () async {
+      await File(p.join(generation.path, 'receipt.json')).writeAsString('{');
+      await File(p.join(generation.path, baseName)).create();
+      await erase();
+      expect(await generation.exists(), isFalse);
+      expect(logs.join(), contains('reason=invalid_receipt'));
+    });
+
+    test('an already empty generation is removed', () async {
+      await erase();
+      expect(await generation.exists(), isFalse);
+    });
+  });
+
   test('database erase removes all derived artifacts but keeps Guest', () async {
     final root = await Directory.systemTemp.createTemp('account-erase-test-');
     addTearDown(() async {
@@ -2054,6 +2366,59 @@ void main() {
     await guest.writeAsString('quarantined-guest');
     await otherAccount.writeAsString('other');
 
+    final logs = <String>[];
+    AppLogger.instance.installSessionSink(logs.add);
+    addTearDown(AppLogger.instance.clearSessionSink);
+    final unknown = File(
+      p.join(root.path, 'set-aside', 'unknown', 'receipt.json'),
+    );
+    await unknown.create(recursive: true);
+    await unknown.writeAsString('{');
+    final archived = <File>[];
+    final retained = <File>[];
+    final owned = await Directory(
+      p.join(root.path, 'set-aside', '2026-10-24T12-00-00-000Z'),
+    ).create(recursive: true);
+    Future<File> receipt(Directory folder, String database) => File(
+      p.join(folder.path, 'receipt.json'),
+    ).writeAsString(jsonEncode({'database': database}));
+    await receipt(owned, baseName);
+    await File(p.join(owned.path, baseName)).create();
+    late File guestReceipt;
+    for (final stamp in [
+      '2026-10-25T12-00-00-000Z',
+      '2026-10-26T12-00-00-000Z',
+    ]) {
+      final folder = await Directory(
+        p.join(root.path, 'set-aside', stamp),
+      ).create(recursive: true);
+      if (stamp.startsWith('2026-10-25')) {
+        archived.add(await receipt(folder, baseName));
+      } else {
+        guestReceipt = await receipt(folder, p.basename(guest.path));
+      }
+      for (final suffix in [
+        '',
+        '-wal',
+        '-shm',
+        '-journal',
+        '.encryption-staging-wal',
+        '.encryption-rollback',
+      ]) {
+        archived.add(
+          await File(
+            p.join(folder.path, '$baseName$suffix'),
+          ).writeAsString('archived'),
+        );
+        for (final kept in [guest, otherAccount]) {
+          retained.add(
+            await File(
+              p.join(folder.path, '${p.basename(kept.path)}$suffix'),
+            ).writeAsString('retained'),
+          );
+        }
+      }
+    }
     var encryptionKeyDeleted = false;
     await eraseLocalDataAccountDatabaseArtifacts(
       identity,
@@ -2069,6 +2434,19 @@ void main() {
     }
     expect(await guest.readAsString(), 'quarantined-guest');
     expect(await otherAccount.readAsString(), 'other');
+    expect(await owned.exists(), isFalse);
+    expect(await unknown.readAsString(), '{');
+    expect(logs.join(), contains('reason=invalid_receipt'));
+    expect(
+      jsonDecode(await guestReceipt.readAsString())['database'],
+      p.basename(guest.path),
+    );
+    for (final file in archived) {
+      expect(await file.exists(), isFalse);
+    }
+    for (final file in retained) {
+      expect(await file.readAsString(), 'retained');
+    }
     expect(encryptionKeyDeleted, isTrue);
   });
 

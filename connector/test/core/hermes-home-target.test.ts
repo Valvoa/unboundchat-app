@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { resetPhonePort, stopAndCheckPhones } from './helpers';
 import { expect, test } from 'bun:test';
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -93,7 +94,8 @@ test('enrollment returns before reconciliation; existing binding reconciles at n
     expect(calls[0]!.profile).toBe('work');
     expect(calls[0]!.chatId).toMatch(/^[0-9a-f-]{36}$/);
     release();
-    await running.stop(); running = undefined;
+    await stopAndCheckPhones(running); running = undefined;
+    resetPhonePort(config.dataDir);
     running = await core.startConnector(config);
     expect(calls).toHaveLength(2);
     expect(calls[1]).toEqual(calls[0]);

@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import '../../../helpers/agent_tool_label_fixture.dart';
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart' hide DiagnosticLevel;
 import 'package:flutter_test/flutter_test.dart';
@@ -14,6 +15,7 @@ import 'package:unboundchat/services/analytics/analytics_providers.dart';
 import 'package:unboundchat/services/analytics/analytics_service.dart';
 import 'package:unboundchat/services/analytics/engagement_analytics_service.dart';
 import 'package:unboundchat/services/analytics/sentry_service.dart';
+import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/sync/sync_pipeline/sync_state_machine.dart';
 import 'package:unboundchat/services/sync/sync_service.dart';
 
@@ -39,6 +41,262 @@ void main() {
     SharedPreferences.setMockInitialValues({});
   });
   tearDown(() => BackendBuildProfile.debugSelectedOverride = null);
+
+  group('Android crash queue', () {
+    late Directory cache;
+    late File marker;
+    late AnalyticsService analytics;
+    late _Port port;
+    late SentryService service;
+    var rejectWrites = false;
+
+    setUp(() async {
+      cache = await Directory.systemTemp.createTemp('android-crash-');
+      addTearDown(() => cache.delete(recursive: true));
+      marker = File('${cache.path}/sentry/outbox/old.envelope');
+      await marker.create(recursive: true);
+      rejectWrites = false;
+      port = _Port();
+    });
+
+    Future<void> readChoice(Map<String, Object> values) async {
+      SharedPreferences.setMockInitialValues(values);
+      analytics = AnalyticsService(
+        androidCrashCache: cache,
+        emitRemotely: false,
+        authBootstrap: () async => null,
+        preferencesLoader: () async {
+          if (rejectWrites) throw StateError('preferences unavailable');
+          return SharedPreferences.getInstance();
+        },
+      );
+      addTearDown(analytics.dispose);
+      await analytics.bootstrapAuth();
+      service = SentryService(analytics: analytics, diagnostics: port);
+      addTearDown(service.dispose);
+    }
+
+    const no = {AnalyticsService.enabledPreferenceKey: false};
+    const yes = {
+      AnalyticsService.enabledPreferenceKey: true,
+      'analytics_enabled_explicit': true,
+    };
+
+    test(
+      'withdrawal requests close without waiting for scope cleanup',
+      () async {
+        await readChoice(yes);
+        await service.initialize(() {});
+        expect(port.active, isTrue);
+        port.clearGate = Completer<void>();
+        final withdrawal = service.setTelemetryEnabled(false);
+        try {
+          expect(port.closes, 1);
+        } finally {
+          port.clearGate!.complete();
+          await withdrawal;
+        }
+      },
+    );
+
+    test('a stalled purge cannot delay opening with a saved no', () async {
+      await readChoice(no);
+      var opened = false;
+      var openedAtLookup = false;
+      final gate = Completer<void>();
+      final startup = IOOverrides.runZoned(
+        () => service.initialize(() => opened = true),
+        fseGetType: (_, _) async => FileSystemEntityType.directory,
+        createDirectory: (path) {
+          openedAtLookup = opened;
+          return _HeldDirectory(path, gate.future);
+        },
+      );
+      try {
+        await startup.timeout(const Duration(seconds: 1));
+        await pumpEventQueue();
+        expect(openedAtLookup, isTrue);
+        expect(port.initializations, 0);
+      } finally {
+        gate.complete();
+        await startup;
+        await service.setEnabled(false);
+      }
+    });
+
+    test(
+      'a stalled purge refuses a fresh yes within the storage budget',
+      () async {
+        await readChoice(no);
+        final lines = <String>[];
+        AppLogger.instance.installSessionSink(lines.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        final gate = Completer<void>();
+        final startup = IOOverrides.runZoned(
+          () => service.initialize(() {}),
+          fseGetType: (_, _) async => FileSystemEntityType.directory,
+          createDirectory: (path) => _HeldDirectory(path, gate.future),
+        );
+        await pumpEventQueue();
+        final attempt = service.saveTelemetryChoice(true);
+        var finished = false;
+        final result = expectLater(
+          attempt.completion.whenComplete(() => finished = true),
+          throwsA(isA<TimeoutException>()),
+        );
+        try {
+          await expectLater(
+            attempt.acknowledged,
+            throwsA(isA<TimeoutException>()),
+          );
+          await pumpEventQueue();
+          expect(finished, isTrue);
+          expect(analytics.isEnabled, isFalse);
+          expect(port.initializations, 0);
+          expect(lines.join(), contains('phase=telemetry_enable'));
+        } finally {
+          gate.complete();
+          await startup;
+          await result;
+          await service.setEnabled(false);
+        }
+        await service.setTelemetryEnabled(true);
+        expect(port.initializations, 1);
+        expect(await marker.exists(), isFalse);
+      },
+    );
+
+    for (final unreadable in [true, false]) {
+      test(
+        'keeps the queue with an ${unreadable ? 'unreadable' : 'unanswered'} choice',
+        () async {
+          await readChoice({
+            if (unreadable) AnalyticsService.enabledPreferenceKey: 'invalid',
+          });
+          await service.initialize(() {});
+          await service.setEnabled(false);
+          expect(port.initializations, 0);
+          expect(await marker.exists(), isTrue);
+          SharedPreferences.setMockInitialValues({});
+          await service.setTelemetryEnabled(true);
+          expect(await marker.exists(), isFalse);
+        },
+      );
+    }
+
+    test('a failed refusal write suspends sends without deleting', () async {
+      await readChoice(yes);
+      await service.initialize(() {});
+      expect(await marker.exists(), isTrue);
+      rejectWrites = true;
+      await expectLater(
+        service.setTelemetryEnabled(false),
+        throwsA(isA<TelemetryConsentPersistenceException>()),
+      );
+      expect(port.active, isFalse);
+      expect(await marker.exists(), isTrue);
+    });
+
+    test(
+      'an undeletable queue blocks opt-in and reports the failure',
+      () async {
+        await readChoice(no);
+        final lines = <String>[];
+        AppLogger.instance.installSessionSink(lines.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        await IOOverrides.runZoned(
+          () async {
+            await service.initialize(() {});
+            await expectLater(
+              service.setTelemetryEnabled(true),
+              throwsA(isA<TelemetryConsentPersistenceException>()),
+            );
+          },
+          createDirectory: (path) => _HeldDirectory(
+            path,
+            Future<void>.error(const FileSystemException('blocked')),
+          ),
+        );
+        expect(lines.join(), contains('phase=crash_queue_cleanup'));
+        expect(port.initializations, 0);
+        expect(analytics.isEnabled, isFalse);
+        expect(await marker.exists(), isTrue);
+        await service.setTelemetryEnabled(true);
+        expect(port.initializations, 1);
+        expect(await marker.exists(), isFalse);
+      },
+    );
+
+    test('metadata lookup failure cannot hide an outbox at startup', () async {
+      await readChoice(no);
+      await IOOverrides.runZoned(() async {
+        await service.initialize(() {});
+        await pumpEventQueue();
+        await service.setEnabled(false);
+      }, fseGetType: (_, _) async => FileSystemEntityType.notFound);
+      expect(await marker.exists(), isFalse);
+    });
+
+    test('metadata lookup failure cannot hide an outbox at opt-in', () async {
+      await IOOverrides.runZoned(
+        () => discardAndroidCrashQueue(cache),
+        fseGetType: (_, _) async => FileSystemEntityType.notFound,
+      );
+      expect(await marker.exists(), isFalse);
+    });
+  });
+
+  test('withdrawal and a stored no remove the Android crash queue', () async {
+    final cache = await Directory.systemTemp.createTemp('crash-cache-');
+    addTearDown(() => cache.delete(recursive: true));
+    final queue = Directory('${cache.path}/sentry');
+    final marker = File('${queue.path}/outbox/old.envelope');
+    final unrelated = await File('${cache.path}/other').create();
+    Future<void> seed() async {
+      await marker.parent.create(recursive: true);
+      await marker.writeAsString('old');
+    }
+
+    Future<SentryService> start(_Port port) async {
+      final analytics = AnalyticsService(
+        androidCrashCache: cache,
+        emitRemotely: false,
+        authBootstrap: () async => null,
+      );
+      addTearDown(analytics.dispose);
+      await analytics.bootstrapAuth();
+      final service = SentryService(analytics: analytics, diagnostics: port);
+      addTearDown(service.dispose);
+      await service.initialize(() {});
+      return service;
+    }
+
+    final port = _Port();
+    final first = await start(port);
+    await first.setTelemetryEnabled(true);
+    await seed();
+    port.closeGate = Completer<void>();
+    final refusing = first.setTelemetryEnabled(false);
+    await pumpEventQueue();
+    expect(await marker.exists(), isTrue);
+    port.closeGate!.complete();
+    await refusing;
+    expect(await queue.exists(), isFalse);
+    first.dispose();
+
+    // A kill after saving the answer can interrupt cleanup.
+    await seed();
+    final restarted = _Port();
+    final second = await start(restarted);
+    expect(restarted.initializations, 0);
+    await pumpEventQueue();
+    await second.setEnabled(false);
+    expect(await queue.exists(), isFalse);
+    await second.setTelemetryEnabled(true);
+    expect(restarted.initializations, 1);
+    expect(await marker.exists(), isFalse);
+    expect(await unrelated.exists(), isTrue);
+  });
 
   test(
     'FOSS starts off before preference reads; every telemetry sink is off',
@@ -516,6 +774,7 @@ class _Port implements DiagnosticsSessionPort {
   int closes = 0;
   Completer<void>? captureGate;
   Completer<void>? closeGate;
+  Completer<void>? clearGate;
   final exceptions = <Object>[];
   final contexts = <DiagnosticContext>[];
   final reports = <DiagnosticReport>[];
@@ -550,8 +809,11 @@ class _Port implements DiagnosticsSessionPort {
   }
 
   @override
-  Future<void> updateContext(DiagnosticContext context) async =>
-      contexts.add(context);
+  Future<void> updateContext(DiagnosticContext context) async {
+    contexts.add(context);
+    if (context.clearIdentity) await clearGate?.future;
+  }
+
   @override
   Future<String?> captureException({
     required Object throwable,
@@ -577,4 +839,17 @@ class _Port implements DiagnosticsSessionPort {
   Future<void> capture(DiagnosticRecord record) async {}
   @override
   Future<void> addBreadcrumb(DiagnosticRecord record) async {}
+}
+
+class _HeldDirectory extends Fake implements Directory {
+  _HeldDirectory(this.path, this.gate);
+  @override
+  final String path;
+  final Future<void> gate;
+
+  @override
+  Future<Directory> delete({bool recursive = false}) async {
+    await gate;
+    return this;
+  }
 }

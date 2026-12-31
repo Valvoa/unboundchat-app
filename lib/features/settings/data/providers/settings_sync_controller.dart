@@ -1,6 +1,6 @@
 // SPDX-License-Identifier: MIT
-import '../../../../core/config/backend_build_profile.dart';
-
+import '../../../../services/anon_auth/anon_credential_service.dart';
+import 'settings_service_providers.dart' as settings;
 import '../../presentation/providers/api_key_provider.dart';
 import 'dart:async';
 import 'dart:convert';
@@ -30,6 +30,8 @@ import '../../../../services/logging/log_fields.dart';
 import '../../../../services/storage/secure_storage_provider.dart';
 import '../../../../services/storage/secure_storage_service.dart'
     show serializePendingAnonymousSetupMutation;
+import '../../../../services/sync/sync_unlock_state.dart'
+    show syncUnlockEnablementProvider;
 import '../../../../services/sync/api_key_sync_service.dart';
 import '../../../../services/sync/attachment_sync_service.dart';
 import '../../../../services/sync/sync_auth_service.dart';
@@ -52,6 +54,8 @@ export '../../../../services/sync/api_key_sync_service.dart'
 export '../../../../services/sync/sync_unlock_state.dart'
     show
         SyncUnlockReason,
+        SyncUnlockEnablement,
+        syncUnlockEnablementProvider,
         syncUnlockStateProvider,
         syncCloudAccountStateProvider;
 export '../../../../services/sync/sync_auth_service.dart'
@@ -63,18 +67,22 @@ export '../../../../services/sync/sync_conflict_handler.dart'
 export '../../../../services/sync/sync_service.dart'
     show SyncState, SyncStatus, SyncStatusReason;
 
+part 'settings_anonymous_setup.dart';
+
 final settingsSyncControllerProvider = Provider<SettingsSyncController>((ref) {
   return SettingsSyncController(ref);
 });
 
 /// Reusable configured-passphrase unlock orchestration.
-final syncUnlockControllerProvider = Provider<SyncUnlockController>((ref) {
-  final settings = ref.watch(settingsSyncControllerProvider);
-  return SyncUnlockController(
-    settings,
-    startBackgroundSync: () => _startUnlockBackgroundSync(ref, settings),
-  );
-});
+final syncUnlockControllerProvider = Provider(
+  (ref) => _unlockFor(ref, ref.watch(settingsSyncControllerProvider)),
+);
+
+SyncUnlockController _unlockFor(Ref ref, SettingsSyncController settings) =>
+    SyncUnlockController(
+      settings,
+      startBackgroundSync: () => _startUnlockBackgroundSync(ref, settings),
+    );
 
 void _startUnlockBackgroundSync(Ref ref, SettingsSyncController settings) {
   if (ref.read(globalSyncLockProvider)) return;
@@ -190,20 +198,26 @@ final class SyncUnlockController {
   }
 
   /// Publishes a verified key as ready and starts normal sync services.
-  Future<void> completeVerifiedUnlock({bool startBackgroundSync = true}) async {
-    await _settings.resetFailedDecryptionAttempts();
-    await _settings.setSyncEnabled(true);
+  Future<void> completeVerifiedUnlock({
+    bool startBackgroundSync = true,
+    bool resetFailedAttempts = true,
+    bool consentAlreadyGranted = false,
+    SyncAccountOperationAuthority? authority,
+  }) async {
+    authority?.requireCurrent();
+    if (resetFailedAttempts) await _settings.resetFailedDecryptionAttempts();
+    authority?.requireCurrent();
+    if (!consentAlreadyGranted) await _settings.setSyncEnabled(true);
+    authority?.requireCurrent();
     _settings.markReady();
     await _settings.pullApiKeysAndInvalidate();
+    authority?.requireCurrent();
     await _settings.subscribeToRealtimeUpdates();
+    authority?.requireCurrent();
     if (startBackgroundSync) _startBackgroundSync();
   }
 
-  /// Public app-shell entry point for an existing account.
-  ///
-  /// A rotated generation is verified against its non-adopting identity and
-  /// returned for the caller's reconciliation choice instead of being
-  /// activated implicitly.
+  /// Return a verified rotated generation for reconciliation without adopting it.
   Future<SyncUnlockAttemptResult> unlockAndStartSync(String passphrase) async {
     final accountState = await _settings.getCloudAccountState();
     if (accountState != SyncCloudAccountState.current &&
@@ -334,14 +348,15 @@ class SettingsSyncController {
   static const syncServerWriteDeniedErrorCode =
       SyncAuthService.syncServerWriteDeniedErrorCode;
 
-  /// Only this controller's resume boundary has already reported the failure.
-  static bool hasReportedAnonymousSetupFailure(Object error) =>
-      error is FailureDiagnostic && error.reason == 'anonymous_setup_resume';
-
   final Ref _ref;
   static int _anonymousSetupAttempt = 0;
-  Future<bool>? _anonymousSetupResume;
-  SyncAccountOperationAuthority? _anonymousSetupResumeAuthority;
+  ({Future<bool> result, SyncAccountOperationAuthority authority})? _setup;
+
+  /// A manual sync can join setup only for the session that started it.
+  Future<bool>? get activeAnonymousSetup => switch (_setup) {
+    final active? when active.authority.isCurrent() => active.result,
+    _ => null,
+  };
 
   Future<SettingsSyncReconciliation> beginInitialSyncReconciliation() async {
     final guard = _ref.read(syncIdentityGuardProvider);
@@ -424,13 +439,10 @@ class SettingsSyncController {
     required String email,
     required String password,
     required Uint8List salt,
+    required bool syncChosen,
   }) async {
     final normalizedEmail = email.trim().toLowerCase();
-    if (!normalizedEmail.endsWith(
-          '@${BackendBuildProfile.selected.anonymousEmailDomain}',
-        ) ||
-        password.isEmpty ||
-        (salt.length != 16 && salt.length != 32)) {
+    if (!_AnonymousSetup.valid(normalizedEmail, password, salt)) {
       throw ArgumentError('Invalid anonymous encryption setup credentials');
     }
     final storage = _ref.read(secureStorageProvider);
@@ -448,6 +460,7 @@ class SettingsSyncController {
             jsonEncode({
               'version': 1,
               'revision': revision,
+              'syncChosen': syncChosen,
               'email': normalizedEmail,
               'password': password,
               'salt': base64Encode(salt),
@@ -467,35 +480,28 @@ class SettingsSyncController {
     );
   }
 
-  /// Completes anonymous-account encryption provisioning after a process
-  /// restart between server account creation and local identity staging.
+  /// Resume a staged setup only after the Guest workspace choice settles.
   Future<bool> resumePendingAnonymousEncryptionSetup() async {
-    final active = _anonymousSetupResume;
-    if (active != null && _anonymousSetupResumeAuthority?.isCurrent() == true) {
-      return active;
-    }
+    final active = activeAnonymousSetup;
+    if (active != null) return active;
     final auth = _ref.read(syncAuthProvider);
     if (!auth.isAuthenticated) return false;
+    if (_ref.read(localDataSyncConfirmationProvider).isRequired) return false;
     final authority = auth.captureAccountOperationAuthority();
-    final resume = _runPendingAnonymousEncryptionSetup(auth, authority);
-    _anonymousSetupResume = resume;
-    _anonymousSetupResumeAuthority = authority;
+    final resume = _runAnonymousSetup(auth, authority);
+    _setup = (result: resume, authority: authority);
     try {
       return await resume;
     } finally {
-      if (identical(_anonymousSetupResume, resume)) {
-        _anonymousSetupResume = null;
-        _anonymousSetupResumeAuthority = null;
-      }
+      if (identical(_setup?.result, resume)) _setup = null;
       await authority.close();
     }
   }
 
-  Future<bool> _runPendingAnonymousEncryptionSetup(
+  Future<bool> _runAnonymousSetup(
     SyncAuthService auth,
     SyncAccountOperationAuthority authority,
   ) async {
-    final storage = _ref.read(secureStorageProvider);
     final watch = Stopwatch()..start();
     final operationId = 'anonymous_setup_${++_anonymousSetupAttempt}';
     AppLogger.instance.event(
@@ -507,11 +513,11 @@ class SettingsSyncController {
       final bool resumed;
       try {
         authority.requireCurrent();
-        final raw = await storage.readPendingAnonymousAccountSetup();
-        operation.requireCurrent();
-        resumed =
-            raw != null &&
-            await _resumePendingAnonymousEncryptionSetup(auth, operation, raw);
+        resumed = await _resumePendingAnonymousEncryptionSetup(
+          auth,
+          operation,
+          authority,
+        );
       } finally {
         await operation.close();
       }
@@ -558,9 +564,12 @@ class SettingsSyncController {
   Future<bool> _resumePendingAnonymousEncryptionSetup(
     SyncAuthService auth,
     SyncEncryptionIdentityOperation operation,
-    String raw,
+    SyncAccountOperationAuthority authority,
   ) async {
     final storage = _ref.read(secureStorageProvider);
+    final raw = await storage.readPendingAnonymousAccountSetup();
+    operation.requireCurrent();
+    if (raw == null) return false;
     Future<void> retireAnonymousJournal() =>
         serializePendingAnonymousSetupMutation(() async {
           operation.requireCurrent();
@@ -575,37 +584,27 @@ class SettingsSyncController {
           );
         });
 
-    late final String email;
-    late final String password;
-    late final Uint8List salt;
+    late final _AnonymousSetup setup;
     try {
-      final decoded = jsonDecode(raw);
-      if (decoded is! Map<String, dynamic> || decoded['version'] != 1) {
-        throw const FormatException('invalid pending anonymous setup');
-      }
-      email = (decoded['email'] as String).trim().toLowerCase();
-      password = decoded['password'] as String;
-      salt = Uint8List.fromList(base64Decode(decoded['salt'] as String));
-      if (!email.endsWith(
-            '@${BackendBuildProfile.selected.anonymousEmailDomain}',
-          ) ||
-          password.isEmpty ||
-          (salt.length != 16 && salt.length != 32)) {
-        throw const FormatException('invalid pending anonymous setup');
-      }
+      setup = _AnonymousSetup.parse(raw);
     } catch (error, stackTrace) {
       await retireAnonymousJournal();
-      // The outer resume boundary owns the one terminal report, including
-      // malformed journals. Propagate without exporting decoded content.
+      // Resume reports malformed journals once without exporting their content.
       Error.throwWithStackTrace(error, stackTrace);
     }
 
     operation.requireCurrent();
-    if (!auth.isAnonymousAccount ||
-        auth.userEmail?.trim().toLowerCase() != email) {
-      return false;
+    if (!setup.matches(auth)) return false;
+    // Background transfers admit an unset flag. Close them before the key
+    // becomes usable, including for setups staged before the choice existed.
+    if (!setup.syncChosen && await auth.readSyncEnabledRaw() == null) {
+      authority.requireCurrent();
+      operation.requireCurrent();
+      await setSyncEnabled(false);
     }
-
+    operation.requireCurrent();
+    final password = setup.password;
+    final salt = setup.salt;
     final existingSalt = await auth.getStoredSalt();
     operation.requireCurrent();
     if (existingSalt != null && !listEquals(existingSalt, salt)) {
@@ -621,13 +620,15 @@ class SettingsSyncController {
     operation.requireCurrent();
     final String? error;
     if (pending != null) {
-      // Encryption uses a fresh nonce: retry the staged tuple even when the
-      // server already committed it before the client lost its response.
-      error = await _resumePendingEncryptionIdentity(auth, operation, password);
+      error = await _resumePendingEncryptionIdentity(
+        auth,
+        operation,
+        password,
+        peerSalt: existingSalt,
+      );
     } else if (existingSalt != null) {
       final encryption = _ref.read(syncEncryptionProvider.notifier);
-      // A crash can also land after commit but before local key persistence.
-      // Salt equality alone does not prove that this device can decrypt.
+      // After a crash, verify the key even when the committed salt matches.
       await operation.guardKeyMaterial(
         () => encryption.initializeWithPassphrase(
           password,
@@ -654,9 +655,21 @@ class SettingsSyncController {
         preserveDenial: true,
       );
     }
-    if (error != null) {
-      throw StateError(error);
+    if (error != null) throw StateError(error);
+    operation.requireCurrent();
+    _ref.invalidate(hasPendingSyncEncryptionIdentityProvider);
+    _ref.invalidate(hasSyncSaltProvider);
+    _ref.invalidate(isSyncEncryptionReadyProvider);
+    final consent = await auth.readSyncEnabledRaw();
+    operation.requireCurrent();
+    if (consent == 'true' || (consent == null && setup.syncChosen)) {
+      await _unlockFor(_ref, this).completeVerifiedUnlock(
+        authority: authority,
+        resetFailedAttempts: false,
+        consentAlreadyGranted: consent == 'true',
+      );
     }
+    // A restart before the device preference is durable must still find this setup.
     await retireAnonymousJournal();
     operation.requireCurrent();
     return true;
@@ -785,8 +798,9 @@ class SettingsSyncController {
   Future<String?> _resumePendingEncryptionIdentity(
     SyncAuthService auth,
     SyncEncryptionIdentityOperation operation,
-    String passphrase,
-  ) async {
+    String passphrase, {
+    Uint8List? peerSalt,
+  }) async {
     final pending = await auth.getPendingEncryptionIdentity(
       operation: operation,
     );
@@ -802,18 +816,13 @@ class SettingsSyncController {
       ),
     );
     operation.requireCurrent();
-    final userId = operation.owner;
+    final context = _verifierContext(operation.owner);
     final valid = await encryption.tryDecryptVerifier(
       EncryptedSyncData(
         encryptedContent: pending.verifierCiphertext,
         nonce: pending.verifierNonce,
       ),
-      context: SyncCiphertextContext(
-        ownerUserId: userId,
-        recordType: 'user_sync_profiles.verifier_ciphertext',
-        recordId: userId,
-        revision: 0,
-      ),
+      context: context,
     );
     operation.requireCurrent();
     if (!valid) {
@@ -821,6 +830,9 @@ class SettingsSyncController {
         () => encryption.clearKey(checkWrite: operation.checkKeyWrite),
       );
       return pendingIdentityPassphraseMismatchErrorCode;
+    }
+    if (listEquals(peerSalt, pending.salt)) {
+      operation.allowWordPeer(encryption, context);
     }
     return auth.retryPendingEncryptionIdentity(operation: operation);
   }
@@ -927,23 +939,22 @@ class SettingsSyncController {
     }
   }
 
+  SyncCiphertextContext _verifierContext(String owner) => SyncCiphertextContext(
+    ownerUserId: owner,
+    recordType: 'user_sync_profiles.verifier_ciphertext',
+    recordId: owner,
+    revision: 0,
+  );
+
   Future<String?> _storeCurrentEncryptionIdentity(
     SyncEncryptionIdentityOperation operation,
     Uint8List salt, {
     required bool preserveDenial,
   }) async {
     operation.requireCurrent();
-    final userId = operation.owner;
     final verifier = await _ref
         .read(syncEncryptionProvider.notifier)
-        .encryptVerifier(
-          context: SyncCiphertextContext(
-            ownerUserId: userId,
-            recordType: 'user_sync_profiles.verifier_ciphertext',
-            recordId: userId,
-            revision: 0,
-          ),
-        );
+        .encryptVerifier(context: _verifierContext(operation.owner));
     operation.requireCurrent();
     return storeEncryptionIdentity(
       salt: salt,
@@ -1005,8 +1016,10 @@ class SettingsSyncController {
     }
   }
 
-  Future<void> setSyncEnabled(bool enabled) {
-    return _ref.read(syncAuthProvider).setSyncEnabled(enabled);
+  Future<void> setSyncEnabled(bool enabled) async {
+    await _ref.read(syncAuthProvider).setSyncEnabled(enabled);
+    _ref.invalidate(syncEnabledProvider);
+    _ref.invalidate(syncUnlockEnablementProvider);
   }
 
   void markReady() => _ref.read(syncAuthProvider).markReady();
@@ -1015,17 +1028,14 @@ class SettingsSyncController {
 
   Future<bool> isLockedOut() => _ref.read(syncAuthProvider).isLockedOut();
 
-  Future<int> getFailedDecryptionAttempts() {
-    return _ref.read(syncAuthProvider).getFailedDecryptionAttempts();
-  }
+  Future<int> getFailedDecryptionAttempts() =>
+      _ref.read(syncAuthProvider).getFailedDecryptionAttempts();
 
-  Future<int> incrementFailedDecryptionAttempts() {
-    return _ref.read(syncAuthProvider).incrementFailedDecryptionAttempts();
-  }
+  Future<int> incrementFailedDecryptionAttempts() =>
+      _ref.read(syncAuthProvider).incrementFailedDecryptionAttempts();
 
-  Future<void> resetFailedDecryptionAttempts() {
-    return _ref.read(syncAuthProvider).resetFailedDecryptionAttempts();
-  }
+  Future<void> resetFailedDecryptionAttempts() =>
+      _ref.read(syncAuthProvider).resetFailedDecryptionAttempts();
 
   Future<SettingsCloudDataStats> getCloudDataStats() async {
     return SettingsCloudDataStats.fromService(
@@ -1033,17 +1043,14 @@ class SettingsSyncController {
     );
   }
 
-  Future<bool> isCloudAccountValid() {
-    return _ref.read(syncAuthProvider).isCloudAccountValid();
-  }
+  Future<bool> isCloudAccountValid() =>
+      _ref.read(syncAuthProvider).isCloudAccountValid();
 
-  Future<SyncCloudAccountState> getCloudAccountState() {
-    return _ref.read(syncAuthProvider).getCloudAccountState();
-  }
+  Future<SyncCloudAccountState> getCloudAccountState() =>
+      _ref.read(syncAuthProvider).getCloudAccountState();
 
-  Future<void> handleCloudAccountWiped() {
-    return _ref.read(syncAuthProvider).handleCloudAccountWiped();
-  }
+  Future<void> handleCloudAccountWiped() =>
+      _ref.read(syncAuthProvider).handleCloudAccountWiped();
 
   Future<SettingsWipeRemoteResult> wipeAllRemoteData({
     bool forIdentityReset = false,
@@ -1146,10 +1153,10 @@ class SettingsSyncController {
   }
 
   Future<SettingsAttachmentDeleteResult> deleteAllRemoteAttachments() async {
-    final result = await _ref
-        .read(attachmentSyncServiceProvider)
-        .deleteAllRemoteAttachments();
+    final service = _ref.read(attachmentSyncServiceProvider);
+    final result = await service.deleteAllRemoteAttachments();
     return SettingsAttachmentDeleteResult(
+      releaseUploads: result.success ? service.releaseUploads : null,
       success: result.success,
       error: result.error,
       deletedCount: result.deletedCount,
@@ -1222,9 +1229,8 @@ class SettingsSyncController {
     );
   }
 
-  Future<bool> verifyPassphrase() {
-    return _ref.read(syncServiceProvider).verifyPassphrase();
-  }
+  Future<bool> verifyPassphrase() =>
+      _ref.read(syncServiceProvider).verifyPassphrase();
 
   /// Persist and activate a replacement identity before allowing sync work.
   Future<void> completeLocalAccountReset({bool activateSync = true}) async {
@@ -1309,9 +1315,8 @@ class SettingsSyncController {
     _ref.read(syncServiceProvider).cancelLocalAccountReset();
   }
 
-  Future<bool> subscribeToRealtimeUpdates() {
-    return _ref.read(syncServiceProvider).subscribeToRealtimeUpdates();
-  }
+  Future<bool> subscribeToRealtimeUpdates() =>
+      _ref.read(syncServiceProvider).subscribeToRealtimeUpdates();
 
   /// Restart both remote identity checks after an explicit recovery action.
   void refreshIdentityProbes() {

@@ -46,6 +46,7 @@ final class PlayDiagnostics implements DiagnosticsSessionPort {
   bool _withdrawn = false;
   int _revision = 0;
   PlayDiagnosticsPrivacy? _privacy;
+  SentryFlutterOptions? _activeOptions;
 
   @override
   bool get supported => true;
@@ -60,6 +61,15 @@ final class PlayDiagnostics implements DiagnosticsSessionPort {
   void withdrawConsent() {
     _withdrawn = true;
     _revision++;
+    _repeatWindows.clear();
+    // SentryClient reads options.transport for every envelope, including
+    // client reports. HTTP can also be awaiting request creation inside send.
+    final options = _activeOptions;
+    _activeOptions = null;
+    if (options != null) {
+      options.transport = const _DiscardTransport();
+      options.httpClient.close();
+    }
   }
 
   @override
@@ -196,6 +206,13 @@ final class PlayDiagnostics implements DiagnosticsSessionPort {
     DiagnosticsConfiguration configuration,
     int revision,
   ) {
+    if (_withdrawn || revision != _revision) {
+      options.dsn = '';
+      options.autoInitializeNativeSdk = false;
+      options.transport = const _DiscardTransport();
+      return;
+    }
+    _activeOptions = options;
     options.dsn = configuration.endpoint;
     options.environment = configuration.environment;
     options.sampleRate = configuration.sampleRate;
@@ -391,9 +408,21 @@ final class PlayDiagnostics implements DiagnosticsSessionPort {
 
   @override
   Future<void> close() async {
-    withdrawConsent();
+    // Normal quit still lets the SDK drain. Only an explicit withdrawal
+    // cancels transport work before close.
+    _withdrawn = true;
+    _revision++;
     await Sentry.close();
+    _activeOptions = null;
   }
+}
+
+final class _DiscardTransport implements Transport {
+  const _DiscardTransport();
+
+  @override
+  Future<SentryId?> send(SentryEnvelope envelope) async =>
+      const SentryId.empty();
 }
 
 Duration Function() _monotonicClock() {

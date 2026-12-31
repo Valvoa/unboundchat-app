@@ -474,7 +474,7 @@ final class _SdkFixture {
   int get bootstrapAttempts => requests
       .where(
         (r) =>
-            r.url.path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v3',
+            r.url.path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v4',
       )
       .length;
   List<String?> get logoutBearers => requests
@@ -586,7 +586,7 @@ final class _SdkFixture {
         if (path == '/auth/v1/logout') {
           return _json(request, <String, dynamic>{});
         }
-        if (path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v3') {
+        if (path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v4') {
           if (!bootstrapEntered.isCompleted) bootstrapEntered.complete();
           await bootstrapRelease;
           effects.add('bootstrap');
@@ -599,7 +599,7 @@ final class _SdkFixture {
               'hint': null,
             }, status: 500);
           }
-          return _json(request, true);
+          return _json(request, 'ok');
         }
         if (path == '/rest/v1/rpc/is_own_sync_encryption_reset_pending') {
           return _json(request, false);

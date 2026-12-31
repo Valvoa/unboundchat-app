@@ -44,6 +44,23 @@ typedef TelemetryOptInAttempt = ({
 
 /// The writer's choices for a caller with a deadline.
 extension AnalyticsTelemetryOptIn on AnalyticsService {
+  /// A missing answer or unreadable preferences only suspend reporting.
+  bool get hasSavedRefusal => _savedRefusal;
+
+  /// Serialize Android queue deletion with native shutdown and startup.
+  void Function() registerCrashQueueCleanup(
+    Future<void> Function({required bool prepareForOptIn}) cleanup,
+  ) {
+    _crashQueueCleanup = cleanup;
+    return () {
+      if (identical(_crashQueueCleanup, cleanup)) _crashQueueCleanup = null;
+    };
+  }
+
+  /// Whether this host owns an Android SDK cache.
+  bool get hasAndroidCrashCache =>
+      Platform.isAndroid || _androidCrashCache != null;
+
   /// Both the consent writer and SDK startup use Android's app cache.
   Future<Directory>? get androidCrashCache {
     final override = _androidCrashCache;
@@ -77,13 +94,19 @@ extension AnalyticsTelemetryOptIn on AnalyticsService {
 /// Android's native SDK replays envelopes from Context.getCacheDir()/sentry
 /// outside Dart beforeSend. Clear only its cache before granting permission.
 /// A failure propagates to the consent writer and prevents SDK startup.
-Future<void> discardAndroidCrashQueue(Directory cache) async {
-  final queue = Directory('${cache.path}/sentry');
-  if (await FileSystemEntity.type(queue.path, followLinks: false) !=
-      FileSystemEntityType.notFound) {
-    await queue.delete(recursive: true);
+Future<void> discardAndroidCrashQueue(
+  Directory cache, {
+  bool prepareForOptIn = true,
+}) async {
+  try {
+    await Directory('${cache.path}/sentry').delete(recursive: true);
+  } on PathNotFoundException catch (error) {
+    // Only ENOENT confirms absence. Metadata lookups can report notFound
+    // on other errors, which must instead prevent a new yes.
+    final code = error.osError?.errorCode;
+    if (code != 2 && !(Platform.isWindows && code == 3)) rethrow;
   }
-  await ensureAndroidAnrMarker(cache);
+  if (prepareForOptIn) await ensureAndroidAnrMarker(cache);
 }
 
 /// Android 11+ keeps process exits outside the app cache. Sentry Android
@@ -181,6 +204,7 @@ extension _AnalyticsConsent on AnalyticsService {
     // The provisional keys of this process's acknowledged yes are its own.
     final tidying = _tidyingYesEpoch == deviceEpoch && stored == true;
     final saved = tidying ? true : answer;
+    _savedRefusal = saved == false;
     if (restrictOnly && saved == true) {
       // A recovered yes is an answer, but it permits nothing in this process.
       _choice = TelemetryChoiceState.answered;
@@ -213,6 +237,7 @@ extension _AnalyticsConsent on AnalyticsService {
         AnalyticsService._deviceConsentEpoch != deviceEpoch) {
       return;
     }
+    _savedRefusal = false;
     _choice = TelemetryChoiceState.unreadable;
     _publishConsent(false);
   }
@@ -338,6 +363,7 @@ extension _AnalyticsConsent on AnalyticsService {
     var writing = !enabled;
     _answerWrites = () => writing ? answered.future : earlierAnswers;
     final previous = AnalyticsService._consentWrites;
+    Future<void>? purge;
     final pending = _persistConsent(
       enabled,
       revision,
@@ -346,6 +372,7 @@ extension _AnalyticsConsent on AnalyticsService {
       earlierAnswers,
       answered,
       () => writing = true,
+      () => purge = _crashQueueCleanup?.call(prepareForOptIn: false),
       acknowledged,
     );
     // _persistConsent reports failure and returns the original failed Future.
@@ -369,7 +396,14 @@ extension _AnalyticsConsent on AnalyticsService {
           },
         )
         .then((_) => previous);
-    if (!enabled) return pending;
+    // Settings joins deletion, but a stalled SDK must not own the writer
+    // or delay acknowledgement of a later refusal.
+    if (!enabled) {
+      if (acknowledged == null) return pending;
+      return pending.then((_) async {
+        await purge?.timeout(InteractionBudgets.storage);
+      });
+    }
     return pending.then((_) async {
       // A later choice owns the transports; a retired yes reports nothing.
       if (!_ownsDeviceConsent(revision, deviceEpoch)) return;
@@ -385,6 +419,7 @@ extension _AnalyticsConsent on AnalyticsService {
     Future<void> earlierAnswers,
     Completer<void> answered,
     void Function() startWriting,
+    void Function() onSavedRefusal,
     Completer<void>? acknowledged,
   ) async {
     try {
@@ -406,7 +441,11 @@ extension _AnalyticsConsent on AnalyticsService {
           phase: 'consent_reenabled',
           requireSuccess: true,
         );
-        if (androidCrashCache case final cache?) {
+        if (_crashQueueCleanup case final cleanup?) {
+          await cleanup(
+            prepareForOptIn: true,
+          ).timeout(InteractionBudgets.storage);
+        } else if (androidCrashCache case final cache?) {
           await discardAndroidCrashQueue(await cache);
         }
         // Engagement may initialize after the question has been answered.
@@ -435,6 +474,7 @@ extension _AnalyticsConsent on AnalyticsService {
         throw const TelemetryConsentPersistenceException();
       }
       if (!enabled) {
+        onSavedRefusal();
         // Earlier tidy-ups end first, so removals stay in order.
         await previous;
         // The acknowledged combined refusal supersedes the old crash-only one
@@ -540,6 +580,7 @@ extension _AnalyticsConsent on AnalyticsService {
       return false;
     }
     _choice = TelemetryChoiceState.answered;
+    _savedRefusal = !enabled;
     if (enabled) {
       AnalyticsService._deviceConsentDenied = false;
       _publishConsent(true);

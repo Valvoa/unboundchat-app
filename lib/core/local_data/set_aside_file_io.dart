@@ -41,10 +41,15 @@ void syncSetAsideDirectory(Directory directory) {
 }
 
 /// A rename only; no cross-volume copy fallback or destination replacement.
-Future<void> renameSetAsideFile(File source, File destination) async {
+Future<void> renameSetAsideFile(
+  File source,
+  File destination, {
+  void Function()? checkAuthority,
+}) async {
   if (await destination.exists()) {
     throw StateError('Set-aside destination already exists');
   }
+  checkAuthority?.call();
   if (!Platform.isWindows) {
     await source.rename(destination.path);
     return;

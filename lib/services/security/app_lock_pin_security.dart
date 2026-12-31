@@ -1,6 +1,62 @@
 // SPDX-License-Identifier: MIT
 part of 'app_lock_service.dart';
 
+AppLockMode? _readLockMode(SharedPreferences preferences) {
+  final mode = preferences.get(AppLockService._modeKey);
+  if (mode is! int || mode < 0) return null;
+  return mode < AppLockMode.values.length
+      ? AppLockMode.values[mode]
+      : AppLockMode.biometric;
+}
+
+// The process-wide preferences instance survives reloads and startup retries.
+final _pendingInstallCleanup = Expando<bool>();
+
+/// Check before local-data recovery can create a database. Any entry, including
+/// a WAL, a set-aside directory or a restore journal, counts as existing data.
+Future<void> clearPreviousInstallPin(SharedPreferences preferences) async {
+  if (_readLockMode(preferences) != null) return;
+  // The deadline releases background startup only. The lock and PIN setup
+  // wait for the real completion, including any late secure-store deletes.
+  await boundedOr<void>(
+    _AppLockPinSecurity._serialized(() async {
+      final directory = await AppDirectories.getDatabaseDirectory();
+      if (!await directory.list(followLinks: false).isEmpty) return;
+      _pendingInstallCleanup[preferences] = true;
+      await _AppLockPinSecurity.clearInstallPin(
+        preferences,
+        SecureStorageService(),
+      );
+      _pendingInstallCleanup[preferences] = null;
+    }),
+    fallback: null,
+    within: InteractionBudgets.storage,
+    onFailure: LogEvents.storageSecureStorageKeyCheckDegraded,
+    fields: {'keyClass': LogValue.token('app_lock_pin')},
+  );
+}
+
+bool _readFreshPinRequired(SharedPreferences preferences) =>
+    identical(preferences.get(_AppLockPinSecurity._freshPinRequiredKey), true);
+
+int? _readPinActivation(SharedPreferences preferences) {
+  final activation = preferences.get(
+    _AppLockPinSecurity._pinSetupActivationKey,
+  );
+  final count = AppLockMode.values.length;
+  if (activation is! int || activation < 0 || activation >= count * 2) {
+    return null;
+  }
+  // Both activation and rollback record the mode before a first PIN setup.
+  return activation % count == AppLockMode.pin.index ? null : activation;
+}
+
+bool _isPinStaged(SharedPreferences preferences) {
+  final activation = _readPinActivation(preferences);
+  return _readFreshPinRequired(preferences) ||
+      (activation != null && activation >= AppLockMode.values.length);
+}
+
 enum _PinVerificationOutcome { accepted, rejected, blocked }
 
 final class _PinVerificationResult {
@@ -65,7 +121,7 @@ final class _AppLockPinSecurity {
   final DateTime Function() _clock;
   static Future<void>? _operationTail;
 
-  Future<T> _serialized<T>(Future<T> Function() operation) async {
+  static Future<T> _serialized<T>(Future<T> Function() operation) async {
     final predecessor = _operationTail;
     final release = Completer<void>();
     final queued = release.future;
@@ -112,11 +168,15 @@ final class _AppLockPinSecurity {
   }) {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
-      final currentRevision = await _secureStorage
-          .readAppLockPinVerifierRevision();
-      final legacy = preferences.getString(_legacyPinHashKey);
-      final activePinMode =
-          preferences.getInt(AppLockService._modeKey) == AppLockMode.pin.index;
+      final replaceStaged =
+          forSetup &&
+          _readLockMode(preferences) == null &&
+          _isPinStaged(preferences);
+      final currentRevision = replaceStaged
+          ? null
+          : await _secureStorage.readAppLockPinVerifierRevision();
+      final legacy = _legacyPinHash(preferences);
+      final activePinMode = _readLockMode(preferences) == AppLockMode.pin;
       if (!forSetup &&
           (activePinMode || currentRevision != null || legacy != null)) {
         final proof = changeProof;
@@ -140,8 +200,7 @@ final class _AppLockPinSecurity {
         await _markFreshPinRequired(preferences);
         await _removePreference(preferences, _pinSetupActivationKey);
       }
-      final freshPinRequired =
-          preferences.getBool(_freshPinRequiredKey) ?? false;
+      final freshPinRequired = _readFreshPinRequired(preferences);
       bool current() =>
           mutationIsCurrent() &&
           (changeProof == null ||
@@ -149,6 +208,7 @@ final class _AppLockPinSecurity {
                   _clock().isBefore(changeProof._expiresAt) &&
                   changeProof._isCurrent()));
       if (!current()) return false;
+      if (replaceStaged) await _secureStorage.deleteAppLockPinVerifier();
       try {
         await _secureStorage.saveAppLockPinVerifier(
           pin,
@@ -201,34 +261,63 @@ final class _AppLockPinSecurity {
     });
   }
 
+  static Future<void> clearInstallPin(
+    SharedPreferences preferences,
+    SecureStorageService storage,
+  ) async {
+    if (!await storage.hasAppLockPinVerifier() &&
+        !preferences.containsKey(_legacyPinHashKey) &&
+        await storage.readAppLockPinThrottle() == null) {
+      return;
+    }
+    // A restore can finish while the early read runs past its deadline.
+    if (_readLockMode(preferences) != null) return;
+    // Leave the verifier until last so interrupted cleanup can resume.
+    await storage.deleteAppLockPinThrottle();
+    await _removePreference(preferences, _pinSetupActivationKey);
+    await _removePreference(preferences, _freshPinRequiredKey);
+    await _removePreference(preferences, _legacyPinHashKey);
+    await _removePreference(preferences, _legacyPinLengthKey);
+    await storage.deleteAppLockPinVerifier();
+    AppLogger.instance.event(
+      LogEvents.settingsSnapshotObserved,
+      fields: {'operation': LogValue.token('clear_previous_install_pin')},
+    );
+  }
+
   Future<({AppLockMode mode, bool freshPinRequired})> prepareForMode(
-    AppLockMode mode,
+    AppLockMode? mode,
   ) {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
+      if (_pendingInstallCleanup[preferences] == true) {
+        // A pending restore may have supplied the destination's saved mode.
+        if (mode == null) await clearInstallPin(preferences, _secureStorage);
+        _pendingInstallCleanup[preferences] = null;
+      }
+      if (mode == null) {
+        final hasPin = await _hasPin(preferences, throwOnError: true);
+        return (
+          mode: hasPin ? AppLockMode.pin : AppLockMode.disabled,
+          freshPinRequired: !hasPin,
+        );
+      }
       if (mode == AppLockMode.disabled) {
-        await _requireInactivePinMode(preferences);
-        await _markFreshPinRequired(preferences);
-        await _removePreference(preferences, _pinSetupActivationKey);
         await _deleteAbandonedPinState(preferences);
         return (mode: mode, freshPinRequired: true);
       }
 
       await _secureStorage.reconcileAppLockPinVerifier();
-      final activationModeIndex = preferences.getInt(_pinSetupActivationKey);
+      final activationModeIndex = _readPinActivation(preferences);
       if (activationModeIndex == null) {
         return (
           mode: mode,
-          freshPinRequired: preferences.getBool(_freshPinRequiredKey) ?? false,
+          freshPinRequired: _readFreshPinRequired(preferences),
         );
       }
-      if (activationModeIndex >= AppLockMode.values.length &&
-          activationModeIndex < AppLockMode.values.length * 2) {
+      if (activationModeIndex >= AppLockMode.values.length) {
         final previousMode =
             AppLockMode.values[activationModeIndex - AppLockMode.values.length];
-        if (previousMode == AppLockMode.pin) {
-          throw const FormatException('App-lock PIN rollback is invalid');
-        }
         await _markFreshPinRequired(preferences);
         if (!await preferences.setInt(
           AppLockService._modeKey,
@@ -239,15 +328,8 @@ final class _AppLockPinSecurity {
         await _removePreference(preferences, _pinSetupActivationKey);
         return (mode: previousMode, freshPinRequired: true);
       }
-      if (activationModeIndex < 0 ||
-          activationModeIndex >= AppLockMode.values.length) {
-        throw const FormatException('App-lock PIN activation is invalid');
-      }
 
       final previousMode = AppLockMode.values[activationModeIndex];
-      if (previousMode == AppLockMode.pin) {
-        throw const FormatException('App-lock PIN activation is invalid');
-      }
       if (mode != AppLockMode.pin) {
         // The process stopped before PIN mode was committed. Keep the staged
         // verifier rejected and clear only the incomplete activation intent.
@@ -286,8 +368,7 @@ final class _AppLockPinSecurity {
       if (previousMode == AppLockMode.pin) {
         throw StateError('An active PIN cannot be staged as a new setup');
       }
-      if (!isCurrent() ||
-          !(preferences.getBool(_freshPinRequiredKey) ?? false)) {
+      if (!isCurrent() || !_readFreshPinRequired(preferences)) {
         return false;
       }
       if (!await _secureStorage.hasAppLockPinVerifier()) {
@@ -351,27 +432,35 @@ final class _AppLockPinSecurity {
   Future<void> abandon() {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
-      await _requireInactivePinMode(preferences);
-      await _markFreshPinRequired(preferences);
-      await _removePreference(preferences, _pinSetupActivationKey);
       await _deleteAbandonedPinState(preferences);
     });
   }
 
-  Future<void> ensureFreshPinRequired() {
+  Future<void> saveMode(AppLockMode mode, {required bool freshPinRequired}) {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
-      await _markFreshPinRequired(preferences);
+      if (mode != AppLockMode.disabled) {
+        if (freshPinRequired) {
+          await _markFreshPinRequired(preferences);
+        } else if (preferences.containsKey(_pinSetupActivationKey) &&
+            !await preferences.remove(_pinSetupActivationKey)) {
+          // A confirmed PIN must remain active across a later mode change.
+          throw StateError('App-lock PIN activation was not cleared');
+        }
+      }
+      if (!await preferences.setInt(AppLockService._modeKey, mode.index)) {
+        throw StateError('App-lock mode was not saved');
+      }
     });
   }
 
   Future<int> getPinLength() {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
-      if (preferences.getBool(_freshPinRequiredKey) ?? false) return 4;
+      if (_readFreshPinRequired(preferences)) return 4;
       try {
         final secureLength = await _secureStorage.getAppLockPinLength();
-        return secureLength ?? preferences.getInt(_legacyPinLengthKey) ?? 4;
+        return secureLength ?? _legacyPinLength(preferences) ?? 4;
       } catch (error, stackTrace) {
         AppLogger.instance.event(
           LogEvents.storageSecureStorageKeyCheckDegraded,
@@ -379,7 +468,7 @@ final class _AppLockPinSecurity {
           error: error,
           stackTrace: stackTrace,
         );
-        return preferences.getInt(_legacyPinLengthKey) ?? 4;
+        return _legacyPinLength(preferences) ?? 4;
       }
     });
   }
@@ -387,33 +476,33 @@ final class _AppLockPinSecurity {
   Future<bool> hasPin({bool throwOnError = false}) {
     return _serialized(() async {
       final preferences = await SharedPreferences.getInstance();
-      if (preferences.getBool(_freshPinRequiredKey) ?? false) {
-        try {
-          await _deleteAbandonedPinState(preferences);
-        } catch (error, stackTrace) {
-          AppLogger.instance.event(
-            LogEvents.storageSecureStorageKeyCheckDegraded,
-            fields: {'keyClass': LogValue.token('app_lock_pin')},
-            error: error,
-            stackTrace: stackTrace,
-          );
-        }
-        return false;
-      }
-      try {
-        if (await _secureStorage.hasAppLockPinVerifier()) return true;
-        return preferences.getString(_legacyPinHashKey) != null;
-      } catch (error, stackTrace) {
-        if (throwOnError) rethrow;
-        AppLogger.instance.event(
-          LogEvents.storageSecureStorageKeyCheckDegraded,
-          fields: {'keyClass': LogValue.token('app_lock_pin')},
-          error: error,
-          stackTrace: stackTrace,
-        );
-        return false;
-      }
+      return _hasPin(preferences, throwOnError: throwOnError);
     });
+  }
+
+  Future<bool> _hasPin(
+    SharedPreferences preferences, {
+    required bool throwOnError,
+  }) async {
+    final staged = _isPinStaged(preferences);
+    try {
+      if (staged) {
+        await _deleteAbandonedPinState(preferences);
+        return false;
+      }
+      if (await _secureStorage.hasAppLockPinVerifier()) return true;
+      return _legacyPinHash(preferences) != null;
+    } catch (error, stackTrace) {
+      // A staged PIN stays inactive even when cleanup must be retried.
+      if (throwOnError && !staged) rethrow;
+      AppLogger.instance.event(
+        LogEvents.storageSecureStorageKeyCheckDegraded,
+        fields: {'keyClass': LogValue.token('app_lock_pin')},
+        error: error,
+        stackTrace: stackTrace,
+      );
+      return false;
+    }
   }
 
   Future<_PinVerificationResult> verify(String pin) =>
@@ -421,7 +510,7 @@ final class _AppLockPinSecurity {
 
   Future<_PinVerificationResult> _verify(String pin) async {
     final preferences = await SharedPreferences.getInstance();
-    if (preferences.getBool(_freshPinRequiredKey) ?? false) {
+    if (_readFreshPinRequired(preferences)) {
       return const _PinVerificationResult(_PinVerificationOutcome.rejected, 0);
     }
 
@@ -454,7 +543,7 @@ final class _AppLockPinSecurity {
       return _PinVerificationResult(_PinVerificationOutcome.accepted, attempt);
     }
 
-    final legacyHash = preferences.getString(_legacyPinHashKey);
+    final legacyHash = _legacyPinHash(preferences);
     if (legacyHash == null || !_legacyPinMatches(pin, legacyHash)) {
       return _PinVerificationResult(_PinVerificationOutcome.rejected, attempt);
     }
@@ -516,20 +605,15 @@ final class _AppLockPinSecurity {
   }
 
   Future<void> _requireInactivePinMode(SharedPreferences preferences) async {
-    if (preferences.getInt(AppLockService._modeKey) != AppLockMode.pin.index) {
+    if (_readLockMode(preferences) != AppLockMode.pin) {
       return;
     }
-    final activation = preferences.getInt(_pinSetupActivationKey);
-    if (activation == null ||
-        activation < 0 ||
-        activation >= AppLockMode.values.length * 2) {
+    final activation = _readPinActivation(preferences);
+    if (activation == null) {
       throw StateError('An active app-lock PIN cannot be discarded');
     }
     final previousMode =
         AppLockMode.values[activation % AppLockMode.values.length];
-    if (previousMode == AppLockMode.pin) {
-      throw const FormatException('App-lock PIN activation is invalid');
-    }
     // A failed activation may have persisted PIN mode while the service still
     // shows its old mode. Restore that mode before erasing either the recovery
     // intent or the verifier; otherwise a retry can leave a locked app with no
@@ -538,11 +622,34 @@ final class _AppLockPinSecurity {
   }
 
   Future<void> _deleteAbandonedPinState(SharedPreferences preferences) async {
+    final unknownMode = _readLockMode(preferences) == null;
+    if (unknownMode && !_isPinStaged(preferences)) return;
     await _requireInactivePinMode(preferences);
+    // Keep setup inactive until both stores agree, including after a rollback.
+    await _markFreshPinRequired(preferences);
+    await _removePreference(preferences, _pinSetupActivationKey);
     await _secureStorage.deleteAppLockPinVerifier();
     await _secureStorage.deleteAppLockPinThrottle();
     await _removePreference(preferences, _legacyPinHashKey);
     await _removePreference(preferences, _legacyPinLengthKey);
+    if (unknownMode) await _removePreference(preferences, _freshPinRequiredKey);
+  }
+
+  static int? _legacyPinLength(SharedPreferences preferences) {
+    final length = preferences.get(_legacyPinLengthKey);
+    return length is int && length >= 4 && length <= 6 ? length : null;
+  }
+
+  static String? _legacyPinHash(SharedPreferences preferences) {
+    // Inferring PIN mode needs a length the keypad can submit.
+    if (_readLockMode(preferences) == null &&
+        _legacyPinLength(preferences) == null) {
+      return null;
+    }
+    final hash = preferences.get(_legacyPinHashKey);
+    return hash is String && RegExp(r'^[0-9a-f]{64}$').hasMatch(hash)
+        ? hash
+        : null;
   }
 
   static bool _legacyPinMatches(String pin, String expectedHash) {

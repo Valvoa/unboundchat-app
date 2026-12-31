@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased, rebind } from "../support/ports";
 import { expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync } from "node:fs";
@@ -91,7 +92,10 @@ test.skipIf(!python || !source)("full path: stock Hermes, SAS, encrypted app, pr
     expect((await app.request("actions", queued)).operation).toBe("actions_result");
     expect(running.status().bindings[0]!.queuedToHermes).toBe(1);
     config = { ...config, listen: { host: "127.0.0.1", port: Number(new URL(running.listenUrl).port) }, e2e: { ...config.e2e, port: Number(new URL(app.url).port) } };
-    app.close(); await running.stop(); running = await core.startConnector(config); await app.connect();
+    const endpoints = [running.listenUrl, app.url, ...running.status().bindings.flatMap(b => b.mcpUrl ? [b.mcpUrl] : [])];
+    app.close(); await running.stop();
+    assertReleased(endpoints);
+    running = await rebind(() => core.startConnector(config)); await app.connect();
     await app.wait(m => m.operation === "event" && m.body.content === "echo:full-path-private-queued-canary");
     expect((await app.request("actions", queued)).operation).toBe("actions_result");
     expect(mirrored).toBeGreaterThanOrEqual(15);

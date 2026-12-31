@@ -883,6 +883,7 @@ class GoogleDriveProvider extends BaseCloudProvider {
                 fileName: file.name!,
                 // Google Drive returns UTC time, convert to local
                 createdAt: file.createdTime?.toLocal() ?? DateTime.now(),
+                creationTimeKnown: file.createdTime != null,
                 fileSize: int.tryParse(file.size ?? '0') ?? 0,
                 deviceName: deviceName,
               ),

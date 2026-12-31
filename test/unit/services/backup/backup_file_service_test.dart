@@ -22,6 +22,8 @@ import 'package:unboundchat/services/backup/cloud_providers/s3_backup_provider.d
 import 'package:unboundchat/services/installation/'
     'installation_identity_service.dart';
 
+import '../../../helpers/backup_retention_paths.dart';
+
 class _TestPathProvider extends PathProviderPlatform {
   _TestPathProvider(this.root);
 
@@ -283,6 +285,7 @@ void main() {
     }
 
     test('cloud retention accepts versioned owned names only', () async {
+      await useEmptyBackupPartition();
       final marker = await BackupFileService.getOrCreateOwnershipMarker(
         identity: const LocalDataIdentity.guest(),
       );
@@ -912,17 +915,17 @@ void main() {
         final configuredService = BackupFileService(identity: identity);
         final oldest = await configuredService.saveBackupFile(
           Uint8List.fromList([1]),
-          'oldest.unboundbackup',
+          await configuredService.generateBackupFileName(),
           customPath: root.path,
         );
         final middle = await configuredService.saveBackupFile(
           Uint8List.fromList([2]),
-          'middle.unboundbackup',
+          await configuredService.generateBackupFileName(),
           customPath: root.path,
         );
         final newest = await configuredService.saveBackupFile(
           Uint8List.fromList([3]),
-          'newest.unboundbackup',
+          await configuredService.generateBackupFileName(),
           customPath: root.path,
         );
         await oldest.setLastModified(DateTime.utc(2026, 1, 1));

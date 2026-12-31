@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { SOURCE_CODE_URL } from '@/lib/facts';
+
 const columns = [
   {
     title: 'Product',
@@ -14,6 +16,7 @@ const columns = [
     title: 'Trust',
     links: [
       { href: '/security/', label: 'Security' },
+      { href: SOURCE_CODE_URL, label: 'Source code', external: true },
       { href: '/privacy/', label: 'Privacy Policy' },
       { href: '/terms/', label: 'Terms' },
     ],
@@ -48,7 +51,12 @@ export default function Footer() {
             <ul className="mt-5 space-y-3">
               {column.links.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className={`inline-flex min-h-11 items-center text-sm transition-colors hover:text-brand-cyan ${link.href === '/connector/' ? 'text-brand-cyan' : 'text-white/70'}`}>
+                  <a
+                    href={link.href}
+                    rel={link.external ? 'noreferrer' : undefined}
+                    referrerPolicy={link.external ? 'no-referrer' : undefined}
+                    className={`inline-flex min-h-11 items-center text-sm transition-colors hover:text-brand-cyan ${link.href === '/connector/' ? 'text-brand-cyan' : 'text-white/70'}`}
+                  >
                     {link.label}
                   </a>
                 </li>

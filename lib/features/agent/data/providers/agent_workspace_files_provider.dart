@@ -76,7 +76,7 @@ class AgentWorkspaceFilesController implements AgentWorkspaceFilesActions {
   }) async {
     final rejected = <String>[];
     final attachments = await _filePickerService.pickAnyFiles(
-      allowMultiple: true,
+      forWorkspace: true,
       rejectedFiles: rejected,
     );
     final result = await addPickedAttachments(

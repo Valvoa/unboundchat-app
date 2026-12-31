@@ -14,6 +14,8 @@ import 'package:unboundchat/services/backup/backup_models.dart';
 import 'package:unboundchat/services/backup/cloud_providers/google_drive_provider.dart';
 import 'package:unboundchat/services/backup/cloud_providers/s3_backup_provider.dart';
 
+import '../../../../../helpers/backup_retention_paths.dart';
+
 final _currentBackupServiceProvider = StateProvider<BackupService>(
   (ref) => throw StateError('Test backup service was not configured'),
 );
@@ -72,6 +74,7 @@ void main() {
   test(
     'manual S3 retention deletes only old backups owned by this installation',
     () async {
+      await useEmptyBackupPartition();
       SharedPreferences.setMockInitialValues(<String, Object>{});
       final marker = await BackupFileService.getOrCreateOwnershipMarker();
       const otherMarker = 'bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb';

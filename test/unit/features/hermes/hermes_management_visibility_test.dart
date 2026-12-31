@@ -30,6 +30,82 @@ void main() {
     FlutterSecureStorage.setMockInitialValues({});
   });
 
+  testWidgets('obsolete gateway recovery leaves no route subscription', (
+    tester,
+  ) async {
+    const identity = LocalDataIdentity.guest();
+    final storage = _HeldStorage();
+    final journal = SecureProtocolStore(
+      identity: identity,
+      binding: 'gw-journal',
+      storage: storage,
+      requireCurrent: () {},
+    );
+    var registryChecks = 0;
+    final store = HermesE2eGatewayStore(
+      identity: identity,
+      requireCurrent: () => registryChecks++,
+    );
+    final lines = <String>[];
+    AppLogger.instance.installSessionSink(lines.add);
+    addTearDown(AppLogger.instance.clearSessionSink);
+    final container = ProviderContainer(
+      overrides: [
+        hermesE2eGatewayStoreProvider.overrideWithValue(store),
+        consolePairingInstallationJournalProvider.overrideWithValue(
+          ConsolePairingInstallationJournal(
+            journal: journal,
+            protocol: (_) => throw StateError('unexpected entry'),
+            install: (_, _) => throw StateError('unexpected install'),
+          ),
+        ),
+      ],
+    );
+    container.read(hermesE2eGatewaysProvider);
+    await tester.pump();
+    expect(storage.readStarted.isCompleted, isTrue);
+    container.invalidate(hermesE2eGatewaysProvider);
+    storage.release.complete();
+    await tester.pump(const Duration(seconds: 1));
+    expect(HermesE2eGatewayStore.hasRouteListeners, isFalse);
+    expect(registryChecks, 0);
+    expect(lines.join(), isNot(contains('startup_cleanup_unknown')));
+
+    final subscription = container.listen(hermesE2eGatewaysProvider, (_, _) {});
+    expect(await container.read(hermesE2eGatewaysProvider.future), isEmpty);
+    expect(HermesE2eGatewayStore.hasRouteListeners, isTrue);
+    expect(registryChecks, greaterThan(0));
+    await const FlutterSecureStorage().write(
+      key: 'unboundchat.guest.e2e_v1.gw-one.state',
+      value: jsonEncode({
+        'v': 1,
+        'mode': 'e2e_v1',
+        'list': {
+          'body': {'binding': 'gw-one'},
+        },
+      }),
+    );
+    await store.paired(
+      SecureProtocolStore(
+        identity: identity,
+        binding: 'gw-one',
+        requireCurrent: () {},
+      ),
+      url: 'wss://mailbox.example/e2e/v1',
+      routing: 'hosted',
+    );
+    await tester.pump();
+    expect(
+      await container.read(hermesE2eGatewaysProvider.future),
+      contains('gw-one'),
+    );
+    subscription.close();
+    container.dispose();
+    await tester.pump();
+    expect(HermesE2eGatewayStore.hasRouteListeners, isFalse);
+    expect(tester.takeException(), isNull);
+  });
+
   test(
     'identical topology recomputes once and real changes publish immediately',
     () async {

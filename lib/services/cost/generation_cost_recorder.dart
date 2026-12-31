@@ -343,6 +343,7 @@ class GenerationCostRecorder {
   ) async {
     if (service == null) return null;
     final result = await GenerationCostLookup.poll(
+      lookupAvailable: !service.isFreeTier,
       generationId: generationId,
       modelId: modelId,
       modelIsFree: isKnownFreeModel(

@@ -242,6 +242,13 @@ class _ChatAppState extends ConsumerState<ChatApp> {
         // Wrap with lock screen if locked
         Widget content = child ?? const SizedBox.shrink();
 
+        if (!localDataPartition.isReady) {
+          content = LocalDataBoundary(
+            isError:
+                localDataPartition.status == LocalDataPartitionStatus.error,
+          );
+        }
+
         if (!isLockResolved) {
           // The lock configuration has not been read yet, so we know neither
           // that content is safe to show nor that a PIN is required. Showing
@@ -261,13 +268,6 @@ class _ChatAppState extends ConsumerState<ChatApp> {
               },
             ),
             child: content,
-          );
-        }
-
-        if (!localDataPartition.isReady) {
-          content = LocalDataBoundary(
-            isError:
-                localDataPartition.status == LocalDataPartitionStatus.error,
           );
         }
 
@@ -441,17 +441,27 @@ class _LocalDataBoundaryState extends ConsumerState<LocalDataBoundary>
   }
 
   @override
-  Widget build(BuildContext context) => Navigator(
-    key: _navigator,
-    pages: [
-      MaterialPage<void>(
-        key: const ValueKey('local_data_boundary'),
-        child: _buildContent(context),
-      ),
-    ],
-    // Required with [Navigator.pages]; the only page is never removed.
-    onDidRemovePage: (_) {},
-  );
+  Widget build(BuildContext context) {
+    // Drop any open account confirmation on lock. Unlocking must not
+    // restore an earlier destructive action or its dialog route.
+    if (widget.isError &&
+        ref.watch(localDataPartitionControllerProvider).accountFailure !=
+            null &&
+        ref.watch(isAppLockedProvider)) {
+      return const SizedBox.shrink();
+    }
+    return Navigator(
+      key: _navigator,
+      pages: [
+        MaterialPage<void>(
+          key: const ValueKey('local_data_boundary'),
+          child: _buildContent(context),
+        ),
+      ],
+      // Required with [Navigator.pages]; the only page is never removed.
+      onDidRemovePage: (_) {},
+    );
+  }
 
   Widget _buildContent(BuildContext context) {
     final l10n = AppLocalizations.of(context);
@@ -476,7 +486,8 @@ class _LocalDataBoundaryState extends ConsumerState<LocalDataBoundary>
       );
     }
 
-    final errorCode = ref.watch(localDataPartitionControllerProvider).errorCode;
+    final failure = ref.watch(localDataPartitionControllerProvider);
+    final errorCode = failure.errorCode;
     final restoreError =
         errorCode == AppErrorCode.databaseRestorePreviousDatabaseAvailable ||
         errorCode == AppErrorCode.databaseRestoreRecoveryUnavailable;
@@ -485,12 +496,29 @@ class _LocalDataBoundaryState extends ConsumerState<LocalDataBoundary>
         : l10n.unknownError;
 
     return StartupRetryBoundary(
+      key: failure.canStartFresh ? ObjectKey(failure) : null,
+      databaseFailure: failure.accountFailure,
+      confirmationReason: failure.canStartFresh
+          ? l10n.startupStartFreshAccount
+          : null,
+      onStartFresh: failure.canStartFresh
+          ? () => ref
+                .read(localDataPartitionControllerProvider.notifier)
+                .startFreshForAccount(failure)
+          : null,
       step: 'partition',
       errorCode: errorCode,
       body: restoreError ? message : null,
       failedAttempts: _attempts,
       retryUnavailable: _retryUnavailable,
       onRetry: () async {
+        // A confirmed switch already rebuilt the graph.
+        if (!identical(
+          ref.read(localDataPartitionControllerProvider),
+          failure,
+        )) {
+          return;
+        }
         final watch = Stopwatch()..start();
         setState(() => _attempts++);
         final result = await runGuardedAction<bool>(

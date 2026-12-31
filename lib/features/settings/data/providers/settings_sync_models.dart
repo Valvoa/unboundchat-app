@@ -141,11 +141,13 @@ class SettingsAttachmentDeleteResult {
     required this.success,
     this.error,
     required this.deletedCount,
+    this.releaseUploads,
   });
 
   final bool success;
   final String? error;
   final int deletedCount;
+  final void Function()? releaseUploads;
 }
 
 class SettingsSyncResult {

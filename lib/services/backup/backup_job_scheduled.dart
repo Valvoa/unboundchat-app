@@ -600,7 +600,7 @@ extension BackupJobScheduled on BackupJobEngine {
     required int keepCount,
     required bool backupToLocal,
     required List<CloudProvider> remoteProviders,
-  }) async {
+  }) => BackupRetention.run(identity, () async {
     if (backupToLocal) {
       await backupService.cleanupLocal(keepCount);
     }
@@ -614,7 +614,7 @@ extension BackupJobScheduled on BackupJobEngine {
         await provider.deleteBackup(backups[i].id);
       }
     }
-  }
+  });
 
   Future<bool> _commitIfCurrent(
     BackupJobContext context,
@@ -752,13 +752,7 @@ extension BackupJobScheduled on BackupJobEngine {
             identity: identity,
             settings: settings,
             backupService: backupService,
-          );
-          AppLogger.instance.event(
-            LogEvents.backupRetentionOk,
-            fields: {
-              'platform': LogValue.token('mobile'),
-              'keepCount': LogValue.count(settings.keepBackupCount),
-            },
+            platform: 'mobile',
           );
         } catch (e) {
           AppLogger.instance.event(
@@ -913,13 +907,7 @@ extension BackupJobScheduled on BackupJobEngine {
             identity: identity,
             settings: settings,
             backupService: backupService,
-          );
-          AppLogger.instance.event(
-            LogEvents.backupRetentionOk,
-            fields: {
-              'platform': LogValue.token('desktop'),
-              'keepCount': LogValue.count(settings.keepBackupCount),
-            },
+            platform: 'desktop',
           );
         } catch (e) {
           AppLogger.instance.event(
@@ -1082,10 +1070,11 @@ extension BackupJobScheduled on BackupJobEngine {
   }
 
   Future<void> _cleanupBackupsForSettings({
+    required String platform,
     required LocalDataIdentity identity,
     required ScheduledBackupSettings settings,
     required BackupJobOperations backupService,
-  }) async {
+  }) => BackupRetention.run(identity, () async {
     if (settings.backupToLocal) {
       await backupService.cleanupLocal(settings.keepBackupCount);
     }
@@ -1108,7 +1097,14 @@ extension BackupJobScheduled on BackupJobEngine {
         identity,
       );
     }
-  }
+    AppLogger.instance.event(
+      LogEvents.backupRetentionOk,
+      fields: {
+        'platform': LogValue.token(platform),
+        'keepCount': LogValue.count(settings.keepBackupCount),
+      },
+    );
+  });
 
   Future<void> _cleanupProviderBackups(
     CloudProvider provider,

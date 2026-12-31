@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import '../../../helpers/test_provider_overrides.dart'
+    show SettlementTimerProbe;
 import '../../../helpers/free_tier_test_defaults.dart';
 import '../../../helpers/deployment_fixtures.dart';
 
@@ -336,6 +338,44 @@ void main() {
       expect(result, isNull);
       expect(admissionWarnings(), hasLength(1));
       expect(admissionWarnings().single, contains('stage=storage_read'));
+    });
+
+    testWidgets('a replaced admission read cannot retry after failure', (
+      tester,
+    ) async {
+      await SettlementTimerProbe(tester.pump).run((clock) async {
+        final pending = Completer<String?>();
+        var reads = 0;
+        final storage = _FakeAdmissionStorage()
+          ..readOverride = (_) {
+            reads++;
+            return pending.future;
+          };
+        var issued = 0;
+        final container = buildContainer(
+          storage: storage,
+          issuer: ({required deviceId, required nonce}) async {
+            issued++;
+            return token;
+          },
+        );
+        final listener = container.listen(freeTierAdmissionProvider, (_, _) {});
+        await tester.pump();
+        expect(reads, 1);
+        storage.readOverride = null;
+        listener.pause();
+        container.invalidate(freeTierAdmissionProvider);
+        pending.completeError(StateError('late storage failure'));
+        await tester.pump();
+        expect(admissionWarnings(), hasLength(1));
+        expect(clock.pendingTimers, isEmpty);
+        listener.resume();
+        expect(await container.read(freeTierAdmissionProvider.future), token);
+        await tester.pump(const Duration(hours: 2));
+        expect(container.read(freeTierAdmissionProvider).requireValue, token);
+        expect(issued, 1);
+        expect(tester.takeException(), isNull);
+      });
     });
 
     test('hanging storage read times out and retries', () async {

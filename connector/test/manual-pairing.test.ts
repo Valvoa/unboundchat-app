@@ -2,7 +2,7 @@
 import { afterEach, expect, test } from "bun:test";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, statSync, existsSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
-import { createServer } from "node:net";
+import { freePort } from "./support/ports";
 import { userInfo } from "node:os";
 import { openControl } from "../src/cli/control";
 import { runCli } from "../src/cli/main";
@@ -182,14 +182,7 @@ test("a paired boot state without a list and a non-hosted config still refuse re
 });
 for (const engine of ["hermes", "openclaw"]) test(`${engine}: install without pairing stays disabled, reports not paired, then --code starts it`, async () => {
   const f = await fixture(), logs: string[] = [], commands: string[][] = [];
-  const port = await new Promise<number>((resolve, reject) => {
-    const server = createServer(); server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      if (!address || typeof address === "string") { server.close(); reject(Error("fixture_port_unavailable")); return; }
-      server.close(error => error ? reject(error) : resolve(address.port));
-    });
-  });
+  const port = await freePort();
   const deps = { home: f.home, request: f.request, executable: "/local/unbound-connector",
     stdout: (s: string) => logs.push(s), stderr: (s: string) => logs.push(s), which: () => null,
     execute: async (argv: readonly string[]) => { commands.push([...argv]); return { code: 0, stdout: argv[0] === "loginctl" ? "Linger=yes\n" : "yes" }; },

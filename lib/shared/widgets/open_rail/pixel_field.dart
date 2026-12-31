@@ -2,11 +2,10 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 
 import '../../../core/config/app_chroma.dart';
-import '../../../core/config/motion.dart';
 import '../../../core/config/open_rail_tokens.dart';
+import 'ambient_motion.dart';
 
 /// Quiet square-pixel atmosphere behind a page's content.
 class PixelField extends StatefulWidget {
@@ -57,11 +56,9 @@ class _FieldRepaint extends ChangeNotifier {
 
 /// Tick and pointer state of the ambient field.
 class PixelFieldState extends State<PixelField>
-    with SingleTickerProviderStateMixin {
+    with AmbientDecoration<PixelField> {
   late math.Random _random;
   late List<_FieldPixel> _pixels;
-  late final Ticker _ticker = createTicker(_tick);
-  Duration _last = Duration.zero;
   Offset _pointer = Offset.zero;
   Offset _parallax = Offset.zero;
   late final Offset Function() _parallaxOf = _currentParallax;
@@ -123,32 +120,16 @@ class PixelFieldState extends State<PixelField>
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    _syncTicker();
+    syncAmbientMotion();
   }
 
-  void _syncTicker() {
-    final active =
-        !AppMotion.reduce(context) &&
-        AppMotionFx.ambientLoopsEnabled &&
-        TickerMode.valuesOf(context).enabled;
-    if (active && !_ticker.isActive) {
-      _last = Duration.zero;
-      _ticker.start();
-    } else if (!active && _ticker.isActive) {
-      _ticker.stop();
-    }
-  }
-
-  void _tick(Duration elapsed) {
-    if (!mounted) return;
+  @override
+  void onAmbientTick(Duration delta) {
     final viewport = context.findRenderObject();
     final size = viewport is RenderBox && viewport.hasSize
         ? viewport.size
         : Size.zero;
-    final frames = _last == Duration.zero
-        ? 1.0
-        : ((elapsed - _last).inMicroseconds / 16667).clamp(0.0, 3.0);
-    _last = elapsed;
+    final frames = (delta.inMicroseconds / 16667).clamp(0.0, 3.0);
     for (var i = 0; i < _pixels.length; i++) {
       final pixel = _pixels[i];
       if (size.width > 0 && size.height > 0) {
@@ -160,20 +141,20 @@ class PixelFieldState extends State<PixelField>
         _pixels[i] = _newPixel(initial: false);
       }
     }
-    _parallax += (_pointer - _parallax) * AppPixelField.parallaxEase;
+    _parallax +=
+        (_pointer - _parallax) *
+        (1 - math.pow(1 - AppPixelField.parallaxEase, frames)).toDouble();
     _repaint.mark();
   }
 
   @override
   void dispose() {
-    _ticker.dispose();
     _repaint.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    _syncTicker();
     final field = IgnorePointer(
       child: RepaintBoundary(
         child: CustomPaint(

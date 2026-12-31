@@ -44,6 +44,7 @@ class _RenameDialogState extends State<_RenameDialog> {
   Widget build(BuildContext dialogContext) {
     final l10n = AppLocalizations.of(dialogContext)!;
     return AlertDialog(
+      scrollable: true,
       icon: Container(
         width: 56,
         height: 56,

@@ -57,6 +57,15 @@ final class HermesMediaAssetVersion {
 
 /// Metadata known before the source is opened; a digest may be learned at EOF.
 final class HermesMediaStoreIntent {
+  static const maximumNameRunes = 255;
+  static const imageMimeTypes = {
+    'image/png',
+    'image/jpeg',
+    'image/gif',
+    'image/webp',
+    'image/avif',
+  };
+
   const HermesMediaStoreIntent({
     required this.version,
     required this.direction,
@@ -79,13 +88,7 @@ final class HermesMediaStoreIntent {
     version.validate();
     final digest = expectedSha256;
     final compatible = switch (kind) {
-      HermesMediaKind.image => const {
-        'image/png',
-        'image/jpeg',
-        'image/gif',
-        'image/webp',
-        'image/avif',
-      }.contains(mimeType),
+      HermesMediaKind.image => imageMimeTypes.contains(mimeType),
       HermesMediaKind.video => mimeType.startsWith('video/'),
       HermesMediaKind.audio ||
       HermesMediaKind.voice => mimeType.startsWith('audio/'),
@@ -97,7 +100,7 @@ final class HermesMediaStoreIntent {
         size > hermesMediaMaximumBytes ||
         (digest != null && !RegExp(r'^[0-9a-f]{64}$').hasMatch(digest)) ||
         displayName.isEmpty ||
-        displayName.runes.length > 255 ||
+        displayName.runes.length > maximumNameRunes ||
         utf8.encode(displayName).length > 1024 ||
         utf8.decode(utf8.encode(displayName)) != displayName ||
         displayName == '.' ||

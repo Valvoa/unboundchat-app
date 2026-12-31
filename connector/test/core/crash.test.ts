@@ -2,13 +2,9 @@
 import { expect, test } from "bun:test";
 import { Database } from "bun:sqlite";
 import { join } from "node:path";
-import { harness, Hermes } from "./helpers";
+import { harness, Hermes, resetPhonePort, stopAndCheckPhones } from "./helpers";
 function child(dir: string, crash?: "app" | "hermes") {
-  // Crash tests don't publish MCP config to Hermes. A released ephemeral port
-  // may belong to another test now; endpoint/port persistence is tested in mcp/.
-  const db = new Database(join(dir, "delivery.sqlite"));
-  try { db.exec("UPDATE phone_mcp_config SET port=0"); }
-  finally { db.close(); }
+  resetPhonePort(dir);
   const frames: any[] = [], waiters: {
     resolve: (v: any) => void;
     reject: (e: Error) => void;
@@ -51,11 +47,11 @@ test("child startup does not reuse a released test-only MCP port", async () => {
   let owned: ReturnType<typeof child> | undefined;
   let blocker: ReturnType<typeof Bun.serve> | undefined;
   try {
-    await h.running.stop();
+    await stopAndCheckPhones(h.running);
+    blocker = Bun.serve({ hostname: "127.0.0.1", port: 0, fetch: () => new Response() });
     const db = new Database(join(h.dir, "delivery.sqlite"));
-    const saved = db.query<{ port: number }, []>("SELECT port FROM phone_mcp_config").get()!;
-    db.close();
-    blocker = Bun.serve({ hostname: "127.0.0.1", port: saved.port, fetch: () => new Response() });
+    try { db.query("UPDATE phone_mcp_config SET port=?").run(blocker.port!); }
+    finally { db.close(); }
     owned = child(h.dir);
     expect((await owned.next()).kind).toBe("ready");
   } finally {
@@ -70,7 +66,7 @@ test("kill after commit before Hermes ACK: restart reoffers one saved delivery",
   try {
     await h.register();
     const root = await h.root();
-    await h.running.stop();
+    await stopAndCheckPhones(h.running);
     first = child(h.dir, "hermes");
     const ready = await first.next();
     const hermes = new Hermes(ready.url, h.credentials.gatewayId, h.credentials.secret);
@@ -109,7 +105,7 @@ test("kill after app write before HTTP receipt: queue and receipt survive withou
   try {
     await h.register();
     const root = await h.root();
-    await h.running.stop();
+    await stopAndCheckPhones(h.running);
     first = child(h.dir, "app");
     const ready = await first.next();
     const action = {

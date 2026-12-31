@@ -49,6 +49,7 @@ import '../../../../services/logging/app_logger.dart';
 import '../../../../services/logging/log_events.dart';
 import '../../../../services/logging/log_fields.dart';
 import '../../../../shared/widgets/app_feedback.dart';
+import '../../../../shared/widgets/open_rail/ambient_motion.dart';
 import '../../../../services/chat/chat_streaming_service.dart';
 import '../../../../services/file/file_picker_service.dart'
     show

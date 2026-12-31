@@ -23,6 +23,53 @@ class _JournalStorage extends Fake implements SecureStorageService {
 }
 
 void main() {
+  test(
+    'unavailable lookup never treats missing or zero usage as a bill',
+    () async {
+      for (final usage in [
+        null,
+        const TokenUsage(
+          promptTokens: 1,
+          completionTokens: 2,
+          totalTokens: 3,
+          cost: 0,
+        ),
+      ]) {
+        final result = await GenerationCostLookup.poll(
+          generationId: 'proxy',
+          modelId: 'free',
+          modelIsFree: true,
+          streamedUsage: usage,
+          lookupAvailable: false,
+          delay: (_) => fail('unexpected delay'),
+          lookup: (_) => fail('unexpected lookup'),
+        );
+        expect(result.outcome, GenerationCostLookupOutcome.unavailable);
+        expect(result.info, isNull);
+      }
+    },
+  );
+
+  test('paid pending metadata keeps the full backoff and exhaustion', () async {
+    final delays = <Duration>[];
+    final attempts = <int>[];
+    final result = await GenerationCostLookup.poll(
+      generationId: 'paid',
+      modelId: 'paid',
+      modelIsFree: false,
+      lookupAvailable: true,
+      delay: (duration) async => delays.add(duration),
+      lookup: (attempt) async {
+        attempts.add(attempt);
+        return null;
+      },
+    );
+    expect(delays.map((d) => d.inMilliseconds), [1500, 2000, 3000, 5000, 8000]);
+    expect(attempts, [1, 2, 3, 4, 5]);
+    expect(result.outcome, GenerationCostLookupOutcome.unresolved);
+    expect(result.info, isNull);
+  });
+
   testWidgets('a stalled lookup settles unknown within the total budget', (
     tester,
   ) async {
@@ -31,6 +78,7 @@ void main() {
     final pending = Completer<GenerationInfo?>();
     unawaited(
       GenerationCostLookup.poll(
+        lookupAvailable: true,
         generationId: 'slow',
         modelId: 'paid',
         modelIsFree: false,
@@ -60,6 +108,7 @@ void main() {
       var lookups = 0;
       var delays = 0;
       final result = await GenerationCostLookup.poll(
+        lookupAvailable: true,
         generationId: 'gen',
         modelId: 'paid',
         modelIsFree: false,
@@ -181,6 +230,7 @@ void main() {
   test('free lookup settles the first matching zero', () async {
     var calls = 0;
     final result = await GenerationCostLookup.poll(
+      lookupAvailable: true,
       generationId: 'gen',
       modelId: 'free',
       modelIsFree: true,
@@ -209,6 +259,7 @@ void main() {
         ),
       ]) {
         final result = await GenerationCostLookup.poll(
+          lookupAvailable: true,
           generationId: 'gen',
           modelId: 'free',
           modelIsFree: true,

@@ -36,7 +36,7 @@ python3 -B relay/test/stock-cohorts.py --check lifecycle rich linked public
 The first command emits exact command/argument arrays. The second checks that
 selected task IDs are exactly the complete inventory, rejecting missing,
 duplicate and unknown selectors. The checker and contract tests also compare all
-371 assertion AST identities (with multiplicity): the 362 original checks
+372 assertion AST identities (with multiplicity): the 362 original checks
 (with two text-attempt calls adapted to the upstream API), six capacity-retry
 checks and three timeout contracts, against the frozen inventory in
 `stock-proof-assertions.json`. Scenario extraction retains the assertions;

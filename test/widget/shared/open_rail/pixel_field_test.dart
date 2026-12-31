@@ -76,7 +76,9 @@ void main() {
     AppMotionFx.debugAmbientLoopsEnabled = true;
     addTearDown(() => AppMotionFx.debugAmbientLoopsEnabled = previous);
     await tester.pumpWidget(
-      const MaterialApp(home: Scaffold(body: PixelField(seed: 3))),
+      const MaterialApp(
+        home: PixelFxHost(child: Scaffold(body: PixelField(seed: 3))),
+      ),
     );
     await tester.pump(const Duration(milliseconds: 100));
     expect(tester.hasRunningAnimations, isTrue);
@@ -85,7 +87,9 @@ void main() {
         home: MediaQuery(
           data: MediaQueryData(disableAnimations: false),
           child: Scaffold(
-            body: TickerMode(enabled: false, child: PixelField(seed: 3)),
+            body: PixelFxHost(
+              child: TickerMode(enabled: false, child: PixelField(seed: 3)),
+            ),
           ),
         ),
       ),
@@ -136,12 +140,14 @@ void main() {
     await tester.pumpWidget(
       MaterialApp(
         home: Scaffold(
-          body: PixelField(
-            key: key,
-            seed: 3,
-            child: const ColoredBox(
-              color: Colors.transparent,
-              child: SizedBox.expand(),
+          body: PixelFxHost(
+            child: PixelField(
+              key: key,
+              seed: 3,
+              child: const ColoredBox(
+                color: Colors.transparent,
+                child: SizedBox.expand(),
+              ),
             ),
           ),
         ),
@@ -168,7 +174,9 @@ void main() {
     const count = 120;
     await tester.pumpWidget(
       const MaterialApp(
-        home: Scaffold(body: PixelField(seed: 17, count: count)),
+        home: PixelFxHost(
+          child: Scaffold(body: PixelField(seed: 17, count: count)),
+        ),
       ),
     );
     for (var i = 0; i < 5; i++) {

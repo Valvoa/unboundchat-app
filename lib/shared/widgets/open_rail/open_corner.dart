@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MIT
 import 'dart:math' as math;
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 
 import '../../../core/config/app_chroma.dart';
 import '../../../core/config/motion.dart';
 import '../../../core/config/open_rail_tokens.dart';
 import '../../../core/config/spacing.dart';
+import 'ambient_motion.dart';
 
 /// Surface with a border gap and three luminous pixels at its top end.
 class OpenCornerBox extends StatefulWidget {
@@ -45,42 +48,80 @@ class OpenCornerBox extends StatefulWidget {
 }
 
 class _OpenCornerBoxState extends State<OpenCornerBox>
-    with SingleTickerProviderStateMixin {
-  late final AnimationController _float = AnimationController(
-    vsync: this,
-    duration: AppMotionFx.openCornerFloat,
-  );
+    with AmbientDecoration<OpenCornerBox> {
+  final _float = ValueNotifier<double>(0);
+
+  @override
+  void onAmbientTick(Duration delta) {
+    _float.value =
+        (_float.value +
+            delta.inMicroseconds / AppMotionFx.openCornerFloat.inMicroseconds) %
+        1;
+  }
+
+  ScrollPosition? _scroll;
+  bool _checkPending = false;
+  bool _inView = true;
+
+  // Cached list rows and SingleChildScrollView children remain mounted with
+  // TickerMode enabled even after scrolling completely past the viewport.
+  void _checkAfterLayout() {
+    if (_checkPending) return;
+    _checkPending = true;
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _checkPending = false;
+      if (!mounted || _scroll == null) return;
+      final box = context.findRenderObject();
+      if (box is! RenderBox || !box.attached || !box.hasSize) return;
+      final viewport = RenderAbstractViewport.maybeOf(box);
+      if (viewport == null) return;
+      final bounds = MatrixUtils.transformRect(
+        box.getTransformTo(viewport),
+        box.paintBounds,
+      );
+      final visible = bounds.overlaps(viewport.paintBounds);
+      if (_inView == visible) return;
+      _inView = visible;
+      syncAmbientMotion(active: visible);
+    });
+  }
 
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    AppMotion.syncRepeating(
-      context,
-      _float,
-      active:
-          widget.animatePixels &&
-          AppMotionFx.ambientLoopsEnabled &&
-          TickerMode.valuesOf(context).enabled,
-    );
+    _updateMotion();
   }
 
   @override
   void didUpdateWidget(OpenCornerBox oldWidget) {
     super.didUpdateWidget(oldWidget);
-    if (oldWidget.animatePixels != widget.animatePixels) {
-      AppMotion.syncRepeating(
-        context,
-        _float,
-        active:
-            widget.animatePixels &&
-            AppMotionFx.ambientLoopsEnabled &&
-            TickerMode.valuesOf(context).enabled,
-      );
+    if (widget.animatePixels != oldWidget.animatePixels) _updateMotion();
+  }
+
+  void _updateMotion() {
+    final enabled =
+        widget.animatePixels &&
+        AppMotionFx.ambientLoopsEnabled &&
+        TickerMode.valuesOf(context).enabled &&
+        !AppMotion.reduce(context);
+    final scroll = enabled ? Scrollable.maybeOf(context)?.position : null;
+    if (scroll != _scroll) {
+      _scroll?.removeListener(_checkAfterLayout);
+      _scroll = scroll;
+      _scroll?.addListener(_checkAfterLayout);
+      _inView = scroll == null;
     }
+    if (scroll != null) {
+      // A resize can reveal a cached row without changing the scroll offset.
+      MediaQuery.maybeSizeOf(context);
+      _checkAfterLayout();
+    }
+    syncAmbientMotion(active: enabled && _inView);
   }
 
   @override
   void dispose() {
+    _scroll?.removeListener(_checkAfterLayout);
     _float.dispose();
     super.dispose();
   }
@@ -177,7 +218,7 @@ class OpenCornerPixelsPainter extends CustomPainter {
   }) : super(repaint: floatAnimation);
 
   /// Shared animation for all three pixels.
-  final Animation<double> floatAnimation;
+  final ValueListenable<double> floatAnimation;
 
   /// Side of the open square in logical pixels.
   final double gap;

@@ -6,6 +6,7 @@ import 'package:flutter/scheduler.dart';
 
 import '../../../core/config/motion.dart';
 import '../../../core/config/open_rail_tokens.dart';
+import 'ambient_motion.dart';
 import 'pixel_fx.dart';
 
 /// One pointer-transparent particle layer above the app's route content.
@@ -99,7 +100,7 @@ class PixelFxHostState extends State<PixelFxHost>
   Widget build(BuildContext context) => Stack(
     fit: StackFit.passthrough,
     children: [
-      widget.child,
+      AmbientMotion(child: widget.child),
       Positioned.fill(
         child: IgnorePointer(
           child: RepaintBoundary(

@@ -22,6 +22,7 @@ import 'package:drift/drift.dart' show Value;
 //     are mocked so tests remain local.
 //   • A real Ref and timer exercise debounce/coalesce/dispose behavior.
 import 'package:unboundchat/features/settings/data/repositories/system_prompt_repository.dart';
+import '../../../helpers/controlled_deadline_clock.dart';
 import '../../../helpers/test_database.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -1341,16 +1342,32 @@ void main() {
       when(
         () => mockSync.pushSystemPrompts(any()),
       ).thenAnswer((_) async => true);
-      when(
-        () => mockSync.incrementSyncVersionForSettings(),
-      ).thenAnswer((_) async {});
+      const debounce = Duration(milliseconds: 800);
+      final published = Completer<void>();
+      when(() => mockSync.incrementSyncVersionForSettings()).thenAnswer((
+        _,
+      ) async {
+        if (!published.isCompleted) published.complete();
+      });
       final pushed = <Map<String, dynamic>>[];
       when(() => mockSync.pushSystemPrompts(any())).thenAnswer((call) async {
         pushed.add(call.positionalArguments.single as Map<String, dynamic>);
         return true;
       });
-      container.read(debouncedSettingsPushProvider).queuePush('system_prompts');
-      await Future<void>.delayed(const Duration(milliseconds: 950));
+      final clock = ControlledDeadlineClock();
+      await clock.runWithDeadline(debounce, () async {
+        container
+            .read(debouncedSettingsPushProvider)
+            .queuePush('system_prompts');
+        expect(clock.hasPendingTimer, isTrue);
+        const tick = Duration(milliseconds: 1);
+        clock.elapse(debounce - tick);
+        await Future<void>.delayed(Duration.zero);
+        expect(pushed, isEmpty);
+        expect(published.isCompleted, isFalse);
+        clock.elapse(tick);
+        await published.future;
+      });
       expect(pushed, hasLength(1));
       expect(pushed.single['prompts'], isEmpty);
       expect(pushed.single['v'], 2);

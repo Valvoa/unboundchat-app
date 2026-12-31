@@ -14,6 +14,7 @@ import 'sync_providers.dart';
 ProviderSubscription<AsyncValue<bool>> observeDeviceSyncConsent(
   Ref ref, {
   required bool Function() isActive,
+  required void Function() onSwitchedOn,
 }) => ref.listen<AsyncValue<bool>>(syncEnabledProvider, (previous, next) {
   if (!isActive() || !ref.mounted) return;
   if (next.hasError) {
@@ -33,6 +34,7 @@ ProviderSubscription<AsyncValue<bool>> observeDeviceSyncConsent(
     );
     return;
   }
+  if (previous?.value == false && next.asData?.value == true) onSwitchedOn();
   if (next.asData?.value != false) return;
   runDetachedAction(
     event: LogEvents.syncCycleFailed,

@@ -96,6 +96,72 @@ void main() {
     await tester.pump();
   });
 
+  testWidgets(
+    'landscape takeover keeps the page and address usable above the keyboard',
+    (tester) async {
+      await pumpCard(
+        tester,
+        controls: FakeAgentBrowserControls(
+          initial: sampleLiveState(inTakeover: true),
+          view: const SizedBox.expand(),
+        ),
+        state: _timeline(AgentRunFeatureStatus.running),
+      );
+      tester.view.devicePixelRatio = 1;
+      tester.view.physicalSize = const Size(844, 390);
+      await tester.pump();
+      await openPanel(tester);
+      final field = find.byKey(
+        const ValueKey(ScenarioKeys.agentBrowserLiveAddressField),
+      );
+      await tester.tap(field);
+      tester.view.viewInsets = const FakeViewPadding(bottom: 200);
+      await tester.pump();
+      await tester.pump(const Duration(milliseconds: 400));
+      expect(tester.takeException(), isNull);
+      final page = tester.getRect(
+        find.byKey(AgentBrowserLiveViewportKeys.page),
+      );
+      expect(
+        page.intersect(const Rect.fromLTWH(0, 0, 844, 190)).height,
+        greaterThan(0),
+      );
+      expect(field.hitTestable(), findsOneWidget);
+      await tester.enterText(field, 'example.org');
+      expect(tester.widget<TextField>(field).controller!.text, 'example.org');
+      await tester.pumpWidget(const SizedBox.shrink());
+      await tester.pump();
+    },
+  );
+
+  testWidgets('the whole panel stays above a tablet keyboard', (tester) async {
+    await pumpCard(
+      tester,
+      controls: FakeAgentBrowserControls(
+        initial: sampleLiveState(inTakeover: true),
+      ),
+      state: _timeline(AgentRunFeatureStatus.running),
+    );
+    tester.view.devicePixelRatio = 1;
+    tester.view.physicalSize = const Size(1280, 800);
+    await tester.pump();
+    await openPanel(tester);
+    final panel = find.byKey(
+      const ValueKey(ScenarioKeys.agentBrowserLivePanel),
+    );
+    expect(tester.getSize(panel).height, 720);
+
+    tester.view.viewInsets = const FakeViewPadding(bottom: 350);
+    await tester.pump();
+    await tester.pump(const Duration(milliseconds: 400));
+    final rect = tester.getRect(panel);
+    expect(rect.top, greaterThanOrEqualTo(0));
+    expect(rect.bottom, lessThanOrEqualTo(450));
+    expect(tester.takeException(), isNull);
+    await tester.pumpWidget(const SizedBox.shrink());
+    await tester.pump();
+  });
+
   testWidgets('takeover panel presents the pending native page dialog', (
     tester,
   ) async {

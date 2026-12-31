@@ -11,6 +11,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unboundchat/core/config/platform_ui.dart';
 import 'package:unboundchat/core/config/app_icons.dart';
 import 'package:unboundchat/core/errors/exceptions.dart';
+import 'package:unboundchat/core/local_data/account_deletion.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/features/settings/data/providers/settings_backup_controller.dart';
 import 'package:unboundchat/features/settings/data/providers/settings_sync_controller.dart';
@@ -19,6 +20,7 @@ import 'package:unboundchat/features/settings/presentation/screens/backup_settin
 import 'package:unboundchat/features/settings/presentation/screens/restore_screen.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/backup_progress_dialog.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/sections/danger_zone_section.dart';
+import 'package:unboundchat/features/settings/presentation/widgets/security_key_dialog.dart';
 import 'package:unboundchat/l10n/app_localizations_en.dart';
 import 'package:unboundchat/services/backup/backup_models.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
@@ -41,6 +43,8 @@ import 'package:unboundchat/services/sync/crypto_isolate.dart'
 
 import 'package:unboundchat/shared/widgets/backup_restore_completion_host.dart';
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/mock_services.dart';
 import '../../helpers/test_app.dart';
 
@@ -124,6 +128,7 @@ class _ResolvedEncryptionNotifier extends BackupEncryptionStateNotifier {
 }
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   TestWidgetsFlutterBinding.ensureInitialized();
 
   test('oversized backup explains the limit rather than corruption', () {
@@ -628,6 +633,53 @@ void main() {
     _expectEvent(LogEvents.backupLastBackupFailed, emittedLines);
     expect(emittedLines.where((line) => line.contains(_marker)), isEmpty);
   });
+
+  for (final (action, saved) in [
+    for (final settings in <Map<String, Object>>[
+      {desktopSettingsLostKey: true},
+      {'backup_encryption_enabled': true},
+    ])
+      for (final action in [_l10n.setupEncryptionPassword, _l10n.backupNow])
+        (action, settings),
+  ]) {
+    testWidgets('missing backup key with ${saved.keys.single} opens setup '
+        'from $action', (tester) async {
+      await _setLargeViewport(tester);
+      SharedPreferences.setMockInitialValues(saved);
+      final controller = _MockBackupController();
+      final storage = _stableStorage();
+      when(
+        storage.getBackupEncryptionKeyMaterial,
+      ).thenAnswer((_) async => null);
+      await tester.pumpWidget(
+        createTestApp(
+          overrides: _backupSettingsOverrides(controller, storage: storage),
+          child: const BackupSettingsScreen(),
+        ),
+      );
+      await tester.pumpAndSettle();
+      expect(find.text(action), findsOneWidget);
+      await tester.ensureVisible(find.text(action));
+      await tester.tap(find.text(action));
+      await tester.pumpAndSettle();
+      final dialog = find.byType(SecurityKeyDialog);
+      expect(dialog, findsOneWidget);
+      expect(tester.widget<SecurityKeyDialog>(dialog).confirmMode, isTrue);
+      final cancel = MaterialLocalizations.of(
+        tester.element(dialog),
+      ).cancelButtonLabel;
+      await tester.tap(find.text(cancel));
+      await tester.pumpAndSettle();
+      expect(dialog, findsNothing);
+      expect(find.text(_l10n.setupEncryptionPassword), findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(
+        prefs.getBool('backup_encryption_enabled'),
+        saved['backup_encryption_enabled'],
+      );
+      verifyZeroInteractions(controller);
+    });
+  }
 
   testWidgets('encryption-resolution failure uses localized backup copy', (
     tester,
@@ -1434,6 +1486,29 @@ void main() {
     });
   }
 
+  testWidgets('removal warning scrolls above all three choices', (
+    tester,
+  ) async {
+    await _setLargeViewport(tester);
+    final controller = _MockBackupController();
+    when(
+      () => controller.countRemoteBackups(CloudProviderType.s3),
+    ).thenAnswer((_) async => 12);
+    await tester.pumpWidget(
+      createTestApp(
+        overrides: _backupSettingsOverrides(controller, s3Config: _s3Config),
+        child: const BackupSettingsScreen(),
+      ),
+    );
+    await tester.pumpAndSettle();
+    await tester.tap(find.bySemanticsLabel(_l10n.delete).first);
+    await tester.pumpAndSettle();
+    expect(find.text(_l10n.removeDestinationAndDeleteBackups), findsOneWidget);
+    await expectDialogScroll(tester);
+    await tester.tap(find.text(_l10n.cancel));
+    await tester.pumpAndSettle();
+  });
+
   testWidgets('remote destination removal failure is localized', (
     tester,
   ) async {
@@ -1465,16 +1540,30 @@ void main() {
     _expectEvent(LogEvents.backupRemoteDestinationRemovalFailed, emittedLines);
   });
 
-  for (final throws in [false, true]) {
+  for (final (local, throws) in [
+    (false, false),
+    (false, true),
+    (true, false),
+    (true, true),
+  ]) {
     testWidgets(
-      'account deletion ${throws ? 'exception' : 'result failure'} is localized',
+      'account deletion ${throws ? 'exception' : 'result failure'} is localized, local cleanup $local',
       (tester) async {
         final controller = _MockSyncController();
         if (throws) {
-          when(controller.deleteAccount).thenThrow(const _MarkedException());
+          when(controller.deleteAccount).thenThrow(
+            local
+                ? const AccountDeletionException(
+                    AppErrorCode.localAccountDeletionCutoverFailed,
+                  )
+                : const _MarkedException(),
+          );
         } else {
           when(controller.deleteAccount).thenAnswer(
-            (_) async => const SettingsSyncAuthResult(
+            (_) async => SettingsSyncAuthResult(
+              errorCode: local
+                  ? AppErrorCode.localAccountDeletionCutoverFailed
+                  : null,
               success: false,
               error: _marker,
               isNewUser: false,
@@ -1507,7 +1596,11 @@ void main() {
         );
         await tester.pumpAndSettle();
 
-        _expectSafeText(_l10n.failedToDeleteAccount);
+        _expectSafeText(
+          local
+              ? _l10n.syncAccountWipeHandlingFailed
+              : _l10n.failedToDeleteAccount,
+        );
         _expectEvent(LogEvents.authAccountDeletionFailed, emittedLines);
       },
     );

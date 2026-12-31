@@ -75,6 +75,7 @@ import 'package:unboundchat/services/analytics/sentry_service.dart';
 import 'package:unboundchat/services/battery/battery_service.dart';
 import 'package:unboundchat/services/sync/sync_health_monitor.dart';
 import 'package:unboundchat/services/sync/sync_identity_guard.dart';
+import 'package:unboundchat/shared/providers/open_source_news_provider.dart';
 import '../../../helpers/mock_cloud_provider.dart';
 import '../../../helpers/mock_services.dart' show MockSyncEncryptionService;
 
@@ -6250,6 +6251,33 @@ void main() {
         expect(lines.join(), contains('errorCode=backup_corrupted'));
       });
     }
+
+    test('closed news stays closed and does not travel', () async {
+      final preferences = await SharedPreferences.getInstance();
+      await preferences.setBool(OpenSourceNews.seenKey, true);
+      final backup = await service.createBackup(
+        customPath: tempRoot.path,
+        options: const BackupOptions(
+          includeApiKeys: false,
+          includeAttachments: false,
+          includeSettings: true,
+        ),
+      );
+      expect(backup.success, isTrue, reason: backup.error);
+      final archive = await BackupEncryptionService().extractBackupData(
+        fileData: await File(backup.filePath!).readAsBytes(),
+      );
+      final extracted = await BackupFileService().extractArchive(archive);
+      expect(extracted.preferences, isNot(contains(OpenSourceNews.seenKey)));
+
+      final file = await buildBackupFile(
+        schemaVersion: 6,
+        preferences: const {'theme_mode': 1},
+      );
+      final restored = await service.restoreFromFile(filePath: file.path);
+      expect(restored.success, isTrue, reason: restored.error);
+      expect(preferences.getBool(OpenSourceNews.seenKey), isTrue);
+    });
 
     test(
       'invalid preference value types fail before local state is mutated',

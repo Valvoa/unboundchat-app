@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { freePort } from "../support/ports";
 import { afterEach, expect, test } from "bun:test";
 import { chmod, mkdir, mkdtemp, readdir, readFile, rm, stat, writeFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
@@ -26,14 +27,7 @@ async function setup() {
   const hermes = join(root, "hermes");
   await writeFile(hermes, "#!/bin/sh\nexit 0\n", { mode: 0o755 });
   const data = join(root, "data"); await mkdir(data, { mode: 0o700 });
-  const port = await new Promise<number>((resolve, reject) => {
-    const server = createServer(); server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => {
-      const address = server.address();
-      if (!address || typeof address === "string") { server.close(); reject(new Error("No test port")); return; }
-      server.close(error => error ? reject(error) : resolve(address.port));
-    });
-  });
+  const port = await freePort();
   const path = join(root, "config.json");
   await writeFile(path, JSON.stringify({ dataDir: data, listen: { host: "127.0.0.1", port } }));
   const status: ConnectorStatus = { version: "test", uptimeMs: 42, listenUrl: `http://127.0.0.1:${port}`, bindings: [], storage: { path: data, bytes: 0 } };

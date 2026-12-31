@@ -6,19 +6,24 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../async/bounded.dart';
 import '../config/interaction_budgets.dart';
 import '../../services/logging/app_logger.dart';
+import '../../services/security/app_lock_service.dart';
 import '../../services/agent/browser/agent_browser_session_service.dart';
 import '../../services/logging/log_events.dart';
 import '../../services/logging/log_fields.dart';
 import '../../services/logging/recovery_diagnostics.dart';
+import '../config/supabase_providers.dart';
 import '../database/database.dart';
+import '../database/database_encryption.dart';
 import '../database/restore_open_guard.dart';
 import '../errors/exceptions.dart';
 import 'local_data_identity.dart';
+import 'local_data_partition_hooks.dart';
 import 'local_data_partition_state.dart';
 import 'account_deletion.dart';
 import 'account_deletion_cutover_progress.dart';
 import '../../services/agent/browser/agent_browser_profile_gate.dart';
 
+export 'local_data_partition_hooks.dart';
 export 'local_data_partition_state.dart';
 
 part 'local_data_work_admission_barrier.dart';
@@ -68,83 +73,6 @@ final localDataExportOperationBarrierProvider =
       (_) => LocalDataExportOperationBarrier(),
     );
 
-/// Account-bound lifecycle operations implemented by the production provider
-/// graph and replaced by deterministic fakes in unit tests.
-abstract interface class LocalDataPartitionHooks {
-  Future<void> cancelChatStreamingIfActive();
-
-  Future<void> cancelAgentRunsIfActive();
-
-  Future<void> quiesceBackupsIfActive();
-
-  Future<void> quiesceSyncIfActive();
-
-  Future<void> closeDatabaseIfActive();
-
-  /// Erases account-bound state that requires the outgoing database graph.
-  ///
-  /// This runs after background work is quiesced and before the database is
-  /// closed. Any failure must escape so the partition remains blocked.
-  Future<void> eraseActiveAccountData(LocalDataIdentity identity);
-
-  /// Deletes the closed account database and its SQLite sidecars.
-  ///
-  /// This runs before Guest is persisted or published.
-  Future<void> eraseClosedAccountDatabase(LocalDataIdentity identity);
-
-  Future<void> invalidateAndRebuild(LocalDataIdentity targetIdentity);
-}
-
-/// Optional durable recovery supported by the production graph. A fresh
-/// explicit Retry may resume this recorded commit after its original caller
-/// disappeared; ordinary maintenance retains its original progress callback.
-abstract interface class LocalDataCommittedMaintenanceRecovery {
-  Future<bool> hasPendingCommittedMaintenance(LocalDataIdentity identity);
-}
-
-final class UnconfiguredLocalDataPartitionHooks
-    implements LocalDataPartitionHooks {
-  const UnconfiguredLocalDataPartitionHooks();
-
-  Never _fail() {
-    throw StateError('Local data partition hooks are not configured');
-  }
-
-  @override
-  Future<void> cancelAgentRunsIfActive() async => _fail();
-
-  @override
-  Future<void> cancelChatStreamingIfActive() async => _fail();
-
-  @override
-  Future<void> quiesceBackupsIfActive() async => _fail();
-
-  @override
-  Future<void> closeDatabaseIfActive() async => _fail();
-
-  @override
-  Future<void> eraseActiveAccountData(LocalDataIdentity identity) async {
-    _fail();
-  }
-
-  @override
-  Future<void> eraseClosedAccountDatabase(LocalDataIdentity identity) async {
-    _fail();
-  }
-
-  @override
-  Future<void> invalidateAndRebuild(LocalDataIdentity targetIdentity) async {
-    _fail();
-  }
-
-  @override
-  Future<void> quiesceSyncIfActive() async => _fail();
-}
-
-final localDataPartitionHooksProvider = Provider<LocalDataPartitionHooks>(
-  (_) => const UnconfiguredLocalDataPartitionHooks(),
-);
-
 final localDataPartitionControllerProvider =
     NotifierProvider<LocalDataPartitionController, LocalDataPartitionState>(
       LocalDataPartitionController.new,
@@ -168,6 +96,35 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
   bool switchUnfinished = false;
 
   Future<void> Function()? _failedOperationRetry;
+  _FailedSwitch? _lostKeySwitch;
+
+  bool _ownsAccount(LocalDataIdentity target) =>
+      ref.mounted &&
+      !_accountDeletionOwnsIdentityTransition &&
+      !ref.read(isAppLockedProvider) &&
+      ref.read(localDataIdentityProvider) == target &&
+      ref.read(supabaseClientProvider).auth.currentUser?.id == target.userId;
+
+  /// Only the exact failed switch shown by the confirmation may be resumed.
+  Future<bool> startFreshForAccount(LocalDataPartitionState failure) async {
+    final failed = _lostKeySwitch;
+    if (failed == null ||
+        ref.read(isAppLockedProvider) ||
+        !identical(failed.state, failure) ||
+        !identical(state, failure)) {
+      return false;
+    }
+    final target = failure.activeIdentity;
+    final result = await _enqueueSwitch(
+      target,
+      () => _ownsAccount(target),
+      failedSwitch: failed,
+      recoverClose: true,
+      confirmed: true,
+    );
+    return result.isReady && result.activeIdentity == target;
+  }
+
   ({LocalDataIdentity identity, Future<void> Function() retry})?
   _failedMaintenance;
   bool _accountDeletionOwnsIdentityTransition = false;
@@ -238,6 +195,7 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
   Future<bool> retryFailedOperation() async {
     final retry = _failedOperationRetry;
     if (retry == null ||
+        (state.accountFailure != null && ref.read(isAppLockedProvider)) ||
         (state.status != LocalDataPartitionStatus.error &&
             !state.isAccountDeletionPending)) {
       return false;
@@ -446,6 +404,7 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
     bool Function()? isCurrent, {
     _FailedSwitch? failedSwitch,
     bool recoverClose = false,
+    bool confirmed = false,
   }) {
     final result = Completer<LocalDataPartitionState>();
     _transitionTail = _transitionTail
@@ -468,6 +427,7 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
             targetIdentity,
             isCurrent,
             recoverClose: recoverClose,
+            confirmed: confirmed,
           );
           if (!result.isCompleted) result.complete(nextState);
           if (ref.mounted && (isCurrent?.call() ?? true)) {
@@ -522,12 +482,18 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
       admission: admission,
       generation: admission.graphGeneration,
     );
+    _lostKeySwitch = failedState.canStartFresh ? failedSwitch : null;
+    // The sign-in operation's authority expires on return. An explicit
+    // account retry must still own the current session and partition.
+    final retryCurrent = failedState.accountFailure == null
+        ? isCurrent
+        : () => _ownsAccount(targetIdentity);
     return () async {
       // Only the saved Retry owns recovery. A regular switch gets the cached
       // close outcome without starting another settlement window.
       await _enqueueSwitch(
         targetIdentity,
-        isCurrent,
+        retryCurrent,
         failedSwitch: failedSwitch,
         recoverClose: recoverClose,
       );
@@ -755,6 +721,7 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
     LocalDataIdentity targetIdentity,
     bool Function()? isCurrent, {
     required bool recoverClose,
+    required bool confirmed,
   }) async {
     bool valid() => ref.mounted && (isCurrent?.call() ?? true);
     LocalDataPartitionState retired() => LocalDataPartitionState.error(
@@ -833,6 +800,15 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
       step = 'close_database';
       await hooks.closeDatabaseIfActive();
       finishStep();
+      if (targetIdentity.isAuthenticated && hooks is LocalDataAccountRecovery) {
+        step = 'recover_closed_account';
+        await (hooks as LocalDataAccountRecovery).recoverClosedAccount(
+          targetIdentity,
+          confirmed: confirmed,
+          checkAuthority: checkAuthority,
+        );
+        finishStep();
+      }
       step = 'activate_identity';
       await ref
           .read(localDataIdentityProvider.notifier)
@@ -890,6 +866,20 @@ class LocalDataPartitionController extends Notifier<LocalDataPartitionState> {
         activeIdentity: currentIdentity,
         targetIdentity: targetIdentity,
         errorCode: _sanitizedErrorCode(error),
+        accountFailure:
+            step == 'rebuild' &&
+                targetIdentity.isAuthenticated &&
+                currentIdentity == targetIdentity &&
+                error is DatabaseEncryptionException &&
+                error.identity == targetIdentity &&
+                (error.reason == DatabaseEncryptionReason.missingKey ||
+                    error.reason == DatabaseEncryptionReason.keyStoreUnreadable)
+            ? DatabaseEncryptionException(
+                'Account database unavailable',
+                reason: error.reason,
+                identity: targetIdentity,
+              )
+            : null,
       );
       state = blocked;
       ref

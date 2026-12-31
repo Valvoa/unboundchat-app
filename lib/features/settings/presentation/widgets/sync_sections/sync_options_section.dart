@@ -223,6 +223,7 @@ class _SyncOptionsSectionState extends ConsumerState<SyncOptionsSection> {
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         icon: Icon(
           AppIcons.warningAmber,
           color: context.chroma.warning,
@@ -304,6 +305,7 @@ class _SyncOptionsSectionState extends ConsumerState<SyncOptionsSection> {
     final confirmed = await showAppDialog<bool>(
       context: context,
       builder: (context) => AlertDialog(
+        scrollable: true,
         icon: Icon(
           AppIcons.deleteForever,
           color: context.chroma.danger,

@@ -2,12 +2,16 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart' show RenderParagraph;
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unboundchat/shared/providers/open_source_news_provider.dart';
 // ignore: depend_on_referenced_packages
 import 'package:url_launcher_platform_interface/url_launcher_platform_interface.dart';
 import 'package:unboundchat/core/config/app_config.dart';
+import 'package:unboundchat/core/config/app_icons.dart';
 import 'package:unboundchat/core/config/interaction_budgets.dart';
 import 'package:unboundchat/core/config/theme.dart';
 import 'package:unboundchat/l10n/app_localizations.dart';
@@ -15,6 +19,8 @@ import 'package:unboundchat/shared/utils/legal_document_launcher.dart';
 import 'package:unboundchat/features/onboarding/presentation/screens/onboarding_screen.dart';
 import 'package:unboundchat/features/settings/presentation/widgets/sections/about_section.dart';
 
+import '../helpers/design_golden_harness.dart';
+import '../helpers/open_rail_golden_harness.dart';
 import '../helpers/test_app.dart';
 import '../helpers/test_provider_overrides.dart';
 
@@ -37,6 +43,129 @@ void main() {
   late UrlLauncherPlatform previous;
   setUp(() => previous = UrlLauncherPlatform.instance);
   tearDown(() => UrlLauncherPlatform.instance = previous);
+
+  group('welcome source link', () {
+    setUpAll(loadDesignGoldenFonts);
+
+    Future<AppLocalizations> welcome(
+      WidgetTester tester, {
+      bool narrow = false,
+    }) async {
+      final language = narrow ? 'ar' : 'en';
+      await initTestPreferences(values: {'app_locale': language});
+      final (:overrides, :db) = createTestOverrides(onboardingCompleted: false);
+      addTearDown(db.close);
+      await pumpOpenRailGolden(
+        tester,
+        brightness: Brightness.light,
+        overrides: overrides,
+        locale: Locale(language),
+        textDirection: narrow ? TextDirection.rtl : TextDirection.ltr,
+        textScale: narrow ? 2 : 1,
+        home: OnboardingScreen(onComplete: () => fail('Unexpected completion')),
+      );
+      tester.view.physicalSize = narrow
+          ? const Size(320, 640)
+          : const Size(412, 915);
+      await tester.pump();
+      return AppLocalizations.of(
+        tester.element(find.byType(OnboardingScreen)),
+      )!;
+    }
+
+    testWidgets('fits, precedes Continue and opens without advancing', (
+      tester,
+    ) async {
+      final semantics = tester.ensureSemantics();
+      final browser = _LegalLauncher(() async => true);
+      UrlLauncherPlatform.instance = browser;
+      final l = await welcome(tester);
+      final link = find.textContaining(l.onboardingOpenSource);
+      expect(Scrollable.of(tester.element(link)).position.maxScrollExtent, 0);
+      final label = '${l.onboardingOpenSource} ${l.opensInBrowser}';
+      final spoken = find.bySemanticsLabel(label);
+      expect(tester.getSemantics(spoken).flagsCollection.isLink, isTrue);
+      expect(tester.getSize(spoken).height, greaterThanOrEqualTo(44));
+      final labels = tester.semantics.simulatedAccessibilityTraversal().map(
+        (node) => node.label,
+      );
+      expect(
+        labels,
+        containsAllInOrder([l.onboardingNoAccountRequired, label]),
+      );
+      bool focused(Finder text) =>
+          Focus.of(tester.element(text)).hasPrimaryFocus;
+      final order = <String>[];
+      for (var i = 0; i < 10; i++) {
+        await tester.sendKeyEvent(LogicalKeyboardKey.tab);
+        await tester.pump();
+        if (focused(link)) order.add(label);
+        if (focused(find.text(l.continueButton))) {
+          order.add(l.continueButton);
+          break;
+        }
+      }
+      expect(order, [label, l.continueButton]);
+      semantics.dispose();
+      await tester.tap(link);
+      await tester.pump();
+      expect(browser.urls, [AppConfig.sourceCodeUrl]);
+      expect(link, findsOneWidget);
+      final prefs = await SharedPreferences.getInstance();
+      expect(prefs.containsKey(OpenSourceNews.seenKey), isFalse);
+      expect(prefs.containsKey('onboarding_completed'), isFalse);
+      await tester.tap(find.text(l.continueButton));
+      await tester.pumpAndSettle();
+      expect(link, findsNothing);
+    });
+
+    testWidgets('refusal offers the same address', (tester) async {
+      UrlLauncherPlatform.instance = _LegalLauncher(() async => false);
+      final l = await welcome(tester);
+      await tester.tap(find.textContaining(l.onboardingOpenSource));
+      await tester.pump();
+      await tester.pump(const Duration(seconds: 1));
+      expect(
+        find.text(l.legalDocumentBrowserUnavailable(AppConfig.sourceCodeUrl)),
+        findsOneWidget,
+      );
+      expect(find.text(l.copy), findsOneWidget);
+      expect(find.textContaining(l.onboardingOpenSource), findsOneWidget);
+    });
+
+    testWidgets('320 px RTL at double scale keeps Continue reachable', (
+      tester,
+    ) async {
+      final l = await welcome(tester, narrow: true);
+      final link = find.textContaining(l.onboardingOpenSource);
+      expect(Directionality.of(tester.element(link)), TextDirection.rtl);
+      await tester.ensureVisible(link);
+      await tester.pump();
+      expect(link.hitTestable(), findsOneWidget);
+      final paragraph = tester.renderObject<RenderParagraph>(link);
+      final end = l.onboardingOpenSource.length;
+      final last = paragraph
+          .getBoxesForSelection(
+            TextSelection(baseOffset: end - 1, extentOffset: end),
+          )
+          .last
+          .toRect();
+      final arrow = paragraph.globalToLocal(
+        tester.getCenter(
+          find.descendant(
+            of: link,
+            matching: find.byIcon(AppIcons.arrowOutward),
+          ),
+        ),
+      );
+      expect(arrow.dy, inInclusiveRange(last.top, last.bottom));
+      expect(arrow.dx, lessThan(last.left));
+      expect(find.text(l.continueButton).hitTestable(), findsOneWidget);
+      await tester.tap(find.text(l.continueButton));
+      await tester.pumpAndSettle();
+      expect(link, findsNothing);
+    });
+  });
 
   Future<void> mount(WidgetTester tester, LegalDocument document) async {
     await tester.pumpWidget(

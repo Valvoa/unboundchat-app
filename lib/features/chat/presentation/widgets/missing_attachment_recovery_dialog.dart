@@ -176,6 +176,7 @@ class _EditMessageDialogState extends State<EditMessageDialog> {
     final l10n = AppLocalizations.of(context)!;
     final canSubmit = _controller.text.trim().isNotEmpty;
     return AlertDialog(
+      scrollable: true,
       title: Text(l10n.edit),
       content: ConstrainedBox(
         constraints: const BoxConstraints(maxWidth: 520),

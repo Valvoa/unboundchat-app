@@ -9,8 +9,9 @@ import '../../../settings/presentation/widgets/dialog_primitives.dart';
 
 /// Consent explains both the preserved files and the limits of recovery.
 class StartupFreshDialog extends StatelessWidget {
-  const StartupFreshDialog({required this.isGuest, super.key});
+  const StartupFreshDialog({required this.isGuest, this.reason, super.key});
   final bool isGuest;
+  final String? reason;
 
   @override
   Widget build(BuildContext context) {
@@ -46,7 +47,7 @@ class StartupFreshDialog extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           Text(
-            l.startupStartFreshBody,
+            [?reason, l.startupStartFreshBody].join(' '),
             style: AppTypography.stubBody.copyWith(color: c.textSecondary),
           ),
           const SizedBox(height: 16),

@@ -317,6 +317,7 @@ class _TrackingBlobStore with _GenerationForwarding implements RemoteBlobStore {
     this.delegate,
     this.writeLog, {
     this.afterRead,
+    this.beforePut,
     this.afterPut,
   });
 
@@ -324,6 +325,7 @@ class _TrackingBlobStore with _GenerationForwarding implements RemoteBlobStore {
   final RemoteBlobStore delegate;
   final List<String> writeLog;
   final FutureOr<void> Function()? afterRead;
+  final FutureOr<void> Function()? beforePut;
   final FutureOr<void> Function()? afterPut;
 
   @override
@@ -357,6 +359,7 @@ class _TrackingBlobStore with _GenerationForwarding implements RemoteBlobStore {
     required int resetGeneration,
     String contentType = 'application/octet-stream',
   }) async {
+    await beforePut?.call();
     final key = await generationDelegate.putGenerationObject(
       logicalKey,
       bytes,
@@ -568,8 +571,9 @@ Future<void> _writeLocalFile(String path, List<int> bytes) async {
 Future<void> _seedPendingLocalAttachment(
   _Sut sut, {
   String fileName = 'pending.bin',
+  Message? parent,
 }) async {
-  final message = await _seedConversationAndMessage(sut);
+  final message = parent ?? await _seedConversationAndMessage(sut);
   final filePath = p.join(sut.attachmentsDir.path, fileName);
   await _writeLocalFile(filePath, const [1, 2, 3, 4]);
   await sut.db
@@ -1033,6 +1037,73 @@ void main() {
       },
     );
   }
+
+  test(
+    'Settings attachment opt-out releases uploads after failed write',
+    () async {
+      final sut = await _buildSut();
+      addTearDown(() => _tearDownSut(sut));
+      await _seedPendingLocalAttachment(sut);
+      expect((await sut.service.syncAttachments()).uploadedCount, 1);
+      await _seedPendingLocalAttachment(
+        sut,
+        fileName: 'next.bin',
+        parent: await sut.db.select(sut.db.messages).getSingle(),
+      );
+      final lines = <String>[];
+      AppLogger.instance.installSessionSink(lines.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      when(
+        sut.auth.captureAccountOperationAuthority,
+      ).thenAnswer((_) => TestAccountAuthority());
+      when(
+        () => sut.auth.setAttachmentSyncEnabled(false),
+      ).thenAnswer((_) async => throw const FileSystemException());
+      final container = ProviderContainer(
+        overrides: [
+          syncAuthProvider.overrideWithValue(sut.auth),
+          syncServiceProvider.overrideWithValue(MockSyncService()),
+          attachmentSyncServiceProvider.overrideWithValue(sut.service),
+        ],
+      );
+      addTearDown(container.dispose);
+      container.read(attachmentSyncEnabledProvider.notifier).state = true;
+      final entered = Completer<void>();
+      final release = Completer<void>();
+      sut.adapter.beforeSelect = (table) async {
+        if (table != 'sync_attachments' || entered.isCompleted) return;
+        entered.complete();
+        await release.future;
+      };
+      final disabling = container
+          .read(settingsPrivacyControllerProvider.notifier)
+          .setAttachmentSyncEnabled(false);
+      final failure = expectLater(
+        disabling,
+        throwsA(isA<FileSystemException>()),
+      );
+      try {
+        await entered.future.timeout(const Duration(seconds: 5));
+        await expectLater(
+          sut.service.syncAttachments(),
+          throwsA(isA<AsyncOperationCancelledException>()),
+        );
+      } finally {
+        release.complete();
+        await failure;
+      }
+      expect(
+        lines,
+        contains(contains(LogEvents.syncAttachmentDeleteFailed.id)),
+      );
+      expect(container.read(attachmentSyncEnabledProvider), isTrue);
+      expect(
+        await sut.primaryBlobStore.listObjectKeys(prefix: 'user-1/'),
+        isEmpty,
+      );
+      expect((await sut.service.syncAttachments()).uploadedCount, 1);
+    },
+  );
 
   test(
     'Settings attachment opt-out and re-enable preserve master order',
@@ -4455,6 +4526,104 @@ void main() {
         expect(metadata?['storage_path'], storagePath);
       },
     );
+
+    for (final outcome in ['network', 'success', 'timeout']) {
+      test('cloud deletion waits for active upload: $outcome', () async {
+        final entered = Completer<void>();
+        final release = Completer<void>();
+        var attempts = 0;
+        final sut = await _buildSut(
+          timeouts: outcome == 'timeout'
+              ? const SyncTimeouts(cycle: Duration(milliseconds: 50))
+              : const SyncTimeouts(),
+          wrapBlobStore: (store) => _TrackingBlobStore(
+            store,
+            [],
+            beforePut: () async {
+              if (++attempts != 1) return;
+              entered.complete();
+              await release.future;
+              if (outcome == 'network') {
+                throw RemoteBlobStoreException.typed(
+                  'Upload outcome unknown',
+                  subtype: RemoteBlobStoreFailureSubtype.network,
+                  action: RemoteBlobAction.put,
+                  isRetriable: true,
+                );
+              }
+            },
+          ),
+        );
+        addTearDown(() => _tearDownSut(sut));
+        await _seedPendingLocalAttachment(sut);
+        await _seedRemoteAttachment(sut, syncId: 'existing');
+        final parent = await sut.db.select(sut.db.messages).getSingle();
+        final path = p.join(sut.attachmentsDir.path, 'next.bin');
+        await _writeLocalFile(path, [1]);
+        await sut.db
+            .into(sut.db.attachments)
+            .insert(
+              AttachmentsCompanion.insert(
+                messageId: parent.id,
+                filePath: path,
+                fileName: 'next.bin',
+                type: AttachmentType.document,
+                fileSize: 1,
+              ),
+            );
+        final lines = <String>[];
+        AppLogger.instance.installSessionSink(lines.add);
+        addTearDown(AppLogger.instance.clearSessionSink);
+        final upload = sut.service.syncAttachments().then<void>(
+          (_) {},
+          onError: (Object error) =>
+              expect(error, isA<AsyncOperationCancelledException>()),
+        );
+        await entered.future.timeout(const Duration(seconds: 5));
+        final deletion = sut.service.deleteAllRemoteAttachments();
+        try {
+          if (outcome == 'timeout') {
+            expect((await deletion).success, isFalse);
+            expect(lines, contains(contains('stage=remote_delete_all')));
+            expect(
+              await sut.primaryBlobStore.listObjectKeys(prefix: 'user-1/'),
+              hasLength(1),
+            );
+            return;
+          }
+        } finally {
+          release.complete();
+          await upload;
+        }
+        final result = await deletion;
+        expect(result.success, isTrue);
+        expect(result.deletedCount, outcome == 'network' ? 1 : 2);
+        expect(attempts, 1);
+        expect(
+          await sut.primaryBlobStore.listObjectKeys(prefix: 'user-1/'),
+          isEmpty,
+        );
+        expect(
+          sut.server
+              .findRow(
+                userId: 'user-1',
+                type: SyncEntityType.attachment,
+                syncId: 'existing',
+              )!
+              .isDeleted,
+          isTrue,
+        );
+        expect(
+          lines.where(
+            (line) =>
+                line.contains('stage=upload_item') &&
+                line.contains('errorCode=remote_blob_network_outcome_unknown'),
+          ),
+          hasLength(outcome == 'network' ? 1 : 0),
+        );
+        expect(lines, isNot(contains(contains('stage=remote_delete_all'))));
+      });
+    }
 
     test(
       'deleteAllRemoteAttachments removes every active row + storage object',

@@ -12,7 +12,12 @@ import 'package:unboundchat/services/agent/code/webview_code_worker.dart';
 /// This substitutes Chromium for the Android plugin, not for device proof.
 final class WorkerBrowserHandle
     implements CodeRpcWebViewHandle, CodeStoppingWebViewHandle {
-  final started = Completer<void>();
+  /// Guest code logs this to the real console as its first statement.
+  static const guestEntry = "globalThis.console.log('guest-entered');";
+
+  /// Completes when the browser reports [guestEntry], so only running guest
+  /// code can complete it; a sent command cannot.
+  final guestEntered = Completer<void>();
   final stopped = Completer<void>();
   final reply = Completer<Map<String, dynamic>>();
   Process? _process;
@@ -85,6 +90,7 @@ lines.on('line',async line=>{
 try {
  const context=await browser.newContext({serviceWorkers:'block'});
  page=await context.newPage();
+ page.on('console',message=>{if(message.text()==='guest-entered')emit({type:'guest_entered'});});
  await page.setContent(${jsonEncode(codeSandboxHtml)});
  let id=0;
  await page.exposeFunction('nativeTool',async(name,args)=>{
@@ -99,7 +105,6 @@ try {
   const execute=new (Object.getPrototypeOf(async function(){}).constructor)('code','inputs','rpcEnabled','stdlibSource','pdfSource','pdfWorkerSource','xlsxSource',body);
   return await execute(...args);
  },{body:${jsonEncode(codeWorkerHostBody(codeSandboxFunctionBody))},args:${jsonEncode(arguments)}});
- emit({type:'started'});
  emit({type:'result',value:await running});
 } catch(error){emit({type:'error',message:String(error)});await browser.close();lines.close();}
 ''');
@@ -109,6 +114,11 @@ try {
       [helper.path],
       environment: {'TMPDIR': directory.absolute.path},
     );
+    // A case that stops early must not leave its browser running.
+    addTearDown(() async {
+      process.kill();
+      await process.exitCode;
+    });
     final errors = <String>[];
     process.stderr.transform(utf8.decoder).listen(errors.add);
     process.stdout
@@ -117,8 +127,8 @@ try {
         .listen((line) async {
           final row = jsonDecode(line) as Map<String, dynamic>;
           switch (row['type']) {
-            case 'started':
-              if (!started.isCompleted) started.complete();
+            case 'guest_entered':
+              if (!guestEntered.isCompleted) guestEntered.complete();
             case 'stopped':
               if (!stopped.isCompleted) stopped.complete();
             case 'result':

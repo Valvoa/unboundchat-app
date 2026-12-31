@@ -323,13 +323,21 @@ final hermesE2eGatewaysProvider = FutureProvider<Map<String, dynamic>>((
         LocalDataWorkAdmissionException(),
       );
     }
+    // Invalidation can run disposal before a paused provider rebuilds.
+    // Its old Ref may still report mounted during that interval.
+    var disposed = false;
+    StreamSubscription<void>? changes;
+    ref.onDispose(() {
+      disposed = true;
+      unawaited(changes?.cancel());
+    });
     await installations.recover();
+    if (disposed) return const {};
     // Recovery may publish a route itself. Observe subsequent changes, then
     // read the registry, so that publication cannot invalidate this startup.
-    final changes = store.routeChanges.listen((_) {
+    changes = store.routeChanges.listen((_) {
       if (ref.mounted) ref.invalidateSelf();
     });
-    ref.onDispose(changes.cancel);
     final routes = await store.gateways();
     sweeps.removeWhere((id, _) => !routes.containsKey(id));
     for (final binding in routes.keys) {

@@ -121,6 +121,18 @@ class _SettingsPushOutcome {
 enum _DebouncedPushOutcome { pushed, skipped, failed, timedOut }
 
 extension _SettingsBatchOutcome on SettingsSyncOrchestrator {
+  /// "Off" skips this type quietly; an unreadable switch leaves it incomplete.
+  Future<bool> _syncIsOff(String settingsType) async {
+    final storage = _ref.read(secureStorageProvider);
+    final consent = await readDeviceSyncConsent(
+      () => storage.read('sync_enabled'),
+      'settings_sync',
+      diagnosticScope: storage,
+    );
+    if (!consent.readable) throw SettingsUploadUnconfirmed(settingsType);
+    return consent.value == 'false';
+  }
+
   Future<ApiKeyPushResult> _pushApiKeys({required int attempt}) async {
     final result = await _apiKeySyncService.pushApiKeysWithResult();
     if (result == ApiKeyPushResult.failed) {

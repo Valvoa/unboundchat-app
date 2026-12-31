@@ -4027,6 +4027,13 @@ class AppLocalizationsSv extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVAT';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Med Pro synkas uppgifterna på det här kontot automatiskt. Det gäller chattar, projekt, färdigheter, minnen, filer på arbetsytan, inställningar, API-nycklar och mer. Bilder och filer som bifogas i chattar synkas bara om du även aktiverar ”Synka bilagor”. Kopior som sparas i arbetsytor för chattar och projekt synkas även när inställningen är av. Innehållet krypteras på den här enheten före uppladdning. Uppgifter om användning och kostnader krypteras inte. Om du låter det här alternativet vara avstängt börjar synkningen först när du trycker på ”Synka nu” eller loggar in på det här kontot igen.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'Synka det här kontot med Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'När du skapar ett e-postkonto skapas ett separat konto. Det här anonyma kontot och dess data förblir tillgängliga med din återställningsfras på den här eller en annan enhet.';
 
@@ -5998,7 +6005,7 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Att stänga av bilagesynk raderar alla dina bilagor från molnet. Dina meddelanden förblir synkade. Detta kan inte ångras.';
+      'Om du stänger av detta raderas bilder och filer som bifogats i dina meddelanden från molnet. Allt i arbetsytorna för chattar och projekt finns kvar där, även kopior av dessa bilagor. Så länge Molnsynk är aktiverat laddas nya filer och kopior i arbetsytorna fortfarande upp med krypterat innehåll. Dina meddelanden fortsätter också att synkas. Detta kan inte ångras.';
 
   @override
   String get deleteBackup => 'Radera säkerhetskopia';
@@ -8746,6 +8753,10 @@ class AppLocalizationsSv extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'När du trycker på ”Synka nu” aktiveras Molnsynk för hela det här kontot. Det gäller chattar, projekt, färdigheter, minnen, filer på arbetsytan, inställningar, API-nycklar och mer. Innehållet krypteras på den här enheten före uppladdning. Uppgifter om användning och kostnader krypteras inte.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Importerade data lagras lokalt. Vill du synkronisera dem med kontots krypterade arbetsyta i molnet nu?';
 
@@ -9658,6 +9669,9 @@ class AppLocalizationsSv extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Inget konto krävs för att börja.';
 
   @override
+  String get onboardingOpenSource => 'Öppen källkod. Se koden eller delta.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Sida $current av $total';
   }
@@ -9711,6 +9725,19 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API-nyckel';
+
+  @override
+  String get openSourceNewsBody =>
+      'Det är texten som appen är byggd av. Nu kan vem som helst se hur appen fungerar, rapportera ett problem eller hjälpa till att förbättra den. Dina chattar ingår inte i koden, och du behöver inte göra något.';
+
+  @override
+  String get openSourceNewsCode => 'Se koden';
+
+  @override
+  String get openSourceNewsHelp => 'Så kan du hjälpa till';
+
+  @override
+  String get openSourceNewsTitle => 'Koden till UnboundChat är nu offentlig';
 
   @override
   String openSourceUrl(String url) {
@@ -13405,6 +13432,9 @@ class AppLocalizationsSv extends AppLocalizations {
       'Spela ljudsignaler för skicka, ta emot och andra åtgärder';
 
   @override
+  String get sourceCode => 'Källkod';
+
+  @override
   String get sourceLabel => 'Källa';
 
   @override
@@ -13625,6 +13655,10 @@ class AppLocalizationsSv extends AppLocalizations {
   String get startupStartFresh => 'Börja om på den här enheten…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat kan inte öppna det här kontots lokala data.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Allt i en säkerhetskopia: återställ det i $settings › $backup';
   }
@@ -13641,6 +13675,10 @@ class AppLocalizationsSv extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Börja om';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Nyckellagret på den här enheten är skadat. Du loggas ut och måste ange dina sparade API-nycklar igen. Den gamla filen behålls.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13831,7 +13869,8 @@ class AppLocalizationsSv extends AppLocalizations {
       'Det gick inte att radera de synkroniserade bilagorna. Försök igen.';
 
   @override
-  String get syncAttachmentsDescription => 'Inkludera bilder och filer i synk';
+  String get syncAttachmentsDescription =>
+      'Synka bilder och filer i dina meddelanden';
 
   @override
   String get syncBackToPassphrase => 'Tillbaka till lösenfrasen';

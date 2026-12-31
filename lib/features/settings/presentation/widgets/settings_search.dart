@@ -114,6 +114,7 @@ final List<SettingsItem> searchableSettings = [
     'version': (l10n) => l10n.version,
     'termsOfService': (l10n) => l10n.termsOfService,
     'privacyPolicy': (l10n) => l10n.privacyPolicy,
+    'sourceCode': (l10n) => l10n.sourceCode,
   }),
   ..._sectionEntries((l10n) => l10n.account, const AccountSection(), {
     'anonymousAccount': (l10n) => l10n.anonymousAccount,

@@ -35,6 +35,7 @@ Future<T> bounded<T>(
   Future<T> future, {
   required Duration within,
   required LogEvent onTimeout,
+  bool localOnly = false,
   LogEvent? onFailure,
   LogEvent? onDegraded,
   String failureCode = AppErrorCode.boundedOperationFailed,
@@ -66,6 +67,7 @@ Future<T> bounded<T>(
     );
     AppLogger.instance.event(
       honestEvent,
+      localOnly: localOnly,
       fields: {
         ...failureReasonFields(error, fallbackCode: failureCode),
         ...fields,

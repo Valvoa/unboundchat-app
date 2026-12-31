@@ -68,6 +68,7 @@ List<Widget> aboutSectionTiles() {
     const _ContactDeveloperTile(),
     const _LegalDocumentTile.terms(),
     const _LegalDocumentTile.privacy(),
+    const _SourceCodeTile(),
     const _VersionTile(),
     const _DataCollectionTile(),
     if (!AppConfig.kIsFoss && (Platform.isWindows || Platform.isAndroid))
@@ -179,6 +180,24 @@ class _LegalDocumentTile extends StatelessWidget {
       semanticLabel: url.isEmpty ? '$title. ${l10n.notConfigured}' : title,
       showChevron: url.isNotEmpty,
       onTap: url.isEmpty ? null : () => openLegalDocument(context, document),
+    );
+  }
+}
+
+/// The permanent way to the code, for new people and after the news is closed.
+class _SourceCodeTile extends StatelessWidget {
+  const _SourceCodeTile();
+
+  @override
+  Widget build(BuildContext context) {
+    final title = AppLocalizations.of(context)!.sourceCode;
+    const page = ProjectPage.sourceCode;
+    return SettingsRow(
+      icon: AppIcons.code,
+      title: title,
+      subtitle: page.url,
+      semanticLabel: title,
+      onTap: () => openPublishedPage(context, page, page.url),
     );
   }
 }

@@ -8,6 +8,7 @@ import 'package:flutter/material.dart';
 import '../../../core/config/motion.dart';
 import '../../../core/config/spacing.dart';
 import '../unbound_logo.dart';
+import 'ambient_motion.dart';
 import 'pixel_fx.dart';
 import 'ub_logo_geometry.dart';
 import 'ub_logo_painter.dart';
@@ -77,7 +78,7 @@ class AnimatedUbLogo extends StatefulWidget {
 }
 
 class _AnimatedUbLogoState extends State<AnimatedUbLogo>
-    with TickerProviderStateMixin {
+    with TickerProviderStateMixin, AmbientDecoration<AnimatedUbLogo> {
   late final AnimationController _draw = AnimationController(
     vsync: this,
     duration: AppMotionFx.logoDraw,
@@ -91,10 +92,7 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
         AppMotionFx.logoPop,
     value: 1,
   );
-  late final AnimationController _float = AnimationController(
-    vsync: this,
-    duration: AppMotionFx.logoFloat,
-  );
+  final _float = ValueNotifier<double>(0);
   late final AnimationController _hop = AnimationController(
     vsync: this,
     duration:
@@ -105,13 +103,13 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
     vsync: this,
     duration: AppMotionFx.logoScatter,
   );
-  Timer? _floatDelay;
+  bool _waitingForIntro = false;
   Timer? _scatterHold;
   bool _introStarted = false;
   List<Offset> _scatterOffsets = const [];
   List<double> _scatterRotations = const [];
-  late final _animations = [_draw, _pop, _float, _hop, _scatter];
-  late final _repaint = Listenable.merge(_animations);
+  late final _animations = [_draw, _pop, _hop, _scatter];
+  late final _repaint = Listenable.merge([..._animations, _float]);
   final _motionStatus = ValueNotifier<int>(0);
 
   void _onMotionStatus(AnimationStatus status) => _motionStatus.value++;
@@ -137,42 +135,38 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
       if (shouldIntro && !reduced) {
         _draw.forward(from: 0);
         _pop.forward(from: 0);
-        if (widget.alive) {
-          _floatDelay = Timer(AppMotionFx.logoFloatIntroDelay, () {
-            _floatDelay = null;
-            _syncFloat();
-          });
-        }
+        _waitingForIntro = widget.alive;
       } else {
         _draw.value = 1;
         _pop.value = 1;
-        _syncFloat();
       }
-    } else {
-      if (reduced) {
-        _draw.value = 1;
-        _pop.value = 1;
-        _hop.stop();
-        _hop.value = 0;
-        _scatter.stop();
-        _scatter.value = 0;
-      }
-      _syncFloat();
+    } else if (reduced) {
+      _waitingForIntro = false;
+      _draw.value = 1;
+      _pop.value = 1;
+      _hop.stop();
+      _hop.value = 0;
+      _scatter.stop();
+      _scatter.value = 0;
     }
+    syncAmbientMotion(active: widget.alive);
   }
 
-  void _syncFloat() {
-    if (!mounted) return;
-    AppMotion.syncRepeating(
-      context,
-      _float,
-      active:
-          widget.alive &&
-          AppMotionFx.ambientLoopsEnabled &&
-          TickerMode.valuesOf(context).enabled &&
-          _scatter.value == 0 &&
-          _floatDelay == null,
-    );
+  @override
+  void onAmbientTick(Duration delta) {
+    if (_waitingForIntro) {
+      if (_pop.isAnimating &&
+          (_pop.lastElapsedDuration ?? Duration.zero) <
+              AppMotionFx.logoFloatIntroDelay) {
+        return;
+      }
+      _waitingForIntro = false;
+    }
+    if (_scatter.isAnimating || _scatter.value != 0) return;
+    _float.value =
+        (_float.value +
+            delta.inMicroseconds / AppMotionFx.logoFloat.inMicroseconds) %
+        1;
   }
 
   @override
@@ -185,7 +179,9 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
         AnimatedUbLogo._interactive.remove(this);
       }
     }
-    if (oldWidget.alive != widget.alive) _syncFloat();
+    if (oldWidget.alive != widget.alive) {
+      syncAmbientMotion(active: widget.alive);
+    }
   }
 
   Rect _globalRect() {
@@ -227,13 +223,11 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
       (_) => (random.nextDouble() * 2 - 1) * 110 * math.pi / 180,
     );
     _scatterHold?.cancel();
-    _float.stop();
     _scatter.forward(from: 0).then((_) {
       if (!mounted) return;
       _scatterHold = Timer(AppMotionFx.logoScatterHold, () async {
         if (!mounted) return;
         await _scatter.reverse();
-        if (mounted) _syncFloat();
       });
     });
     PixelFx.burstAt(
@@ -246,7 +240,6 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
   @override
   void dispose() {
     AnimatedUbLogo._interactive.remove(this);
-    _floatDelay?.cancel();
     _scatterHold?.cancel();
     for (final animation in _animations) {
       animation.removeStatusListener(_onMotionStatus);
@@ -275,7 +268,6 @@ class _AnimatedUbLogoState extends State<AnimatedUbLogo>
             (widget.alive && !AppMotion.reduce(context)) ||
             (_draw.isAnimating ||
                 _pop.isAnimating ||
-                _float.isAnimating ||
                 _hop.isAnimating ||
                 _scatter.isAnimating);
         if (!active) {

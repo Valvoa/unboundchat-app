@@ -9,7 +9,8 @@ import { CliError, parseArgs } from "../../src/cli/args";
 import { defaultPaths } from "../../src/cli/config";
 import { renderUnit, type Execute } from "../../src/cli/install";
 import { classifyUpdateFailure, type UpdateFailureDiagnostic } from "../../src/cli/update-failure";
-import { binary, freePort, runtimeFixture } from "./update-runtime-fixture";
+import { freePort } from "../support/ports";
+import { binary, runtimeFixture } from "./update-runtime-fixture";
 import { runCli } from "../../src/cli/main";
 import { createServer, type AddressInfo } from "node:net";
 

@@ -81,7 +81,12 @@ class HelperModelNotifier extends Notifier<HelperModelSettings> {
       await _migrateFromLegacy(prefs);
       if (!_isCurrent(identity, token)) return;
 
-      const defaults = HelperModelSettings();
+      final defaults = prefs.settingsLost
+          ? const HelperModelSettings(
+              audioTranscriptionEnabled: false,
+              audioPlaybackEnabled: false,
+            )
+          : const HelperModelSettings();
       final chosen = prefs.getString(_chatNamingModelKeyKey) == _chosenDefault;
       final loaded = HelperModelSettings(
         defaultNamingKeyChosen: chosen,

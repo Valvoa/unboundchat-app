@@ -45,6 +45,12 @@ CLARIFY_TIMEOUT_DEFAULTS = {
     "a6a705983d77be85fa50121eb5f7768f4f6c321d": ("v1.0.8", 90),
     "064c0c9df2d1df27a813b5978bcd11fd757dcb2d": ("v1.1.0", 90),
     "4f19896848cf7d09d934ec99c12f1c2e6c7de6ec": ("v1.1.1", 90),
+    "d8778557d325ba4ad5c7da02ec9717c7e7b72e66": ("v1.1.2", 90),
+}
+# Reviewed releases that keep a typed number as the answer after "Other".
+# Every release above without an entry here resolves it to an option label.
+CLARIFY_LITERAL_NUMBERS = {
+    "d8778557d325ba4ad5c7da02ec9717c7e7b72e66",
 }
 STOCK_CLARIFY_TIMEOUT = 0
 GATEWAY_PREFIX = "gw-stock-hermes-v2026-8-31-"
@@ -3235,6 +3241,13 @@ async def run(base_url: str, source: Path, cohort: str = "all") -> None:
                 lambda: multi_numbers_entry.awaiting_text,
                 message="multi-numbers Other did not arm stock awaiting_text",
             )
+            # The reviewed release decides, not the entry: a silent change back
+            # would otherwise pass while a person's typed answer changes meaning.
+            if EXPECTED_HERMES_COMMIT in CLARIFY_LITERAL_NUMBERS:
+                assert multi_numbers_entry.literal_text is True
+                expected_numbers = "1, 2"
+            else:
+                expected_numbers = json.dumps(["Keep child", "Move child"], ensure_ascii=False)
             assert not multi_numbers_waiter.done()
             multi_numbers_reply = await send_app_text(
                 str(child_id),
@@ -3254,7 +3267,7 @@ async def run(base_url: str, source: Path, cohort: str = "all") -> None:
             assert await asyncio.wait_for(
                 multi_numbers_waiter,
                 timeout=2,
-            ) == json.dumps(["Keep child", "Move child"], ensure_ascii=False)
+            ) == expected_numbers
 
             # Exercise the real stock approval sender and registry as well as
             # clarify. The handler records a fixed choice; it runs no command.

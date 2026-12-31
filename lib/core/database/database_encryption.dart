@@ -624,6 +624,17 @@ void _requireCipher(sqlite.Database database) {
 
 /// Creates and recovers account-scoped encrypted local databases.
 final class DatabaseEncryptionManager {
+  /// Recovery may have no guest file. Any existing file must be readable,
+  /// even when it is too short to contain the SQLite header.
+  static Future<bool> hasPlaintextHeader(File file) async {
+    try {
+      return await _readPlaintextHeader(file);
+      // log-hygiene: ignore absence is normal, recovery reports other failures
+    } on PathNotFoundException {
+      return false;
+    }
+  }
+
   DatabaseEncryptionManager({
     DatabaseEncryptionKeyStore? keyStore,
     DatabaseCipherDriver? driver,
@@ -1204,6 +1215,10 @@ Future<bool> _hasPlaintextHeader(File file) async {
   if (!await file.exists() || await file.length() < _sqliteHeader.length) {
     return false;
   }
+  return _readPlaintextHeader(file);
+}
+
+Future<bool> _readPlaintextHeader(File file) async {
   final handle = await file.open();
   try {
     final bytes = await handle.read(_sqliteHeader.length);

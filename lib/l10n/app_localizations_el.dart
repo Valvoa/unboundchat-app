@@ -4086,6 +4086,14 @@ class AppLocalizationsEl extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'ΙΔΙΩΤΙΚΟ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Με το Pro, τα δεδομένα αυτού του λογαριασμού συγχρονίζονται αυτόματα. Περιλαμβάνουν συνομιλίες, έργα, δεξιότητες, αναμνήσεις, αρχεία χώρου εργασίας, ρυθμίσεις, κλειδιά API και άλλα δεδομένα. Οι εικόνες και τα αρχεία που επισυνάπτονται σε συνομιλίες συγχρονίζονται μόνο αν ενεργοποιήσετε και τη λειτουργία «Συγχρονισμός συνημμένων». Τα αντίγραφα που φυλάσσονται στους χώρους εργασίας των συνομιλιών και των έργων συγχρονίζονται και χωρίς αυτή τη λειτουργία. Το περιεχόμενο κρυπτογραφείται σε αυτή τη συσκευή πριν από τη μεταφόρτωση. Οι εγγραφές χρήσης και κόστους δεν κρυπτογραφούνται. Αν αφήσετε αυτή την επιλογή απενεργοποιημένη, ο συγχρονισμός θα ξεκινήσει μόνο όταν πατήσετε «Συγχρονισμός τώρα» ή συνδεθείτε ξανά σε αυτόν τον λογαριασμό.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Συγχρονισμός αυτού του λογαριασμού με το Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Η δημιουργία λογαριασμού με email δημιουργεί ξεχωριστό λογαριασμό. Αυτός ο ανώνυμος λογαριασμός και τα δεδομένα του παραμένουν προσβάσιμα με τη φράση ανάκτησης σε αυτή ή άλλη συσκευή.';
 
@@ -6086,7 +6094,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Η απενεργοποίηση του συγχρονισμού συνημμένων θα διαγράψει όλα τα συνημμένα σας από το cloud. Τα μηνύματά σας θα παραμείνουν συγχρονισμένα. Αυτό δεν μπορεί να αναιρεθεί.';
+      'Αν απενεργοποιήσετε αυτή την επιλογή, οι εικόνες και τα αρχεία που επισυνάπτονται στα μηνύματά σας θα διαγραφούν από το cloud. Όλα τα στοιχεία στους χώρους εργασίας των συνομιλιών και των έργων θα παραμείνουν εκεί, μαζί με τα αντίγραφα αυτών των συνημμένων. Όσο είναι ενεργή η επιλογή «Συγχρονισμός cloud», τα νέα αρχεία και αντίγραφα στους χώρους εργασίας συνεχίζουν να μεταφορτώνονται με κρυπτογραφημένο περιεχόμενο. Τα μηνύματά σας θα συνεχίσουν επίσης να συγχρονίζονται. Αυτή η ενέργεια δεν μπορεί να αναιρεθεί.';
 
   @override
   String get deleteBackup => 'Διαγραφή αντιγράφου';
@@ -8857,6 +8865,10 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Πατώντας «Συγχρονισμός τώρα», ενεργοποιείτε τη λειτουργία «Συγχρονισμός cloud» για ολόκληρο τον λογαριασμό. Περιλαμβάνει συνομιλίες, έργα, δεξιότητες, αναμνήσεις, αρχεία χώρου εργασίας, ρυθμίσεις, κλειδιά API και άλλα δεδομένα. Το περιεχόμενο κρυπτογραφείται σε αυτή τη συσκευή πριν από τη μεταφόρτωση. Οι εγγραφές χρήσης και κόστους δεν κρυπτογραφούνται.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Τα εισαγόμενα δεδομένα αποθηκεύονται τοπικά. Θέλετε να συγχρονιστούν τώρα με τον κρυπτογραφημένο χώρο εργασίας αυτού του λογαριασμού στο cloud;';
 
@@ -9782,6 +9794,10 @@ class AppLocalizationsEl extends AppLocalizations {
       'Δεν απαιτείται λογαριασμός για να ξεκινήσετε.';
 
   @override
+  String get onboardingOpenSource =>
+      'Ανοιχτός κώδικας. Δείτε τον κώδικα ή συμμετάσχετε.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Σελίδα $current από $total';
   }
@@ -9835,6 +9851,20 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Κλειδί API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Είναι το κείμενο από το οποίο φτιάχνεται η εφαρμογή. Ο καθένας μπορεί πλέον να δει πώς λειτουργεί η εφαρμογή, να αναφέρει ένα πρόβλημα ή να βοηθήσει στη βελτίωσή της. Οι συνομιλίες σας δεν περιλαμβάνονται και δεν χρειάζεται να κάνετε τίποτα.';
+
+  @override
+  String get openSourceNewsCode => 'Δείτε τον κώδικα';
+
+  @override
+  String get openSourceNewsHelp => 'Πώς να βοηθήσετε';
+
+  @override
+  String get openSourceNewsTitle =>
+      'Ο κώδικας του UnboundChat είναι πλέον δημόσιος';
 
   @override
   String openSourceUrl(String url) {
@@ -13571,6 +13601,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Αναπαραγωγή ηχητικών σημάτων για αποστολή, λήψη και άλλες ενέργειες';
 
   @override
+  String get sourceCode => 'Πηγαίος κώδικας';
+
+  @override
   String get sourceLabel => 'Πηγή';
 
   @override
@@ -13794,6 +13827,10 @@ class AppLocalizationsEl extends AppLocalizations {
   String get startupStartFresh => 'Νέα αρχή σε αυτή τη συσκευή…';
 
   @override
+  String get startupStartFreshAccount =>
+      'Το UnboundChat δεν μπορεί να ανοίξει τα τοπικά δεδομένα αυτού του λογαριασμού.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Ό,τι υπάρχει σε αντίγραφο ασφαλείας: επαναφορά από $settings › $backup';
   }
@@ -13811,6 +13848,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Νέα αρχή';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Ο χώρος αποθήκευσης κλειδιών αυτής της συσκευής έχει καταστραφεί. Θα αποσυνδεθείτε από τον λογαριασμό σας και θα χρειαστεί να εισαγάγετε ξανά τα αποθηκευμένα κλειδιά API. Το παλιό αρχείο θα διατηρηθεί.';
 
   @override
   String get startupStartFreshFailed =>
@@ -14001,7 +14042,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Συμπερίληψη εικόνων και αρχείων στον συγχρονισμό';
+      'Συγχρονισμός εικόνων και αρχείων στα μηνύματά σας';
 
   @override
   String get syncBackToPassphrase => 'Πίσω στη φράση πρόσβασης';

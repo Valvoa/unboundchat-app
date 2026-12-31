@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { rebind } from "../support/ports";
 import { createHash, createPublicKey, randomBytes, verify } from "node:crypto";
 import type { Server, ServerWebSocket } from "bun";
 type SocketData = { nonce: string; ts: number; authenticated: boolean };
@@ -113,7 +114,7 @@ export class FakeGateway {
   async drop() {
     const port = this.server.port!;
     await this.server.stop(true);
-    this.server = this.listen(port);
+    this.server = await rebind(() => this.listen(port));
   }
   async close() { await this.server.stop(true); }
 }

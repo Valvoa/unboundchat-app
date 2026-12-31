@@ -77,7 +77,7 @@ void main() {
                   ...overrides,
                   ...streams,
                   ...workspaceOverrides(FakeWorkspaceFileStore()),
-                  chatNowProvider.overrideWithValue(_now),
+                  chatClockProvider.overrideWithValue(() => _now),
                   selectedModelKeyProvider.overrideWithBuild(
                     (_, _) => testModelGpt4o.uniqueKey,
                   ),

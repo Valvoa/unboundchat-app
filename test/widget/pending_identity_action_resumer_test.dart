@@ -41,6 +41,7 @@ import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/logging/log_events.dart';
 import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
+import 'package:unboundchat/services/subscription/subscription_providers.dart';
 import 'package:unboundchat/services/subscription/subscription_status.dart';
 import 'package:unboundchat/services/sync/sync_identity_guard.dart';
 import 'package:unboundchat/services/sync/sync_providers.dart';
@@ -54,6 +55,8 @@ import 'package:unboundchat/shared/widgets/upgrade_launch_prompt.dart';
 import 'package:unboundchat/shared/widgets/upgrade_prompt_sheet.dart';
 
 import '../helpers/design_golden_harness.dart';
+import '../helpers/mock_services.dart' show MockSyncAuthService;
+import '../helpers/sync_switch_on.dart';
 
 final _authenticatedUserIdStateProvider = StateProvider<String?>((_) => null);
 
@@ -178,6 +181,8 @@ final class _RecoverySession {
   _RecoverySession(
     this.tester, {
     this.kind = PendingIdentityActionKind.startTrial,
+    bool newAccount = false,
+    bool ready = false,
     String email = _recoveryEmail,
     List<Override> overrides = const [],
   }) {
@@ -201,7 +206,10 @@ final class _RecoverySession {
         ...overrides,
         databaseProvider.overrideWithValue(database),
         hasAnyApiKeyProvider.overrideWith((_) async => true),
-        isSyncReadyProvider.overrideWithValue(false),
+        isSyncReadyProvider.overrideWithValue(ready),
+        syncUnlockEnablementProvider.overrideWith(
+          (_) async => SyncUnlockEnablement.unset,
+        ),
         sharedEffectiveProProvider.overrideWithValue(false),
         legacyGuestWorkspaceDetectionProvider.overrideWith((_) => detect()),
         legacyGuestWorkspaceAutomaticImporterProvider.overrideWithValue(({
@@ -218,7 +226,7 @@ final class _RecoverySession {
         syncUnlockControllerProvider.overrideWith(
           (ref) => SyncUnlockController(
             ref.watch(settingsSyncControllerProvider),
-            startBackgroundSync: () {},
+            startBackgroundSync: () => backgroundStarts++,
           ),
         ),
         isSyncEncryptionReadyProvider.overrideWith(
@@ -227,6 +235,8 @@ final class _RecoverySession {
         syncUnlockStateProvider.overrideWith(
           (ref) => ref.watch(_recoveryKeyReadyProvider)
               ? const SyncUnlockState.ready()
+              : newAccount
+              ? const SyncUnlockState.setupRequired()
               : const SyncUnlockState.unlockRequired(
                   SyncUnlockReason.keyMaterialAbsent,
                 ),
@@ -268,6 +278,7 @@ final class _RecoverySession {
   final lines = <String>[];
   late final ProviderContainer container;
   late final PendingIdentityAction action;
+  int backgroundStarts = 0;
   int importCalls = 0;
   int mirrorCalls = 0;
   Future<LegacyGuestWorkspaceDetection> Function() detect = () async =>
@@ -280,7 +291,16 @@ final class _RecoverySession {
         enqueuedCount: 0,
       );
 
+  Future<void> stageRecoveredSetup() =>
+      settings.stagePendingAnonymousEncryptionSetup(
+        email: _recoveryEmail,
+        password: _recoveryPassword,
+        salt: _recoverySalt,
+        syncChosen: true,
+      );
+
   void _stubServer() {
+    when(stageRecoveredSetup).thenAnswer((_) async {});
     when(
       () => settings.getCloudAccountState(),
     ).thenAnswer((_) async => SyncCloudAccountState.current);
@@ -351,6 +371,10 @@ final class _RecoverySession {
         .read(localDataIdentityProvider.notifier)
         .setForTesting(LocalDataIdentity.authenticated('account'));
     if (confirmed) await confirmSync();
+    await showShell();
+  }
+
+  Future<void> showShell() async {
     await tester.pumpWidget(
       _app(
         container,
@@ -1663,6 +1687,490 @@ void main() {
     });
     setUp(() => SharedPreferences.setMockInitialValues({}));
 
+    testWidgets('recovery without cloud salt resumes staged setup once', (
+      tester,
+    ) async {
+      final session = _RecoverySession(
+        tester,
+        kind: PendingIdentityActionKind.enableSync,
+        newAccount: true,
+        overrides: [
+          isAnonymousSyncAccountProvider.overrideWithValue(true),
+          syncAccessProvider.overrideWithValue(true),
+          isOnlineProvider.overrideWithValue(true),
+        ],
+      );
+      when(session.settings.getStoredSalt).thenAnswer((_) async => null);
+      final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+      when(resume).thenAnswer((_) async => true);
+      await session.open();
+      await session.expectNoPromptFor(const Duration(seconds: 2));
+      verifyInOrder([
+        session.settings.getStoredSalt,
+        session.stageRecoveredSetup,
+        resume,
+      ]);
+      verifyNever(resume);
+      await session.close();
+    });
+
+    testWidgets('second device stages the words until Guest confirmation', (
+      tester,
+    ) async {
+      final session = _RecoverySession(
+        tester,
+        kind: PendingIdentityActionKind.enableSync,
+        newAccount: true,
+        overrides: [
+          isAnonymousSyncAccountProvider.overrideWithValue(true),
+          syncAccessProvider.overrideWithValue(true),
+          isOnlineProvider.overrideWithValue(true),
+        ],
+      );
+      when(
+        session.settings.getCloudAccountState,
+      ).thenAnswer((_) async => SyncCloudAccountState.setupRequired);
+      final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+      when(resume).thenAnswer((_) async => true);
+      session.detect = () async => _importedGuest;
+      await session.open(confirmed: false);
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      expect(find.text('Sync imported data?'), findsOneWidget);
+      verifyNever(resume);
+      await tester.tap(find.text('Keep Local'));
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      verify(session.stageRecoveredSetup).called(1);
+      session.expectPhase('recovery_key_staged', failed: false);
+      verifyNever(resume);
+      await session.confirmSync();
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      verify(resume).called(1);
+      await session.close();
+    });
+
+    for (final proLater in [false, true]) {
+      testWidgets(
+        'new account waits for Guest consent and Pro, later=$proLater',
+        (tester) async {
+          final access = StateProvider<bool>((_) => !proLater);
+          final session = _RecoverySession(
+            tester,
+            newAccount: true,
+            overrides: [
+              isAnonymousSyncAccountProvider.overrideWithValue(true),
+              syncAccessProvider.overrideWith((ref) => ref.watch(access)),
+              isOnlineProvider.overrideWithValue(true),
+            ],
+          );
+          final container = session.container;
+          final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+          when(resume).thenAnswer((_) async => true);
+          if (!proLater) {
+            final action = _guestAction(PendingIdentityActionKind.enableSync);
+            container
+                .read(pendingIdentityActionProvider.notifier)
+                .record(action.withAnonymousAccountEmail(_recoveryEmail));
+          }
+          container
+              .read(localDataIdentityProvider.notifier)
+              .setForTesting(LocalDataIdentity.authenticated('account'));
+          // The import gate starts clear while the Guest decision is open.
+          await session.confirmSync();
+          final detection = Completer<LegacyGuestWorkspaceDetection>();
+          session.detect = () => detection.future;
+          await session.showShell();
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          verifyNever(resume);
+          await container
+              .read(localDataSyncConfirmationProvider.notifier)
+              .requireConfirmation(container.read(localDataIdentityProvider));
+          detection.complete(_importedGuest);
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(find.text('Sync imported data?'), findsOneWidget);
+          verifyNever(resume);
+          await tester.tap(find.text('Keep Local'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          verifyNever(resume);
+          await session.confirmSync();
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          if (proLater) {
+            verifyNever(resume);
+            container.read(access.notifier).state = true;
+            await session.expectNoPromptFor(const Duration(seconds: 1));
+          }
+          verify(resume).called(1);
+          await session.close();
+        },
+      );
+    }
+    testWidgets(
+      'Sync Now after Keep Local installs the key and syncs without restart',
+      (tester) async {
+        final identity = LocalDataIdentity.authenticated('fixture-user');
+        late final StagedAnonymousAccount fixture;
+        fixture = StagedAnonymousAccount(
+          syncChosen: false,
+          overrides: [
+            isSyncReadyProvider.overrideWithValue(false),
+            isAnonymousSyncAccountProvider.overrideWithValue(true),
+            syncUnlockStateProvider.overrideWith(
+              (_) => const SyncUnlockState.setupRequired(),
+            ),
+            syncUnlockEnablementProvider.overrideWith(
+              (_) async => SyncUnlockEnablement.unset,
+            ),
+            isOnlineProvider.overrideWithValue(true),
+            syncAccessProvider.overrideWithValue(true),
+            pendingIdentityAuthenticatedUserIdProvider.overrideWithValue(
+              identity.userId,
+            ),
+            legacyGuestWorkspaceDetectionProvider.overrideWith(
+              (_) async => _importedGuest,
+            ),
+            legacyGuestWorkspaceOwnedMirrorResumerProvider.overrideWithValue(
+              () async => const LegacyGuestSyncConfirmationResult(
+                outcome:
+                    LegacyGuestSyncConfirmationOutcome.remoteTargetConflict,
+                enqueuedCount: 0,
+              ),
+            ),
+            legacyGuestWorkspaceSyncConfirmerProvider.overrideWithValue(
+              () async {
+                await fixture.container
+                    .read(localDataSyncConfirmationProvider.notifier)
+                    .confirm(identity);
+                return _mirrorConfirmed;
+              },
+            ),
+          ],
+        );
+        final container = fixture.container;
+        container
+            .read(localDataIdentityProvider.notifier)
+            .setForTesting(identity);
+        final auth = fixture.auth;
+        when(auth.getStoredSalt).thenAnswer((_) async => null);
+        when(
+          () => auth.storeEncryptionIdentity(
+            operation: fixture.operation,
+            salt: any(named: 'salt'),
+            verifierCiphertext: any(named: 'verifierCiphertext'),
+            verifierNonce: any(named: 'verifierNonce'),
+          ),
+        ).thenAnswer((_) async => null);
+        await tester.pumpWidget(
+          _app(
+            container,
+            PendingIdentityActionResumer(
+              child: LegacyGuestWorkspaceOffer(
+                child: Scaffold(
+                  body: Consumer(
+                    builder: (context, ref, _) => TextButton(
+                      onPressed: () => showLegacyGuestWorkspaceDetails(
+                        context: context,
+                        ref: ref,
+                        detection: _importedGuest,
+                      ),
+                      child: const Text('Guest details'),
+                    ),
+                  ),
+                ),
+              ),
+            ),
+          ),
+        );
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Keep Local'));
+        await tester.pumpAndSettle();
+        expect(
+          container.read(localDataSyncConfirmationProvider).isRequired,
+          isTrue,
+        );
+        verifyNever(auth.getStoredSalt);
+        verifyNever(fixture.sync.sync);
+        await tester.tap(find.text('Guest details'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Sync Now'));
+        await tester.pumpAndSettle();
+        expect(
+          container.read(localDataSyncConfirmationProvider).isRequired,
+          isFalse,
+        );
+        expect(fixture.encryption.password, isNotNull);
+        expect(await auth.readSyncEnabledRaw(), 'true');
+        verify(fixture.storage.deletePendingAnonymousAccountSetup).called(1);
+        verify(fixture.sync.sync).called(1);
+        await tester.pumpWidget(const SizedBox.shrink());
+      },
+    );
+
+    for (final ready in [true, false]) {
+      testWidgets(
+        'automatic Guest import asks before 12-word sync, ready=$ready',
+        (tester) async {
+          final auth = MockSyncAuthService()
+            ..stubEncryptionIdentityOperation(owner: 'account');
+          when(() => auth.userId).thenReturn('account');
+          late final _RecoverySession session;
+          session = _RecoverySession(
+            tester,
+            newAccount: true,
+            ready: ready,
+            overrides: [
+              syncAuthProvider.overrideWithValue(auth),
+              isAnonymousSyncAccountProvider.overrideWithValue(true),
+              syncAccessProvider.overrideWithValue(true),
+              isOnlineProvider.overrideWithValue(true),
+              legacyGuestWorkspaceSyncConfirmerProvider.overrideWithValue(
+                () async {
+                  await session.confirmSync();
+                  return _mirrorConfirmed;
+                },
+              ),
+            ],
+          );
+          final container = session.container;
+          final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+          when(resume).thenAnswer((_) async => true);
+          final action = _guestAction(PendingIdentityActionKind.enableSync);
+          container
+              .read(pendingIdentityActionProvider.notifier)
+              .record(action.withAnonymousAccountEmail(_recoveryEmail));
+          final identity = LocalDataIdentity.authenticated('account');
+          container
+              .read(localDataIdentityProvider.notifier)
+              .setForTesting(identity);
+          await session.confirmSync();
+          final mirroring = Completer<LegacyGuestSyncConfirmationResult>();
+          session
+            ..detect = (() async => _importableGuest)
+            ..importGuest = () async {
+              await container
+                  .read(localDataSyncConfirmationProvider.notifier)
+                  .requireConfirmation(identity);
+              session.detect = () async => _automaticallyImportedGuest;
+              return const LegacyGuestImportResult(
+                outcome:
+                    LegacyGuestImportOutcome.importedAwaitingSyncConfirmation,
+              );
+            }
+            ..mirror = () => mirroring.future;
+          await session.showShell();
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(session.importCalls, 1);
+          expect(session.mirrorCalls, 1);
+          expect(find.text('Sync imported data?'), findsNothing);
+          verifyNever(resume);
+          mirroring.complete(
+            const LegacyGuestSyncConfirmationResult(
+              outcome: LegacyGuestSyncConfirmationOutcome.remoteTargetConflict,
+              enqueuedCount: 0,
+            ),
+          );
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(find.text('Sync imported data?'), findsOneWidget);
+          verifyNever(resume);
+          await tester.tap(find.text('Sync Now'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          verifyInOrder([() => session.settings.setSyncEnabled(true), resume]);
+          expect(session.backgroundStarts, ready ? 1 : 0);
+          await session.close();
+        },
+      );
+    }
+    for (final early in [true, false]) {
+      testWidgets(
+        'failed import confirmation asks again on reconnect, early=$early',
+        (tester) async {
+          final request = Completer<LegacyGuestSyncConfirmationResult>();
+          final online = StateProvider<bool>((_) => true);
+          late final _RecoverySession session;
+          session = _RecoverySession(
+            tester,
+            newAccount: true,
+            overrides: [
+              isAnonymousSyncAccountProvider.overrideWithValue(true),
+              syncAccessProvider.overrideWithValue(true),
+              isOnlineProvider.overrideWith((ref) => ref.watch(online)),
+              legacyGuestWorkspaceSyncConfirmerProvider.overrideWithValue(
+                () async {
+                  session.container.read(online.notifier).state = false;
+                  return request.future;
+                },
+              ),
+            ],
+          );
+          final container = session.container;
+          final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+          when(resume).thenAnswer((_) async => true);
+          container
+              .read(localDataIdentityProvider.notifier)
+              .setForTesting(LocalDataIdentity.authenticated('account'));
+          session.detect = () async => _automaticallyImportedGuest;
+          await session.showShell();
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          await tester.tap(find.text('Sync Now'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(find.text('Sync imported data?'), findsNothing);
+          if (early) {
+            container.read(online.notifier).state = true;
+            await tester.pump();
+          }
+          request.completeError(StateError('connection lost'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(
+            session.lines.where(
+              (line) => line.contains(
+                'event=${LogEvents.settingsLegacyGuestWorkspacePromptDegraded.id}',
+              ),
+            ),
+            hasLength(1),
+          );
+          if (!early) {
+            expect(find.text('Sync imported data?'), findsNothing);
+            container.read(online.notifier).state = true;
+          }
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(find.text('Sync imported data?'), findsOneWidget);
+          await tester.tap(find.text('Keep Local'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          container.read(online.notifier).state = false;
+          await tester.pump();
+          container.read(online.notifier).state = true;
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(find.text('Sync imported data?'), findsNothing);
+          verifyNever(resume);
+          await session.close();
+        },
+      );
+    }
+    testWidgets('automatic import waits for Pro and respects Keep Local', (
+      tester,
+    ) async {
+      final pro = StateProvider<bool>((_) => false);
+      final session = _RecoverySession(
+        tester,
+        newAccount: true,
+        overrides: [
+          isAnonymousSyncAccountProvider.overrideWithValue(true),
+          syncAccessProvider.overrideWith((ref) => ref.watch(pro)),
+          isOnlineProvider.overrideWithValue(true),
+        ],
+      );
+      final container = session.container;
+      final resume = session.settings.resumePendingAnonymousEncryptionSetup;
+      when(resume).thenAnswer((_) async => true);
+      container
+          .read(localDataIdentityProvider.notifier)
+          .setForTesting(LocalDataIdentity.authenticated('account'));
+      session.detect = () async => _automaticallyImportedGuest;
+      await session.showShell();
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      expect(find.text('Sync imported data?'), findsNothing);
+      container.read(pro.notifier).state = true;
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      expect(find.text('Sync imported data?'), findsOneWidget);
+      await tester.tap(find.text('Keep Local'));
+      await session.expectNoPromptFor(const Duration(seconds: 1));
+      expect(find.text('Sync imported data?'), findsNothing);
+      expect(
+        container.read(localDataSyncConfirmationProvider).isRequired,
+        isTrue,
+      );
+      verifyNever(resume);
+      await session.close();
+    });
+
+    for (final (handoff, lateFailure) in [
+      (false, false),
+      (true, false),
+      (false, true),
+      (true, true),
+    ]) {
+      testWidgets('setup reconnect handoff=$handoff late=$lateFailure', (
+        tester,
+      ) async {
+        final online = StateProvider<bool>((_) => true);
+        final pro = StateProvider<bool>((_) => handoff);
+        final session = _RecoverySession(
+          tester,
+          newAccount: true,
+          overrides: [
+            isAnonymousSyncAccountProvider.overrideWithValue(true),
+            isOnlineProvider.overrideWith((ref) => ref.watch(online)),
+            syncAccessProvider.overrideWith((ref) => ref.watch(pro)),
+            // Exercise the claimed handoff without opening the recovery route.
+            pendingIdentityActionContinuationProvider.overrideWithValue((
+              _,
+              ref,
+              _,
+            ) async {
+              await ref
+                  .read(settingsSyncControllerProvider)
+                  .resumePendingAnonymousEncryptionSetup();
+            }),
+          ],
+        );
+        final container = session.container;
+        var attempts = 0;
+        final first = Completer<bool>();
+        Future<bool>? active;
+        when(
+          () => session.settings.activeAnonymousSetup,
+        ).thenAnswer((_) => active);
+        when(session.settings.resumePendingAnonymousEncryptionSetup).thenAnswer(
+          (_) => active ??=
+              (++attempts == 1
+                      ? first.future
+                      : Future<bool>.error(StateError('server timeout')))
+                  .whenComplete(() => active = null),
+        );
+        if (handoff) {
+          final action = _guestAction(PendingIdentityActionKind.enableSync);
+          container
+              .read(pendingIdentityActionProvider.notifier)
+              .record(action.withAnonymousAccountEmail(_recoveryEmail));
+        }
+        container
+            .read(localDataIdentityProvider.notifier)
+            .setForTesting(LocalDataIdentity.authenticated('account'));
+        await session.confirmSync();
+        await session.showShell();
+        await session.expectNoPromptFor(const Duration(seconds: 1));
+        if (!handoff) {
+          expect(attempts, 0);
+          container.read(pro.notifier).state = true;
+        }
+        await session.expectNoPromptFor(const Duration(seconds: 2));
+        expect(attempts, 1);
+        if (!lateFailure) {
+          first.completeError(StateError('connection lost'));
+          await session.expectNoPromptFor(const Duration(seconds: 1));
+          expect(attempts, 1);
+        }
+        container.read(online.notifier).state = false;
+        await session.expectNoPromptFor(const Duration(seconds: 1));
+        expect(attempts, 1);
+        container.read(online.notifier).state = true;
+        await session.expectNoPromptFor(const Duration(seconds: 2));
+        if (lateFailure) {
+          expect(attempts, 1);
+          first.completeError(StateError('connection lost'));
+          await session.expectNoPromptFor(const Duration(seconds: 2));
+        }
+        expect(attempts, 2);
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.inactive,
+        );
+        tester.binding.handleAppLifecycleStateChanged(
+          AppLifecycleState.resumed,
+        );
+        await session.expectNoPromptFor(const Duration(seconds: 2));
+        expect(attempts, 3);
+        await session.close();
+      });
+    }
+
     testWidgets(
       'waits for the import and the mirror across a shell replacement',
       (tester) async {
@@ -2198,7 +2706,7 @@ void main() {
           ),
           (
             name: 'an account without a salt',
-            phase: 'recovery_key_not_applicable',
+            phase: 'recovery_key_staged',
             failed: false,
             attempts: 0,
             stub: (session) => when(

@@ -35,14 +35,14 @@ import '../../../helpers/test_provider_overrides.dart';
 /// Answers `/generation` like OpenRouter does while a generation is indexed:
 /// [answer] receives the generation and the 1-based attempt number.
 class _Lookup extends Fake implements OpenRouterService {
-  _Lookup(this.answer);
+  _Lookup(this.answer, {this.isFreeTier = false});
 
   final FutureOr<GenerationInfo?> Function(String generationId, int attempt)
   answer;
   final calls = <String, int>{};
 
   @override
-  bool get isFreeTier => false;
+  final bool isFreeTier;
 
   @override
   Future<GenerationInfo?> getGenerationInfo(String generationId) async {
@@ -300,6 +300,34 @@ class _HistoryReads extends QueryInterceptor {
 }
 
 void main() {
+  test(
+    'free tier records only the streamed bill without metadata retries',
+    () async {
+      final waits = <Duration>[];
+      final rig = _rig(
+        _Lookup((_, _) => null, isFreeTier: true),
+        costPollDelay: (delay) async => waits.add(delay),
+      );
+      await rig.startTurn();
+      await rig.recordStep(_ferrySteps.first);
+      await rig.settled();
+      await rig.recordCall(
+        testModelClaude35,
+        generationId: 'missing',
+        usage: _usage(12, 3, 0),
+      );
+      final pending = await rig.pendingAfter(1);
+      expect(pending.single.generationId, 'missing');
+      expect(pending.single.attemptCount, 1);
+      expect(waits, isEmpty);
+      expect(rig.lookup.calls, isEmpty);
+      final events = await rig.costEvents();
+      expect(events.single.cost, _ferrySteps.first.usage.cost);
+      expect(events.single.generationId, _ferrySteps.first.generationId);
+      expect(rig.budget.reconciled, hasLength(1));
+    },
+  );
+
   for (final historySize in [100, 1000]) {
     test('committed recovery materializes only pending obligations '
         'with $historySize historical rows', () async {

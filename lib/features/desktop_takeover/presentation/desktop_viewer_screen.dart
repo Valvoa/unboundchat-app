@@ -99,7 +99,10 @@ class _DesktopViewerPaneState extends State<DesktopViewerPane>
     try {
       final confirmed = await showAppDialog<bool>(
         context: context,
-        builder: (context) => Padding(
+        builder: (context) => Container(
+          constraints: BoxConstraints(
+            maxHeight: MediaQuery.sizeOf(context).height,
+          ),
           padding: const EdgeInsets.all(AppSpacing.xl),
           child: SingleChildScrollView(
             child: Column(

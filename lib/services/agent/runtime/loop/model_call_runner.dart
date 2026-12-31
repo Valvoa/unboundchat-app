@@ -241,6 +241,10 @@ class ModelCallRunner {
         throw const ModelCallFailure(ModelCallFailureKind.unavailable);
       }
       requireRuntimePrivacyRecipient(scope.token, current, service);
+      // Check once before the retry and stream loops. Dart 3.12 AOT can
+      // hoist an in-loop field read above its type check and save an invalid
+      // reference across await for other service types.
+      final usesFreeTier = service is OpenRouterService && service.isFreeTier;
       // The last wait this model's provider named and when, for a later
       // refusal that names none. Kept apart: their sum can pass DateTime.
       ({Duration wait, DateTime at})? namedWait;
@@ -412,11 +416,10 @@ class ModelCallRunner {
                     analytics.firstTokenSeen = true;
                     firstTokenObserver?.call(
                       models.profileFor(scope.model).supportsTools &&
-                              !(service is OpenRouterService &&
-                                  service.isFreeTier)
+                              !usesFreeTier
                           ? 'agent'
                           : 'plain',
-                      service is OpenRouterService && service.isFreeTier
+                      usesFreeTier
                           ? 'free'
                           : switch (current.provider) {
                               ApiProviderType.openRouter => 'openrouter',

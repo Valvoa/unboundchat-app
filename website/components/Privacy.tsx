@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { SOURCE_CODE_URL } from '@/lib/facts';
 import Reveal from './Reveal';
 
 const ledger = [
@@ -42,6 +43,17 @@ export default function Privacy() {
           <div className="flex flex-col justify-between gap-8">
             <p className="leading-relaxed text-brand-paper/70">
               Pick Encrypted mode, run the agent on a server you control, and choose its model provider yourself. You can delete your account in the app or ask for it on this website.
+            </p>
+            <p className="leading-relaxed text-brand-paper/70">
+              The app is open source.{' '}
+              <a
+                href={SOURCE_CODE_URL}
+                rel="noreferrer"
+                referrerPolicy="no-referrer"
+                className="underline hover:text-brand-paper"
+              >
+                See the code or take part.
+              </a>
             </p>
             <div className="flex flex-wrap gap-3">
               <a

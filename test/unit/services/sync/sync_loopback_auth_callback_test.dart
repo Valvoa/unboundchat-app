@@ -80,9 +80,15 @@ void main() {
         for (var i = 0; i < 8; i++) {
           await connect('GET /');
         }
-        final refused = await connect('GET /');
+        // The listener may reset the extra connection before connect returns.
+        var refusal = Future<void>.value();
+        try {
+          refusal = (await connect('GET /')).future;
+        } on SocketException {
+          // Refused already.
+        }
         await expectLater(
-          refused.future.timeout(const Duration(milliseconds: 800)),
+          refusal.timeout(const Duration(milliseconds: 800)),
           completes,
         );
       } else if (attack == 'headers') {

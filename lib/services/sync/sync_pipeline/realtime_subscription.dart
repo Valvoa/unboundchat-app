@@ -86,6 +86,10 @@ class RealtimeSubscription {
   int _lastKnownSyncVersion = 0;
   bool _hasKnownSyncVersion = false;
   bool _isRealtimeSubscribed = false;
+
+  /// Whether a notice came during a sync and still needs its pull. Ends with
+  /// the version baseline: at sign-out, account change and sync going off.
+  bool pullOwed = false;
   int _subscriptionGeneration = 0;
   Future<void>? _accountWipeOperation;
   Completer<void>? _accountWipeDatabaseIdle;
@@ -722,6 +726,7 @@ class RealtimeSubscription {
   Future<void> _unsubscribe({required bool clearVersionBaseline}) async {
     // Invalidate callbacks immediately, before channel teardown completes.
     _subscriptionGeneration++;
+    if (clearVersionBaseline) pullOwed = false;
     // Cancel any pending reconnection attempt
     _realtimeReconnectTimer?.cancel();
     _realtimeReconnectTimer = null;

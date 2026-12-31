@@ -8,6 +8,7 @@ import '../../helpers/controlled_deadline_clock.dart';
 
 import 'package:drift/drift.dart' show Value;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:path/path.dart' as path;
@@ -296,6 +297,7 @@ void main() {
 
   setUp(() {
     SharedPreferences.setMockInitialValues(<String, Object>{});
+    FlutterSecureStorage.setMockInitialValues({});
     logLines = [];
     AppLogger.instance.installSessionSink(logLines.add);
   });
@@ -886,16 +888,49 @@ void main() {
       addTearDown(debouncer.dispose);
 
       final neverReturns = Completer<void>();
+      var stallWrites = true;
+      var writes = 0;
       adapter.beforeUpdate = (table) {
-        if (table == 'user_sync_profiles') return neverReturns.future;
+        if (table == 'user_sync_profiles') {
+          writes++;
+          if (stallWrites) return neverReturns.future;
+        }
       };
-      debouncer.queuePush('web_search_settings');
-      await Future<void>.delayed(const Duration(milliseconds: 900));
+      final requeued = Completer<void>();
+      final published = Completer<void>();
+      AppLogger.instance.installSessionSink((line) {
+        logLines.add(line);
+        if (!requeued.isCompleted &&
+            line.contains(LogEvents.settingsDebouncedPushTimedOut.id)) {
+          requeued.complete();
+        }
+        if (!published.isCompleted &&
+            line.contains(LogEvents.syncVersionObserved.id) &&
+            line.contains('debounced_push')) {
+          published.complete();
+        }
+      });
 
-      adapter.beforeUpdate = null;
+      Future<void> drain(String type, Future<void> settled) async {
+        const debounce = Duration(milliseconds: 800);
+        final clock = ControlledDeadlineClock();
+        await clock.runWithDeadline(debounce, () async {
+          final before = writes;
+          debouncer.queuePush(type);
+          expect(clock.hasPendingTimer, isTrue);
+          const tick = Duration(milliseconds: 1);
+          clock.elapse(debounce - tick);
+          await Future<void>.delayed(Duration.zero);
+          expect(writes, before);
+          clock.elapse(tick);
+          await settled;
+        });
+      }
+
+      await drain('web_search_settings', requeued.future);
+      stallWrites = false;
       final dispatchStartedAt = DateTime.now().toUtc();
-      debouncer.queuePush('chat_retention_settings');
-      await Future<void>.delayed(const Duration(milliseconds: 900));
+      await drain('chat_retention_settings', published.future);
 
       final profile = (await client.readProfile())!;
       final dispatchSettledAt = DateTime.now().toUtc();

@@ -23,6 +23,15 @@ enum LegalDocument {
   };
 }
 
+/// The public pages of the project: the code, and how to take part.
+enum ProjectPage {
+  sourceCode(AppConfig.sourceCodeUrl),
+  contributing(AppConfig.contributingUrl);
+
+  const ProjectPage(this.url);
+  final String url;
+}
+
 enum _LegalLaunchFailure { browserUnavailable, refused, unconfirmed }
 
 final class _LegalDocumentLaunchException
@@ -40,7 +49,6 @@ final class _LegalDocumentLaunchException
 }
 
 /// Opens the exact published document and offers its public URL on failure.
-/// An OS acknowledgement does not certify browser navigation or page content.
 Future<void> openLegalDocument(
   BuildContext context,
   LegalDocument document,
@@ -49,23 +57,42 @@ Future<void> openLegalDocument(
     AppFeedback.info(context, AppLocalizations.of(context)!.notConfigured);
     return;
   }
+  await openPublishedPage(context, document, document.url);
+}
+
+/// Opens a page we publish in the browser. On failure it says so and offers
+/// [url] to copy. [page] names it in diagnostics; the address is never logged.
+///
+/// [onOpened] runs on confirmed handoff even after timeout or disposal.
+/// The return value reflects confirmation while the caller was still active.
+Future<bool> openPublishedPage(
+  BuildContext context,
+  Enum page,
+  String url, {
+  VoidCallback? onOpened,
+}) async {
   var failure = _LegalLaunchFailure.unconfirmed;
   final fields = <String, LogValue>{
-    'document': LogValue.name(document),
+    'document': LogValue.name(page),
     'phase': LogValue.token('external_launch'),
   };
   final launched = await runGuardedAction<bool>(
     context,
     event: LogEvents.uiActionFailed,
+    localOnly: page is ProjectPage,
     within: InteractionBudgets.network,
     fields: fields,
     action: () async {
       try {
         final opened = await launchUrl(
-          Uri.parse(document.url),
+          Uri.parse(url),
           mode: LaunchMode.externalApplication,
         );
-        if (opened) return true;
+        if (opened) {
+          // A confirmed handoff outlives the initiating widget and deadline.
+          onOpened?.call();
+          return true;
+        }
         failure = _LegalLaunchFailure.browserUnavailable;
         fields['reason'] = LogValue.token('browser_unavailable');
         throw _LegalDocumentLaunchException(failure);
@@ -102,40 +129,42 @@ Future<void> openLegalDocument(
       }
     },
   );
-  if (launched == true || !context.mounted) return;
+  if (launched == true) return true;
+  if (!context.mounted) return false;
   final l10n = AppLocalizations.of(context)!;
   final message = switch (failure) {
     _LegalLaunchFailure.browserUnavailable =>
-      l10n.legalDocumentBrowserUnavailable(document.url),
-    _LegalLaunchFailure.refused => l10n.legalDocumentOpenFailed(document.url),
-    _LegalLaunchFailure.unconfirmed => l10n.legalDocumentOpenUnconfirmed(
-      document.url,
-    ),
+      l10n.legalDocumentBrowserUnavailable(url),
+    _LegalLaunchFailure.refused => l10n.legalDocumentOpenFailed(url),
+    _LegalLaunchFailure.unconfirmed => l10n.legalDocumentOpenUnconfirmed(url),
   };
   AppFeedback.show(
     context,
     message: message,
     level: FeedbackLevel.error,
     actionLabel: l10n.copy,
-    onAction: () => _copyLegalDocumentUrl(context, document),
+    onAction: () => _copyPublishedUrl(context, page, url),
   );
+  return false;
 }
 
-Future<void> _copyLegalDocumentUrl(
+Future<void> _copyPublishedUrl(
   BuildContext context,
-  LegalDocument document,
+  Enum page,
+  String url,
 ) async {
   final copied = await runGuardedAction<bool>(
     context,
     event: LogEvents.uiActionFailed,
+    localOnly: page is ProjectPage,
     within: InteractionBudgets.storage,
     fields: {
-      'document': LogValue.name(document),
+      'document': LogValue.name(page),
       'phase': LogValue.token('copy_link'),
     },
     failureMessage: (l10n) => l10n.hermesCopyFailed,
     action: () async {
-      await Clipboard.setData(ClipboardData(text: document.url));
+      await Clipboard.setData(ClipboardData(text: url));
       return true;
     },
   );

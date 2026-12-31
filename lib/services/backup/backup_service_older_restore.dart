@@ -1,12 +1,93 @@
 // SPDX-License-Identifier: MIT
 part of 'backup_service.dart';
 
-// Recovery of a restore that an older app version began. That version took the
-// chat cleanup rule from the backup and wrote no [RestoredChatsHold], so without
-// these steps the first cleanup would delete chats under a foreign rule.
+// Recovery of restores that an older app version began.
 extension _BackupOlderRestore on BackupService {
-  /// The cleanup rule this device had before that restore, with null for a
-  /// value it did not have. Only the journal of such a version names it.
+  // The lower journal accepted an older installation only for opening or
+  // committing it. Never send it through rollback, or replay keys and settings
+  // that the writer already applied before replacing the database.
+  Future<void> _commitOlderInstall(
+    _BackupRestoreTransaction transaction,
+    File databaseFile,
+    _RestoreStageOwner? owner, {
+    required bool fingerprintMismatch,
+  }) async {
+    final media = transaction.media;
+    final mediaCommitted =
+        transaction.mediaPhase == HermesMediaRestorePhase.committed;
+    if (transaction.portability?.state !=
+            _RestorePortableState.freshSanitized ||
+        transaction.phase != _BackupRestorePhase.apiKeysApplied &&
+            transaction.phase != _BackupRestorePhase.databaseInstalled ||
+        media != null &&
+            !mediaCommitted &&
+            transaction.mediaPhase != HermesMediaRestorePhase.candidateActive) {
+      throw const DatabaseRestoreException(
+        'The restore receipts do not prove an older installation',
+        recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
+      );
+    }
+    // A rebuild can checkpoint a write before the next receipt. Without the
+    // retained copy a changed file might be the previous database back in place.
+    if (fingerprintMismatch &&
+        !await AppDatabase.keepsPreviousDatabase(databaseFile)) {
+      throw const DatabaseRestoreException(
+        'The older installed database cannot be identified',
+        recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
+      );
+    }
+    await _verifyActiveRestoreAssets(transaction.assets);
+    if (media != null) {
+      if (!mediaCommitted) {
+        await _verifyActiveMedia(transaction);
+        transaction = await _persistMediaPhase(
+          transaction,
+          HermesMediaRestorePhase.committed,
+        );
+      }
+      _mediaCrashPoint(HermesMediaRestorePhase.committed);
+      // The vault checks even partially cleaned retained files. Keep the
+      // previous database until that check and the recorded media commit.
+      await HermesMediaVault.finishRestoreSet(
+        _secureStorage.localDataIdentity,
+        media,
+      );
+    }
+    final committed = transaction.withPhase(_BackupRestorePhase.committed);
+    await _saveReceipt(committed);
+    await _finishCommittedRestore(committed, databaseFile, owner);
+  }
+
+  // The backup commit can precede lower cleanup. Keep the previous database
+  // until every promised file and any remaining media have been verified.
+  Future<void> _finishOlderDatabaseCleanup(
+    _BackupRestoreTransaction transaction,
+    File databaseFile,
+  ) async {
+    final identity = _secureStorage.localDataIdentity;
+    final media = transaction.media;
+    if (media != null &&
+        transaction.mediaPhase != HermesMediaRestorePhase.committed) {
+      throw const DatabaseRestoreException(
+        'The media receipt contradicts the committed restore',
+        recoveryState: DatabaseRestoreRecoveryState.recoveryBlocked,
+      );
+    }
+    if (await AppDatabase.keepsPreviousDatabase(databaseFile)) {
+      await _verifyActiveRestoreAssets(transaction.assets);
+      if (media != null) {
+        await HermesMediaVault.finishRestoreSet(identity, media);
+      }
+    }
+    await AppDatabase.reconcilePendingEncryptedRestore(
+      databaseFile,
+      identity,
+      restoreIsOnRecord: true,
+    );
+  }
+
+  /// Versions that imported the chat cleanup rule without a [RestoredChatsHold]
+  /// recorded the previous local rule here, with null for an absent value.
   Map<String, Object?> _ruleBeforeOlderRestore(
     _BackupRestoreTransaction transaction,
   ) {

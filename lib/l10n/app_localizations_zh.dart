@@ -3762,6 +3762,13 @@ class AppLocalizationsZh extends AppLocalizations {
   String get anonymousAccountPrivateBadge => '私密';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      '使用专业版时，此账户的数据会自动同步，包括对话、项目、技能、记忆、工作区文件、设置、API 密钥等。只有同时开启“同步附件”，才会同步对话中附加的图片和文件。保存在对话和项目工作区中的副本即使不开启此选项也会同步。内容会在上传前在此设备上加密，用量和费用记录不会加密。如果此选项保持关闭，只有按下“立即同步”或重新登录此账户后才会开始同步。';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => '使用专业版同步此账户';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       '使用电子邮件创建账户会生成一个独立账户。此匿名账户及其数据仍可通过恢复短语在本设备或其他设备上访问。';
 
@@ -5611,7 +5618,8 @@ class AppLocalizationsZh extends AppLocalizations {
   String get deleteAttachmentsTitle => '删除远程附件？';
 
   @override
-  String get deleteAttachmentsWarning => '关闭附件同步将从云端删除所有附件。您的消息仍将保持同步。此操作无法撤销。';
+  String get deleteAttachmentsWarning =>
+      '关闭此选项会从云端删除附加到您消息中的图片和文件。对话和项目工作区中的所有内容都会保留，包括这些附件的副本。开启云同步时，工作区中的新文件和新副本仍会上传，上传前会加密其内容。您的消息也会继续同步。此操作无法撤销。';
 
   @override
   String get deleteBackup => '删除备份';
@@ -8123,6 +8131,10 @@ class AppLocalizationsZh extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '按下“立即同步”将为整个账户开启云同步，包括对话、项目、技能、记忆、工作区文件、设置、API 密钥等。内容会在上传前在此设备上加密，用量和费用记录不会加密。';
+
+  @override
   String get legacyGuestWorkspaceSyncBody => '导入的数据存储在本地。现在要将其同步到此账户的加密云工作区吗？';
 
   @override
@@ -8985,6 +8997,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get onboardingNoAccountRequired => '无需账户即可开始。';
 
   @override
+  String get onboardingOpenSource => '开放源代码。查看代码或参与开发。';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return '第 $current 页，共 $total 页';
   }
@@ -9036,6 +9051,19 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API密钥';
+
+  @override
+  String get openSourceNewsBody =>
+      '代码是构建应用所用的文本。现在任何人都可以查看应用的工作方式、报告问题或帮助改进。代码中不包含您的对话，您也无需进行任何操作。';
+
+  @override
+  String get openSourceNewsCode => '查看代码';
+
+  @override
+  String get openSourceNewsHelp => '如何提供帮助';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat 的代码现已公开';
 
   @override
   String openSourceUrl(String url) {
@@ -12501,6 +12529,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get soundEffectsDescription => '为发送、接收和其他操作播放提示音';
 
   @override
+  String get sourceCode => '源代码';
+
+  @override
   String get sourceLabel => '来源';
 
   @override
@@ -12712,6 +12743,9 @@ class AppLocalizationsZh extends AppLocalizations {
   String get startupStartFresh => '在此设备上重新开始…';
 
   @override
+  String get startupStartFreshAccount => 'UnboundChat 无法打开此账户的本地数据。';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return '备份中的所有内容：在「$settings › $backup」中恢复';
   }
@@ -12728,6 +12762,10 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => '重新开始';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      '此设备的密钥库已损坏。你将退出登录，并且需要重新输入已保存的 API 密钥。旧文件会保留。';
 
   @override
   String get startupStartFreshFailed => '无法将旧数据移至单独文件夹，因此未进行任何更改。请将诊断日志分享给开发者。';
@@ -12901,7 +12939,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get syncAttachmentsDeleteFailed => '无法删除已同步的附件。请重试。';
 
   @override
-  String get syncAttachmentsDescription => '在同步中包含图片和文件';
+  String get syncAttachmentsDescription => '同步消息中的图片和文件';
 
   @override
   String get syncBackToPassphrase => '返回密码短语';
@@ -17821,6 +17859,13 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get anonymousAccountPrivateBadge => '私密';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      '使用 Pro 時，此帳戶的資料會自動同步，包括對話、專案、技能、記憶、工作區檔案、設定、API 金鑰等。只有同時開啟「同步附件」，才會同步附加至對話的圖片和檔案。保存在對話和專案工作區中的副本即使不開啟此選項也會同步。內容會在上傳前於此裝置上加密，用量和費用記錄不會加密。如果不開啟此選項，只有按下「立即同步」或再次登入此帳戶後才會開始同步。';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => '使用 Pro 同步此帳戶';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       '使用電子郵件建立帳戶會產生一個獨立帳戶。此匿名帳戶及其資料仍可透過恢復短語在本裝置或其他裝置上存取。';
 
@@ -19672,7 +19717,8 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get deleteAttachmentsTitle => '刪除遠端附件？';
 
   @override
-  String get deleteAttachmentsWarning => '關閉附件同步將從雲端刪除所有附件。您的訊息將繼續同步。此操作無法復原。';
+  String get deleteAttachmentsWarning =>
+      '關閉此選項會從雲端刪除附加至您訊息的圖片和檔案。對話和專案工作區中的所有內容都會保留，包括這些附件的副本。開啟雲端同步時，工作區中的新檔案和新副本仍會上傳，上傳前會加密其內容。您的訊息也會繼續同步。此操作無法復原。';
 
   @override
   String get deleteBackup => '刪除備份';
@@ -22184,6 +22230,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '按下「立即同步」將為整個帳戶開啟雲端同步，包括對話、專案、技能、記憶、工作區檔案、設定、API 金鑰等。內容會在上傳前於此裝置上加密，用量和費用記錄不會加密。';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       '匯入的資料儲存在本機。現在要將資料同步到此帳戶的加密雲端工作區嗎？';
 
@@ -23051,6 +23101,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get onboardingNoAccountRequired => '無需帳戶即可開始。';
 
   @override
+  String get onboardingOpenSource => '開放原始碼。查看程式碼或參與開發。';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return '第 $current 頁，共 $total 頁';
   }
@@ -23102,6 +23155,19 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get openRouterApiKey => 'OpenRouter API金鑰';
+
+  @override
+  String get openSourceNewsBody =>
+      '程式碼是建構應用程式所用的文字。現在任何人都可以查看應用程式的運作方式、回報問題或協助改進。程式碼中不包含您的對話，您也不需要做任何事。';
+
+  @override
+  String get openSourceNewsCode => '查看程式碼';
+
+  @override
+  String get openSourceNewsHelp => '如何協助';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat 的程式碼現已公開';
 
   @override
   String openSourceUrl(String url) {
@@ -26569,6 +26635,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get soundEffectsDescription => '為發送、接收和其他操作播放提示音';
 
   @override
+  String get sourceCode => '原始碼';
+
+  @override
   String get sourceLabel => '來源';
 
   @override
@@ -26780,6 +26849,9 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get startupStartFresh => '在此裝置上重新開始…';
 
   @override
+  String get startupStartFreshAccount => 'UnboundChat 無法開啟此帳戶的本機資料。';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return '備份中的所有內容：在「$settings › $backup」中還原';
   }
@@ -26796,6 +26868,10 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
 
   @override
   String get startupStartFreshConfirm => '重新開始';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      '此裝置的金鑰儲存區已損毀。你將登出帳號，並需要重新輸入已儲存的 API 金鑰。舊檔案會保留。';
 
   @override
   String get startupStartFreshFailed => '無法將舊資料移至獨立資料夾，因此未進行任何變更。請將診斷日誌分享給開發者。';
@@ -26969,7 +27045,7 @@ class AppLocalizationsZhTw extends AppLocalizationsZh {
   String get syncAttachmentsDeleteFailed => '無法刪除已同步的附件。請再試一次。';
 
   @override
-  String get syncAttachmentsDescription => '在同步中包含圖片和檔案';
+  String get syncAttachmentsDescription => '同步訊息中的圖片和檔案';
 
   @override
   String get syncBackToPassphrase => '返回密碼短語';

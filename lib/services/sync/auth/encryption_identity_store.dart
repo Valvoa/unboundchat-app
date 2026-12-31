@@ -110,6 +110,19 @@ class SyncEncryptionIdentityOperation {
 
   bool get hasPendingJournal => _snapshot.journal != null;
 
+  Future<bool> Function(EncryptedSyncData)? _verifyPeer;
+
+  /// A retry from the same words can encounter another device's random nonce.
+  void allowWordPeer(SyncEncryptionService key, SyncCiphertextContext context) {
+    requireCurrent();
+    final salt = key.salt;
+    if (_snapshot.pendingWipe != null || salt == null) return;
+    _verifyPeer = (data) async =>
+        identical(key.salt, salt) &&
+        await key.tryDecryptVerifier(data, context: context) &&
+        identical(key.salt, salt);
+  }
+
   Future<void> close() => _authority.close();
 }
 
@@ -880,6 +893,18 @@ final class EncryptionIdentityStore {
           salt == pending.salt &&
           profile['verifier_ciphertext'] == pending.ciphertext &&
           profile['verifier_nonce'] == pending.nonce) {
+        return _IdentityConfirmation.confirmed;
+      }
+      final verify = reportMismatch ? null : operation._verifyPeer;
+      if (verify != null &&
+          profile['is_deleted'] == false &&
+          salt == pending.salt &&
+          await verify(
+            EncryptedSyncData(
+              encryptedContent: profile['verifier_ciphertext'] as String,
+              nonce: profile['verifier_nonce'] as String,
+            ),
+          )) {
         return _IdentityConfirmation.confirmed;
       }
       return unmatched(

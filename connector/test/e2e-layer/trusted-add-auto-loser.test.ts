@@ -35,9 +35,13 @@ test('round-8 native fence, DH/HKDF/MAC, plaintext and HPKE reproduce independen
 async function admitted(x: Awaited<ReturnType<typeof autoRelayFixture>>, winnerRevision = 7) {
   await x.channel.synchronize(x.f.auto);
   const winner = await packet(x.f, x.bundle, winnerRevision), losing = await packet(x.f, x.bundle, 7, x.f.c);
-  // Both requests cross the real shared origin admission domain before C drains.
-  expect(await Promise.all([winnerRevision === 7 ? x.host.rendezvous.ticketAuto(winner, winner.header.origin, 'winner') : x.host.rendezvous.ticket(winner, winner.header.origin, 'winner'),
-    x.host.rendezvous.ticketAuto(losing, losing.header.origin, 'loser')])).toEqual([{ pending: true }, { pending: true }]);
+  // The relay assigns admission order after async hashing. Admit the intended
+  // winner first, keeping both requests pending until C drains the shared queue.
+  const first = winnerRevision === 7
+    ? await x.host.rendezvous.ticketAuto(winner, winner.header.origin, 'winner')
+    : await x.host.rendezvous.ticket(winner, winner.header.origin, 'winner');
+  expect(first).toEqual({ pending: true });
+  expect(await x.host.rendezvous.ticketAuto(losing, losing.header.origin, 'loser')).toEqual({ pending: true });
   const entries = (await x.channel.request({ type: 'add_auto_ticket_poll', group_id: x.group, after: 0, limit: 8 }, 'add_auto_ticket_packets', { group_id: x.group, after: 0 })).packets;
   expect(entries.map((e: any) => e.packet_hash)).toEqual([codeHash(winner), codeHash(losing)]);
   return { winner, losing, entries };

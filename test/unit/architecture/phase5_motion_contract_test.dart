@@ -45,6 +45,19 @@ void main() {
     expect(longestListReveal <= AppMotion.deliberate, isTrue);
   });
 
+  test('ambient decorations share a clock that respects reduced motion', () {
+    const rail = 'lib/shared/widgets/open_rail';
+    final clock = File('$rail/ambient_motion.dart').readAsStringSync();
+    expect(clock, contains('AppMotion.reduce(context)'));
+    expect(clock, contains('TickerMode.valuesOf(context).enabled'));
+    for (final name in ['animated_ub_logo', 'open_corner', 'pixel_field']) {
+      final source = File('$rail/$name.dart').readAsStringSync();
+      expect(source, contains('syncAmbientMotion('), reason: name);
+      expect(source, isNot(contains('createTicker(')), reason: name);
+      expect(source, isNot(contains('AppMotion.syncRepeating(')), reason: name);
+    }
+  });
+
   test('P127 controller owners declare their reduced-motion contract', () {
     final sources = _librarySources();
     final controllerOwners = sources.entries
@@ -118,11 +131,7 @@ const _controllerContracts = <String, List<String>>{
     'AppMotion.syncRepeating(',
   ],
   'lib/shared/widgets/open_rail/animated_ub_logo.dart': [
-    'AppMotion.syncRepeating(',
-    'AppMotion.reduce(context)',
-  ],
-  'lib/shared/widgets/open_rail/open_corner.dart': [
-    'AppMotion.syncRepeating(',
+    'syncAmbientMotion(',
     'AppMotion.reduce(context)',
   ],
   'lib/shared/widgets/open_rail/rail_indicator.dart': [

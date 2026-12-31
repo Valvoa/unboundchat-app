@@ -1,12 +1,15 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
 
+import 'package:drift/native.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:unboundchat/core/config/backend_build_profile.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
+import 'package:unboundchat/core/database/database.dart';
+import 'package:unboundchat/core/database/database_provider.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/services/subscription/subscription_providers.dart';
 import 'package:unboundchat/services/sync/supabase_connectivity_service.dart';
@@ -22,6 +25,7 @@ import '../../../helpers/fake_sync_server.dart';
 
 import '../../../helpers/deployment_fixtures.dart';
 import '../../../helpers/mock_services.dart';
+import '../../../helpers/sync_switch_on.dart';
 
 class _MockSupabaseConnectivityService extends Mock
     implements SupabaseConnectivityService {}
@@ -86,6 +90,38 @@ void main() {
       // before testWidgets verifies that no timers remain.
       container.dispose();
       await tester.pump();
+    },
+  );
+
+  test(
+    'the periodic check starts a cycle after a finished 12-word setup',
+    () async {
+      SharedPreferences.setMockInitialValues({});
+      final connectivity = _MockSupabaseConnectivityService();
+      when(connectivity.isSupabaseReachable).thenAnswer((_) async => true);
+      final database = AppDatabase.forTesting(NativeDatabase.memory());
+      addTearDown(database.close);
+      final fixture = StagedAnonymousAccount(
+        overrides: [
+          databaseProvider.overrideWithValue(database),
+          isSyncReadyProvider.overrideWithValue(true),
+          syncAccessProvider.overrideWithValue(true),
+          supabaseConnectivityProvider.overrideWithValue(connectivity),
+        ],
+      );
+      final container = fixture.container;
+      final sync = fixture.sync;
+      final scheduler = container.read(syncSchedulerProvider);
+      await scheduler.checkAndSyncForTesting();
+      verifyNever(sync.sync);
+
+      await fixture.controller.resumePendingAnonymousEncryptionSetup();
+      await pumpEventQueue();
+      clearInteractions(sync);
+      when(fixture.auth.ensureValidToken).thenAnswer((_) async => true);
+      await scheduler.checkAndSyncForTesting();
+
+      verify(sync.sync).called(1);
     },
   );
 

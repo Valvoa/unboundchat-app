@@ -183,8 +183,8 @@ final class RecoverySdkFixture {
         if (path == '/auth/v1/logout') {
           return _json(request, <String, dynamic>{});
         }
-        if (path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v3') {
-          return _json(request, true);
+        if (path == '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v4') {
+          return _json(request, 'ok');
         }
         if (path == '/rest/v1/rpc/is_own_sync_encryption_reset_pending') {
           return _json(request, false);

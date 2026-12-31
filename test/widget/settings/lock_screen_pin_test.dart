@@ -200,6 +200,25 @@ void main() {
       expect(tester.takeException(), isNull);
     });
 
+    testWidgets('startup keeps the running delay and counts the next miss', (
+      tester,
+    ) async {
+      SharedPreferences.setMockInitialValues({});
+      var unlocked = 0;
+      final service = await showLock(tester, () => unlocked++);
+      expect(service.settings.mode, AppLockMode.pin);
+      await enterPin(tester, '0000');
+      await tester.pump(const Duration(seconds: 3));
+      expect(store.verifications, 0);
+      expect(store.throttle, runningDelay);
+      await tester.pump(const Duration(milliseconds: 1100));
+      expect(store.verifications, 1);
+      expect(store.throttle?.failedAttempts, 4);
+      expect(service.isLocked, isTrue);
+      expect(unlocked, 0);
+      await tester.pump(const Duration(milliseconds: 500));
+    });
+
     testWidgets('wrong PIN gets the failure after the delay', (tester) async {
       var unlocked = 0;
       final service = await showLock(tester, () => unlocked++);

@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -123,6 +124,27 @@ void main() {
     await db.close();
   });
 
+  Future<void> waitForPending(
+    ProviderContainer container,
+    int id,
+    ConversationListPendingMutation mutation,
+  ) async {
+    final projected = Completer<void>();
+    final subscription = container.listen(conversationListItemProvider(id), (
+      _,
+      item,
+    ) {
+      if (item?.pendingMutation == mutation && !projected.isCompleted) {
+        projected.complete();
+      }
+    }, fireImmediately: true);
+    try {
+      await projected.future;
+    } finally {
+      subscription.close();
+    }
+  }
+
   test(
     'pending mutation hands off its lease after last live message deletion',
     () async {
@@ -154,7 +176,7 @@ void main() {
           .write(const MessagesCompanion(isDeleted: Value(true)));
       final result = await repo.renameConversation(id, title: 'Renamed');
       expect(result.outcome, HermesConversationOutcome.pending);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await waitForPending(scope, id, ConversationListPendingMutation.rename);
       expect(scope.read(conversationListBusyProvider), isEmpty);
       expect(busy.begin(id, ConversationListPendingMutation.rename), isNotNull);
     },
@@ -197,7 +219,11 @@ void main() {
         (_, _) {},
       );
       addTearDown(subscription.close);
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await waitForPending(
+        fallback,
+        id,
+        ConversationListPendingMutation.delete,
+      );
       expect(fallback.read(conversationListSendBlockedProvider(id)), isTrue);
     },
   );

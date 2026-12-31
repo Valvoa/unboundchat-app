@@ -4073,6 +4073,14 @@ class AppLocalizationsRo extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVAT';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Cu Pro, datele acestui cont se sincronizează automat. Acestea includ conversații, proiecte, abilități, amintiri, fișierele spațiului de lucru, setări, chei API și alte date. Imaginile și fișierele atașate conversațiilor se sincronizează doar dacă activezi și opțiunea „Sincronizează atașamentele”. Copiile păstrate în spațiile de lucru ale chaturilor și proiectelor se sincronizează și când această opțiune este dezactivată. Conținutul este criptat pe acest dispozitiv înainte de încărcare. Înregistrările privind utilizarea și costurile nu sunt criptate. Dacă lași această opțiune dezactivată, sincronizarea va începe doar când apeși pe „Sincronizează acum” sau te conectezi din nou la acest cont.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Sincronizează acest cont cu Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Crearea unui cont cu e-mail creează un cont separat. Acest cont anonim și datele sale rămân accesibile cu fraza de recuperare pe acest dispozitiv sau pe altul.';
 
@@ -6064,7 +6072,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Dezactivarea sincronizării atașamentelor va șterge toate atașamentele din cloud. Mesajele vor rămâne sincronizate. Această acțiune nu poate fi anulată.';
+      'Dacă dezactivezi această opțiune, imaginile și fișierele atașate mesajelor tale vor fi șterse din cloud. Tot ce se află în spațiile de lucru ale chaturilor și proiectelor va rămâne acolo, inclusiv copiile acestor atașamente. Cât timp opțiunea „Sincronizare cloud” este activată, fișierele și copiile noi din spațiile de lucru se încarcă în continuare cu conținutul criptat. Mesajele tale se vor sincroniza și ele în continuare. Această acțiune nu poate fi anulată.';
 
   @override
   String get deleteBackup => 'Șterge backup';
@@ -8829,6 +8837,10 @@ class AppLocalizationsRo extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Când apeși pe „Sincronizează acum”, activezi funcția „Sincronizare cloud” pentru întregul cont. Aceasta include conversații, proiecte, abilități, amintiri, fișierele spațiului de lucru, setări, chei API și alte date. Conținutul este criptat pe acest dispozitiv înainte de încărcare. Înregistrările privind utilizarea și costurile nu sunt criptate.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Datele importate sunt stocate local. Doriți să le sincronizați acum cu spațiul de lucru criptat în cloud al acestui cont?';
 
@@ -9751,6 +9763,10 @@ class AppLocalizationsRo extends AppLocalizations {
       'Nu ai nevoie de cont pentru a începe.';
 
   @override
+  String get onboardingOpenSource =>
+      'Cod sursă deschis. Vezi codul sau implică-te.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Pagina $current din $total';
   }
@@ -9804,6 +9820,19 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Cheie API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Este textul din care este construită aplicația. Oricine poate vedea acum cum funcționează aplicația, poate raporta o problemă sau poate ajuta la îmbunătățirea ei. Conversațiile tale nu fac parte din el și nu trebuie să faci nimic.';
+
+  @override
+  String get openSourceNewsCode => 'Vezi codul';
+
+  @override
+  String get openSourceNewsHelp => 'Cum poți ajuta';
+
+  @override
+  String get openSourceNewsTitle => 'Codul UnboundChat este acum public';
 
   @override
   String openSourceUrl(String url) {
@@ -13564,6 +13593,9 @@ class AppLocalizationsRo extends AppLocalizations {
       'Redă semnale sonore pentru trimitere, primire și alte acțiuni';
 
   @override
+  String get sourceCode => 'Cod sursă';
+
+  @override
   String get sourceLabel => 'Sursă';
 
   @override
@@ -13785,6 +13817,10 @@ class AppLocalizationsRo extends AppLocalizations {
   String get startupStartFresh => 'Începe de la zero pe acest dispozitiv…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat nu poate deschide datele locale ale acestui cont.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Tot ce se află într-o copie de rezervă: restaurează în $settings › $backup';
   }
@@ -13801,6 +13837,10 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Ia-o de la capăt';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Depozitul de chei al acestui dispozitiv este deteriorat. Vei fi deconectat de la cont și va trebui să introduci din nou cheile API salvate. Fișierul vechi va fi păstrat.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13993,7 +14033,7 @@ class AppLocalizationsRo extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Include imagini și fișiere în sincronizare';
+      'Sincronizează imaginile și fișierele din mesaje';
 
   @override
   String get syncBackToPassphrase => 'Înapoi la fraza de acces';

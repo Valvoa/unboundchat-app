@@ -15,11 +15,14 @@ import 'package:unboundchat/core/config/supabase_providers.dart';
 import 'package:unboundchat/services/sync/sync_queue_manager.dart';
 import 'package:unboundchat/services/sync/sync_service.dart';
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/mock_services.dart';
 import '../../helpers/mock_settings_sync_controller.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   for (final action in ['force', 'retry']) {
     testWidgets('$action manual sync keeps the network reason', (tester) async {
       final service = MockSyncService();
@@ -58,6 +61,7 @@ void main() {
             ),
           ],
           child: Scaffold(
+            resizeToAvoidBottomInset: false,
             body: SyncOptionsSection(
               onConflictsTap: () {},
               onSyncingChanged: (_) {},
@@ -71,6 +75,7 @@ void main() {
       if (action == 'force') {
         await tester.tap(find.text(l10n.forceResync).first);
         await tester.pumpAndSettle();
+        await expectDialogScroll(tester, keyboard: 280);
         await tester.tap(find.widgetWithText(FilledButton, l10n.forceResync));
       } else {
         await tester.tap(find.text(l10n.retry));
@@ -305,6 +310,7 @@ void main() {
         await tester.pumpAndSettle();
 
         if (offered) {
+          await expectDialogScroll(tester);
           expect(find.text(l10n.wipeAndSignOut), findsOneWidget);
           expect(find.text(l10n.syncWipeCloudPausedTitle), findsNothing);
           await tester.tap(find.text(l10n.cancel));

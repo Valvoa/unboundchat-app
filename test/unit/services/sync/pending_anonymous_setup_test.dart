@@ -1,6 +1,5 @@
 // SPDX-License-Identifier: MIT
 import 'dart:convert';
-import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -17,7 +16,8 @@ import 'package:unboundchat/services/sync/sync_providers.dart';
 import '../../../helpers/deployment_fixtures.dart';
 import '../../../helpers/mock_secure_storage_service.dart';
 import '../../../helpers/mock_services.dart' hide MockSecureStorageService;
-import '../../../helpers/staged_sync_encryption.dart';
+import '../../../helpers/settings_account_authority.dart';
+import '../../../helpers/sync_switch_on.dart';
 
 void main() {
   // This staged account belongs to production, independently of test defines.
@@ -64,16 +64,11 @@ void main() {
   for (final reason in ['entitlement', 'client_upgrade', 'unclassified']) {
     for (final hasPending in [true, false]) {
       test('typed $reason resume reports once, staged=$hasPending', () async {
-        final auth = MockSyncAuthService();
-        final storage = MockSecureStorageService();
-        final encryption = StagedSyncEncryption();
-        final salt = Uint8List.fromList(List.filled(16, 7));
-        final raw = jsonEncode({
-          'version': 1,
-          'email': 'fixture@anon.unboundchat.app',
-          'password': 'fixture-password',
-          'salt': base64Encode(salt),
-        });
+        final fixture = StagedAnonymousAccount(pending: hasPending);
+        final auth = fixture.auth;
+        final storage = fixture.storage;
+        final salt = fixture.salt;
+        final identityOperation = fixture.operation;
         final denial = SyncEncryptionIdentityDenied(
           reason,
           reason == 'client_upgrade'
@@ -84,20 +79,6 @@ void main() {
         final lines = <String>[];
         AppLogger.instance.installSessionSink(lines.add);
         addTearDown(AppLogger.instance.clearSessionSink);
-        when(
-          () => storage.readPendingAnonymousAccountSetup(),
-        ).thenAnswer((_) async => raw);
-        when(
-          () => storage.deletePendingAnonymousAccountSetup(),
-        ).thenAnswer((_) async {});
-        when(() => auth.isAuthenticated).thenReturn(true);
-        when(() => auth.isAnonymousAccount).thenReturn(true);
-        when(() => auth.userEmail).thenReturn('fixture@anon.unboundchat.app');
-        when(() => auth.userId).thenReturn('fixture-user');
-        final identityOperation = auth.stubEncryptionIdentityOperation(
-          owner: 'fixture-user',
-          hasPendingJournal: hasPending,
-        );
         when(() => auth.getStoredSalt()).thenAnswer((_) async => null);
         when(
           () => auth.getPendingEncryptionIdentity(operation: identityOperation),
@@ -119,9 +100,6 @@ void main() {
           return null;
         });
         when(
-          () => auth.isArgon2idSyncWriteEnabled(),
-        ).thenAnswer((_) async => false);
-        when(
           () => auth.storeEncryptionIdentity(
             operation: identityOperation,
             salt: salt,
@@ -132,15 +110,7 @@ void main() {
           if (!allowed) throw denial;
           return null;
         });
-        final container = ProviderContainer(
-          overrides: [
-            syncAuthProvider.overrideWithValue(auth),
-            secureStorageProvider.overrideWithValue(storage),
-            syncEncryptionProvider.overrideWith(() => encryption),
-          ],
-        );
-        addTearDown(container.dispose);
-        final controller = container.read(settingsSyncControllerProvider);
+        final controller = fixture.controller;
         final matcher = throwsA(
           isA<FailureDiagnostic>()
               .having(
@@ -161,6 +131,7 @@ void main() {
           ),
         ]);
         verifyNever(() => storage.deletePendingAnonymousAccountSetup());
+        verifyNever(() => auth.setSyncEnabled(any()));
         final failed = lines
             .where(
               (l) =>
@@ -214,6 +185,7 @@ void main() {
           isTrue,
         );
         verify(() => storage.deletePendingAnonymousAccountSetup()).called(1);
+        expect(await auth.isSyncEnabled(), isTrue);
         expect(
           lines.where(
             (l) => l.contains('event=settings.pending_anonymous_setup.failed'),
@@ -234,35 +206,16 @@ void main() {
     test(
       'anonymous resume reuses staged tuple, rejected=$rejected committed=$committed pending=$hasPending',
       () async {
-        final auth = MockSyncAuthService();
-        final storage = MockSecureStorageService();
-        final sync = MockSyncService();
-        final encryption = StagedSyncEncryption();
-        when(() => sync.verifyPassphrase()).thenAnswer((_) async => !rejected);
-        final salt = Uint8List.fromList(List.filled(16, 7));
-        final raw = jsonEncode({
-          'version': 1,
-          'email': 'fixture@anon.unboundchat.app',
-          'password': 'fixture-password',
-          'salt': base64Encode(salt),
-        });
+        final fixture = StagedAnonymousAccount(pending: hasPending);
+        final auth = fixture.auth;
+        final storage = fixture.storage;
+        final salt = fixture.salt;
+        final identityOperation = fixture.operation;
+        final sync = fixture.sync;
+        when(sync.verifyPassphrase).thenAnswer((_) async => !rejected);
         final lines = <String>[];
         AppLogger.instance.installSessionSink(lines.add);
         addTearDown(AppLogger.instance.clearSessionSink);
-        when(
-          () => storage.readPendingAnonymousAccountSetup(),
-        ).thenAnswer((_) async => raw);
-        when(
-          () => storage.deletePendingAnonymousAccountSetup(),
-        ).thenAnswer((_) async {});
-        when(() => auth.isAuthenticated).thenReturn(true);
-        when(() => auth.isAnonymousAccount).thenReturn(true);
-        when(() => auth.userEmail).thenReturn('fixture@anon.unboundchat.app');
-        when(() => auth.userId).thenReturn('fixture-user');
-        final identityOperation = auth.stubEncryptionIdentityOperation(
-          owner: 'fixture-user',
-          hasPendingJournal: hasPending,
-        );
         when(
           () => auth.getStoredSalt(),
         ).thenAnswer((_) async => committed ? salt : null);
@@ -282,9 +235,6 @@ void main() {
               auth.retryPendingEncryptionIdentity(operation: identityOperation),
         ).thenAnswer((_) async => rejected ? 'confirmation pending' : null);
         when(
-          () => auth.isArgon2idSyncWriteEnabled(),
-        ).thenAnswer((_) async => false);
-        when(
           () => auth.storeEncryptionIdentity(
             operation: identityOperation,
             salt: salt,
@@ -294,16 +244,7 @@ void main() {
         ).thenAnswer(
           (_) async => 'A previous encryption setup is awaiting confirmation',
         );
-        final container = ProviderContainer(
-          overrides: [
-            syncAuthProvider.overrideWithValue(auth),
-            secureStorageProvider.overrideWithValue(storage),
-            syncEncryptionProvider.overrideWith(() => encryption),
-            syncServiceProvider.overrideWithValue(sync),
-          ],
-        );
-        addTearDown(container.dispose);
-        final controller = container.read(settingsSyncControllerProvider);
+        final controller = fixture.controller;
         final resume = controller.resumePendingAnonymousEncryptionSetup();
         final repeatedResume = rejected
             ? null
@@ -311,6 +252,7 @@ void main() {
         if (rejected) {
           await expectLater(resume, throwsA(isA<Exception>()));
           verifyNever(() => storage.deletePendingAnonymousAccountSetup());
+          verifyNever(() => auth.setSyncEnabled(any()));
           expect(
             lines,
             contains(
@@ -324,6 +266,7 @@ void main() {
         } else {
           expect(await resume, isTrue);
           expect(await repeatedResume!, isTrue);
+          verifyNever(auth.resetFailedDecryptionAttempts);
           if (hasPending) {
             verify(
               () => auth.retryPendingEncryptionIdentity(
@@ -332,11 +275,255 @@ void main() {
             ).called(1);
           } else {
             verify(() => sync.verifyPassphrase()).called(1);
-            expect(encryption.password, 'fixture-password');
+            expect(fixture.encryption.password, 'fixture-password');
           }
           verify(() => storage.deletePendingAnonymousAccountSetup()).called(1);
+          expect(await auth.isSyncEnabled(), isTrue);
+          verifyInOrder([
+            () => auth.setSyncEnabled(true),
+            auth.markReady,
+            sync.subscribeToRealtimeUpdates,
+            sync.sync,
+          ]);
         }
       },
     );
   }
+
+  test(
+    'waiting device verifies the identity already created from the same words',
+    () async {
+      final waiting = StagedAnonymousAccount(syncChosen: false);
+      final recovered = StagedAnonymousAccount();
+      var writes = 0;
+      for (final device in [waiting, recovered]) {
+        final auth = device.auth;
+        when(
+          auth.getStoredSalt,
+        ).thenAnswer((_) async => writes == 0 ? null : recovered.salt);
+        when(
+          () => auth.storeEncryptionIdentity(
+            operation: device.operation,
+            salt: device.salt,
+            verifierCiphertext: any(named: 'verifierCiphertext'),
+            verifierNonce: any(named: 'verifierNonce'),
+          ),
+        ).thenAnswer((_) async {
+          writes++;
+          return null;
+        });
+      }
+      expect(
+        await recovered.controller.resumePendingAnonymousEncryptionSetup(),
+        isTrue,
+      );
+      expect(writes, 1);
+      expect(
+        await waiting.controller.resumePendingAnonymousEncryptionSetup(),
+        isTrue,
+      );
+      expect(waiting.salt, recovered.salt);
+      expect(waiting.encryption.password, recovered.encryption.password);
+      expect(writes, 1);
+      verifyInOrder([
+        waiting.sync.verifyPassphrase,
+        waiting.storage.deletePendingAnonymousAccountSetup,
+      ]);
+      verify(recovered.storage.deletePendingAnonymousAccountSetup).called(1);
+      verify(recovered.sync.sync).called(1);
+      verifyNever(waiting.sync.sync);
+    },
+  );
+
+  for (final choice in [null, false]) {
+    test(
+      'unchosen setup stores off before installing the key, choice=$choice',
+      () async {
+        final fixture = StagedAnonymousAccount(syncChosen: choice);
+        when(fixture.sync.verifyPassphrase).thenAnswer((_) async {
+          expect(await fixture.auth.readSyncEnabledRaw(), 'false');
+          return true;
+        });
+        expect(
+          await fixture.controller.resumePendingAnonymousEncryptionSetup(),
+          isTrue,
+        );
+        expect(fixture.encryption.password, isNotNull);
+        verifyInOrder([
+          () => fixture.auth.setSyncEnabled(false),
+          fixture.sync.verifyPassphrase,
+          fixture.storage.deletePendingAnonymousAccountSetup,
+        ]);
+        verifyNever(fixture.sync.subscribeToRealtimeUpdates);
+        verifyNever(fixture.sync.sync);
+      },
+    );
+  }
+
+  test(
+    'an old unfinished setup closes sync before a failed salt lookup',
+    () async {
+      final fixture = StagedAnonymousAccount(syncChosen: null);
+      when(fixture.auth.getStoredSalt).thenThrow(StateError('offline'));
+      await expectLater(
+        fixture.controller.resumePendingAnonymousEncryptionSetup(),
+        throwsA(isA<FailureDiagnostic>()),
+      );
+      expect(await fixture.auth.readSyncEnabledRaw(), 'false');
+      verifyInOrder([
+        () => fixture.auth.setSyncEnabled(false),
+        fixture.auth.getStoredSalt,
+      ]);
+      verifyNever(fixture.storage.deletePendingAnonymousAccountSetup);
+      verifyNever(fixture.sync.sync);
+    },
+  );
+
+  test(
+    'successful retry refreshes readiness without opening Cloud Sync',
+    () async {
+      var pending = true;
+      late final StagedAnonymousAccount fixture;
+      fixture = StagedAnonymousAccount(
+        pending: true,
+        syncChosen: false,
+        overrides: [
+          isSyncAuthenticatedProvider.overrideWithValue(true),
+          isSyncEncryptionReadyProvider.overrideWith(
+            (_) => fixture.encryption.password != null,
+          ),
+          hasSyncSaltProvider.overrideWith((_) async => !pending),
+          hasPendingSyncEncryptionIdentityProvider.overrideWith(
+            (_) async => pending,
+          ),
+        ],
+      );
+      final auth = fixture.auth;
+      final operation = fixture.operation;
+      when(auth.getStoredSalt).thenAnswer((_) async => null);
+      when(
+        () => auth.getPendingEncryptionIdentity(operation: operation),
+      ).thenAnswer(
+        (_) async => (
+          salt: fixture.salt,
+          verifierCiphertext: 'staged',
+          verifierNonce: 'nonce',
+        ),
+      );
+      var attempts = 0;
+      when(
+        () => auth.retryPendingEncryptionIdentity(operation: operation),
+      ).thenAnswer((_) async {
+        if (++attempts == 1) return 'offline';
+        pending = false;
+        return null;
+      });
+      final container = fixture.container;
+      expect(await container.read(hasSyncSaltProvider.future), isFalse);
+      expect(
+        await container.read(hasPendingSyncEncryptionIdentityProvider.future),
+        isTrue,
+      );
+      expect(container.read(isSyncReadyProvider), isFalse);
+      final resume = fixture.controller.resumePendingAnonymousEncryptionSetup;
+      await expectLater(resume(), throwsA(isA<FailureDiagnostic>()));
+      expect(container.read(isSyncReadyProvider), isFalse);
+      expect(await resume(), isTrue);
+      await container.read(hasPendingSyncEncryptionIdentityProvider.future);
+      expect(container.read(isSyncReadyProvider), isTrue);
+      expect(await container.read(hasSyncSaltProvider.future), isTrue);
+      expect(await auth.readSyncEnabledRaw(), 'false');
+      verifyNever(fixture.sync.sync);
+    },
+  );
+
+  test('an unchosen setup preserves an earlier Sync Now press', () async {
+    final fixture = StagedAnonymousAccount(syncChosen: false);
+    when(fixture.auth.readSyncEnabledRaw).thenAnswer((_) async => 'true');
+    expect(
+      await fixture.controller.resumePendingAnonymousEncryptionSetup(),
+      isTrue,
+    );
+    verifyNever(() => fixture.auth.setSyncEnabled(any()));
+    verify(fixture.sync.sync).called(1);
+  });
+
+  test('an older account without staged setup stays off at start', () async {
+    final fixture = StagedAnonymousAccount();
+    when(
+      fixture.storage.readPendingAnonymousAccountSetup,
+    ).thenAnswer((_) async => null);
+    final controller = fixture.controller;
+    expect(await controller.resumePendingAnonymousEncryptionSetup(), isFalse);
+    verifyNever(() => fixture.auth.setSyncEnabled(any()));
+    verifyNever(fixture.sync.sync);
+  });
+
+  test('setup respects an explicit device opt-out', () async {
+    final fixture = StagedAnonymousAccount();
+    when(fixture.auth.readSyncEnabledRaw).thenAnswer((_) async => 'false');
+    final controller = fixture.controller;
+    expect(await controller.resumePendingAnonymousEncryptionSetup(), isTrue);
+    verifyNever(() => fixture.auth.setSyncEnabled(any()));
+    verifyNever(fixture.sync.sync);
+  });
+
+  test(
+    'restart after encryption commit retries unfinished activation',
+    () async {
+      final first = StagedAnonymousAccount();
+      var journal = await first.storage.readPendingAnonymousAccountSetup();
+      void bindJournal(StagedAnonymousAccount fixture) {
+        when(
+          fixture.storage.readPendingAnonymousAccountSetup,
+        ).thenAnswer((_) async => journal);
+        when(fixture.storage.deletePendingAnonymousAccountSetup).thenAnswer((
+          _,
+        ) async {
+          journal = null;
+        });
+      }
+
+      bindJournal(first);
+      when(first.auth.readSyncEnabledRaw).thenThrow(StateError('interrupted'));
+      await expectLater(
+        first.controller.resumePendingAnonymousEncryptionSetup(),
+        throwsA(isA<FailureDiagnostic>()),
+      );
+      verify(first.sync.verifyPassphrase).called(1);
+      expect(await first.auth.isSyncEnabled(), isFalse);
+      final restarted = StagedAnonymousAccount();
+      bindJournal(restarted);
+      expect(
+        await restarted.controller.resumePendingAnonymousEncryptionSetup(),
+        isTrue,
+      );
+      verifyInOrder([
+        restarted.sync.verifyPassphrase,
+        () => restarted.auth.setSyncEnabled(true),
+        restarted.storage.deletePendingAnonymousAccountSetup,
+      ]);
+      verifyNever(restarted.auth.resetFailedDecryptionAttempts);
+      expect(await restarted.auth.isSyncEnabled(), isTrue);
+      expect(journal, isNull);
+    },
+  );
+
+  test('account change stops activation', () async {
+    final fixture = StagedAnonymousAccount();
+    final auth = fixture.auth;
+    final authority =
+        auth.captureAccountOperationAuthority() as TestAccountAuthority;
+    when(auth.readSyncEnabledRaw).thenAnswer((_) async {
+      authority.current = false;
+      return null;
+    });
+    await expectLater(
+      fixture.controller.resumePendingAnonymousEncryptionSetup(),
+      throwsA(isA<FailureDiagnostic>()),
+    );
+    verifyNever(() => fixture.auth.setSyncEnabled(any()));
+    verifyNever(fixture.storage.deletePendingAnonymousAccountSetup);
+    verifyNever(fixture.sync.sync);
+  });
 }

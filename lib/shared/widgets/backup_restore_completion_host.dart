@@ -113,6 +113,7 @@ class _BackupRestoreCompletionHostState
       context: context,
       barrierDismissible: false,
       builder: (dialogContext) => AlertDialog(
+        scrollable: true,
         title: Text(l10n.restoreComplete),
         content: Text(
           summary == null

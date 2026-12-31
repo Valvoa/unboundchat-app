@@ -3981,6 +3981,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRIVATE';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'With Pro, the data of this account syncs by itself: chats, projects, skills, memories, workspace files, settings, API keys and more. Images and files attached to chats need Sync Attachments too; copies kept in chat and project workspaces sync without it. Contents are encrypted on this device before upload; usage and cost records are not. If you leave this off, sync waits until you press Sync Now or sign in to this account again.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'Sync this account with Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Creating an email account makes a separate account. This anonymous account and its data remain accessible with your recovery phrase on this or another device.';
 
@@ -5939,7 +5946,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Turning off attachment sync will delete all your attachments from the cloud. Your messages will remain synced. This cannot be undone.';
+      'Turning this off deletes the images and files attached to your messages from the cloud. Everything in chat and project workspaces stays there, including copies of those attachments. While Cloud Sync is on, new workspace files and copies still upload with their contents encrypted. Your messages stay synced too. This cannot be undone.';
 
   @override
   String get deleteBackup => 'Delete Backup';
@@ -8668,6 +8675,10 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Sync Now turns on Cloud Sync for this whole account: chats, projects, skills, memories, workspace files, settings, API keys and more. Contents are encrypted on this device before upload; usage and cost records are not.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'The import is stored locally. Sync it to this account\'s encrypted cloud workspace now?';
 
@@ -9575,6 +9586,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get onboardingNoAccountRequired => 'No account required to begin.';
 
   @override
+  String get onboardingOpenSource => 'Open source. See the code or take part.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Page $current of $total';
   }
@@ -9628,6 +9642,19 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API Key';
+
+  @override
+  String get openSourceNewsBody =>
+      'This is the text the app is built from. Anyone can now see how the app works, report a problem or help improve it. Your chats are not part of it, and you don\'t need to do anything.';
+
+  @override
+  String get openSourceNewsCode => 'See the code';
+
+  @override
+  String get openSourceNewsHelp => 'How to help';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat\'s code is now public';
 
   @override
   String openSourceUrl(String url) {
@@ -13294,6 +13321,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Play audio cues for send, receive, and other actions';
 
   @override
+  String get sourceCode => 'Source code';
+
+  @override
   String get sourceLabel => 'Source';
 
   @override
@@ -13512,6 +13542,10 @@ class AppLocalizationsEn extends AppLocalizations {
   String get startupStartFresh => 'Start fresh on this device…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat can\'t open this account\'s local data.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Anything in a backup: restore it in $settings › $backup';
   }
@@ -13528,6 +13562,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Start fresh';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'The key store of this device is damaged. You will be signed out, and saved API keys have to be entered again. The old file is kept.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13715,7 +13753,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'Couldn\'t delete the synced attachments. Try again.';
 
   @override
-  String get syncAttachmentsDescription => 'Include images and files in sync';
+  String get syncAttachmentsDescription =>
+      'Sync images and files in your messages';
 
   @override
   String get syncBackToPassphrase => 'Back to passphrase';

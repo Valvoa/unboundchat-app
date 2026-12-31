@@ -29,6 +29,7 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
       );
 
       final GenerationInfo? generationInfo;
+      GenerationCostLookupOutcome? outcome;
       if (knownGenerationInfo != null) {
         generationInfo = knownGenerationInfo;
       } else {
@@ -48,7 +49,7 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
         // OpenRouter finalizes a generation's cost asynchronously after the
         // stream ends. The poll deliberately holds no partition lease so
         // account switching never waits for provider settlement.
-        generationInfo = await _pollGenerationInfo(
+        final result = await _pollGenerationInfo(
           service,
           generationId,
           originIdentity,
@@ -57,6 +58,8 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
           streamedUsage: streamedUsage,
         );
         if (!_isCostTaskActive(originIdentity, originEpoch)) return null;
+        outcome = result.outcome;
+        generationInfo = result.info;
       }
 
       _logger.event(
@@ -77,7 +80,13 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
         _logger.event(
           LogEvents.chatGenerationCostFetchDegraded,
           fields: {
-            'phase': LogValue.token('cost_unavailable'),
+            'phase': LogValue.token(
+              outcome == GenerationCostLookupOutcome.unavailable
+                  ? outcome!.phase
+                  : 'cost_unavailable',
+            ),
+            if (outcome == GenerationCostLookupOutcome.unavailable)
+              'reason': LogValue.token('streamed_cost_missing'),
             'generationId': LogValue.ref(LogRef.opaque(generationId)),
             'messageId': LogValue.ref(LogRef.rowId(messageId)),
             'hasInfo': LogValue.flag(generationInfo != null),
@@ -116,13 +125,10 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
 
   /// Poll OpenRouter's `/generation` endpoint until the cost is finalized.
   ///
-  /// Billing settles asynchronously after the stream completes, and the
-  /// lookup can report a provisional zero before it does, so this applies
-  /// [GenerationCostLookup]: only a positive lookup cost settles early; once
-  /// the bounded backoff is spent the cost streamed with the reply
-  /// ([streamedUsage]) settles; a zero settles only for a model known to be
-  /// free. Anything else stays unknown and keeps its budget hold.
-  Future<GenerationInfo?> _pollGenerationInfo(
+  /// Positive streamed usage settles immediately. Only routes supporting
+  /// metadata lookup can retry a missing bill. A lookup zero settles only
+  /// for a known-free model. Unknown costs keep their budget holds.
+  Future<GenerationCostLookupResult> _pollGenerationInfo(
     OpenRouterService service,
     String generationId,
     LocalDataIdentity originIdentity,
@@ -133,6 +139,7 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
     final servedModelId = modelId ?? 'unknown';
     var attempts = 0;
     final result = await GenerationCostLookup.poll(
+      lookupAvailable: !service.isFreeTier,
       generationId: generationId,
       lookup: (attempt) async {
         attempts = attempt;
@@ -176,6 +183,7 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
           LogEvents.chatGenerationCostPollOk,
           fields: {'generationId': LogValue.ref(LogRef.opaque(generationId))},
         );
+      case GenerationCostLookupOutcome.unavailable:
       case GenerationCostLookupOutcome.abandoned:
         break;
       case GenerationCostLookupOutcome.unresolved:
@@ -190,7 +198,7 @@ extension ChatStreamingServiceCostFetch on ChatStreamingService {
           },
         );
     }
-    return result.info;
+    return result;
   }
 
   Future<bool> _commitGenerationCost({

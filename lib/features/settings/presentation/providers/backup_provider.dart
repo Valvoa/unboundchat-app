@@ -1195,11 +1195,12 @@ class BackupEncryptionStateNotifier extends Notifier<BackupEncryptionState> {
         await storage.ensureBackupEncryptionVerifier();
         await storage.ensureBackupV2KeyMaterial();
       }
-      final isEnabled = prefs.getBool(_enabledPreferenceKey(storage)) ?? false;
+      final saved = prefs.getBool(_enabledPreferenceKey(storage));
       if (!_isCurrent(storage, token)) return;
 
       state = BackupEncryptionState(
-        isEncryptionEnabled: isEnabled && hasKey,
+        // A lost choice or key must take the missing-key path.
+        isEncryptionEnabled: saved ?? prefs.settingsLost,
         hasEncryptionKey: hasKey,
         isResolved: true,
       );

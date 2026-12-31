@@ -5,7 +5,10 @@ extension _SentryConsentLifecycle on SentryService {
   bool _consentIsCurrent(int revision) =>
       !_disposed && _consentRevision == revision && isEnabled;
 
-  Future<void> _serializeSdk(Future<void> Function() action) {
+  Future<void> _serializeSdk(
+    Future<void> Function() action, {
+    String phase = 'sdk_lifetime',
+  }) {
     final predecessor = SentryService._sdkOperations;
     final release = Completer<void>();
     SentryService._sdkOperations = release.future;
@@ -33,7 +36,7 @@ extension _SentryConsentLifecycle on SentryService {
           AppLogger.instance.event(
             LogEvents.analyticsSentryInitializationDegraded,
             fields: {
-              'phase': LogValue.token('sdk_lifetime'),
+              'phase': LogValue.token(phase),
               'errorRuntimeType': LogValue.errorType(error),
             },
           );
@@ -78,18 +81,24 @@ extension _SentryConsentLifecycle on SentryService {
     if (!identical(SentryService._liveSdkOwner, this)) return;
     _initialized = false;
     _rejectPendingCaptures('consent withdrawn');
-    try {
-      await configureSdkContext(DiagnosticContext(clearIdentity: true));
-    } finally {
-      // Scope cleanup must not prevent the native transport from closing.
-      await closeSdk();
-      // A failed native close deliberately retains the owner. New SDK
-      // initialization must retry it, never overlap unknown native lifetime.
-      if (identical(SentryService._liveSdkOwner, this)) {
-        SentryService._liveSdkOwner = null;
-      }
+    // Close retires the scope. A separate identity update can delay shutdown.
+    await closeSdk();
+    // Retain the owner on failure so the next initialization retries close.
+    if (identical(SentryService._liveSdkOwner, this)) {
+      SentryService._liveSdkOwner = null;
     }
   }
+
+  bool get _ownsCrashQueue =>
+      _diagnostics.supported && _analytics.hasAndroidCrashCache;
+
+  Future<void> _discardCrashQueue({required bool prepareForOptIn}) =>
+      _serializeSdk(() async {
+        // Retry any failed close before touching a live database.
+        await SentryService._liveSdkOwner?._closeOwnedSdk();
+        final cache = await _analytics.androidCrashCache!;
+        await discardAndroidCrashQueue(cache, prepareForOptIn: prepareForOptIn);
+      }, phase: 'crash_queue_cleanup');
 
   Future<void> _withdrawConsent({bool shared = false}) {
     _consentRevision++;

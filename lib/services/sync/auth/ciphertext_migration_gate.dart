@@ -11,6 +11,7 @@ import '../../logging/log_events.dart';
 import '../../logging/log_event.dart' show LogOutcome;
 import '../../logging/log_fields.dart';
 import '../bounded_postgrest.dart';
+import '../sync_auth_failure.dart' show SyncAuthContextChanged;
 import '../sync_auth_service.dart' show SyncCiphertextMigrationDisposition;
 import '../sync_identity_guard.dart';
 import '../sync_queue_manager.dart' show SyncRetrySchedule;
@@ -63,6 +64,7 @@ final class CiphertextMigrationGate {
   final SyncTimeouts _timeouts;
   Future<bool>? _bootstrapInFlight;
   Session? _bootstrapSession;
+  bool _useLegacyBootstrap = false;
   DateTime? _bootstrapRetryAt;
   int _bootstrapRefusals = 0;
 
@@ -117,8 +119,8 @@ final class CiphertextMigrationGate {
     return false;
   }
 
-  /// A false answer from the server. It names no cause (stale session or
-  /// migration contention), so it never becomes an upgrade or plan gate.
+  /// Readers share a generic refusal. The request owner logs the specific
+  /// reason once, without changing admission into an upgrade or plan gate.
   static const bootstrapRefused = FailureDiagnostic(
     reason: 'bootstrap_refused',
     errorCode: AppErrorCode.syncCloudBootstrapRefused,
@@ -138,6 +140,32 @@ final class CiphertextMigrationGate {
   Future<bool> bootstrapCiphertextSession() async =>
       await bootstrapRefusal() == null;
 
+  // Supabase replaces the Session and access token during refresh. Only
+  // carry admission state across tokens when both name the same sign-in.
+  static bool _sameSignIn(Session? previous, Session? current) {
+    if (identical(previous, current)) return true;
+    if (previous == null ||
+        current == null ||
+        previous.user.id != current.user.id) {
+      return false;
+    }
+    try {
+      final original = decodeJwt(
+        previous.accessToken,
+      ).payload.claims['session_id'];
+      final refreshed = decodeJwt(
+        current.accessToken,
+      ).payload.claims['session_id'];
+      return original is String && original.isNotEmpty && original == refreshed;
+    } on AuthInvalidJwtException {
+      AppLogger.instance.event(
+        LogEvents.syncAuthenticationDegraded,
+        fields: {'stage': LogValue.token('bootstrap_session_identity')},
+      );
+      return false;
+    }
+  }
+
   /// Same admission as [bootstrapCiphertextSession]; null when admitted,
   /// otherwise [bootstrapRefused] or [bootstrapRetryBackoff].
   Future<FailureDiagnostic?> bootstrapRefusal() async {
@@ -147,17 +175,18 @@ final class CiphertextMigrationGate {
     }
     final session = _supabase.auth.currentSession;
     final active = _bootstrapInFlight;
-    if (active != null && identical(session, _bootstrapSession)) {
+    final sameSignIn = _sameSignIn(_bootstrapSession, session);
+    if (active != null && sameSignIn) {
       return await active ? null : bootstrapRefused;
     }
-    if (!identical(session, _bootstrapSession)) {
+    if (!sameSignIn) {
+      _useLegacyBootstrap = false;
       _bootstrapRefusals = 0;
       _bootstrapRetryAt = null;
     }
     final retryAt = _bootstrapRetryAt;
     if (retryAt != null && _bootstrapRetrySchedule.now().isBefore(retryAt)) {
       // All cloud readers, including realtime admission, share this window.
-      // A false answer is ambiguous: never turn it into an upgrade/plan gate.
       AppLogger.instance.event(
         LogEvents.syncAuthSessionBlocked,
         fields: {
@@ -168,12 +197,12 @@ final class CiphertextMigrationGate {
       return bootstrapRetryBackoff;
     }
     _bootstrapSession = session;
-    final probe = _bootstrapCiphertextSession();
+    final probe = _bootstrapCiphertextSession(session);
     _bootstrapInFlight = probe;
     try {
       final accepted = await probe;
       if (identical(_bootstrapInFlight, probe) &&
-          identical(session, _supabase.auth.currentSession)) {
+          _sameSignIn(session, _supabase.auth.currentSession)) {
         if (accepted) {
           _bootstrapRefusals = 0;
           _bootstrapRetryAt = null;
@@ -193,23 +222,53 @@ final class CiphertextMigrationGate {
     }
   }
 
-  Future<bool> _bootstrapCiphertextSession() async {
+  static const _bootstrapReasons = {
+    'ok',
+    'no_uid',
+    'invalid_session',
+    'stale_generation',
+    'capability_missing',
+    'lease_busy',
+    'lease_future',
+    'expired_unsupported',
+  };
+
+  Future<bool> _bootstrapCiphertextSession(Session? session) async {
     // Every protected sync read waits for this coordinator, so preserve the
     // prior ten-second ceiling when the injected policy is looser.
     final budget = _policyBudget(_timeouts.write, _coordinationCeiling);
+    final clock = Stopwatch()..start();
+    const operation = 'bootstrap_ciphertext_session';
     try {
-      return await _boundedAuthWrite(
-        () => !_hasReplacementOperation()
-            ? _supabase.rpc<bool>('bootstrap_sync_ciphertext_session_v3')
-            : _bootstrapAdmittingBusyOwner(budget),
-        operationName: 'bootstrap_ciphertext_session',
+      final reason = await _boundedAuthWrite(
+        () => _requestAdmission(session, clock, budget),
+        operationName: operation,
         within: budget,
       );
+      final accepted = reason == 'ok' || reason == 'legacy_ok';
+      AppLogger.instance.event(
+        accepted
+            ? LogEvents.syncAuthSessionOk
+            : LogEvents.syncAuthSessionBlocked,
+        fields: {
+          'operation': LogValue.token(operation),
+          'operationId': LogValue.count(identityHashCode(clock)),
+          'elapsedMs': LogValue.elapsed(clock.elapsed),
+          'reason': LogValue.token(reason),
+          if (!accepted)
+            'errorCode': LogValue.errorCode(
+              AppErrorCode.syncCloudBootstrapRefused,
+            ),
+        },
+      );
+      return accepted;
     } on SocketException {
       // The bounded operation already logs the transport failure.
       throw const SyncReasonException(SyncStatusReason.networkErrorWillRetry);
     } on ClientException {
       throw const SyncReasonException(SyncStatusReason.networkErrorWillRetry);
+    } finally {
+      clock.stop();
     }
   }
 
@@ -218,15 +277,51 @@ final class CiphertextMigrationGate {
   /// and nothing was applied, so sign-in retries briefly with jitter inside
   /// the same ceiling instead of refusing the profile. Background readers keep
   /// their scheduler back-off and are not retried here.
-  Future<bool> _bootstrapAdmittingBusyOwner(Duration budget) async {
-    final clock = Stopwatch()..start();
-    for (var attempt = 0; ; attempt++) {
+  Future<String> _requestAdmission(
+    Session? session,
+    Stopwatch clock,
+    Duration budget,
+  ) async {
+    final retryBusy = _hasReplacementOperation();
+    var attempt = 0;
+    while (true) {
+      final legacy = _useLegacyBootstrap;
       try {
-        return await _supabase.rpc<bool>(
-          'bootstrap_sync_ciphertext_session_v3',
+        if (legacy) {
+          final accepted = await _supabase.rpc<bool>(
+            'bootstrap_sync_ciphertext_session_v3',
+          );
+          return accepted ? 'legacy_ok' : 'legacy_refused';
+        }
+        final code = await _supabase.rpc<Object?>(
+          'bootstrap_sync_ciphertext_session_v4',
         );
+        return code is String && _bootstrapReasons.contains(code)
+            ? code
+            : 'unknown';
       } on PostgrestException catch (error) {
-        if (error.code != '55P03' ||
+        // Only PostgREST's missing-function response confirms nothing ran.
+        // Check the deadline and sign-in before asking the SDK for v3.
+        if (!clock.isRunning || clock.elapsed >= budget) rethrow;
+        if (!legacy && error.code == 'PGRST202') {
+          _requireReplacementCurrent();
+          if (!_sameSignIn(session, _supabase.auth.currentSession) ||
+              !_sameSignIn(session, _bootstrapSession)) {
+            throw const SyncAuthContextChanged();
+          }
+          _useLegacyBootstrap = true;
+          AppLogger.instance.event(
+            LogEvents.syncAuthenticationDegraded,
+            fields: {
+              'stage': LogValue.token('bootstrap_v3_fallback'),
+              'reason': LogValue.token('missing_rpc'),
+              'operationId': LogValue.count(identityHashCode(clock)),
+            },
+          );
+          continue;
+        }
+        if (!retryBusy ||
+            error.code != '55P03' ||
             attempt + 1 >= SyncRetrySchedule.tierCount) {
           rethrow;
         }
@@ -246,7 +341,9 @@ final class CiphertextMigrationGate {
           },
         );
         await _waitForOwnerAdmissionRetry(delay);
+        if (!clock.isRunning || clock.elapsed >= budget) rethrow;
         _requireReplacementCurrent();
+        attempt++;
       }
     }
   }

@@ -4,8 +4,11 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:drift/drift.dart' hide isNotNull, isNull;
+import 'package:file_picker/file_picker.dart';
+import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:image/image.dart' as img;
 import 'package:path/path.dart' as p;
 import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
 import 'package:plugin_platform_interface/plugin_platform_interface.dart';
@@ -48,6 +51,26 @@ class _FakePathProviderPlatform extends Fake
   Future<String?> getApplicationCachePath() async => _ensure('cache');
 }
 
+class _Picker extends FilePickerPlatform {
+  _Picker(this.files);
+  final List<PlatformFile> files;
+  @override
+  Future<FilePickerResult?> pickFiles({
+    String? dialogTitle,
+    String? initialDirectory,
+    FileType type = FileType.any,
+    List<String>? allowedExtensions,
+    Function(FilePickerStatus)? onFileLoading,
+    int compressionQuality = 0,
+    bool allowMultiple = false,
+    bool withData = false,
+    bool withReadStream = false,
+    bool lockParentWindow = false,
+    bool readSequential = false,
+    bool cancelUploadOnWindowBlur = true,
+  }) async => FilePickerResult(files);
+}
+
 class _FakeFilePickerService extends FilePickerService {
   _FakeFilePickerService(this.attachments, {this.rejectedCount = 0});
 
@@ -56,6 +79,7 @@ class _FakeFilePickerService extends FilePickerService {
 
   @override
   Future<List<PickedAttachment>> pickAnyFiles({
+    bool forWorkspace = false,
     bool allowMultiple = true,
     List<String>? rejectedFiles,
     List<AttachmentRejection>? rejections,
@@ -125,6 +149,50 @@ void main() {
       ),
       AgentWorkspaceFileKind.document,
     );
+  });
+
+  test('Add files preserves workspace picture names and bytes', () async {
+    final run = await runRepository.createRun(query: 'query', title: 'title');
+    final image = img.Image(width: 3, height: 2)
+      ..setPixelRgb(1, 1, 25, 120, 240);
+    final originals = {
+      'logo.bmp': img.encodeBmp(image),
+      'reference.png': img.encodeJpg(image),
+    };
+    final files = <PlatformFile>[];
+    for (final entry in originals.entries) {
+      final file = await File(
+        p.join(tempRoot.path, entry.key),
+      ).writeAsBytes(entry.value);
+      files.add(
+        PlatformFile(
+          path: file.path,
+          name: entry.key,
+          size: entry.value.length,
+        ),
+      );
+    }
+    final previous = FilePickerPlatform.instance;
+    addTearDown(() => FilePickerPlatform.instance = previous);
+    FilePickerPlatform.instance = _Picker(files);
+    container = _container(FilePickerService());
+    final result = await container!
+        .read(agentWorkspaceFilesControllerProvider)
+        .pickAndAddFiles(run: run);
+    expect(result.addedCount, 2);
+    expect(result.rejectedCount, 0);
+    final repository = AgentWorkspaceRepository(_db);
+    final stored = await repository.getFiles(run.id);
+    expect(
+      stored.map((file) => file.fileName),
+      unorderedEquals(originals.keys),
+    );
+    for (final file in stored) {
+      expect(
+        await repository.readStoredFileBytes(runId: run.id, fileId: file.id),
+        originals[file.fileName],
+      );
+    }
   });
 
   test(

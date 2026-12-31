@@ -13,6 +13,9 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import 'app.dart';
 import 'core/storage/desktop_keyring_probe.dart';
+import 'services/storage/desktop_preferences.dart';
+import 'services/storage/desktop_store_file.dart';
+import 'services/storage/windows_secure_store.dart';
 import 'features/agent/data/providers/agent_runtime_provider.dart';
 import 'features/home/data/retired_home_preference.dart';
 import 'features/onboarding/presentation/widgets/startup_retry_boundary.dart';
@@ -35,8 +38,7 @@ import 'core/config/interaction_budgets.dart';
 import 'core/database/database_provider.dart';
 import 'core/database/database.dart';
 import 'core/errors/exceptions.dart';
-import 'core/database/database_encryption.dart'
-    show DatabaseEncryptionException;
+import 'core/database/database_encryption.dart';
 import 'core/local_data/local_data_identity.dart';
 import 'core/local_data/local_data_set_aside.dart';
 import 'core/local_data/local_data_partition_controller.dart';
@@ -131,6 +133,9 @@ typedef _StartupServices = ({
 });
 
 void _main({bool backgroundSend = false}) {
+  // Both entry points can read preferences before logger initialization.
+  if (Platform.isWindows || Platform.isLinux) DesktopPreferences.register();
+  if (Platform.isWindows) WindowsSecureStore.register();
   AppTypography.registerFontLicenses();
   // TTFM baseline: captured synchronously at process entry so init work
   // doesn't skew the fresh-install time-to-first-message metric (P111).
@@ -304,11 +309,18 @@ void _main({bool backgroundSend = false}) {
         'retired_home_preference',
         cleanupRetiredHomePreference,
       );
+      if (Platform.isWindows) {
+        await waitLoggerStep(
+          'windows_storage',
+          () => checkWindowsStoreBeforeAuth(container),
+        );
+      }
       await waitLoggerStep(
         'auth_restore',
         () => bootstrapOwnedAuthCallbacks(container, analytics),
         within: InteractionBudgets.network,
       );
+      await clearPreviousInstallPin(preferences);
       StartupRecoveryController? recoveryOwner;
       final identity = await waitLoggerStep(
         'local_data',
@@ -539,6 +551,7 @@ void _main({bool backgroundSend = false}) {
       // Resolve the lock before ChatApp can cover home with another spinner.
       // A stalled biometric/keystore read keeps this same safe retry surface.
       await startup.wait('app_lock', () => waitForStartupAppLock(container));
+      DesktopStore.startup = null;
       await startup.wait(
         'sentry',
         () => sentry.initialize(() {
@@ -822,6 +835,12 @@ void _agentTestMain() {
         'retired_home_preference',
         cleanupRetiredHomePreference,
       );
+      if (Platform.isWindows) {
+        await startup.wait(
+          'windows_storage',
+          () => checkWindowsStoreBeforeAuth(container),
+        );
+      }
       await startup.wait(
         'auth_restore',
         () => bootstrapOwnedAuthCallbacks(
@@ -830,6 +849,7 @@ void _agentTestMain() {
         ),
         within: InteractionBudgets.network,
       );
+      await clearPreviousInstallPin(preferences);
       StartupRecoveryController? recoveryOwner;
       final identity = await startup.wait(
         'local_data',
@@ -919,6 +939,7 @@ void _agentTestMain() {
       );
       await startup.wait('control_server', server.start);
       await startup.wait('app_lock', () => waitForStartupAppLock(container));
+      DesktopStore.startup = null;
 
       // 6. Run the app under the existing container — no Sentry wrap.
       runApp(
@@ -993,6 +1014,11 @@ Widget startupLoadingSurface(
                             failedAttempts: startup.attempt,
                             retryUnavailable: startup.retryUnavailable,
                             databaseFailure: failure?.error,
+                            confirmationReason: failure?.windowsRecovery == null
+                                ? null
+                                : AppLocalizations.of(
+                                    context,
+                                  )!.startupStartFreshDeviceKeys,
                             onStartFresh:
                                 container == null ||
                                     failure?.error.identity == null
@@ -1023,8 +1049,35 @@ Widget startupLoadingSurface(
 
 final _startupDatabaseFailures =
     Expando<
-      ({DatabaseEncryptionException error, LocalDataIdentity activeIdentity})
+      ({
+        DatabaseEncryptionException error,
+        LocalDataIdentity activeIdentity,
+        Future<bool> Function()? windowsRecovery,
+        bool Function() hasSession,
+      })
     >();
+
+/// Stop before auth can mistake an inaccessible session for a signed-out
+/// device. Retry always rechecks DPAPI before any database is opened.
+@visibleForTesting
+Future<void> checkWindowsStoreBeforeAuth(ProviderContainer container) async {
+  _startupDatabaseFailures[container] = null;
+  final recovery = await WindowsSecureStore().checkForRecovery();
+  if (recovery == null) return;
+  const guest = LocalDataIdentity.guest();
+  // Bind a fresh failure to this attempt. Confirmation checks its identity.
+  final error = const DatabaseEncryptionException(
+    'The device key store cannot be read',
+    reason: DatabaseEncryptionReason.missingKey,
+  ).forIdentity(guest);
+  _startupDatabaseFailures[container] = (
+    error: error,
+    activeIdentity: guest,
+    windowsRecovery: recovery,
+    hasSession: () => true, // Guest recovery runs before authentication.
+  );
+  throw error;
+}
 
 Future<bool> _setAsideStartupLocalData(
   ProviderContainer container, {
@@ -1044,15 +1097,11 @@ Future<bool> _setAsideStartupLocalData(
     final identity = reason == null
         ? pendingIdentity ?? activeIdentity
         : expectedFailure?.identity;
+    final initial = _startupDatabaseFailures[container];
     if (reason != null &&
-        (identity == null ||
-            activeIdentity != expectedActiveIdentity ||
-            _startupDatabaseFailures[container]?.activeIdentity !=
-                expectedActiveIdentity ||
-            !identical(
-              _startupDatabaseFailures[container]?.error,
-              expectedFailure,
-            ))) {
+        (activeIdentity != expectedActiveIdentity ||
+            initial?.activeIdentity != expectedActiveIdentity ||
+            !identical(initial?.error, expectedFailure))) {
       throw StateError('Startup failure authority changed');
     }
     if (identity == null) {
@@ -1063,27 +1112,63 @@ Future<bool> _setAsideStartupLocalData(
       return true;
     }
     final package = await PackageInfo.fromPlatform();
+    final windowsRecovery = initial?.windowsRecovery;
+    if (windowsRecovery != null && reason != null) {
+      final plain = await DatabaseEncryptionManager.hasPlaintextHeader(file);
+      final current = _startupDatabaseFailures[container];
+      if (plain ||
+          container.exists(databaseProvider) ||
+          !identical(current?.error, expectedFailure)) {
+        throw StateError('Windows startup recovery unavailable');
+      }
+      try {
+        if (!await windowsRecovery()) return true;
+      } on DesktopStoreFailure catch (failure) {
+        // The store logged this refusal. Recheck on the Retry-only path
+        // instead of keeping a stale Start fresh action on screen.
+        if (failure.reason == 'dpapi_refused') return true;
+        rethrow;
+      }
+      serviceStarted = true;
+      await LocalDataSetAside().run(
+        database: file,
+        identity: identity,
+        reason: reason,
+        appVersion: '${package.version}+${package.buildNumber}',
+      );
+      return true;
+    }
+    void checkAuthority() {
+      final failed = _startupDatabaseFailures[container];
+      if (!(isCurrent?.call() ?? true) ||
+          container.read(localDataIdentityProvider) != activeIdentity ||
+          (reason != null &&
+              (!identical(failed?.error, expectedFailure) ||
+                  failed?.hasSession() != true))) {
+        throw StateError('Startup set-aside authority changed');
+      }
+    }
+
     serviceStarted = true;
     await LocalDataSetAside().run(
       database: file,
       identity: identity,
       reason: reason,
       appVersion: '${package.version}+${package.buildNumber}',
+      checkAuthority: checkAuthority,
       withClosedPartition: (preserve) async {
+        // Rebuilding an unopened account would hide the lost-key prompt.
+        if (reason == null &&
+            identity.isAuthenticated &&
+            !container.exists(databaseProvider)) {
+          await preserve();
+          return;
+        }
         final result = await container
             .read(localDataPartitionControllerProvider.notifier)
             .replaceActiveDatabase(
               install: () async {
-                if (!(isCurrent?.call() ?? true) ||
-                    container.read(localDataIdentityProvider) !=
-                        activeIdentity ||
-                    (reason != null &&
-                        !identical(
-                          _startupDatabaseFailures[container]?.error,
-                          expectedFailure,
-                        ))) {
-                  throw StateError('Startup set-aside authority changed');
-                }
+                checkAuthority();
                 await preserve();
               },
               canResumePreviousDatabase: (_) => false,
@@ -1370,6 +1455,11 @@ Future<LocalDataIdentity> initializeStartupLocalDataIdentity(
     _startupDatabaseFailures[container] = (
       error: error,
       activeIdentity: container.read(localDataIdentityProvider),
+      windowsRecovery: null,
+      hasSession: () =>
+          error.identity?.isGuest == true ||
+          (error.identity?.isAuthenticated == true &&
+              client?.auth.currentUser?.id == error.identity?.userId),
     );
     if (container.exists(databaseProvider)) {
       try {

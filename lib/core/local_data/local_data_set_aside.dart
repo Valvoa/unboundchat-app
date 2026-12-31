@@ -18,7 +18,7 @@ bool isLostDatabaseKeyReason(String? reason) =>
 
 /// Preserves one unreadable database generation. The caller must hold the
 /// partition controller's closed-admission ownership with its database closed.
-/// The durable plan precedes all moves; startup resumes it before any DB read.
+/// Startup resolves an interrupted move before any database read.
 final class LocalDataSetAside {
   LocalDataSetAside({
     DatabaseEncryptionManager? encryption,
@@ -33,6 +33,13 @@ final class LocalDataSetAside {
   /// Fault injection at each persisted transition, including key escrow steps.
   final Future<void> Function(String step)? afterStep;
 
+  /// Recheck after closing the failed account. A refused read propagates
+  /// and a returned key lets the normal open recover without moving anything.
+  Future<bool> keyStillMissing(
+    File database,
+    LocalDataIdentity identity,
+  ) async => await _encryption.readKey(identity, file: database) == null;
+
   static File _planFile(File database) =>
       File('${database.path}.set-aside.json');
 
@@ -45,6 +52,7 @@ final class LocalDataSetAside {
     required LocalDataIdentity identity,
     required String appVersion,
     String? reason,
+    void Function()? checkAuthority,
     Future<void> Function(Future<void> Function() preserve)?
     withClosedPartition,
   }) async {
@@ -67,9 +75,13 @@ final class LocalDataSetAside {
     );
     try {
       Future<void> preserve() async {
+        if (await DatabaseEncryptionManager.hasPlaintextHeader(database)) {
+          throw StateError('Refusing to set aside a plaintext database');
+        }
         final planFile = _planFile(database);
         late Map<String, dynamic> plan;
-        if (await planFile.exists()) {
+        final resuming = await planFile.exists();
+        if (resuming) {
           plan = (jsonDecode(await planFile.readAsString()) as Map)
               .cast<String, dynamic>();
         } else {
@@ -116,7 +128,11 @@ final class LocalDataSetAside {
           final temporary = File('${planFile.path}.$timestamp');
           await temporary.writeAsString(jsonEncode(plan), flush: true);
           await afterStep?.call('plan_written');
-          await renameSetAsideFile(temporary, planFile);
+          await renameSetAsideFile(
+            temporary,
+            planFile,
+            checkAuthority: checkAuthority,
+          );
           await afterStep?.call('plan_published');
           syncSetAsideDirectory(database.parent);
           await afterStep?.call('plan_synced');
@@ -133,11 +149,29 @@ final class LocalDataSetAside {
           p.join(database.parent.path, 'set-aside', timestamp),
         );
         final files = (plan['files'] as List).cast<Map<String, dynamic>>();
+        // Moves are strictly ordered. Only a published first destination
+        // authorizes finishing an interrupted account generation.
+        if (resuming && identity.isAuthenticated) {
+          final first = files.firstOrNull?['name'] as String?;
+          if (first != null &&
+              !artifactNames(p.basename(database.path)).contains(first)) {
+            throw const FormatException('Invalid set-aside file');
+          }
+          if (first == null ||
+              !await File(p.join(directory.path, first)).exists()) {
+            if (!await database.exists()) {
+              throw StateError('Set-aside source and destination unavailable');
+            }
+            await planFile.delete();
+            syncSetAsideDirectory(database.parent);
+            return;
+          }
+        }
         for (final entry in files) {
           final name = entry['name'] as String;
           final bytes = entry['bytes'] as int;
           // Plans contain only fixed, partition-owned names, never arbitrary paths.
-          if (!_artifactNames(p.basename(database.path)).contains(name) ||
+          if (!artifactNames(p.basename(database.path)).contains(name) ||
               bytes < 0) {
             throw const FormatException('Invalid set-aside file');
           }
@@ -160,7 +194,11 @@ final class LocalDataSetAside {
             } finally {
               await handle.close();
             }
-            await renameSetAsideFile(source, destination);
+            await renameSetAsideFile(
+              source,
+              destination,
+              checkAuthority: filesMoved == 0 ? checkAuthority : null,
+            );
             filesMoved++;
             totalBytes += bytes;
             await afterStep?.call('file_moved_$name');
@@ -212,7 +250,8 @@ final class LocalDataSetAside {
     }
   }
 
-  static Set<String> _artifactNames(String database) => {
+  /// Exact basenames allowed in a partition's set-aside plan.
+  static Set<String> artifactNames(String database) => {
     for (final suffix in const [
       '',
       '.encryption-staging',

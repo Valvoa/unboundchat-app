@@ -393,6 +393,8 @@ class NetworkShareCredentials {
 
 /// Information about a backup stored in the cloud
 class CloudBackupInfo {
+  /// False when the provider supplied no usable date and the UI has a fallback.
+  final bool creationTimeKnown;
   final String id;
   final String fileName;
   final DateTime createdAt;
@@ -402,6 +404,7 @@ class CloudBackupInfo {
   final String? appVersion;
 
   const CloudBackupInfo({
+    this.creationTimeKnown = true,
     required this.id,
     required this.fileName,
     required this.createdAt,

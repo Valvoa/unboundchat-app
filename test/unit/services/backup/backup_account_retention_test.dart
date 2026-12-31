@@ -1,5 +1,7 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -15,6 +17,8 @@ import 'package:unboundchat/services/backup/cloud_providers/google_drive_provide
 import 'package:unboundchat/services/backup/cloud_providers/network_share_provider.dart';
 import 'package:unboundchat/services/backup/cloud_providers/s3_backup_provider.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
+
+import '../../../helpers/backup_retention_paths.dart';
 
 class _Service extends Mock implements BackupService {}
 
@@ -37,6 +41,7 @@ class _Drive extends GoogleDriveProvider {
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
+  setUp(useEmptyBackupPartition);
   final account = LocalDataIdentity.authenticated('retention-a');
   final other = LocalDataIdentity.authenticated('retention-b');
   setUp(
@@ -84,7 +89,57 @@ void main() {
         ),
       );
     }
+    rows.add(
+      CloudBackupInfo(
+        id: 'renamed',
+        fileName: rows
+            .lastWhere((row) => row.id == '${account.safeLabel}-0')
+            .fileName
+            .replaceFirst('.unboundbackup', ' (copy).unboundbackup'),
+        createdAt: DateTime.utc(2026),
+        fileSize: 1,
+      ),
+    );
     return rows;
+  }
+
+  for (final identity in [account, const LocalDataIdentity.guest()]) {
+    test(
+      'shared folder retains only own quota for ${identity.safeLabel}',
+      () async {
+        final root = await Directory.systemTemp.createTemp('shared-backups-');
+        addTearDown(() => root.delete(recursive: true));
+        final service = BackupFileService(identity: identity);
+        final rows = await listing();
+        // Earlier v2 names had the same ownership marker without a random suffix.
+        final marker = await BackupFileService.getOrCreateOwnershipMarker(
+          identity: identity,
+        );
+        final older = await service.saveBackupFile(
+          Uint8List(1),
+          'unboundchat_backup_${marker}_20260101_120000.unboundbackup',
+          customPath: root.path,
+        );
+        await older.setLastModified(DateTime.utc(2026));
+        final kept = <String>[];
+        for (final row in rows) {
+          final file = await service.saveBackupFile(
+            Uint8List(1),
+            row.fileName,
+            customPath: root.path,
+          );
+          await file.setLastModified(row.createdAt);
+          if (![
+            for (var i = 3; i < 8; i++) '${identity.safeLabel}-$i',
+          ].contains(row.id)) {
+            kept.add(row.fileName);
+          }
+        }
+        await service.cleanupOldBackups(3, customPath: root.path);
+        final visible = await service.listLocalBackups(customPath: root.path);
+        expect(visible.map((row) => row.fileName), unorderedEquals(kept));
+      },
+    );
   }
 
   final expected = [for (var i = 3; i < 8; i++) '${account.safeLabel}-$i'];
@@ -127,7 +182,7 @@ void main() {
         await cleanup;
         expect(deleted, expected);
         expect(lines.join(), contains('mode=installation_account_v2'));
-        expect(lines.join(), contains('ownedCount=8 protectedCount=19'));
+        expect(lines.join(), contains('ownedCount=8 protectedCount=20'));
         expect(lines.join(), isNot(contains(account.namespace!)));
       },
     );

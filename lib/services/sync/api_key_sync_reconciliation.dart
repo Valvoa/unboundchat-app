@@ -2,6 +2,7 @@
 part of 'api_key_sync_service.dart';
 
 const _baselineKey = 'api_key_sync_agreement_v1';
+const _witnessKey = 'synced_keys_witness_v1';
 final _reconciliationQueues = <String?, Future<void>>{};
 
 String _fingerprint(Map<String, String> keys) {
@@ -79,6 +80,9 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
         return ApiKeyPushResult.failed;
       }
       final scope = jsonEncode([owner, generation, profile['encryption_salt']]);
+      final witness = sha256.convert(utf8.encode(scope)).toString();
+      final witnessed =
+          rawBaseline != null && await _storage.read(_witnessKey) == witness;
       final ciphertext = profile['encrypted_api_keys'];
       final nonce = profile['api_keys_nonce'];
       if ((ciphertext == null) != (nonce == null)) {
@@ -139,12 +143,15 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
         return ApiKeyPushResult.conflict;
       }
 
-      if (_fingerprint(await _storage.exportAllApiKeys()) != localHash) {
+      if (localHash != remoteHash &&
+          _fingerprint(await _storage.exportAllApiKeys()) != localHash) {
         return await conflict();
       }
 
       var importRemote = false;
       var pushLocal = false;
+      var agreed = local;
+      var merging = false;
       if (reviewed != null) {
         if (reviewed._binding != binding) return await conflict();
         importRemote = choice == ApiKeyConflictChoice.remote;
@@ -173,15 +180,20 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
           baseline = decoded;
         }
         if (localHash != remoteHash) {
-          if (baseline == null) {
-            if (hasLegacyHistory) return await conflict();
-            if (local.isEmpty && remote.isNotEmpty) {
-              importRemote = true;
-            } else if (remote.isEmpty && revision == 0 && local.isNotEmpty) {
-              pushLocal = true;
-            } else {
+          if (!witnessed && local.isEmpty) {
+            importRemote = true;
+          } else if (baseline == null) {
+            if (hasLegacyHistory || remote.isNotEmpty || revision != 0) {
               return await conflict();
             }
+            pushLocal = true;
+          } else if (!witnessed && remoteHash == baseline['hash']) {
+            // Before enrollment, restoring a deleted key once is safer than
+            // dropping a missing provider everywhere. Keep local replacements.
+            agreed = {...remote, ...local};
+            importRemote = _fingerprint(agreed) == remoteHash;
+            pushLocal = !importRemote;
+            merging = pushLocal && agreed.length > local.length;
           } else {
             final localChanged = localHash != baseline['hash'];
             final remoteChanged = remoteHash != baseline['hash'];
@@ -192,23 +204,22 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
           }
         }
       }
-      // Every transition needs a durable unfinished marker before either
-      // store changes. An old agreement cannot safely describe a partial commit.
-      if ((importRemote || pushLocal) &&
+      // Only a key transfer can partially commit. Equal sets keep their old
+      // agreement so interrupted enrollment retries without a conflict.
+      if (localHash != remoteHash &&
           !(pushLocal && (pullOnly || !_canWrite()))) {
         await savePending();
       }
       var agreedRevision = revision;
-      var agreed = local;
       var result = ApiKeyPushResult.unchanged;
       if (pushLocal && localHash != remoteHash) {
         if (pullOnly) return _blocked('pull_only');
         if (!_canWrite()) return _blocked('write_denied');
         final next = revision + 1;
-        final encrypted = local.isEmpty
+        final encrypted = agreed.isEmpty
             ? null
             : await _encryption.encryptApiKeys(
-                local,
+                agreed,
                 context: SyncCiphertextContext(
                   ownerUserId: owner,
                   recordType: 'user_sync_profiles.encrypted_api_keys',
@@ -267,7 +278,21 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
           _ownershipGuard.requireOwnedAuthenticatedPartition();
           // Storage is already replaced. Refresh consumers even if recording
           // agreement fails, since old clients must not keep using removed keys.
-          if (result == ApiKeyPushResult.pulled) _onImported?.call();
+          if (result == ApiKeyPushResult.pulled || merging) _onImported?.call();
+          // Enroll under the key lock. A missing marker can retry next pass
+          // without leaving a completed transfer pending.
+          try {
+            if (!witnessed) await _storage.write(_witnessKey, witness);
+            if (await _storage.read(_witnessKey) != witness) {
+              throw StateError('API-key agreement witness missing');
+            }
+          } catch (_) {
+            AppLogger.instance.event(
+              LogEvents.syncMetadataReconcileDegraded,
+              fields: {'entityType': LogValue.token('api_key_witness')},
+            );
+          }
+          _ownershipGuard.requireOwnedAuthenticatedPartition();
           final saved = await preferences.setString(
             _baselineKey,
             jsonEncode({
@@ -280,7 +305,7 @@ extension _ApiKeyReconciliation on ApiKeySyncService {
           if (!saved) throw StateError('API-key agreement persistence failed');
         },
       );
-      if (!matched) return await conflict();
+      if (!matched) return localHash == remoteHash ? result : await conflict();
       _publish(null);
       return result;
       // log-hygiene: ignore timeout is reported by boundedRemoteCall

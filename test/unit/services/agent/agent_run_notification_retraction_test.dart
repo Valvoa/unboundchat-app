@@ -7,6 +7,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:unboundchat/core/config/interaction_budgets.dart';
 import 'package:unboundchat/core/database/database.dart';
 import 'package:unboundchat/core/database/tables.dart';
 import 'package:unboundchat/features/agent/domain/agent_external_action_draft.dart';
@@ -14,6 +15,8 @@ import 'package:unboundchat/services/agent/agent_orchestrator_models.dart';
 import 'package:unboundchat/services/agent/agent_run_notification_ids.dart';
 import 'package:unboundchat/services/agent/agent_run_notification_service.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
+
+import '../../../helpers/controlled_deadline_clock.dart';
 
 /// N19 (phone check 1.5.157): a "Needs your input" posted while the app was
 /// in the background stayed in the shade after the approval was answered in
@@ -283,90 +286,110 @@ void main() {
   });
 
   test('failed withdrawal retries without another database emission', () async {
-    final logs = <String>[];
-    AppLogger.instance.installSessionSink(logs.add);
-    addTearDown(AppLogger.instance.clearSessionSink);
-    final h = _Harness();
-    addTearDown(h.dispose);
-    await h.start([_run(AgentRunStatus.running)]);
-    await h.emit([_run(AgentRunStatus.running, waiting: true)]);
-    h.cancelFails = true;
-    h.foreground = true;
-    await h.emit([_run(AgentRunStatus.running)]);
-    expect(
-      logs.any((line) => line.contains('run_notification_cleanup.degraded')),
-      isTrue,
-    );
-    h.cancelFails = false;
-    expect(h.events.where((event) => event.startsWith('cancel:')), isEmpty);
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
-    await h.service.flushPendingNotifications();
-    expect(h.events.last, 'cancel:$attention1');
-    expect(
-      logs.any((line) => line.contains('run_notification_retract.ok')),
-      isTrue,
-    );
-    await Future<void>.delayed(const Duration(seconds: 2));
-    expect(
-      h.events.where((event) => event.startsWith('cancel:')),
-      hasLength(1),
-    );
-    await h.dispose();
-  });
-
-  test(
-    'failed withdrawal is superseded by a newer request in its slot',
-    () async {
+    final clock = ControlledDeadlineClock();
+    await clock.run(() async {
+      final logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
       final h = _Harness();
       addTearDown(h.dispose);
       await h.start([_run(AgentRunStatus.running)]);
       await h.emit([_run(AgentRunStatus.running, waiting: true)]);
       h.cancelFails = true;
+      h.foreground = true;
       await h.emit([_run(AgentRunStatus.running)]);
-      await h.emit([_run(AgentRunStatus.running, waiting: true)]);
+      expect(
+        logs.any((line) => line.contains('run_notification_cleanup.degraded')),
+        isTrue,
+      );
       h.cancelFails = false;
-      await Future<void>.delayed(const Duration(seconds: 2));
+      expect(h.events.where((event) => event.startsWith('cancel:')), isEmpty);
+      clock.elapse(const Duration(milliseconds: 999));
       await h.service.flushPendingNotifications();
-      expect(h.events, [
-        'post:Needs your input:chat:7:70',
-        'post:Needs your input:chat:7:70',
-      ]);
+      expect(h.events.where((event) => event.startsWith('cancel:')), isEmpty);
+      clock.elapse(const Duration(milliseconds: 1));
+      await h.service.flushPendingNotifications();
+      expect(h.events.last, 'cancel:$attention1');
+      expect(
+        logs.any((line) => line.contains('run_notification_retract.ok')),
+        isTrue,
+      );
+      // Keep observing through 3.2 s, including the next backoff boundary.
+      clock.elapse(const Duration(milliseconds: 2200));
+      await h.service.flushPendingNotifications();
+      expect(
+        h.events.where((event) => event.startsWith('cancel:')),
+        hasLength(1),
+      );
       await h.dispose();
+    });
+  });
+
+  test(
+    'failed withdrawal is superseded by a newer request in its slot',
+    () async {
+      final clock = ControlledDeadlineClock();
+      await clock.run(() async {
+        final h = _Harness();
+        addTearDown(h.dispose);
+        await h.start([_run(AgentRunStatus.running)]);
+        await h.emit([_run(AgentRunStatus.running, waiting: true)]);
+        h.cancelFails = true;
+        await h.emit([_run(AgentRunStatus.running)]);
+        await h.emit([_run(AgentRunStatus.running, waiting: true)]);
+        h.cancelFails = false;
+        clock.elapse(const Duration(seconds: 2));
+        await h.service.flushPendingNotifications();
+        expect(h.events, [
+          'post:Needs your input:chat:7:70',
+          'post:Needs your input:chat:7:70',
+        ]);
+        await h.dispose();
+      });
     },
   );
 
   test('timed-out withdrawal settles before the slot is reused', () async {
-    final logs = <String>[];
-    AppLogger.instance.installSessionSink(logs.add);
-    addTearDown(AppLogger.instance.clearSessionSink);
-    final h = _Harness();
-    addTearDown(h.dispose);
-    await h.start([_run(AgentRunStatus.running)]);
-    await h.emit([_run(AgentRunStatus.running, waiting: true)]);
-    final cancel = Completer<void>();
-    h.cancelSettlement = cancel.future;
-    final withdrawing = h.emit([_run(AgentRunStatus.running)]);
-    await Future<void>.delayed(Duration.zero);
-    await Future<void>.delayed(const Duration(seconds: 7));
-    await withdrawing;
-    expect(
-      logs.any((line) => line.contains('bounded_operation.timed_out')),
-      isTrue,
-    );
-    await h.emit([_run(AgentRunStatus.running, waiting: true)]);
-    expect(h.events, ['post:Needs your input:chat:7:70']);
-    cancel.complete();
-    await Future<void>.delayed(Duration.zero);
-    await Future<void>.delayed(const Duration(milliseconds: 1200));
-    await h.service.flushPendingNotifications();
-    expect(h.events, [
-      'post:Needs your input:chat:7:70',
-      'cancel:$attention1',
-      'post:Needs your input:chat:7:70',
-    ]);
-    await Future<void>.delayed(const Duration(seconds: 2));
-    expect(h.events, hasLength(3));
-    await h.dispose();
+    final clock = ControlledDeadlineClock();
+    await clock.run(() async {
+      final logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      final h = _Harness();
+      addTearDown(h.dispose);
+      await h.start([_run(AgentRunStatus.running)]);
+      await h.emit([_run(AgentRunStatus.running, waiting: true)]);
+      final cancel = Completer<void>();
+      h.cancelSettlement = cancel.future;
+      final withdrawing = h.emit([_run(AgentRunStatus.running)]);
+      await Future<void>.delayed(Duration.zero);
+      clock.elapse(InteractionBudgets.storage);
+      await withdrawing;
+      expect(
+        logs.any((line) => line.contains('bounded_operation.timed_out')),
+        isTrue,
+      );
+      await h.emit([_run(AgentRunStatus.running, waiting: true)]);
+      expect(h.events, ['post:Needs your input:chat:7:70']);
+      // The first retry still finds the cancellation in flight.
+      clock.elapse(const Duration(seconds: 1));
+      await h.service.flushPendingNotifications();
+      expect(h.events, ['post:Needs your input:chat:7:70']);
+      cancel.complete();
+      await Future<void>.delayed(Duration.zero);
+      // The next retry uses the two-second backoff.
+      clock.elapse(const Duration(seconds: 2));
+      await h.service.flushPendingNotifications();
+      expect(h.events, [
+        'post:Needs your input:chat:7:70',
+        'cancel:$attention1',
+        'post:Needs your input:chat:7:70',
+      ]);
+      clock.elapse(const Duration(seconds: 2));
+      await h.service.flushPendingNotifications();
+      expect(h.events, hasLength(3));
+      await h.dispose();
+    });
   });
 
   test('withdrawals log only a reason and a count', () async {

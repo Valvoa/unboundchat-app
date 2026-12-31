@@ -28,6 +28,8 @@ import '../../../../shared/utils/app_overlays.dart';
 import '../../../../shared/widgets/app_canvas.dart';
 import '../../../../shared/widgets/open_rail/animated_ub_logo.dart';
 import '../../../../shared/widgets/retained_route_semantics.dart';
+import '../../../../shared/providers/open_source_news_provider.dart';
+import '../../../../shared/widgets/open_source_news_card.dart';
 import '../../../../shared/widgets/upgrade_nudge_banner.dart';
 import '../../../../shared/widgets/open_rail/kit/list_stagger.dart';
 import '../../../../shared/widgets/sync_locked_banner.dart';
@@ -383,6 +385,7 @@ class _ConversationsListScreenState
         .toSet();
     _rowWidgets.removeWhere((id, _) => !currentIds.contains(id));
     final syncLocked = ref.watch(syncUnlockStateProvider).isUnlockRequired;
+    final news = ref.watch(openSourceNewsProvider).value;
 
     return Listener(
       onPointerSignal: (event) {
@@ -447,7 +450,18 @@ class _ConversationsListScreenState
                         showSyncUnlockPrompt(context: context, ref: ref),
                       ),
                     )
-                  : const UpgradeNudgeBanner(),
+                  : news == OpenSourceNewsCardState.shown
+                  ? const OpenSourceNewsCard(
+                      margin: EdgeInsets.fromLTRB(
+                        AppSpacing.l,
+                        AppSpacing.s,
+                        AppSpacing.l,
+                        AppSpacing.xs,
+                      ),
+                    )
+                  : news == OpenSourceNewsCardState.absent
+                  ? const UpgradeNudgeBanner()
+                  : const SizedBox.shrink(),
             ),
             SliverToBoxAdapter(
               child: Padding(

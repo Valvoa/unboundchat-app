@@ -54,9 +54,12 @@ import 'package:unboundchat/services/sync/sync_queue_manager.dart';
 import '../../../helpers/deployment_fixtures.dart';
 import '../../../helpers/fake_supabase_adapter.dart';
 import '../../../helpers/fake_sync_server.dart';
-import '../../../helpers/mock_services.dart' show MockSyncAuthService;
+import '../../../helpers/mock_services.dart'
+    show MockSyncAuthService, MockSyncService;
+import '../../../helpers/sync_switch_on.dart';
 import '../../../helpers/production_v34_database_fixture.dart';
-import '../../../helpers/sync_fixtures.dart' show initTestEncryption;
+import '../../../helpers/sync_fixtures.dart'
+    show createTestEncryptionService, initTestEncryption;
 import '../../../helpers/test_database.dart';
 import '../../../helpers/test_data_builders.dart';
 
@@ -436,6 +439,38 @@ void main() {
         .setMockMethodCallHandler(channel, null);
     if (await root.exists()) await root.delete(recursive: true);
   });
+
+  for (final imported in [false, true]) {
+    test(
+      'lost settings block upload until import check, imported $imported',
+      () async {
+        SharedPreferences.setMockInitialValues({
+          'desktop_settings_lost_v1': true,
+        });
+        final database = await _openDatabase(targetFile, targetIdentity);
+        addTearDown(database.close);
+        if (imported) {
+          await database.customStatement(
+            "INSERT INTO sync_state (entity_type, sync_enabled) VALUES ('__legacy_guest_import_v1__', 0)",
+          );
+        }
+        final gate = SharedPreferencesLocalDataSyncConfirmationPersistence();
+        expect(await gate.isRequired(targetIdentity), isTrue);
+        expect(await gate.isRequired(const LocalDataIdentity.guest()), isFalse);
+        final service = buildService(database);
+        await service.detect();
+        expect(await gate.isRequired(targetIdentity), imported);
+        if (imported) {
+          expect((await service.confirmSync()).confirmed, isTrue);
+          expect(await gate.isRequired(targetIdentity), isFalse);
+        }
+        expect(
+          await gate.isRequired(LocalDataIdentity.authenticated('second')),
+          isTrue,
+        );
+      },
+    );
+  }
 
   for (final childLink in [false, true]) {
     test(
@@ -4866,8 +4901,6 @@ void main() {
       (await service.importGuestWorkspace()).outcome,
       LegacyGuestImportOutcome.importedAwaitingSyncConfirmation,
     );
-    final encryption = await readyEncryption();
-
     final imported = await _openDatabase(targetFile, targetIdentity);
     addTearDown(imported.close);
     await editBeforeConfirming?.call(imported);
@@ -4875,6 +4908,7 @@ void main() {
     final confirmation = await buildService(imported).confirmSync();
     expect(confirmation.confirmed, isTrue);
     expect(confirmation.enqueuedCount, 6 - edited.length);
+    final encryption = await readyEncryption();
 
     final server = FakeSyncServer.entitled();
     final adapter = FakeSupabaseAdapter(
@@ -5013,6 +5047,7 @@ void main() {
       () => auth.getPendingEncryptionIdentity(operation: operation),
     ).thenAnswer((_) async => null);
     when(auth.isArgon2idSyncWriteEnabled).thenAnswer((_) async => false);
+    late EncryptedSyncData verifier;
     when(
       () => auth.storeEncryptionIdentity(
         operation: operation,
@@ -5020,11 +5055,18 @@ void main() {
         verifierCiphertext: any(named: 'verifierCiphertext'),
         verifierNonce: any(named: 'verifierNonce'),
       ),
-    ).thenAnswer((_) async => null);
+    ).thenAnswer((call) async {
+      verifier = EncryptedSyncData(
+        encryptedContent: call.namedArguments[#verifierCiphertext] as String,
+        nonce: call.namedArguments[#verifierNonce] as String,
+      );
+      return null;
+    });
     final storage = secureStorage(targetIdentity);
     when(() => operation.checkKeyWrite(storage)).thenAnswer((_) async {});
     final container = ProviderContainer(
       overrides: [
+        ...activationOverrides(auth, MockSyncService()),
         syncAuthProvider.overrideWithValue(auth),
         secureStorageProvider.overrideWithValue(storage),
         syncEncryptionProvider.overrideWith(
@@ -5037,11 +5079,17 @@ void main() {
     );
     addTearDown(container.dispose);
     final controller = container.read(settingsSyncControllerProvider);
+    final password = List.filled(12, 'word').join(' ');
     await controller.stagePendingAnonymousEncryptionSetup(
       email: email,
-      password: List.filled(12, 'word').join(' '),
+      password: password,
       salt: salt,
+      syncChosen: false,
     );
+    final setup = jsonDecode(
+      (await storage.readPendingAnonymousAccountSetup())!,
+    );
+    expect(setup['syncChosen'], isFalse);
 
     await expectImportReachesCloud(
       auth,
@@ -5050,6 +5098,27 @@ void main() {
           await controller.resumePendingAnonymousEncryptionSetup(),
           isTrue,
         );
+        expect(await auth.readSyncEnabledRaw(), 'false');
+        final secondDevice = createTestEncryptionService();
+        await secondDevice.stageCandidateWithPassphrase(password, salt);
+        expect(
+          await secondDevice.tryDecryptVerifier(
+            verifier,
+            context: SyncCiphertextContext(
+              ownerUserId: auth.userId!,
+              recordType: 'user_sync_profiles.verifier_ciphertext',
+              recordId: auth.userId!,
+              revision: 0,
+            ),
+          ),
+          isTrue,
+        );
+        await container
+            .read(syncUnlockControllerProvider)
+            .completeVerifiedUnlock(
+              startBackgroundSync: false,
+              resetFailedAttempts: false,
+            );
         return container.read(syncEncryptionProvider.notifier);
       },
     );

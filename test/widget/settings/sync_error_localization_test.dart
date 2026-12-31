@@ -23,6 +23,8 @@ import 'package:unboundchat/services/sync/sync_queue_manager.dart'
 import 'package:unboundchat/services/sync/sync_types.dart'
     show SyncQuarantinedRow, SyncResult;
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/mock_services.dart' show MockSyncService;
 import '../../helpers/open_rail_golden_harness.dart';
 import '../../helpers/settings_account_authority.dart';
@@ -35,6 +37,7 @@ class _MockSettingsSyncController extends Mock
     implements SettingsSyncController {}
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   setUp(initTestPreferences);
 
   group('status surfaces', () {
@@ -249,6 +252,7 @@ void main() {
 
       await tester.tap(find.text('Sync Attachments'));
       await tester.pump();
+      await expectDialogScroll(tester);
       await tester.tap(find.widgetWithText(FilledButton, 'Delete'));
       await tester.pump();
 
@@ -340,6 +344,7 @@ void main() {
           )
           .onSelected!(SettingsConflictResolution.keepLocal);
       await tester.pumpAndSettle();
+      await expectDialogScroll(tester, keyboard: 280);
       await tester.tap(find.text('Resolve'));
       await tester.pump();
 

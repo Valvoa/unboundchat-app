@@ -8,6 +8,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unboundchat/app.dart';
 import 'package:unboundchat/main.dart' as startup;
 import 'package:unboundchat/shared/widgets/first_frame.dart';
 import 'package:unboundchat/services/security/app_lock_service.dart';
@@ -154,13 +155,99 @@ void main() {
     });
   }
 
+  void mockDeviceAuthentication(WidgetTester tester) {
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/local_auth'),
+      (call) async =>
+          call.method == 'getAvailableBiometrics' ? <String>[] : false,
+    );
+  }
+
+  testWidgets(
+    'unavailable device lock storage keeps startup covered until Retry',
+    (tester) async {
+      mockDeviceAuthentication(tester);
+      tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+      const privacy = MethodChannel('test/app_lock_snapshot_privacy');
+      final messenger = tester.binding.defaultBinaryMessenger;
+      messenger.setMockMethodCallHandler(privacy, (_) async => null);
+      final read = Completer<void>();
+      var unavailable = true;
+      const channel = MethodChannel(
+        'plugins.it_nomads.com/flutter_secure_storage',
+      );
+      messenger.setMockMethodCallHandler(channel, (_) async {
+        await read.future;
+        if (unavailable) throw PlatformException(code: 'unavailable');
+        return null;
+      });
+      final process = ProviderContainer(
+        overrides: [
+          appLockServiceProvider.overrideWith(
+            () => AppLockService(snapshotPrivacyChannel: privacy),
+          ),
+        ],
+      );
+      addTearDown(process.dispose);
+      final owner = StartupWaitController();
+      addTearDown(owner.dispose);
+      var enteredHome = false;
+      final completion = owner
+          .wait('app_lock', () => waitForStartupAppLock(process))
+          .then((_) => enteredHome = true);
+      await tester.pumpWidget(
+        startup.startupLoadingSurface(process, startup: owner),
+      );
+      const challenge = {'sceneId': 'startup', 'nonce': 'retry'};
+      const codec = StandardMethodCodec();
+      final response = Completer<Object?>();
+      unawaited(
+        messenger.handlePlatformMessage(
+          privacy.name,
+          codec.encodeMethodCall(const MethodCall('frameReady', challenge)),
+          (reply) => response.complete(
+            reply == null ? null : codec.decodeEnvelope(reply),
+          ),
+        ),
+      );
+      await tester.pump();
+      expect(response.isCompleted, isFalse);
+      expect(find.text('Try again'), findsNothing);
+      read.complete();
+      await tester.idle();
+      expect(process.read(appLockServiceProvider).startupFailure, isNotNull);
+      expect(response.isCompleted, isFalse);
+      await tester.pump();
+      expect(find.text('Try again'), findsOneWidget);
+      expect(find.byType(ChatApp, skipOffstage: false), findsNothing);
+      expect(enteredHome, isFalse);
+      expect(process.read(isAppLockResolvedProvider), isFalse);
+      expect(process.read(isAppLockedProvider), isTrue);
+      expect(response.isCompleted, isTrue);
+      expect(await response.future, challenge);
+      unavailable = false;
+      await tester.tap(find.text('Try again'));
+      await tester.pump();
+      expect(enteredHome, isTrue);
+      await completion;
+      expect(process.read(isAppLockedProvider), isFalse);
+      await tester.pumpWidget(const SizedBox.shrink());
+    },
+  );
+
   testWidgets('an unresolved lock read is bounded without bypassing the lock', (
     tester,
   ) async {
-    var resolved = false;
-    final process = ProviderContainer(
-      overrides: [isAppLockResolvedProvider.overrideWith((ref) => resolved)],
+    mockDeviceAuthentication(tester);
+    final heldRead = Completer<void>();
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
+      (_) async {
+        await heldRead.future;
+        return null;
+      },
     );
+    final process = ProviderContainer();
     final owner = StartupWaitController();
     var enteredHome = false;
     final completion = owner
@@ -173,11 +260,10 @@ void main() {
     await tester.pumpAndSettle();
     expect(find.text('Try again'), findsNothing);
     expect(enteredHome, isFalse);
-    resolved = true;
-    process.invalidate(isAppLockResolvedProvider);
+    heldRead.complete();
     await tester.pump();
-    await completion;
     expect(enteredHome, isTrue);
+    await completion;
     await tester.pumpWidget(const SizedBox.shrink());
     owner.dispose();
     process.dispose();

@@ -55,6 +55,11 @@ class SentryService {
     _removeConsentListener = _analytics.addConsentListener((enabled, _) {
       if (!enabled) _observeConsentCleanup(_withdrawConsent(shared: true));
     });
+    if (_ownsCrashQueue) {
+      _removeCrashQueueCleanup = _analytics.registerCrashQueueCleanup(
+        _discardCrashQueue,
+      );
+    }
   }
 
   final AnalyticsService _analytics;
@@ -67,6 +72,7 @@ class SentryService {
   static Future<void>? _sdkOperations;
   static SentryService? _liveSdkOwner;
   late final void Function() _removeConsentListener;
+  void Function()? _removeCrashQueueCleanup;
   int _consentRevision = 0;
   bool _disposed = false;
   Future<void>? _withdrawal;
@@ -147,6 +153,17 @@ class SentryService {
     final revision = _consentRevision;
     // Local recovery may have restored a refusal since that startup read.
     await _analytics.recheckStoredChoice();
+    if (!_disposed && !_analytics.isEnabled && _ownsCrashQueue) {
+      _observeConsentCleanup(_withdrawConsent(shared: true));
+      final opening = appRunner();
+      // A prior process may have stopped after saving no. Opening the app
+      // never waits for disk cleanup. A fresh yes queues behind it.
+      if (_analytics.hasSavedRefusal) {
+        _observeConsentCleanup(_discardCrashQueue(prepareForOptIn: false));
+      }
+      await opening;
+      return;
+    }
     if (_consentRevision != revision || _disposed) {
       await appRunner();
       return;
@@ -399,9 +416,11 @@ class SentryService {
   Future<void> _completeTelemetryOptIn(TelemetryOptInAttempt attempt) async {
     try {
       await attempt.acknowledged;
-      // log-hygiene: ignore _logTelemetryEnableFailure logs it; the refusal rethrows
     } catch (error, stackTrace) {
       _logTelemetryEnableFailure(error);
+      // The deadline already withdrew both transports synchronously.
+      // Waiting for the blocked SDK queue here would defeat that deadline.
+      if (error is TimeoutException) rethrow;
       await _refuseFailedTelemetryEnablement(error, stackTrace, saved: false);
     }
     try {
@@ -459,6 +478,7 @@ class SentryService {
     if (_disposed) return;
     _disposed = true;
     _removeConsentListener();
+    _removeCrashQueueCleanup?.call();
     _observeConsentCleanup(_withdrawConsent());
   }
 

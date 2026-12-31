@@ -4,6 +4,7 @@ import 'dart:io';
 
 import 'package:drift/native.dart';
 import 'package:file_picker/file_picker.dart';
+import 'package:image/image.dart' as img;
 import 'package:file_picker/src/platform/file_picker_platform_interface.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter/foundation.dart';
@@ -89,6 +90,7 @@ final class _ReturnedFiles extends FilePickerService {
 
   @override
   Future<List<PickedAttachment>> pickProjectFiles({
+    int maxSourceBytes = FilePickerService.maxProjectFileSize,
     bool allowMultiple = true,
     List<String>? rejectedFiles,
   }) async => selection;
@@ -250,6 +252,183 @@ void main() {
     ]);
     return file;
   }
+
+  for (final (format, header, stem) in [
+    ('TIFF', [0x49, 0x49, 0x2a, 0], 'scan'),
+    ('HEIC', [0, 0, 0, 24, ...'ftypheic'.codeUnits], 'scan'),
+    ('WebP over the name limit', [...'RIFF0000WEBP'.codeUnits], 'a' * 251),
+  ]) {
+    test('keeps the original draft metadata for $format', () async {
+      final logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      final name = '$stem.png';
+      final bytes = Uint8List.fromList(header);
+      final file = await File('${root.path}/$name').writeAsBytes(bytes);
+      native.result = FilePickerResult([
+        PlatformFile(path: file.path, name: name, size: bytes.length),
+      ]);
+      final used = _UseRecorder();
+      final verify = used.wrap((asset) async {
+        expect(asset.mimeType, 'image/png');
+        expect(asset.displayName, name);
+        expect(await vault.readVerifiedBytes(asset.version), bytes);
+      });
+      await picker.pick(isCurrent: () => true, onCancel: () {}, use: verify);
+      await picker.drop(
+        paths: [file.path],
+        isCurrent: () => true,
+        onCancel: () {},
+        use: verify,
+      );
+      used.expectSettled(calls: 2);
+      final reason = stem == 'scan'
+          ? 'unsupported_image_type'
+          : 'image_name_too_long';
+      final events = logs.where(
+        (line) => line.contains('event=storage.file_picker.degraded'),
+      );
+      expect(events, hasLength(2));
+      for (final event in events) {
+        expect(event, contains('reason=$reason'));
+        expect(event, isNot(contains(name)));
+        expect(event, isNot(contains(root.path)));
+      }
+    });
+  }
+
+  test('any-file selection refuses only the corrupt bitmap', () async {
+    final bad = await File('${root.path}/bad.bmp').writeAsBytes(
+      img.encodeBmp(img.Image(width: 2, height: 2)).sublist(0, 20),
+    );
+    final good = await File(
+      '${root.path}/valid.png',
+    ).writeAsBytes(img.encodePng(img.Image(width: 2, height: 2)));
+    native.result = FilePickerResult([
+      for (final file in [good, bad])
+        PlatformFile(
+          path: file.path,
+          name: file.uri.pathSegments.last,
+          size: await file.length(),
+        ),
+    ]);
+    final rejected = <String>[];
+    final accepted = await FilePickerService().pickAnyFiles(
+      rejectedFiles: rejected,
+    );
+    expect(accepted.single.path, good.path);
+    expect(rejected, [bad.path]);
+  });
+
+  for (final platform in [TargetPlatform.android, TargetPlatform.iOS]) {
+    test('Hermes refuses oversized bitmap sources on $platform', () async {
+      debugDefaultTargetPlatformOverride = platform;
+      final bytes = Uint8List(hermesMediaMaximumBytes + 1)
+        ..setAll(0, img.encodeBmp(img.Image(width: 2, height: 2)));
+      final file = await File('${root.path}/padded.png').writeAsBytes(bytes);
+      final logs = <String>[];
+      AppLogger.instance.installSessionSink(logs.add);
+      addTearDown(AppLogger.instance.clearSessionSink);
+      final used = _UseRecorder();
+      final use = used.wrap((_) async {});
+      await picker.drop(
+        paths: [file.path],
+        isCurrent: () => true,
+        onCancel: () {},
+        use: use,
+      );
+      used.expectSettled(calls: 0);
+      expect(
+        logs.where((line) => line.contains('reason=size_limit')),
+        hasLength(1),
+      );
+    });
+  }
+
+  test('Hermes applies its limit to PNG after bitmap conversion', () async {
+    // Pad a tiny generated BMP so the test exercises encoded size without a large pixel allocation.
+    final small = img.encodeBmp(img.Image(width: 3, height: 2));
+    final file = await File('${root.path}/padded.bmp').writeAsBytes(small);
+    final handle = await file.open(mode: FileMode.append);
+    await handle.truncate(FilePickerService.maxProjectFileSize + 1);
+    await handle.close();
+    native.result = FilePickerResult([
+      PlatformFile(
+        path: file.path,
+        name: 'padded.bmp',
+        size: await file.length(),
+      ),
+    ]);
+    final used = _UseRecorder();
+    final verify = used.wrap((asset) async {
+      expect(asset.mimeType, 'image/png');
+      expect(asset.size, lessThan(hermesMediaMaximumBytes));
+      expect(
+        img.decodePng(await vault.readVerifiedBytes(asset.version))?.width,
+        3,
+      );
+    });
+    await picker.pick(isCurrent: () => true, onCancel: () {}, use: verify);
+    await picker.drop(
+      paths: [file.path],
+      isCurrent: () => true,
+      onCancel: () {},
+      use: verify,
+    );
+    used.expectSettled(calls: 2);
+  });
+
+  test(
+    'extensionless bitmap becomes PNG in the vault for picker and drop',
+    () async {
+      final bytes = img.encodeBmp(img.Image(width: 3, height: 2));
+      final file = await File('${root.path}/picture').writeAsBytes(bytes);
+      native.result = FilePickerResult([
+        PlatformFile(path: file.path, name: 'picture', size: bytes.length),
+      ]);
+      final used = _UseRecorder();
+      final verify = used.wrap((asset) async {
+        expect(asset.kind, HermesMediaKind.image);
+        expect(asset.mimeType, 'image/png');
+        expect(asset.displayName, 'picture.png');
+        expect(
+          img.decodePng(await vault.readVerifiedBytes(asset.version))?.width,
+          3,
+        );
+      });
+      await picker.pick(isCurrent: () => true, onCancel: () {}, use: verify);
+      await picker.drop(
+        paths: [file.path],
+        isCurrent: () => true,
+        onCancel: () {},
+        use: verify,
+      );
+      used.expectSettled(calls: 2);
+    },
+  );
+
+  test('files and drop use the encoded image format in the draft', () async {
+    final photo = await select('png');
+    final bytes = Uint8List.fromList([0xff, 0xd8, 0xff, 0xe0]);
+    await photo.writeAsBytes(bytes);
+    final used = _UseRecorder();
+    final verify = used.wrap((asset) async {
+      expect(asset.mimeType, 'image/jpeg');
+      expect(asset.displayName, 'synthetic.jpg');
+      expect(await vault.readVerifiedBytes(asset.version), bytes);
+    });
+    final files = await FilePickerService().pickAnyFiles();
+    expect(files.single.name, 'synthetic.jpg');
+    expect(files.single.mimeType, 'image/jpeg');
+    await picker.drop(
+      paths: [photo.path],
+      isCurrent: () => true,
+      onCancel: () {},
+      use: verify,
+    );
+    await picker.pick(isCurrent: () => true, onCancel: () {}, use: verify);
+    used.expectSettled(calls: 2);
+  });
 
   for (final platform in [
     TargetPlatform.linux,

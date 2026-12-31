@@ -382,11 +382,13 @@ class _ChatInputState extends ConsumerState<ChatInput> {
       // so the next committed draft is not mistaken for a held shortcut.
       return _sendShortcut.handleKeyEvent(node, event);
     }
-    if (event is KeyDownEvent &&
-        widget.enabled &&
-        event.logicalKey == LogicalKeyboardKey.keyV &&
-        (HardwareKeyboard.instance.isControlPressed ||
-            HardwareKeyboard.instance.isMetaPressed)) {
+    if (widget.enabled &&
+        event is KeyDownEvent &&
+        SingleActivator(
+          LogicalKeyboardKey.keyV,
+          meta: PlatformUI.isMacOS,
+          control: !PlatformUI.isMacOS,
+        ).accepts(event, HardwareKeyboard.instance)) {
       widget.onPasteAttachments?.call();
       // Keep text paste in the field's own editing actions.
       return KeyEventResult.ignored;
@@ -544,9 +546,17 @@ class _ChatInputState extends ConsumerState<ChatInput> {
     if (identical(attachment, _recordingAttachment)) {
       _recordingAttachment = null;
     }
-    setState(() {
-      _attachments.remove(attachment);
-    });
+    final discard = attachment.onDiscard;
+    if (!_attachments.remove(attachment)) return;
+    setState(() {});
+    // A submitted snapshot may still be reading its files until handoff.
+    if (!_agentSubmitting && discard != null) {
+      runDetachedAction(
+        event: LogEvents.storageTemporaryFileCleanupDegraded,
+        within: InteractionBudgets.storage,
+        action: discard,
+      );
+    }
   }
 
   void _showAddToChatSheet() {
@@ -1071,6 +1081,7 @@ class _ChatInputState extends ConsumerState<ChatInput> {
                         children: [
                           ComposerCardFrame(
                             focused: _isFocused && widget.enabled,
+                            replyActive: widget.isLoading || turnActive,
                             dropTarget: widget.dropTarget,
                             child: Column(
                               mainAxisSize: MainAxisSize.min,

@@ -35,10 +35,12 @@ import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/services/logging/log_events.dart';
 import 'package:unboundchat/services/storage/secure_storage_provider.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
+import 'package:unboundchat/services/subscription/subscription_providers.dart';
 import 'package:unboundchat/services/sync/sync_auth_service.dart';
 import 'package:unboundchat/services/sync/sync_providers.dart';
 import 'package:unboundchat/services/sync/sync_queue_manager.dart';
 import 'package:unboundchat/services/sync/sync_unlock_state.dart';
+import 'package:unboundchat/shared/providers/connectivity_provider.dart';
 import 'package:unboundchat/shared/providers/pending_identity_action.dart';
 import 'package:unboundchat/shared/widgets/open_rail/kit/cta_button.dart';
 import 'package:unboundchat/shared/widgets/pending_identity_action_resumer.dart';
@@ -111,7 +113,13 @@ final class _PartitionBoundaryHarness extends ConsumerWidget {
     return PendingIdentityActionResumer(
       child: identity.isGuest
           ? const AnonAccountSetupScreen()
-          : const Scaffold(body: Text('rebuilt-account-shell')),
+          : Builder(
+              builder: (context) {
+                final settled = (identity: identity, failed: false);
+                GuestChoiceScope.report(context, settled);
+                return const Scaffold(body: Text('rebuilt-account-shell'));
+              },
+            ),
     );
   }
 }
@@ -190,7 +198,7 @@ PendingIdentityAction _guestAction(
 /// sign-in service, the cloud and the Guest import are stand-ins; every phase
 /// shares [container].
 final class _RecoveryFlow {
-  _RecoveryFlow(this.tester) {
+  _RecoveryFlow(this.tester, {bool newAccount = false}) {
     AppLogger.instance.installSessionSink(lines.add);
     final messenger = tester.binding.defaultBinaryMessenger;
     messenger.setMockMethodCallHandler(
@@ -223,6 +231,8 @@ final class _RecoveryFlow {
         isSyncReadyProvider.overrideWithValue(false),
         anonCredentialServiceProvider.overrideWithValue(credentialService),
         syncAuthProvider.overrideWithValue(auth),
+        isAnonymousSyncAccountProvider.overrideWithValue(true),
+        syncAccessProvider.overrideWithValue(false),
         settingsSyncControllerProvider.overrideWithValue(settings),
         syncUnlockControllerProvider.overrideWith(
           (ref) => SyncUnlockController(
@@ -236,6 +246,8 @@ final class _RecoveryFlow {
         syncUnlockStateProvider.overrideWith(
           (ref) => ref.watch(_recoveryKeyReadyProvider)
               ? const SyncUnlockState.ready()
+              : newAccount
+              ? const SyncUnlockState.setupRequired()
               : const SyncUnlockState.unlockRequired(
                   SyncUnlockReason.keyMaterialAbsent,
                 ),
@@ -568,6 +580,7 @@ final class _RecoveryFlow {
         email: any(named: 'email'),
         password: any(named: 'password'),
         salt: any(named: 'salt'),
+        syncChosen: any(named: 'syncChosen'),
       ),
     );
     verifyNever(() => settings.resumePendingAnonymousEncryptionSetup());
@@ -952,6 +965,30 @@ void main() {
       await flow.close();
     });
 
+    testWidgets(
+      'stage the words without a prompt when the server has no salt',
+      (tester) async {
+        final flow = _RecoveryFlow(tester, newAccount: true);
+        when(flow.settings.getStoredSalt).thenAnswer((_) async => null);
+        Future<void> stage() =>
+            flow.settings.stagePendingAnonymousEncryptionSetup(
+              email: _credentials.email,
+              password: _credentials.password,
+              salt: _credentials.encryptionSalt,
+              syncChosen: true,
+            );
+        when(stage).thenAnswer((_) async {});
+        final staged = await recoverIntoShell(flow);
+        await flow.watch();
+        expect(flow.attempts, isEmpty);
+        expect(flow.promptFrames, 0);
+        expect(staged.hasRecoveryCredentials, isFalse);
+        flow.expectRecoveryPhase('recovery_key_staged');
+        verify(stage).called(1);
+        await flow.close();
+      },
+    );
+
     for (final (phase, stub) in <(String?, void Function(_RecoveryFlow))>[
       (
         'recovery_key_identity_differs',
@@ -962,8 +999,8 @@ void main() {
       (
         'recovery_key_not_applicable',
         (flow) => when(
-          () => flow.settings.getStoredSalt(),
-        ).thenAnswer((_) async => null),
+          () => flow.settings.getCloudAccountState(),
+        ).thenAnswer((_) async => SyncCloudAccountState.accountWiped),
       ),
       (
         null,
@@ -1320,6 +1357,7 @@ void main() {
             email: _credentials.email,
             password: _credentials.password,
             salt: _credentials.encryptionSalt,
+            syncChosen: true,
           ),
         ).thenAnswer((_) async {});
         when(
@@ -1338,6 +1376,9 @@ void main() {
             anonCredentialServiceProvider.overrideWithValue(credentialService),
             settingsSyncControllerProvider.overrideWithValue(controller),
             syncAuthProvider.overrideWithValue(authService),
+            isAnonymousSyncAccountProvider.overrideWithValue(true),
+            syncAccessProvider.overrideWithValue(true),
+            isOnlineProvider.overrideWithValue(true),
             syncQueueManagerProvider.overrideWithValue(guestQueueManager),
             pendingIdentityAuthenticatedUserIdProvider.overrideWith(
               (ref) => ref.watch(_authenticatedUserIdProvider),
@@ -1369,6 +1410,12 @@ void main() {
             ),
           ),
         );
+        final choice = find.text(
+          AppLocalizationsEn().anonymousAccountSyncChoiceTitle,
+        );
+        await tester.ensureVisible(choice);
+        await tester.tap(choice);
+        await tester.pump();
         await _confirmRecoveryPhraseAndContinue(tester);
 
         final decoratedAction = container.read(pendingIdentityActionProvider);
@@ -1401,6 +1448,9 @@ void main() {
         container
             .read(localDataIdentityProvider.notifier)
             .setForTesting(LocalDataIdentity.authenticated(accountId));
+        await container
+            .read(localDataSyncConfirmationProvider.notifier)
+            .confirm(LocalDataIdentity.authenticated(accountId));
         container.read(_authenticatedUserIdProvider.notifier).state = accountId;
         container
             .read(localDataPartitionAccessProvider.notifier)
@@ -1421,6 +1471,7 @@ void main() {
             ),
           );
         }
+        await tester.pump();
         await tester.pump();
         await tester.pump();
 

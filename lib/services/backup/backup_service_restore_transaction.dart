@@ -333,11 +333,17 @@ extension _BackupRestoreTransactions on BackupService {
     }
     await AppDatabase.validateRestoreCandidate(
       file,
-      requireCurrentSchema: true,
+      requireCurrentSchema:
+          !transaction.ownsInstalledDatabase ||
+          AppDatabase.hasInProcessInstalledRestore(file),
       encryptedIdentity: identity,
     );
+    await _verifyActiveMedia(transaction);
+  }
+
+  Future<void> _verifyActiveMedia(_BackupRestoreTransaction transaction) async {
     await HermesMediaVault.activateRestoreSet(
-      identity,
+      _secureStorage.localDataIdentity,
       transaction.media!,
       transaction.mediaPhase!,
       (_) async {
@@ -748,7 +754,7 @@ extension _BackupRestoreTransactions on BackupService {
       final hasAuthority = await _candidateHasDeviceAuthority(file, identity);
       requireClosed();
       // Clean old candidates still need the reviewed no-seed schema ladder
-      // before current-schema lower recovery can validate their publication.
+      // to record sanitizer lineage before lower recovery settles the files.
       final original =
           !hasAuthority ||
               transaction.mediaPhase == HermesMediaRestorePhase.committed
@@ -859,6 +865,45 @@ extension _BackupRestoreTransactions on BackupService {
     return transaction;
   }
 
+  Future<void> _finishCommittedRestore(
+    _BackupRestoreTransaction transaction,
+    File databaseFile,
+    _RestoreStageOwner? owner,
+  ) async {
+    final identity = _secureStorage.localDataIdentity;
+    // Commitment grants cleanup only. Never replay keys or settings, or
+    // roll back later writes based on the snapshot's fingerprint.
+    if (AppDatabase.hasInProcessInstalledRestore(databaseFile)) {
+      if (!await AppDatabase.finalizeInProcessInstalledRestores()) {
+        throw StateError('Committed database cleanup is incomplete');
+      }
+    } else {
+      final deferred = await AppDatabase.reconcilePendingEncryptedRestore(
+        databaseFile,
+        identity,
+        preserveOlderInstall: true,
+        restoreIsOnRecord: true,
+      );
+      if (deferred) {
+        await _finishOlderDatabaseCleanup(transaction, databaseFile);
+      }
+      await _holdChatsOfOlderRestore(transaction, databaseFile, owner);
+    }
+    await _deleteRestoreDirectories([
+      for (final asset in transaction.assets) asset.stage,
+    ]);
+    await _cleanupRestoreAssetSources(transaction.assets);
+    AppLogger.instance.event(
+      LogEvents.backupRestoreProgress,
+      fields: {'phase': LogValue.token('committed_cleanup')},
+    );
+    // A controlled rebuild still borrows the installer's plaintext lifetime.
+    if (owner == null) {
+      await _fileService.cleanupTempDirectory(strict: true);
+      await _secureStorage.deletePendingBackupRestoreTransaction();
+    }
+  }
+
   Future<void> _recoverPendingRestoreOwned(_RestoreStageOwner? owner) async {
     final encoded = await _secureStorage.readPendingBackupRestoreTransaction();
     if (encoded == null) {
@@ -891,34 +936,7 @@ extension _BackupRestoreTransactions on BackupService {
     final databaseFile = await AppDatabase.getDatabaseFile(identity: identity);
     await AppDatabase.undoInterruptedWrite(databaseFile, identity);
     if (transaction.phase == _BackupRestorePhase.committed) {
-      // Admission may already have reopened and changed the database, files,
-      // preferences or keys. Commitment grants cleanup only, never replay or
-      // rollback based on the snapshot's now-obsolete byte promises.
-      if (AppDatabase.hasInProcessInstalledRestore(databaseFile)) {
-        if (!await AppDatabase.finalizeInProcessInstalledRestores()) {
-          throw StateError('Committed database cleanup is incomplete');
-        }
-      } else {
-        await AppDatabase.reconcilePendingEncryptedRestore(
-          databaseFile,
-          identity,
-          restoreIsOnRecord: true,
-        );
-        await _holdChatsOfOlderRestore(transaction, databaseFile, owner);
-      }
-      await _deleteRestoreDirectories([
-        for (final asset in transaction.assets) asset.stage,
-      ]);
-      await _cleanupRestoreAssetSources(transaction.assets);
-      AppLogger.instance.event(
-        LogEvents.backupRestoreProgress,
-        fields: {'phase': LogValue.token('committed_cleanup')},
-      );
-      // A controlled rebuild still borrows the installer's plaintext lifetime.
-      if (owner == null) {
-        await _fileService.cleanupTempDirectory(strict: true);
-        await _secureStorage.deletePendingBackupRestoreTransaction();
-      }
+      await _finishCommittedRestore(transaction, databaseFile, owner);
       return;
     }
     // Decide portability/rollback before lower reconcile can delete the exact
@@ -963,9 +981,10 @@ extension _BackupRestoreTransactions on BackupService {
         _mediaCrashPoint(HermesMediaRestorePhase.rollbackRequested);
       }
     }
-    await AppDatabase.reconcilePendingEncryptedRestore(
+    final olderInstall = await AppDatabase.reconcilePendingEncryptedRestore(
       databaseFile,
       identity,
+      preserveOlderInstall: true,
       preserveInstalledRollback:
           inProcess || transaction.media != null || workspacePair,
       restoreIsOnRecord:
@@ -978,11 +997,20 @@ extension _BackupRestoreTransactions on BackupService {
         await AppDatabase.keepsPreviousDatabase(databaseFile);
     var candidateInstalled = false;
     var fingerprintMismatch = false;
-    if (await databaseFile.exists()) {
+    if (olderInstall || await databaseFile.exists()) {
       final fingerprint = await sha256.bind(databaseFile.openRead()).first;
       fingerprintMismatch =
           !transaction.ownsInstalledDatabase &&
           fingerprint.toString() != transaction.candidateFingerprint;
+      if (olderInstall) {
+        await _commitOlderInstall(
+          transaction,
+          databaseFile,
+          owner,
+          fingerprintMismatch: fingerprintMismatch,
+        );
+        return;
+      }
       candidateInstalled =
           decidesPair ||
           transaction.portability?.state != _RestorePortableState.rolledBack &&

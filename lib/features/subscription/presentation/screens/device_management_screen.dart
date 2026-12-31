@@ -406,8 +406,11 @@ class _DeactivateDialogState extends State<_DeactivateDialog> {
   @override
   Widget build(BuildContext context) {
     return ConstrainedBox(
-      constraints: const BoxConstraints(maxWidth: 380),
-      child: Padding(
+      constraints: BoxConstraints(
+        maxWidth: 380,
+        maxHeight: MediaQuery.sizeOf(context).height,
+      ),
+      child: SingleChildScrollView(
         padding: const EdgeInsets.all(AppSpacing.l),
         child: Column(
           mainAxisSize: MainAxisSize.min,

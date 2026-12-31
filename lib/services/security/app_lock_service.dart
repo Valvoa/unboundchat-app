@@ -10,9 +10,12 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
+import '../../core/async/bounded.dart';
+import '../../core/config/interaction_budgets.dart';
 import '../../core/config/locale_provider.dart';
 import '../../core/local_data/local_data_identity.dart';
 import '../../core/local_data/local_data_partition_controller.dart';
+import '../../core/utils/app_directories.dart';
 import '../../l10n/app_localizations.dart';
 import '../logging/app_logger.dart';
 import '../logging/log_events.dart';
@@ -69,6 +72,9 @@ class AppLockState {
   final bool biometricsAvailable;
   final bool isResolved;
 
+  /// A settled failure keeps protected content covered until startup retries.
+  final AsyncError<void>? startupFailure;
+
   /// Treat this optimistic default as unknown until
   /// [authenticationAvailabilityKnown] is true.
   final bool platformAuthenticationAvailable;
@@ -83,6 +89,7 @@ class AppLockState {
     this.isLocked = true,
     this.biometricsAvailable = false,
     this.isResolved = false,
+    this.startupFailure,
     this.platformAuthenticationAvailable = true,
     this.authenticationAvailabilityKnown = false,
     this.appPinAvailable = false,
@@ -104,6 +111,7 @@ class AppLockState {
       isLocked: isLocked ?? this.isLocked,
       biometricsAvailable: biometricsAvailable ?? this.biometricsAvailable,
       isResolved: isResolved ?? this.isResolved,
+      startupFailure: startupFailure,
       platformAuthenticationAvailable:
           platformAuthenticationAvailable ??
           this.platformAuthenticationAvailable,
@@ -250,7 +258,9 @@ class AppLockService extends Notifier<AppLockState>
     );
     if (Platform.isIOS || _snapshotPrivacyChannel != null) {
       final privacy = AppLockSnapshotPrivacyBridge(
-        isResolved: () => ref.mounted && state.isResolved,
+        // The startup retry surface can be shown while chats remain covered.
+        isResolved: () =>
+            ref.mounted && (state.isResolved || state.startupFailure != null),
         currentState: () => state,
         channel:
             _snapshotPrivacyChannel ??
@@ -299,27 +309,32 @@ class AppLockService extends Notifier<AppLockState>
       );
     }
 
-    final modeIndex = prefs.getInt(_modeKey) ?? 0;
-    final lockOnBackground = prefs.getBool(_lockOnBackgroundKey) ?? true;
-    final lockDelaySeconds = prefs.getInt(_lockDelayKey) ?? 0;
-
+    final savedMode = _readLockMode(prefs);
+    final delay = prefs.get(_lockDelayKey);
     var settings = AppLockSettings(
-      mode:
-          AppLockMode.values[modeIndex.clamp(0, AppLockMode.values.length - 1)],
-      lockOnBackground: lockOnBackground,
-      lockDelay: Duration(seconds: lockDelaySeconds),
+      mode: savedMode ?? AppLockMode.disabled,
+      lockOnBackground: prefs.get(_lockOnBackgroundKey) != false,
+      lockDelay: Duration(seconds: delay is int ? delay : 0),
     );
     _freshPinRequired =
-        settings.mode == AppLockMode.disabled ||
-        (prefs.getBool(_AppLockPinSecurity._freshPinRequiredKey) ?? false);
+        savedMode == AppLockMode.disabled || _readFreshPinRequired(prefs);
 
     var appPinAvailable = false;
     try {
-      final preparation = await _pinSecurity.prepareForMode(settings.mode);
-      settings = settings.copyWith(mode: preparation.mode);
+      final preparation = await _pinSecurity.prepareForMode(savedMode);
+      final useDeviceAuth =
+          savedMode == null &&
+          preparation.mode == AppLockMode.disabled &&
+          prefs.settingsLost &&
+          authenticationAvailabilityKnown &&
+          platformAuthenticationAvailable;
+      settings = settings.copyWith(
+        mode: useDeviceAuth ? AppLockMode.biometric : preparation.mode,
+      );
       _freshPinRequired = preparation.freshPinRequired;
       appPinAvailable =
-          !_freshPinRequired && await _pinSecurity.hasPin(throwOnError: true);
+          !_freshPinRequired &&
+          (savedMode == null || await _pinSecurity.hasPin(throwOnError: true));
       _pinStateResolved = true;
     } catch (error, stackTrace) {
       AppLogger.instance.event(
@@ -328,6 +343,14 @@ class AppLockService extends Notifier<AppLockState>
         error: error,
         stackTrace: stackTrace,
       );
+      // Defer unresolved choices to the existing startup retry flow.
+      if (savedMode == null) {
+        if (ref.mounted) {
+          state = AppLockState(startupFailure: AsyncError(error, stackTrace));
+          _snapshotPrivacy?.settingsChanged();
+        }
+        return;
+      }
     }
 
     // build() kicks this load without awaiting it; the provider (or a test
@@ -341,7 +364,7 @@ class AppLockService extends Notifier<AppLockState>
       authenticationAvailabilityKnown: authenticationAvailabilityKnown,
       appPinAvailable: appPinAvailable,
       isResolved: true,
-      noCredentialNoticePending: prefs.getBool(_noticePendingKey) ?? false,
+      noCredentialNoticePending: prefs.get(_noticePendingKey) == true,
     );
     _snapshotPrivacy?.settingsChanged();
     _logLockSettings('load');
@@ -375,10 +398,16 @@ class AppLockService extends Notifier<AppLockState>
         (mode != AppLockMode.pin && _freshPinRequired)) {
       _invalidatePinSetup(requireFreshPin: _freshPinRequired);
     }
-    return _serializeModeChange(() => _setMode(mode));
+    return _serializeModeChange(() {
+      if (mode == AppLockMode.disabled && state.isLocked) {
+        throw StateError('Unlock before disabling app lock');
+      }
+      return _setMode(mode);
+    });
   }
 
   Future<void> _setMode(AppLockMode mode) async {
+    if (!state.isResolved) throw StateError('App-lock mode is unresolved');
     final previousMode = state.settings.mode;
     final nextSettings = state.settings.copyWith(mode: mode);
 
@@ -411,16 +440,8 @@ class AppLockService extends Notifier<AppLockState>
       throw StateError('A usable app-lock PIN is required');
     }
 
-    if (mode != AppLockMode.disabled && _freshPinRequired) {
-      await _pinSecurity.ensureFreshPinRequired();
-    }
-
-    final prefs = await SharedPreferences.getInstance();
-    // Commit the user's mode choice before deleting its verifier. A crash
-    // during cleanup must not leave PIN mode enabled without a usable PIN.
-    if (!await prefs.setInt(_modeKey, mode.index)) {
-      throw StateError('App-lock mode was not saved');
-    }
+    // Commit the choice before deleting the verifier when disabling.
+    await _pinSecurity.saveMode(mode, freshPinRequired: _freshPinRequired);
     state = state.copyWith(
       settings: nextSettings,
       isLocked: mode == AppLockMode.disabled ? false : state.isLocked,
@@ -536,7 +557,8 @@ class AppLockService extends Notifier<AppLockState>
     AppLockPinChangeProof? changeProof,
     bool Function()? requestIsCurrent,
   }) async {
-    if (!ref.mounted) return false;
+    if (!ref.mounted || !state.isResolved) return false;
+    if (forSetup && state.settings.requiresPin) return false;
     if (pin.length < 4 || pin.length > 6) return false;
     if (!RegExp(r'^\d+$').hasMatch(pin)) return false;
 
@@ -596,7 +618,7 @@ class AppLockService extends Notifier<AppLockState>
   /// their secure write. An existing active PIN change retains its explicitly
   /// unknown outcome; dismissing its dialog does not claim to undo that write.
   Future<void> discardUnconfirmedPinSetup() async {
-    if (state.settings.requiresPin) return;
+    if (!state.isResolved || state.settings.requiresPin) return;
     _invalidatePinSetup();
     try {
       await _pinSecurity.abandon();
@@ -661,6 +683,7 @@ class AppLockService extends Notifier<AppLockState>
   }
 
   Future<bool> hasPin() async {
+    if (!state.isResolved) return false;
     if (state.settings.mode == AppLockMode.disabled || _freshPinRequired) {
       _invalidatePinSetup();
       try {
@@ -1073,11 +1096,21 @@ final isAppLockResolvedProvider = Provider<bool>((ref) {
   return ref.watch(appLockServiceProvider).isResolved;
 });
 
-/// Subscribe before reading: even a synchronous resolution cannot be missed.
+/// Retry a settled failure only when startup explicitly waits again.
+/// A pending read keeps its original owner throughout the slow startup UI.
 Future<void> waitForStartupAppLock(ProviderContainer container) async {
+  if (container.read(appLockServiceProvider).startupFailure != null) {
+    container.invalidate(appLockServiceProvider);
+  }
   final ready = Completer<void>();
-  final subscription = container.listen(isAppLockResolvedProvider, (_, next) {
-    if (next && !ready.isCompleted) ready.complete();
+  final subscription = container.listen(appLockServiceProvider, (_, next) {
+    if (ready.isCompleted) return;
+    final failure = next.startupFailure;
+    if (failure != null) {
+      ready.completeError(failure.error, failure.stackTrace);
+    } else if (next.isResolved) {
+      ready.complete();
+    }
   }, fireImmediately: true);
   try {
     await ready.future;

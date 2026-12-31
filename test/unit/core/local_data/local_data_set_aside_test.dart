@@ -115,6 +115,28 @@ void main() {
     expect(await LocalDataSetAside.hasPending(database), isFalse);
   }
 
+  for (final identity in [_guest, LocalDataIdentity.authenticated('first')]) {
+    test(
+      'plaintext database remains available for ${identity.kind.name}',
+      () async {
+        const header = 'SQLite format 3\u0000';
+        await database.writeAsString(header);
+        await expectLater(
+          service().run(
+            database: database,
+            identity: identity,
+            reason: 'missing_key',
+            appVersion: '1',
+          ),
+          throwsStateError,
+        );
+        expect(await database.readAsString(), header);
+        expect(await LocalDataSetAside.hasPending(database), isFalse);
+        expect(logs, contains(contains('storage.local_data_set_aside.failed')));
+      },
+    );
+  }
+
   for (final reason in ['missing_key', 'malformed_key', 'decrypt_failed']) {
     test(
       '$reason preserves all bytes and writes a content-free receipt',
@@ -152,6 +174,39 @@ void main() {
       },
     );
   }
+
+  test(
+    'an unavailable account generation retains its plan for Retry',
+    () async {
+      final account = LocalDataIdentity.authenticated('first');
+      await expectLater(
+        service(
+          afterStep: (step) async {
+            if (step == 'file_moved_chatapp.sqlite') throw StateError('stop');
+          },
+        ).run(
+          database: database,
+          identity: account,
+          reason: 'missing_key',
+          appVersion: '1',
+        ),
+        throwsStateError,
+      );
+      final hidden = await Directory(
+        '${root.path}/set-aside',
+      ).rename('${root.path}/offline');
+      Future<void> resume() => service(
+        restarted: true,
+      ).run(database: database, identity: account, appVersion: '1');
+      await expectLater(resume(), throwsStateError);
+      expect(await LocalDataSetAside.hasPending(database), isTrue);
+      expect(logs.join(), contains('storage.local_data_set_aside.failed'));
+      await hidden.rename('${root.path}/set-aside');
+      await resume();
+      expect(await LocalDataSetAside.hasPending(database), isFalse);
+      expect(await receipts(), hasLength(1));
+    },
+  );
 
   final steps = [
     'directory_created',

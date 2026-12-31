@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased, rebind } from "../support/ports";
 import { HermesCredentialsProcess } from '../../src/core/hermes-credentials-process';
 import { expect, spyOn, test } from "bun:test";
 import { createConnection } from "node:net";
@@ -58,7 +59,10 @@ test("runtime trusted add routes the private offer, bootstraps, rotates, and enr
     const invitation = openBootstrap(offered.envelope, created.binding.id, identity, admin.list.body.connector).body;
     const qr = invitation.body.qr;
     const restartConfig = { ...config, listen: { host: "127.0.0.1", port: Number(new URL(running.listenUrl).port) }, e2e: { ...config.e2e, port: Number(new URL(admin.url).port) } };
-    admin.close(); await running.stop(); running = await core.startConnector(restartConfig);
+    const endpoints = [running.listenUrl, admin.url, ...running.status().bindings.flatMap(b => b.mcpUrl ? [b.mcpUrl] : [])];
+    admin.close(); await running.stop();
+    assertReleased(endpoints);
+    running = await rebind(() => core.startConnector(restartConfig));
     await admin.connect();
     await admin.send("pair_offer", offerAction);
     expect(await admin.socket.next()).toEqual(offered);

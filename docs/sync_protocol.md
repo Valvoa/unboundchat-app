@@ -21,7 +21,13 @@ handles projects (in `sync_folders`), skills, skill files, tasks, and workspace
 files, split into parent and dependent phases. The orchestrator captures a
 pull horizon, reconciles parents and previously attempted creates, drains
 allowed uploads, and pulls dependent state. It is not simply push-all then
-pull-all. [AttachmentSyncService](../lib/services/sync/attachment_sync_service.dart)
+pull-all. Projects and the ordinary queue go up before skills, and new changes
+in that queue go up again between skills and after the last one, so a long
+skill queue does not hold back a chat. A notice that arrives during a sync
+starts one more pull when that sync ends. New skills and skill files share one
+insert-only write of up to 20 rows and 128 KiB of ciphertext; a row counts as
+sent once its own ciphertext is read back. Rows of a group whose first read or
+write failed go one by one from then on, until the app restarts. [AttachmentSyncService](../lib/services/sync/attachment_sync_service.dart)
 handles attachment metadata and encrypted blobs separately.
 
 ## Revisions and conflicts

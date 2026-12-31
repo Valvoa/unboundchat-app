@@ -551,7 +551,11 @@ class SyncScheduler with WidgetsBindingObserver {
   void _listenForRecovery() {
     if (_recoverySubscriptions.isNotEmpty) return;
     _recoverySubscriptions.add(
-      observeDeviceSyncConsent(_ref, isActive: () => !_disposed),
+      observeDeviceSyncConsent(
+        _ref,
+        isActive: () => !_disposed,
+        onSwitchedOn: _resetProgressBackoff,
+      ),
     );
     void onAllowed(bool? previous, bool next) {
       if (_disposed || !_ref.mounted || previous != false || !next) return;

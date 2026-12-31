@@ -10,6 +10,8 @@ import '../../../../core/config/app_icons.dart';
 import '../../../../core/config/motion.dart';
 import '../../../../core/config/spacing.dart';
 import '../../../../core/config/typography.dart';
+import '../../../../core/widgets/interactive.dart';
+import '../../../../shared/utils/legal_document_launcher.dart';
 import '../../../../shared/widgets/open_rail/kit/option_card.dart';
 import '../../../../shared/widgets/open_rail/wait_indicator.dart';
 import '../../data/onboarding_admission_provider.dart';
@@ -218,24 +220,7 @@ class _OnboardingPageState extends State<OnboardingPage>
             },
             if (widget.kind == OnboardingPageKind.welcome) ...[
               const SizedBox(height: 20),
-              Row(
-                children: [
-                  Icon(
-                    AppIcons.userX,
-                    size: 16,
-                    color: context.chroma.textTertiary,
-                  ),
-                  const SizedBox(width: 8),
-                  Flexible(
-                    child: Text(
-                      widget.noAccountRequired,
-                      style: AppTypography.supporting.copyWith(
-                        color: context.chroma.textTertiary,
-                      ),
-                    ),
-                  ),
-                ],
-              ),
+              _WelcomeNotes(noAccountRequired: widget.noAccountRequired),
             ],
           ],
         );
@@ -332,6 +317,83 @@ Widget _stagger(
       .animate()
       .fadeIn(duration: AppMotion.slow, delay: delay)
       .moveY(begin: 6, end: 0, duration: AppMotion.slow);
+}
+
+class _WelcomeNotes extends StatelessWidget {
+  const _WelcomeNotes({required this.noAccountRequired});
+
+  final String noAccountRequired;
+
+  @override
+  Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final color = context.chroma.textTertiary;
+    const page = ProjectPage.sourceCode;
+
+    Widget line(IconData icon, String text, {bool link = false}) => Row(
+      mainAxisSize: link ? MainAxisSize.min : MainAxisSize.max,
+      children: [
+        Icon(icon, size: 16, color: color),
+        const SizedBox(width: 8),
+        Flexible(
+          child: Text.rich(
+            TextSpan(
+              text: text,
+              children: [
+                if (link) ...[
+                  // Keep the inline arrow with the final word.
+                  const TextSpan(text: '\u2060'),
+                  WidgetSpan(
+                    alignment: PlaceholderAlignment.middle,
+                    child: Padding(
+                      padding: const EdgeInsetsDirectional.only(
+                        start: AppSpacing.xs,
+                      ),
+                      child: Icon(
+                        AppIcons.arrowOutward,
+                        size: 14,
+                        color: color,
+                      ),
+                    ),
+                  ),
+                ],
+              ],
+            ),
+            style: AppTypography.supporting.copyWith(color: color),
+          ),
+        ),
+      ],
+    );
+
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        line(AppIcons.userX, noAccountRequired),
+        Semantics(
+          link: true,
+          label: '${l10n.onboardingOpenSource} ${l10n.opensInBrowser}',
+          child: Interactive(
+            style: InteractiveStyle.action,
+            padding: EdgeInsets.zero,
+            onTap: () => openPublishedPage(context, page, page.url),
+            child: ExcludeSemantics(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(
+                  minHeight: AppLayout.hitTarget,
+                ),
+                child: line(
+                  AppIcons.code,
+                  l10n.onboardingOpenSource,
+                  link: true,
+                ),
+              ),
+            ),
+          ),
+        ),
+      ],
+    );
+  }
 }
 
 class _Hero extends StatefulWidget {

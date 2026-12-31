@@ -17,6 +17,8 @@ The concept is called **Open Rail**. The UnboundChat logo is a speech-bubble out
 | **Pixel as unit**: squares with 1–3px radius replace dots and circles | Page indicator, PIN dots, progress bars, activity chart, wait indicator, streaming cursor, list markers |
 | **Ambient field**: faint accent pixels drift out of the top-right corner | Onboarding, settings pages, empty chat, lock screen |
 
+The open-corner pixels, ambient field and floating logo share one window clock that runs for six seconds after a screen or card appears or returns, the app or window comes forward, the pointer enters the window, a press, scroll or keystroke occurs, or a reply starts or ends. Each occasion extends motion without resetting the picture, with a 900 ms ease-out to rest, all three corner pixels still visible, and a 400 ms ease-in from the same positions on waking.
+
 ## 2. About the design files
 
 The files in `prototype/` are **design references built in HTML/React**. They are a working, clickable prototype that shows the intended look and behavior. They are **not production code to port line by line**.

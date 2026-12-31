@@ -3967,6 +3967,13 @@ class AppLocalizationsTh extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'ส่วนตัว';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'เมื่อใช้ Pro ข้อมูลของบัญชีนี้จะซิงค์โดยอัตโนมัติ รวมถึงแชท โปรเจกต์ ทักษะ ความทรงจำ ไฟล์พื้นที่ทำงาน การตั้งค่า คีย์ API และอื่น ๆ รูปภาพและไฟล์ที่แนบมากับแชทจะซิงค์ก็ต่อเมื่อคุณเปิด “ซิงค์ไฟล์แนบ” ด้วย สำเนาที่เก็บไว้ในพื้นที่ทำงานของแชทและโปรเจกต์จะซิงค์แม้ปิดตัวเลือกนี้ เนื้อหาจะได้รับการเข้ารหัสบนอุปกรณ์นี้ก่อนอัปโหลด ส่วนบันทึกการใช้งานและค่าใช้จ่ายจะไม่ถูกเข้ารหัส หากปิดตัวเลือกนี้ไว้ การซิงค์จะเริ่มเมื่อคุณกด “ซิงค์เดี๋ยวนี้” หรือลงชื่อเข้าใช้บัญชีนี้อีกครั้งเท่านั้น';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'ซิงค์บัญชีนี้ด้วย Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'การสร้างบัญชีด้วยอีเมลจะสร้างบัญชีแยกต่างหาก บัญชีไม่ระบุตัวตนนี้และข้อมูลยังคงเข้าถึงได้ด้วยวลีกู้คืนบนอุปกรณ์นี้หรืออุปกรณ์อื่น';
 
@@ -5916,7 +5923,7 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'การปิดการซิงค์ไฟล์แนบจะลบไฟล์แนบทั้งหมดของคุณจากคลาวด์ ข้อความของคุณจะยังคงถูกซิงค์ ไม่สามารถยกเลิกการดำเนินการนี้ได้';
+      'เมื่อปิดตัวเลือกนี้ รูปภาพและไฟล์ที่แนบมากับข้อความของคุณจะถูกลบออกจากคลาวด์ ทุกอย่างในพื้นที่ทำงานของแชทและโปรเจกต์จะยังอยู่ที่เดิม รวมถึงสำเนาของไฟล์แนบเหล่านั้น ตราบใดที่เปิดซิงค์คลาวด์อยู่ ระบบจะยังคงอัปโหลดไฟล์และสำเนาใหม่ในพื้นที่ทำงานโดยเข้ารหัสเนื้อหาก่อนอัปโหลด ข้อความของคุณจะยังคงซิงค์ต่อไปด้วย ไม่สามารถยกเลิกการดำเนินการนี้ได้';
 
   @override
   String get deleteBackup => 'ลบข้อมูลสำรอง';
@@ -8622,6 +8629,10 @@ class AppLocalizationsTh extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'การกด “ซิงค์เดี๋ยวนี้” จะเปิดใช้ซิงค์คลาวด์สำหรับทั้งบัญชีนี้ รวมถึงแชท โปรเจกต์ ทักษะ ความทรงจำ ไฟล์พื้นที่ทำงาน การตั้งค่า คีย์ API และอื่น ๆ เนื้อหาจะได้รับการเข้ารหัสบนอุปกรณ์นี้ก่อนอัปโหลด ส่วนบันทึกการใช้งานและค่าใช้จ่ายจะไม่ถูกเข้ารหัส';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'ข้อมูลที่นำเข้าจัดเก็บอยู่ในเครื่อง ต้องการซิงค์ไปยังพื้นที่ทำงานบนคลาวด์ที่เข้ารหัสของบัญชีนี้ตอนนี้หรือไม่';
 
@@ -9530,6 +9541,9 @@ class AppLocalizationsTh extends AppLocalizations {
   String get onboardingNoAccountRequired => 'ไม่ต้องมีบัญชีเพื่อเริ่มต้น';
 
   @override
+  String get onboardingOpenSource => 'โอเพนซอร์ส ดูโค้ดหรือมีส่วนร่วมได้';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'หน้า $current จาก $total';
   }
@@ -9583,6 +9597,19 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'คีย์ API ของ OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'โค้ดคือข้อความที่ใช้สร้างแอป ตอนนี้ทุกคนสามารถดูวิธีการทำงานของแอป แจ้งปัญหา หรือช่วยปรับปรุงแอปได้ แชทของคุณไม่ได้เป็นส่วนหนึ่งของโค้ด และคุณไม่ต้องทำอะไร';
+
+  @override
+  String get openSourceNewsCode => 'ดูโค้ด';
+
+  @override
+  String get openSourceNewsHelp => 'วิธีช่วยเหลือ';
+
+  @override
+  String get openSourceNewsTitle => 'โค้ดของ UnboundChat เปิดเป็นสาธารณะแล้ว';
 
   @override
   String openSourceUrl(String url) {
@@ -13199,6 +13226,9 @@ class AppLocalizationsTh extends AppLocalizations {
       'เล่นสัญญาณเสียงสำหรับการส่ง รับ และการกระทำอื่นๆ';
 
   @override
+  String get sourceCode => 'ซอร์สโค้ด';
+
+  @override
   String get sourceLabel => 'แหล่งที่มา';
 
   @override
@@ -13419,6 +13449,10 @@ class AppLocalizationsTh extends AppLocalizations {
   String get startupStartFresh => 'เริ่มใหม่บนอุปกรณ์นี้…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat ไม่สามารถเปิดข้อมูลในอุปกรณ์ของบัญชีนี้ได้';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'ทุกอย่างในข้อมูลสำรอง: กู้คืนใน $settings › $backup';
   }
@@ -13435,6 +13469,10 @@ class AppLocalizationsTh extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'เริ่มต้นใหม่';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'ที่เก็บคีย์ของอุปกรณ์นี้เสียหาย ระบบจะนำคุณออกจากระบบและคุณจะต้องป้อนคีย์ API ที่บันทึกไว้อีกครั้ง ระบบจะเก็บไฟล์เดิมไว้';
 
   @override
   String get startupStartFreshFailed =>
@@ -13624,7 +13662,7 @@ class AppLocalizationsTh extends AppLocalizations {
       'ไม่สามารถลบไฟล์แนบที่ซิงค์แล้วได้ โปรดลองอีกครั้ง';
 
   @override
-  String get syncAttachmentsDescription => 'รวมรูปภาพและไฟล์ในการซิงค์';
+  String get syncAttachmentsDescription => 'ซิงค์รูปภาพและไฟล์ในข้อความของคุณ';
 
   @override
   String get syncBackToPassphrase => 'กลับไปที่ข้อความรหัสผ่าน';

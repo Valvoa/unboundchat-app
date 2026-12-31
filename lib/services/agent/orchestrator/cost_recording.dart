@@ -375,7 +375,6 @@ class _AgentAccountCostWriter {
         ? await openRouter()
         : null;
     if (!canWrite()) return null;
-    final reportedCost = usage?.cost;
     final info = recordedEvent != null
         ? GenerationInfo(
             id: generationId,
@@ -387,16 +386,6 @@ class _AgentAccountCostWriter {
           )
         : !billedByOpenRouter
         ? _directGenerationInfo(generationId, model, usage)
-        : service?.isFreeTier == true &&
-              reportedCost != null &&
-              reportedCost > 0
-        ? GenerationInfo(
-            id: generationId,
-            totalCost: reportedCost,
-            model: model.id,
-            promptTokens: usage?.promptTokens,
-            completionTokens: usage?.completionTokens,
-          )
         : await _fetchAgentGenerationInfo(
             service,
             generationId,

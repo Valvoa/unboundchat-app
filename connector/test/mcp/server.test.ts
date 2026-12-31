@@ -1,4 +1,5 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased } from "../support/ports";
 import { afterEach, expect, test } from "bun:test";
 import { mkdirSync, rmSync, readFileSync, statSync } from "node:fs";
 import { join } from "node:path";
@@ -49,8 +50,10 @@ async function fixture(online = true, clock = { now: Date.now() }, beforeCall?: 
   }
   return { root, store, binding, events, published, get app() { return app; }, get server() { return server; }, rpc, media, clock,
     async restart() {
+      const oldUrl = server.url;
       await server.stop();
-      server = startPhoneMcp({ store, bindingId: binding, transport, waitMs: 35, now: () => clock.now });
+      assertReleased([oldUrl]);
+      server = startPhoneMcp({ port: 0, store, bindingId: binding, transport, waitMs: 35, now: () => clock.now });
     },
   };
 }

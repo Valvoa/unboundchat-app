@@ -16,9 +16,12 @@ import 'package:unboundchat/services/local_data/legacy_guest_workspace_service.d
 import 'package:unboundchat/services/sync/sync_identity_guard.dart';
 import 'package:unboundchat/services/sync/sync_queue_manager.dart';
 
+import '../../helpers/design_golden_harness.dart';
+import '../../helpers/dialog_scroll.dart';
 import '../../helpers/test_app.dart';
 
 void main() {
+  setUpAll(loadDesignGoldenFonts);
   testWidgets('closing a Guest dialog twice keeps the last GoRouter page', (
     tester,
   ) async {
@@ -78,6 +81,19 @@ void main() {
   });
 
   for (final kind in _DialogKind.values) {
+    if (kind != _DialogKind.information) {
+      testWidgets('$kind keeps the decision reachable at double text size', (
+        tester,
+      ) async {
+        await _openDialog(tester, kind);
+        await expectDialogScroll(
+          tester,
+          keyboard: kind == _DialogKind.sync ? 180 : 0,
+        );
+        await tester.binding.handlePopRoute();
+        await tester.pumpAndSettle();
+      });
+    }
     final labels = switch (kind) {
       _DialogKind.import => ['Import into this account', 'Keep separate'],
       _DialogKind.sync => ['Sync Now', 'Keep Local'],

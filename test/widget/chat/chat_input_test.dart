@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
+import 'dart:convert';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -8,6 +9,8 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_riverpod/misc.dart' show Override;
 import 'package:flutter_test/flutter_test.dart';
 import 'package:record/record.dart';
+import 'package:path_provider_platform_interface/path_provider_platform_interface.dart';
+import 'package:unboundchat/core/utils/app_directories.dart';
 import 'package:unboundchat/services/logging/app_logger.dart';
 import 'package:unboundchat/core/config/app_icons.dart';
 import 'package:unboundchat/core/config/spacing.dart';
@@ -68,6 +71,13 @@ class _RestoredDraftNotifier extends DraftNotifier {
   }
 }
 
+class _PhotoPaths extends PathProviderPlatform {
+  _PhotoPaths(this.path);
+  final String path;
+  @override
+  Future<String> getTemporaryPath() async => path;
+}
+
 void main() {
   group('ChatInput', () {
     late AppDatabase db;
@@ -108,6 +118,53 @@ void main() {
         await tempDir.delete(recursive: true);
       }
     });
+
+    for (final mac in [false, true]) {
+      _testWidgets(
+        'only the platform paste chord imports attachments, mac=$mac',
+        (tester) async {
+          PlatformUI.debugIsMacOSOverride = mac;
+          addTearDown(() => PlatformUI.debugIsMacOSOverride = null);
+          var pastes = 0;
+          await tester.pumpWidget(
+            createTestApp(
+              overrides: overrides,
+              child: Scaffold(
+                body: ChatInput(
+                  attachmentOwner: _testAttachmentOwner,
+                  onSend: (_, _, {onAccepted}) => true,
+                  onPasteAttachments: () => pastes++,
+                ),
+              ),
+            ),
+          );
+          await tester.tap(find.byType(TextField).first);
+          await tester.pump();
+          final modifier = mac
+              ? LogicalKeyboardKey.metaLeft
+              : LogicalKeyboardKey.controlLeft;
+          final other = mac
+              ? LogicalKeyboardKey.controlLeft
+              : LogicalKeyboardKey.metaLeft;
+          for (final keys in [
+            [other],
+            [modifier, other],
+            [modifier, LogicalKeyboardKey.shiftLeft],
+            [modifier, LogicalKeyboardKey.altLeft],
+            [modifier],
+          ]) {
+            for (final key in keys) {
+              await tester.sendKeyDownEvent(key);
+            }
+            await tester.sendKeyEvent(LogicalKeyboardKey.keyV);
+            for (final key in keys.reversed) {
+              await tester.sendKeyUpEvent(key);
+            }
+            expect(pastes, keys.length == 1 && keys.single == modifier ? 1 : 0);
+          }
+        },
+      );
+    }
 
     _testWidgets('composer hugs the bottom in a bounded Align', (tester) async {
       tester.view.physicalSize = const Size(1280, 800);
@@ -322,6 +379,47 @@ void main() {
         await paste(tester, [...photos, ...docs]);
         expect(strip(tester), [...photos.take(4), ...docs]);
         expect(find.textContaining("2 photos weren't added."), findsOneWidget);
+      });
+
+      _testWidgets('removing an Android photo deletes only its draft copy', (
+        tester,
+      ) async {
+        final paths = PathProviderPlatform.instance;
+        PathProviderPlatform.instance = _PhotoPaths(tempDir.path);
+        AppDirectories.clearCache();
+        addTearDown(() {
+          PathProviderPlatform.instance = paths;
+          AppDirectories.clearCache();
+        });
+        final original = File('${tempDir.path}/scaled_photo.png');
+        tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/image_picker'),
+          (_) async => original.path,
+        );
+        final picker = FilePickerService();
+        final picked = (await tester.runAsync(() async {
+          await original.writeAsBytes(
+            base64Decode(
+              'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aN1sAAAAASUVORK5CYII=',
+            ),
+          );
+          return picker.pickImage(ImageSource.gallery);
+        }))!;
+        expect(picked.path, isNot(original.path));
+        await pumpComposer(tester, picker: picker);
+        await paste(tester, [picked]);
+        final preview = tester.widget<AttachmentPreview>(
+          find.byType(AttachmentPreview),
+        );
+        await tester.runAsync(() async {
+          preview.onRemove(picked);
+          final copy = File(picked.path);
+          for (var i = 0; i < 50 && await copy.exists(); i++) {
+            await Future<void>.delayed(const Duration(milliseconds: 10));
+          }
+          expect(await copy.exists(), isFalse);
+          expect(await original.exists(), isTrue);
+        });
       });
 
       _testWidgets('a removed photo frees its slot', (tester) async {

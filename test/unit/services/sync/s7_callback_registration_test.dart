@@ -67,8 +67,8 @@ void main() {
           case '/auth/v1/logout':
             logoutScopes.add(request.url.queryParameters['scope']);
             body = '{}';
-          case '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v3':
-            body = 'true';
+          case '/rest/v1/rpc/bootstrap_sync_ciphertext_session_v4':
+            body = '"ok"';
           case '/rest/v1/user_sync_profiles':
             expect(request.url.queryParameters['id'], 'eq.$accountId');
             body =

@@ -360,7 +360,7 @@ esac
     def test_spec_identity_dependencies_and_scripts(self):
         spec = rpm_spec('1.5.219+604')
         for field in ('Version: 1.5.219\n', 'Release: 604\n', 'BuildArch: x86_64',
-                      'License: LicenseRef-Proprietary', 'URL: https://unboundchat.net',
+                      'License: MIT', 'URL: https://unboundchat.net',
                       'Summary:', '%description', '/opt/unboundchat',
                       f'/usr/share/applications/{APP_ID}.desktop',
                       '%config(noreplace) /etc/apparmor.d/unboundchat-browser',

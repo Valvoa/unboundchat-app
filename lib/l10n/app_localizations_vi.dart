@@ -3998,6 +3998,13 @@ class AppLocalizationsVi extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'RIÊNG TƯ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Với Pro, dữ liệu của tài khoản này tự động đồng bộ, bao gồm các cuộc trò chuyện, dự án, kỹ năng, ký ức, tệp không gian làm việc, cài đặt, khóa API và nhiều dữ liệu khác. Hình ảnh và tệp đính kèm trong cuộc trò chuyện chỉ đồng bộ khi bạn bật cả “Đồng bộ tệp đính kèm”. Các bản sao được lưu trong không gian làm việc của cuộc trò chuyện và dự án vẫn đồng bộ khi bạn tắt tùy chọn này. Nội dung được mã hóa trên thiết bị này trước khi tải lên. Bản ghi về mức sử dụng và chi phí không được mã hóa. Nếu bạn để tùy chọn này ở trạng thái tắt, quá trình đồng bộ chỉ bắt đầu khi bạn nhấn “Đồng bộ ngay” hoặc đăng nhập lại vào tài khoản này.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'Đồng bộ tài khoản này với Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Tạo tài khoản bằng email sẽ tạo một tài khoản riêng biệt. Tài khoản ẩn danh này và dữ liệu vẫn có thể được truy cập bằng cụm từ khôi phục trên thiết bị này hoặc thiết bị khác.';
 
@@ -5955,7 +5962,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Tắt đồng bộ tệp đính kèm sẽ xóa tất cả tệp đính kèm của bạn khỏi đám mây. Tin nhắn của bạn vẫn được đồng bộ. Không thể hoàn tác.';
+      'Khi bạn tắt tùy chọn này, hình ảnh và tệp đính kèm vào tin nhắn của bạn sẽ bị xóa khỏi đám mây. Mọi nội dung trong không gian làm việc của cuộc trò chuyện và dự án vẫn còn ở đó, kể cả bản sao của các tệp đính kèm đó. Khi bật Đồng bộ đám mây, các tệp và bản sao mới trong không gian làm việc vẫn được tải lên sau khi nội dung được mã hóa. Tin nhắn của bạn cũng tiếp tục được đồng bộ hóa. Không thể hoàn tác thao tác này.';
 
   @override
   String get deleteBackup => 'Xóa bản sao lưu';
@@ -8679,6 +8686,10 @@ class AppLocalizationsVi extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Khi bạn nhấn “Đồng bộ ngay”, tính năng Đồng bộ đám mây sẽ được bật cho toàn bộ tài khoản này, bao gồm các cuộc trò chuyện, dự án, kỹ năng, ký ức, tệp không gian làm việc, cài đặt, khóa API và nhiều dữ liệu khác. Nội dung được mã hóa trên thiết bị này trước khi tải lên. Bản ghi về mức sử dụng và chi phí không được mã hóa.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Dữ liệu đã nhập được lưu trữ cục bộ. Đồng bộ dữ liệu đó với không gian làm việc đám mây được mã hóa của tài khoản này ngay bây giờ?';
 
@@ -9591,6 +9602,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get onboardingNoAccountRequired => 'Không cần tài khoản để bắt đầu.';
 
   @override
+  String get onboardingOpenSource =>
+      'Mã nguồn mở. Xem mã nguồn hoặc tham gia đóng góp.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Trang $current trên $total';
   }
@@ -9644,6 +9659,20 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Khóa API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Đây là phần văn bản tạo nên ứng dụng. Giờ đây ai cũng có thể xem ứng dụng hoạt động ra sao, báo cáo sự cố hoặc giúp cải thiện ứng dụng. Các cuộc trò chuyện của bạn không nằm trong đó và bạn không cần làm gì cả.';
+
+  @override
+  String get openSourceNewsCode => 'Xem mã nguồn';
+
+  @override
+  String get openSourceNewsHelp => 'Cách đóng góp';
+
+  @override
+  String get openSourceNewsTitle =>
+      'Mã nguồn của UnboundChat nay đã được công khai';
 
   @override
   String openSourceUrl(String url) {
@@ -13300,6 +13329,9 @@ class AppLocalizationsVi extends AppLocalizations {
       'Phát tín hiệu âm thanh khi gửi, nhận và các hành động khác';
 
   @override
+  String get sourceCode => 'Mã nguồn';
+
+  @override
   String get sourceLabel => 'Nguồn';
 
   @override
@@ -13520,6 +13552,10 @@ class AppLocalizationsVi extends AppLocalizations {
   String get startupStartFresh => 'Bắt đầu lại trên thiết bị này…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat không thể mở dữ liệu cục bộ của tài khoản này.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Mọi thứ trong bản sao lưu: khôi phục tại $settings › $backup';
   }
@@ -13536,6 +13572,10 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Bắt đầu lại';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Kho khóa của thiết bị này bị hỏng. Bạn sẽ bị đăng xuất khỏi tài khoản và phải nhập lại các khóa API đã lưu. Tệp cũ sẽ được giữ lại.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13725,7 +13765,7 @@ class AppLocalizationsVi extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Bao gồm hình ảnh và tệp trong đồng bộ';
+      'Đồng bộ hóa hình ảnh và tệp trong tin nhắn của bạn';
 
   @override
   String get syncBackToPassphrase => 'Quay lại cụm mật khẩu';

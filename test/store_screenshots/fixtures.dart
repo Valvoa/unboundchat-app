@@ -333,7 +333,7 @@ class StoreFixture {
         ),
       ),
       todayTasksCountProvider.overrideWith((ref, day) => Stream.value(2)),
-      chatNowProvider.overrideWithValue(storeNow),
+      chatClockProvider.overrideWithValue(() => storeNow),
       selectedModelKeyProvider.overrideWithBuild(
         (ref, notifier) => models.first.uniqueKey,
       ),

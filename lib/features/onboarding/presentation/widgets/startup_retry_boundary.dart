@@ -28,6 +28,7 @@ class StartupRetryBoundary extends StatefulWidget {
     this.reason,
     this.errorCode,
     this.databaseFailure,
+    this.confirmationReason,
     this.onStartFresh,
     this.failedAttempts = 1,
     this.step = 'local_data',
@@ -45,6 +46,7 @@ class StartupRetryBoundary extends StatefulWidget {
   final String? reason;
   final String? errorCode;
   final DatabaseEncryptionException? databaseFailure;
+  final String? confirmationReason;
   final Future<bool> Function()? onStartFresh;
   final int failedAttempts;
   final String step;
@@ -227,6 +229,7 @@ class _StartupRetryBoundaryState extends State<StartupRetryBoundary> {
       context: context,
       builder: (context) => StartupFreshDialog(
         isGuest: _databaseFailure?.identity?.isGuest ?? true,
+        reason: widget.confirmationReason,
       ),
     );
     _confirming = false;

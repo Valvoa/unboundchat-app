@@ -1,17 +1,22 @@
 {
   "lib/services/sync/api_key_sync_reconciliation.dart#_ApiKeyReconciliation._reconcile#1": {
     "member": "ensureCurrentResetGeneration",
-    "digest": "073fffc8ea55db46a2994b337c7a4a7b5349bf593d9aa4f89b294b6ead616c4a",
+    "digest": "c54517e69ddd70a4550f84c2114b79baedf02a6e5a1959fee4b2b07d1b4496f9",
     "classifications": []
   },
   "lib/services/sync/api_key_sync_reconciliation.dart#_ApiKeyReconciliation._reconcile#2": {
     "member": "ensureCurrentResetGeneration",
-    "digest": "073fffc8ea55db46a2994b337c7a4a7b5349bf593d9aa4f89b294b6ead616c4a",
+    "digest": "c54517e69ddd70a4550f84c2114b79baedf02a6e5a1959fee4b2b07d1b4496f9",
     "classifications": []
   },
   "lib/services/sync/api_key_sync_reconciliation.dart#_ApiKeyReconciliation._reconcile#3": {
     "member": "ensureCurrentResetGeneration",
-    "digest": "073fffc8ea55db46a2994b337c7a4a7b5349bf593d9aa4f89b294b6ead616c4a",
+    "digest": "c54517e69ddd70a4550f84c2114b79baedf02a6e5a1959fee4b2b07d1b4496f9",
+    "classifications": []
+  },
+  "lib/services/sync/api_key_sync_reconciliation.dart#_ApiKeyReconciliation._reconcile#4": {
+    "member": "write",
+    "digest": "7c6d6c5ff6f0940b824792289dd8a546d18667f8785a2c8d7cd79bcfb6c25d35",
     "classifications": []
   }
 }

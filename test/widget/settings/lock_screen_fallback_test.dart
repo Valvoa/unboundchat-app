@@ -1,4 +1,7 @@
 // SPDX-License-Identifier: MIT
+import 'dart:convert';
+
+import 'package:crypto/crypto.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -7,6 +10,7 @@ import 'package:go_router/go_router.dart';
 import 'package:local_auth/local_auth.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unboundchat/core/config/theme.dart';
+import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/core/config/accent_presets.dart';
 import 'package:unboundchat/features/settings/presentation/screens/lock_screen.dart';
 import 'package:unboundchat/features/settings/presentation/screens/app_lock_settings_screen.dart';
@@ -16,12 +20,13 @@ import 'package:unboundchat/services/security/app_lock_service.dart';
 import 'package:unboundchat/services/storage/secure_storage_service.dart';
 import 'package:unboundchat/shared/widgets/lock_overlay.dart';
 
+import '../../helpers/app_lock_startup_cases.dart';
 import '../../helpers/design_golden_harness.dart';
 
 // These screen tests keep the real AppLockService and PIN throttling. The
 // secure-store boundary is a fixture; its crypto/journal has its own tests.
 class _PinStore extends SecureStorageService {
-  _PinStore(this.values, this.unavailable);
+  _PinStore(this.values, this.unavailable, {super.localDataIdentity});
 
   final Map<String, String> values;
   final bool Function() unavailable;
@@ -44,7 +49,17 @@ class _PinStore extends SecureStorageService {
   }
 
   @override
-  Future<int?> getAppLockPinLength() async => 4;
+  Future<int?> getAppLockPinLength() async =>
+      values.containsKey('app_lock_pin_verifier_v1') ? 4 : null;
+
+  @override
+  Future<void> saveAppLockPinVerifier(
+    String pin, {
+    bool Function()? mutationIsCurrent,
+  }) async {
+    _check();
+    values['app_lock_pin_verifier_v1'] = 'fixture';
+  }
 
   @override
   Future<bool?> verifyAppLockPin(String pin) async {
@@ -192,8 +207,15 @@ void main() {
     messenger.setMockMethodCallHandler(storageChannel, null);
   });
 
-  Future<ProviderContainer> containerFor(WidgetTester tester) async {
-    pinStore = _PinStore(secureStore, () => storageError);
+  Future<ProviderContainer> containerFor(
+    WidgetTester tester, {
+    LocalDataIdentity identity = const LocalDataIdentity.guest(),
+  }) async {
+    pinStore = _PinStore(
+      secureStore,
+      () => storageError,
+      localDataIdentity: identity,
+    );
     final container = ProviderContainer(
       overrides: [
         appLockServiceProvider.overrideWith(
@@ -326,6 +348,92 @@ void main() {
       await tester.pump(const Duration(seconds: 3));
     });
   }
+
+  for (final scenario in lockStartupCases()) {
+    testWidgets('startup cover after ${scenario.name}', (tester) async {
+      SharedPreferences.setMockInitialValues({...scenario.preferences});
+      if (scenario.verifier) {
+        secureStore['app_lock_pin_verifier_v1'] = pinVerifier;
+      }
+      final container = await containerFor(tester, identity: scenario.identity);
+      await showLock(tester, container);
+      expect(
+        find.byType(LockScreen),
+        scenario.expected == AppLockMode.disabled
+            ? findsNothing
+            : findsOneWidget,
+      );
+      expect(
+        find.byType(PinPad),
+        scenario.expected == AppLockMode.pin ? findsOneWidget : findsNothing,
+      );
+      expect(authAttempts, scenario.expected == AppLockMode.biometric ? 1 : 0);
+      await tester.pump(const Duration(seconds: 3));
+    });
+  }
+
+  testWidgets(
+    'first setup stopped before activation does not show a PIN prompt',
+    (tester) async {
+      SharedPreferences.setMockInitialValues({
+        'app_lock_pin_requires_fresh_setup': true,
+      });
+      secureStore['app_lock_pin_verifier_v1'] = pinVerifier;
+      final container = await containerFor(tester);
+      await showLock(tester, container);
+      expect(find.byType(LockScreen), findsNothing);
+      expect(authAttempts, 0);
+    },
+  );
+
+  testWidgets('the keypad accepts all six digits of a legacy PIN', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_hash': sha256.convert(utf8.encode('123456')).toString(),
+      'app_lock_pin_length': 6,
+    });
+    final container = await containerFor(tester);
+    await showLock(tester, container);
+    expect(find.byType(PinPad), findsOneWidget);
+    for (final digit in '123456'.split('')) {
+      expect(pinStore.verifications, 0);
+      await tester.tap(find.text(digit));
+      await tester.pump();
+    }
+    await waitForUnlock(tester, container);
+    expect(pinStore.verifications, 1);
+    expect(container.read(isAppLockedProvider), isFalse);
+    expect(secureStore.containsKey('app_lock_pin_verifier_v1'), isTrue);
+    expect(authAttempts, 0);
+    await tester.pump(const Duration(seconds: 3));
+  });
+
+  testWidgets('an incomplete legacy PIN leaves startup unconfigured', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_pin_hash': sha256.convert(utf8.encode('123456')).toString(),
+    });
+    final container = await containerFor(tester);
+    await showLock(tester, container);
+    expect(find.byType(LockScreen), findsNothing);
+    expect(authAttempts, 0);
+    expect(container.read(isAppLockedProvider), isFalse);
+  });
+
+  testWidgets('an explicit PIN mode stays covered without a verifier', (
+    tester,
+  ) async {
+    SharedPreferences.setMockInitialValues({
+      'app_lock_mode': AppLockMode.pin.index,
+    });
+    final container = await containerFor(tester);
+    await showLock(tester, container);
+    expect(find.byType(PinPad), findsOneWidget);
+    expect(container.read(isAppLockedProvider), isTrue);
+    expect(authAttempts, 0);
+  });
 
   testWidgets('missing biometrics offers device credential and unlocks', (
     tester,

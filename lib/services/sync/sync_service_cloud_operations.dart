@@ -53,30 +53,27 @@ Future<SyncResult?> _completeCloudAccountWipeTransition(
   }
 }
 
-SyncResult? _fullSyncQuiescingFailure(SyncService owner, String runId) {
-  if (owner._ciphertextMigration.allWorkQuiescing) {
-    AppLogger.instance.event(
-      LogEvents.syncCycleBlocked,
-      fields: {
-        'runRef': LogValue.ref(SyncLog.runRef(runId)),
-        'errorCode': LogValue.errorCode(
-          SyncStatusReason.aadUpgradePreparing.code,
-        ),
-        'reason': LogValue.name(SyncStatusReason.aadUpgradePreparing),
-      },
-    );
-    return SyncResult.failureForReason(SyncStatusReason.aadUpgradePreparing);
+/// Whether account and consent still allow another group of rows. New chats go
+/// first through [pushChats], unless an unconfirmed create needs a pull first,
+/// then [announce] tells other devices. Both take time, so it checks again.
+Future<bool> _maySend(
+  SyncService owner, [
+  Future<void> Function()? pushChats,
+  Future<void> Function()? announce,
+]) async {
+  Future<bool> allowed() async {
+    owner._ownershipGuard.requireOwnedAuthenticatedPartition();
+    if (owner.isWiping) return false;
+    await owner._requireSyncOn();
+    return true;
   }
-  return null;
-}
 
-void _logFullSyncWritesQuiescing(String runId) {
-  AppLogger.instance.event(
-    LogEvents.syncCycleStarted,
-    fields: {
-      'runRef': LogValue.ref(SyncLog.runRef(runId)),
-      'mode': LogValue.token('pull_only'),
-      'reason': LogValue.token('ciphertext_quiescing'),
-    },
-  );
+  if (!await allowed()) return false;
+  if (pushChats == null) return true;
+  if (await hasUntriedChanges(owner._db) &&
+      !await owner._queueManager.hasAttemptedCreate()) {
+    await pushChats();
+  }
+  await announce?.call();
+  return allowed();
 }

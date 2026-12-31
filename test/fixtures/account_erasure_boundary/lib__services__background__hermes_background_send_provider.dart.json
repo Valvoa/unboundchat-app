@@ -6,7 +6,7 @@
   },
   "lib/services/background/hermes_background_send_provider.dart#hermesBackgroundSendProvider#2": {
     "member": "setMethodCallHandler",
-    "digest": "3785a8167af5fdd6eca7094445d87f9788dac3a5e6d2c6e74d03f13b1eedea09",
+    "digest": "4e3e1fbb760be4538b080623c7880f363951ff40a6f5fdac83c5a8871b741713",
     "classifications": []
   },
   "lib/services/background/hermes_background_send_provider.dart#hermesBackgroundSendProvider#3": {

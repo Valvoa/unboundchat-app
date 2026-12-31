@@ -885,7 +885,7 @@ void main() {
       var bootstraps = 0;
       var profileReads = 0;
       sut.adapter.beforeRpc = (name) async {
-        if (name == 'bootstrap_sync_ciphertext_session_v3') {
+        if (name == 'bootstrap_sync_ciphertext_session_v4') {
           bootstraps++;
           await release.future;
         }
@@ -2868,12 +2868,12 @@ void main() {
         final settled = Completer<void>();
         var sends = 0;
         sut.adapter.beforeRpc = (name) {
-          if (name != 'bootstrap_sync_ciphertext_session_v3') return null;
+          if (name != 'bootstrap_sync_ciphertext_session_v4') return null;
           sends++;
           return release.future;
         };
         sut.adapter.afterRpc = (name) {
-          if (name == 'bootstrap_sync_ciphertext_session_v3') {
+          if (name == 'bootstrap_sync_ciphertext_session_v4') {
             settled.complete();
           }
         };
@@ -2918,7 +2918,7 @@ void main() {
           await sut.service.getCloudAccountState(),
           SyncCloudAccountState.current,
         );
-        expect(rpcs, ['bootstrap_sync_ciphertext_session_v3']);
+        expect(rpcs, ['bootstrap_sync_ciphertext_session_v4']);
         expect(tables, ['user_sync_profiles']);
       },
     );
@@ -2967,7 +2967,7 @@ void main() {
       addTearDown(AppLogger.instance.clearSessionSink);
       var bootstrapCalls = 0;
       sut.adapter.beforeRpc = (name) {
-        if (name != 'bootstrap_sync_ciphertext_session_v3') return;
+        if (name != 'bootstrap_sync_ciphertext_session_v4') return;
         bootstrapCalls++;
         throw const PostgrestException(
           code: '55P03',
@@ -6606,7 +6606,7 @@ void main() {
           ),
           (
             name: 'ciphertext bootstrap',
-            rpc: 'bootstrap_sync_ciphertext_session_v3',
+            rpc: 'bootstrap_sync_ciphertext_session_v4',
             invoke: (service) => service.bootstrapCiphertextSession(),
           ),
           (
@@ -6690,7 +6690,7 @@ void main() {
         final sut = _buildAuthSut();
         addTearDown(() => sut.service.dispose());
         sut.adapter.beforeRpc = (name) {
-          if (name == 'bootstrap_sync_ciphertext_session_v3') {
+          if (name == 'bootstrap_sync_ciphertext_session_v4') {
             throw const PostgrestException(
               code: 'PT409',
               message: 'private-canary',
@@ -6725,7 +6725,7 @@ void main() {
         final sut = _buildAuthSut();
         addTearDown(() => sut.service.dispose());
         sut.adapter.beforeRpc = (functionName) {
-          if (functionName == 'bootstrap_sync_ciphertext_session_v3') {
+          if (functionName == 'bootstrap_sync_ciphertext_session_v4') {
             throw const SocketException('network unreachable');
           }
         };

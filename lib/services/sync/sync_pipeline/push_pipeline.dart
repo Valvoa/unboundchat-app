@@ -49,6 +49,7 @@ class PushPipeline {
   final SyncTimeouts _timeouts;
   final Future<String?> Function(Conversation)? _folderSyncIdForConversation;
   late final SyncIdentityGuard _ownershipGuard;
+  final Future<void> Function()? _requireSyncOn;
   final Uuid _uuid = const Uuid();
 
   PushPipeline({
@@ -61,7 +62,9 @@ class PushPipeline {
     SyncIdentityGuard? ownershipGuard,
     SyncTimeouts timeouts = const SyncTimeouts(),
     Future<String?> Function(Conversation)? folderSyncIdForConversation,
+    Future<void> Function()? requireSyncOn,
   }) : _db = db,
+       _requireSyncOn = requireSyncOn,
        _encryption = encryption,
        _auth = auth,
        _queueManager = queueManager,
@@ -225,6 +228,8 @@ class PushPipeline {
         int consecutiveNetworkErrors = 0;
 
         for (final op in operations) {
+          // Before the claim, which already marks the row as attempted.
+          await _requireSyncOn?.call();
           _requireOwner();
           final claimToken = await _queueManager.claimForProcessing(op);
           _requireOwner();
@@ -725,6 +730,7 @@ class PushPipeline {
       return SyncResult.success(pushedCount: pushedCount);
     } catch (e, stackTrace) {
       if (e is SyncOwnershipException) rethrow;
+      if (identical(e, deviceSyncStopped)) rethrow;
       AppLogger.instance.event(
         LogEvents.syncPushFailed,
         fields: {'runRef': LogValue.ref(SyncLog.runRef(runId))},

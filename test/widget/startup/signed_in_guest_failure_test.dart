@@ -55,6 +55,7 @@ class _Tasks extends Mock implements TasksRepository, TaskReminderReconciler {
 class _StartupHooks extends Mock implements LocalDataPartitionHooks {
   _StartupHooks(this.container);
   final ProviderContainer container;
+  int rebuilds = 0;
   @override
   Future<void> cancelChatStreamingIfActive() async {}
   @override
@@ -72,6 +73,7 @@ class _StartupHooks extends Mock implements LocalDataPartitionHooks {
 
   @override
   Future<void> invalidateAndRebuild(LocalDataIdentity identity) async {
+    rebuilds++;
     container.invalidate(databaseProvider);
   }
 }
@@ -90,6 +92,9 @@ void main() {
     for (final scenario in [
       for (final reason in ['missing_key', 'malformed_key', 'decrypt_failed'])
         (reason: reason, interruption: null),
+      if (!guestFailed)
+        for (final reason in ['malformed_key', 'decrypt_failed'])
+          (reason: reason, interruption: 'plan_published'),
       for (final step in ['plan_published', 'file_moved'])
         (reason: 'missing_key', interruption: step),
     ]) {
@@ -300,11 +305,20 @@ void main() {
             await tester.pumpAndSettle();
           }
 
-          if (interruption == null) {
+          if (interruption == null ||
+              (!guestFailed && interruption == 'plan_published')) {
             await waitForFailure();
             expect(find.text("Can't open your data"), findsOneWidget);
+            if (interruption == 'plan_published') {
+              // The real replacement hook opens the database and would hide
+              // a still-missing key behind a generic replacement failure.
+              final hooks =
+                  cold.read(localDataPartitionHooksProvider) as _StartupHooks;
+              expect(hooks.rebuilds, 0);
+            }
             expect(cold.read(localDataIdentityProvider), account);
             await tester.runAsync(() async {
+              expect(await LocalDataSetAside.hasPending(accountFile), isFalse);
               expect(await accountFile.readAsBytes(), accountBytes);
               expect(await file.readAsBytes(), original);
             });

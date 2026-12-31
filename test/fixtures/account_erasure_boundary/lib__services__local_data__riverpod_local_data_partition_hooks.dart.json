@@ -36,12 +36,12 @@
   },
   "lib/services/local_data/riverpod_local_data_partition_hooks.dart#eraseLocalDataAccountDatabaseArtifacts#1": {
     "member": "deleteEncryptionKey",
-    "digest": "c1305af3f5937e6fcaf9b0e395b1bbca99bd7985758c1bd21d2b49539a8f83ab",
+    "digest": "9b209e510f1c6e61590f485daf86e015e3f7eca17b8d84b22ce210ffe01a35d5",
     "classifications": []
   },
   "lib/services/local_data/riverpod_local_data_partition_hooks.dart#eraseLocalDataAccountDatabaseArtifacts#2": {
     "member": "deleteEncryptionKey",
-    "digest": "c1305af3f5937e6fcaf9b0e395b1bbca99bd7985758c1bd21d2b49539a8f83ab",
+    "digest": "9b209e510f1c6e61590f485daf86e015e3f7eca17b8d84b22ce210ffe01a35d5",
     "classifications": []
   }
 }

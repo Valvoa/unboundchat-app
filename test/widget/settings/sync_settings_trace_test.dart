@@ -168,10 +168,14 @@ void main() {
           ],
         );
         addTearDown(container.dispose);
+        final identity = LocalDataIdentity.authenticated('fixture-user');
         if (handoff) {
           container
               .read(localDataIdentityProvider.notifier)
-              .setForTesting(LocalDataIdentity.authenticated('fixture-user'));
+              .setForTesting(identity);
+          await container
+              .read(localDataSyncConfirmationProvider.notifier)
+              .confirm(identity);
           container
               .read(pendingIdentityActionProvider.notifier)
               .record(
@@ -190,8 +194,14 @@ void main() {
             child: createTestApp(
               overrides: const [],
               child: handoff
-                  ? const PendingIdentityActionResumer(
-                      child: Scaffold(body: Text('ready')),
+                  ? PendingIdentityActionResumer(
+                      child: Builder(
+                        builder: (context) {
+                          final settled = (identity: identity, failed: false);
+                          GuestChoiceScope.report(context, settled);
+                          return const Scaffold(body: Text('ready'));
+                        },
+                      ),
                     )
                   : const SyncSettingsScreen(),
             ),

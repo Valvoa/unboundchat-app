@@ -3,11 +3,15 @@ import 'dart:io';
 import 'dart:typed_data' show BytesBuilder;
 
 import 'package:file_picker/file_picker.dart';
+import 'package:flutter/foundation.dart'
+    show TargetPlatform, compute, defaultTargetPlatform, visibleForTesting;
 import 'package:flutter/services.dart';
+import 'package:image/image.dart' as img;
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart' as image_picker;
 import 'package:mime/mime.dart';
 import 'package:path/path.dart' as p;
+import 'package:uuid/uuid.dart';
 
 import '../../core/errors/exceptions.dart';
 import '../../core/utils/native_dialog_scope.dart';
@@ -39,12 +43,16 @@ class PickedAttachment {
   final String mimeType;
   final AttachmentType type;
 
+  /// Releases a picker-owned copy when the user discards an unsent draft.
+  final Future<void> Function()? onDiscard;
+
   PickedAttachment({
     required this.path,
     required this.name,
     required this.size,
     required this.mimeType,
     required this.type,
+    this.onDiscard,
   });
 
   bool get isImage => type == AttachmentType.image;
@@ -165,6 +173,14 @@ class FilePickerService {
   static const int maxDocumentSize = DriftWorkspaceFileStore.maxFileBytes;
   static const int maxProjectFileSize = 50 * 1024 * 1024;
   static const maxAudioDuration = AudioRecorderService.maxDuration;
+
+  /// Desktop clipboard bitmaps can be much larger than the encoded PNG.
+  static int get maxBitmapSourceBytes => switch (defaultTargetPlatform) {
+    TargetPlatform.windows ||
+    TargetPlatform.linux ||
+    TargetPlatform.macOS => maxImageSize,
+    _ => maxDocumentSize,
+  };
 
   /// Imported files have a separate budget from the one-minute recorder.
   static const maxAttachedAudioDuration = Duration(minutes: 10);
@@ -289,6 +305,8 @@ class FilePickerService {
           maxHeight: 2048,
         ),
       );
+      if (xFile == null) return null;
+      return await _createAttachment(xFile.path, forceImage: true);
     } on PlatformException catch (e) {
       if (e.code == 'already_active') {
         AppLogger.instance.event(
@@ -315,10 +333,6 @@ class FilePickerService {
     } finally {
       _imagePickerActive = false;
     }
-
-    if (xFile == null) return null;
-
-    return _createAttachment(xFile.path, AttachmentType.image);
   }
 
   /// Pick multiple images from gallery.
@@ -347,6 +361,26 @@ class FilePickerService {
           maxHeight: 2048,
         ),
       );
+      final attachments = <PickedAttachment>[];
+      // Android can return the same resized path twice after overwriting it.
+      // Only the last photo at that path is still available.
+      final seen = <String>{};
+      for (final xFile in xFiles) {
+        if (defaultTargetPlatform == TargetPlatform.android &&
+            !seen.add(xFile.path)) {
+          continue;
+        }
+        final attachment = await _createAttachment(
+          xFile.path,
+          forceImage: true,
+          rejections: rejections,
+        );
+        if (attachment != null) {
+          attachments.add(attachment);
+        }
+      }
+
+      return attachments;
     } on PlatformException catch (e) {
       if (e.code == 'already_active') {
         AppLogger.instance.event(
@@ -372,20 +406,6 @@ class FilePickerService {
     } finally {
       _imagePickerActive = false;
     }
-
-    final attachments = <PickedAttachment>[];
-    for (final xFile in xFiles) {
-      final attachment = await _createAttachment(
-        xFile.path,
-        AttachmentType.image,
-        rejections: rejections,
-      );
-      if (attachment != null) {
-        attachments.add(attachment);
-      }
-    }
-
-    return attachments;
   }
 
   /// Pick documents (PDF, etc.).
@@ -416,10 +436,6 @@ class FilePickerService {
       if (file.path != null) {
         final attachment = await _createAttachment(
           file.path!,
-          classifyAttachment(
-            file.path!,
-            lookupMimeType(file.path!) ?? 'application/octet-stream',
-          ),
           rejections: rejections,
         );
         if (attachment != null) {
@@ -436,6 +452,7 @@ class FilePickerService {
   /// Pass [rejectedFiles] to collect paths of rejected files.
   /// Pass [rejections] to collect the files refused for type or size.
   Future<List<PickedAttachment>> pickAnyFiles({
+    bool forWorkspace = false,
     bool allowMultiple = true,
     List<String>? rejectedFiles,
     List<AttachmentRejection>? rejections,
@@ -453,21 +470,11 @@ class FilePickerService {
     final attachments = <PickedAttachment>[];
     for (final file in result.files) {
       if (file.path != null) {
-        final mimeType =
-            lookupMimeType(file.path!) ?? 'application/octet-stream';
-        if (!_isAllowedMimeType(mimeType, filePath: file.path!)) {
-          AppLogger.instance.event(
-            LogEvents.storageFileValidationBlocked,
-            fields: {'reason': LogValue.token('unsupported_type')},
-          );
-          rejectedFiles.add(file.path!);
-          rejections?.add(_unsupportedType(file.path!));
-          continue;
-        }
-        final type = classifyAttachment(file.path!, mimeType);
         final attachment = await _createAttachment(
           file.path!,
-          type,
+          validateType: true,
+          workspace: forWorkspace,
+          rejectedFiles: rejectedFiles,
           rejections: rejections,
         );
         if (attachment != null) {
@@ -484,7 +491,10 @@ class FilePickerService {
   /// Unlike chat attachments, project vault files are not sent directly to a
   /// model and are not compressed or MIME-filtered. The repository copies
   /// accepted files into app-owned storage before agents can use them.
+  /// Hermes can admit larger source files before converting a bitmap and
+  /// enforcing its own limit on the stored bytes.
   Future<List<PickedAttachment>> pickProjectFiles({
+    int maxSourceBytes = maxProjectFileSize,
     bool allowMultiple = true,
     List<String>? rejectedFiles,
   }) async {
@@ -502,13 +512,9 @@ class FilePickerService {
     for (final file in result.files) {
       final path = file.path;
       if (path == null) continue;
-      final mimeType = lookupMimeType(path) ?? 'application/octet-stream';
-      final type = classifyAttachment(path, mimeType);
       final attachment = await _createAttachment(
         path,
-        type,
-        maxSizeOverride: maxProjectFileSize,
-        compressImages: false,
+        projectSourceLimit: maxSourceBytes,
       );
       if (attachment == null) {
         rejectedFiles.add(path);
@@ -617,10 +623,12 @@ class FilePickerService {
       );
 
   Future<PickedAttachment?> _createAttachment(
-    String path,
-    AttachmentType type, {
-    int? maxSizeOverride,
-    bool compressImages = true,
+    String path, {
+    int? projectSourceLimit,
+    bool forceImage = false,
+    bool validateType = false,
+    bool workspace = false,
+    List<String>? rejectedFiles,
     String? suppliedMimeType,
     List<AttachmentRejection>? rejections,
   }) async {
@@ -628,11 +636,32 @@ class FilePickerService {
     if (!await file.exists()) return null;
 
     final stat = await file.stat();
-    var size = stat.size;
-    var actualPath = path;
+    final size = stat.size;
     var name = p.basename(path);
     var mimeType =
         suppliedMimeType ?? lookupMimeType(path) ?? 'application/octet-stream';
+
+    if (projectSourceLimit == null) {
+      final image = !workspace
+          ? await imageFileMetadata(path, name, mimeType)
+          : (name: name, mimeType: mimeType, bitmap: false);
+      name = image.name;
+      mimeType = image.mimeType;
+      // An extension alone cannot authorize decoding or sending a bitmap.
+      if ((!workspace && mimeType == 'image/bmp' && !image.bitmap) ||
+          (validateType && !_isAllowedMimeType(mimeType, filePath: path))) {
+        AppLogger.instance.event(
+          LogEvents.storageFileValidationBlocked,
+          fields: {'reason': LogValue.token('unsupported_type')},
+        );
+        rejectedFiles?.add(path);
+        rejections?.add(_unsupportedType(path));
+        return null;
+      }
+    }
+    var type = forceImage || mimeType.startsWith('image/')
+        ? AttachmentType.image
+        : classifyAttachment(path, mimeType);
 
     if (type == AttachmentType.document &&
         {
@@ -660,19 +689,16 @@ class FilePickerService {
 
     // Validate file size
     final maxSize =
-        maxSizeOverride ??
-        (type == AttachmentType.image ? maxImageSize : maxDocumentSize);
+        projectSourceLimit ??
+        switch (type) {
+          AttachmentType.image when !workspace && mimeType == 'image/bmp' =>
+            maxBitmapSourceBytes,
+          AttachmentType.image => maxImageSize,
+          _ => maxDocumentSize,
+        };
     if (size > maxSize &&
-        (type != AttachmentType.audio || maxSizeOverride != null)) {
-      AppLogger.instance.event(
-        LogEvents.storageFileValidationBlocked,
-        fields: {
-          'reason': LogValue.token('size_limit'),
-          'byteCount': LogValue.count(size),
-          'maxBytes': LogValue.count(maxSize),
-          'fileType': LogValue.name(type),
-        },
-      );
+        (type != AttachmentType.audio || projectSourceLimit != null)) {
+      _logSizeLimit(size, maxSize, type);
       rejections?.add(
         AttachmentRejection(
           name: name,
@@ -683,47 +709,282 @@ class FilePickerService {
       return null;
     }
 
-    // Compress images if needed
-    if (compressImages &&
-        type == AttachmentType.image &&
-        _compressionService.needsCompression(size)) {
-      AppLogger.instance.event(
-        LogEvents.storageImageCompressionTrace,
-        fields: {'phase': LogValue.token('picker_start')},
-      );
-      try {
-        final result = await _compressionService.compressIfNeeded(path);
-        if (result.wasCompressed) {
-          actualPath = result.path;
-          size = result.compressedSize;
-          mimeType = lookupMimeType(actualPath) ?? mimeType;
-          name = p.basename(actualPath);
-          AppLogger.instance.event(
-            LogEvents.storageImageCompressionTrace,
-            fields: {
-              'phase': LogValue.token('picker_complete'),
-              'savings': LogValue.token(result.savingsPercent),
-            },
-          );
-        }
-      } catch (e) {
-        AppLogger.instance.event(
-          LogEvents.storageImageCompressionDegraded,
-          fields: {'fallback': LogValue.token('original')},
-          error: e,
-          localErrorDetail: true,
-        );
-        // Continue with original file
+    if (!workspace && projectSourceLimit == null && mimeType == 'image/bmp') {
+      final converted = await _convertBitmap(path, name);
+      if (converted == null) {
+        rejectedFiles?.add(path);
+        rejections?.add(_unsupportedType(path));
       }
+      return converted;
     }
 
-    return PickedAttachment(
-      path: actualPath,
+    final attachment = PickedAttachment(
+      path: path,
       name: name,
       size: size,
       mimeType: mimeType,
       type: type,
     );
+    if (projectSourceLimit == null &&
+        attachment.isImage &&
+        _compressionService.needsCompression(size)) {
+      final compressed = await _compressImage(attachment, workspace: workspace);
+      if (compressed.path != path) return compressed;
+    }
+    if (forceImage &&
+        defaultTargetPlatform == TargetPlatform.android &&
+        p.basename(path).startsWith('scaled_')) {
+      final copy = await _preserveAndroidPhoto(file, name);
+      if (copy == null) return attachment;
+      // Only this newly created account-cache file belongs to the draft.
+      return PickedAttachment(
+        path: copy.path,
+        name: name,
+        size: size,
+        mimeType: mimeType,
+        type: type,
+        onDiscard: () async {
+          await copy.delete();
+        },
+      );
+    }
+    return attachment;
+  }
+
+  // image_picker_android reuses cache/scaled_<basename> across picks.
+  // Keep the display name but give the draft its own file before the next pick.
+  Future<File?> _preserveAndroidPhoto(File file, String name) async {
+    try {
+      final cache = await AppDirectories.getCacheDirectory(identity: identity);
+      final targetPath = p.join(
+        cache.path,
+        '${const Uuid().v4()}${p.extension(name)}',
+      );
+      return await file.copy(targetPath);
+    } catch (error) {
+      AppLogger.instance.event(
+        LogEvents.storageFilePickerDegraded,
+        fields: {
+          'reason': LogValue.token('photo_copy'),
+          'errorRuntimeType': LogValue.errorType(error),
+        },
+      );
+      return null;
+    }
+  }
+
+  void _logSizeLimit(int size, int maxSize, AttachmentType type) {
+    AppLogger.instance.event(
+      LogEvents.storageFileValidationBlocked,
+      fields: {
+        'reason': LogValue.token('size_limit'),
+        'byteCount': LogValue.count(size),
+        'maxBytes': LogValue.count(maxSize),
+        'fileType': LogValue.name(type),
+      },
+    );
+  }
+
+  // The decoder, worker and cache can all fail. Keep the refusal local
+  // to this file so a later picture in the same selection can still arrive.
+  Future<PickedAttachment?> _convertBitmap(String path, String name) async {
+    try {
+      final png = await bitmapFileToPng(path);
+      final converted = await createFromBytes(
+        bytes: png,
+        mimeType: 'image/png',
+      );
+      if (converted == null) return null;
+      return PickedAttachment(
+        path: converted.path,
+        name: p.setExtension(name, p.extension(converted.name)),
+        size: converted.size,
+        mimeType: converted.mimeType,
+        type: AttachmentType.image,
+      );
+    } catch (error) {
+      AppLogger.instance.event(
+        LogEvents.storageFileValidationBlocked,
+        fields: {
+          'reason': LogValue.token('bitmap_conversion'),
+          'errorRuntimeType': LogValue.errorType(error),
+        },
+      );
+      return null;
+    }
+  }
+
+  Future<PickedAttachment> _compressImage(
+    PickedAttachment original, {
+    required bool workspace,
+  }) async {
+    AppLogger.instance.event(
+      LogEvents.storageImageCompressionTrace,
+      fields: {'phase': LogValue.token('picker_start')},
+    );
+    try {
+      final result = await _compressionService.compressIfNeeded(original.path);
+      if (!result.wasCompressed) return original;
+      final name = p.basename(result.path);
+      final mime = lookupMimeType(result.path) ?? original.mimeType;
+      final image = !workspace
+          ? await imageFileMetadata(result.path, name, mime)
+          : (name: name, mimeType: mime, bitmap: false);
+      AppLogger.instance.event(
+        LogEvents.storageImageCompressionTrace,
+        fields: {
+          'phase': LogValue.token('picker_complete'),
+          'savings': LogValue.token(result.savingsPercent),
+        },
+      );
+      return PickedAttachment(
+        path: result.path,
+        name: image.name,
+        size: result.compressedSize,
+        mimeType: image.mimeType,
+        type: AttachmentType.image,
+      );
+    } catch (e) {
+      AppLogger.instance.event(
+        LogEvents.storageImageCompressionDegraded,
+        fields: {'fallback': LogValue.token('original')},
+        error: e,
+        localErrorDetail: true,
+      );
+      return original;
+    }
+  }
+
+  /// Picker paths and clipboard labels can still describe the source format
+  /// after a platform conversion. Read just the final file signature.
+  static Future<({String name, String mimeType, bool bitmap})>
+  imageFileMetadata(String path, String name, String mimeType) async {
+    try {
+      final header = await File(path)
+          .openRead(0, _headerLimit)
+          .fold<List<int>>(<int>[], (buffer, chunk) => buffer..addAll(chunk));
+      final image = imageMetadata(header, name, mimeType);
+      return (
+        name: image.name,
+        mimeType: image.mimeType,
+        bitmap: isBitmap(header),
+      );
+    } on FileSystemException catch (error) {
+      AppLogger.instance.event(
+        LogEvents.storageFilePickerDegraded,
+        fields: {
+          'mode': LogValue.token('image_header'),
+          'reason': LogValue.token('unreadable_image_header'),
+          'fallback': LogValue.token('original_metadata'),
+          'errorRuntimeType': LogValue.errorType(error),
+        },
+      );
+      return (name: name, mimeType: mimeType, bitmap: false);
+    }
+  }
+
+  // Include compatible brands in the ISO BMFF file type box.
+  static const _headerLimit = 256;
+
+  static bool _isAvif(List<int> bytes) {
+    if (bytes.length < 12 || String.fromCharCodes(bytes, 4, 8) != 'ftyp') {
+      return false;
+    }
+    final size =
+        (bytes[0] << 24) | (bytes[1] << 16) | (bytes[2] << 8) | bytes[3];
+    for (
+      var i = 8;
+      i + 4 <= size && i + 4 <= bytes.length && i < _headerLimit;
+      i += 4
+    ) {
+      if (i == 12) continue; // minor version
+      final brand = String.fromCharCodes(bytes, i, i + 4);
+      if (brand == 'avif' || brand == 'avis') return true;
+    }
+    return false;
+  }
+
+  static ({String name, String mimeType}) imageMetadata(
+    List<int> bytes,
+    String name,
+    String mimeType,
+  ) {
+    final detected = isBitmap(bytes)
+        ? 'image/bmp'
+        : _isAvif(bytes)
+        ? 'image/avif'
+        : lookupMimeType('', headerBytes: bytes);
+    if (detected == 'image/heif' && lookupMimeType(name) == 'image/avif') {
+      // mif1 alone identifies a family, not the codec.
+      return (name: name, mimeType: 'image/avif');
+    }
+    if (detected == null || !detected.startsWith('image/')) {
+      if (!mimeType.startsWith('image/')) {
+        return (name: name, mimeType: mimeType);
+      }
+      AppLogger.instance.event(
+        LogEvents.storageFilePickerDegraded,
+        fields: {
+          'mode': LogValue.token('image_header'),
+          'reason': LogValue.token('unknown_image_header'),
+          'fallback': LogValue.token('original_metadata'),
+        },
+      );
+      return (name: name, mimeType: mimeType);
+    }
+    final extension = extensionFromMime(detected);
+    if (extension != null && lookupMimeType(name) != detected) {
+      name = p.setExtension(name, '.$extension');
+    }
+    return (name: name, mimeType: detected);
+  }
+
+  static bool isBitmap(List<int> bytes) =>
+      bytes.length >= 18 &&
+      bytes[0] == 0x42 &&
+      bytes[1] == 0x4d &&
+      // A Windows bitmap has a little-endian DIB header size after BM.
+      bytes[14] >= 12 &&
+      bytes[14] <= 124 &&
+      bytes[15] == 0 &&
+      bytes[16] == 0 &&
+      bytes[17] == 0;
+
+  static Future<Uint8List> bitmapFileToPng(String path) async {
+    final limit = maxBitmapSourceBytes;
+    final buffer = BytesBuilder(copy: false);
+    await for (final chunk in File(path).openRead(0, limit + 1)) {
+      buffer.add(chunk);
+    }
+    return bitmapToPng(buffer.takeBytes());
+  }
+
+  static Future<Uint8List> bitmapToPng(Uint8List bytes) {
+    if (bytes.length > maxBitmapSourceBytes) {
+      throw ImageCompressionException('Bitmap exceeds the attachment limit');
+    }
+    return compute(_encodeBitmap, bytes);
+  }
+
+  /// An uncompressed 24-bit BMP uses at least three bytes per pixel, so
+  /// every such file within the source limit also fits this pixel limit.
+  @visibleForTesting
+  static bool bitmapDimensionsAllowed(int width, int height) =>
+      width > 0 && height > 0 && width * height <= maxImageSize ~/ 3;
+
+  static Uint8List _encodeBitmap(Uint8List bytes) {
+    final decoder = img.BmpDecoder();
+    final info = decoder.startDecode(bytes);
+    // Bound the expanded pixel buffer as well as the encoded input.
+    if (info == null || !bitmapDimensionsAllowed(info.width, info.height)) {
+      throw ImageCompressionException('Invalid or oversized bitmap');
+    }
+    // image 4.8 reads fixed-stride rows even for RLE. Its compression
+    // indices match the BMP header codes BI_RGB (0) and BI_BITFIELDS (3).
+    if (info.compression.index != 0 && info.compression.index != 3) {
+      throw ImageCompressionException('Unsupported bitmap compression');
+    }
+    return img.encodePng(decoder.decodeFrame(0));
   }
 
   /// Only track metadata can distinguish audio WebM/3GP from video containers.
@@ -969,23 +1230,9 @@ class FilePickerService {
     String? mimeType,
     List<AttachmentRejection>? rejections,
   }) async {
-    final file = File(path);
-    if (!await file.exists()) return null;
-
-    mimeType ??= lookupMimeType(path) ?? 'application/octet-stream';
-    if (!_isAllowedMimeType(mimeType, filePath: path)) {
-      AppLogger.instance.event(
-        LogEvents.storageFileValidationBlocked,
-        fields: {'reason': LogValue.token('unsupported_type')},
-      );
-      rejections?.add(_unsupportedType(path));
-      return null;
-    }
-
-    final type = classifyAttachment(path, mimeType);
     return _createAttachment(
       path,
-      type,
+      validateType: true,
       suppliedMimeType: mimeType,
       rejections: rejections,
     );
@@ -1001,6 +1248,14 @@ class FilePickerService {
   }) async {
     if (bytes.isEmpty) return null;
 
+    if (isBitmap(bytes)) {
+      if (bytes.length > maxBitmapSourceBytes) {
+        _logSizeLimit(bytes.length, maxBitmapSourceBytes, AttachmentType.image);
+        return null;
+      }
+      bytes = await bitmapToPng(bytes);
+      mimeType = 'image/png';
+    }
     // Determine extension from mime type
     final extension = _extensionFromMimeType(mimeType);
     final timestamp = DateTime.now().millisecondsSinceEpoch;
@@ -1022,7 +1277,6 @@ class FilePickerService {
     // Keep platform MIME information, including audio-only containers.
     final attachment = await _createAttachment(
       tempPath,
-      classifyAttachment(tempPath, mimeType),
       suppliedMimeType: mimeType,
     );
     if (attachment == null) {

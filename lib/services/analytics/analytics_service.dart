@@ -106,9 +106,10 @@ class AnalyticsService {
   SharedPreferences? _preferences;
   final Future<SharedPreferences> Function() _preferencesLoader;
   final Directory? _androidCrashCache;
+  Future<void> Function({required bool prepareForOptIn})? _crashQueueCleanup;
+  bool _savedRefusal = false;
   int _consentRevision = 0;
-  // One device choice spans reconstructed facades. Denial is sticky until an
-  // explicit opt-in is acknowledged; a backing old true cannot revive it.
+  // Only a newly acknowledged yes can lift a device-wide refusal.
   static int _deviceConsentEpoch = 0;
   static bool _deviceConsentDenied = false;
   static final Set<void Function(bool, int)> _consentListeners = {};

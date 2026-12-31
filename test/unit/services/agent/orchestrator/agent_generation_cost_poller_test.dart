@@ -182,7 +182,41 @@ void main() {
 
   group('agent generation cost poller', () {
     late _MockOpenRouter openRouter;
-    setUp(() => openRouter = _MockOpenRouter());
+    setUp(() {
+      openRouter = _MockOpenRouter();
+      when(() => openRouter.isFreeTier).thenReturn(false);
+    });
+
+    test('free tier skips pending lookup and keeps streamed billing', () async {
+      when(() => openRouter.isFreeTier).thenReturn(true);
+      when(
+        () => openRouter.getGenerationInfo(any()),
+      ).thenAnswer((_) async => null);
+      final waits = <Duration>[];
+      final agent = AgentGenerationInfoPoller(
+        delay: (delay) async => waits.add(delay),
+      );
+      expect(await agent.poll(openRouter, 'gen-1', modelIsFree: true), isNull);
+      final bill = await agent.poll(
+        openRouter,
+        'gen-2',
+        streamedUsage: _streamed,
+      );
+      expect(bill?.totalCost, _streamed.cost);
+      expect(bill?.promptTokens, _streamed.promptTokens);
+      expect(waits, isEmpty);
+      verifyNever(() => openRouter.getGenerationInfo(any()));
+      final outcomes = lines.where(
+        (line) => line.contains(
+          'event=${LogEvents.agentGenerationCostPollDegraded.id}',
+        ),
+      );
+      expect(outcomes, hasLength(1));
+      expect(outcomes.single, contains('phase=lookup_unavailable'));
+      expect(outcomes.single, contains('reason=streamed_cost_missing'));
+      expect(outcomes.single, contains('attempt=0'));
+      expect(lines.join(), isNot(contains('lookup_exhausted')));
+    });
 
     test('persistent 404 falls back to the streamed usage cost', () async {
       when(

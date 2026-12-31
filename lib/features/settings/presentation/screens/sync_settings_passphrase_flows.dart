@@ -49,23 +49,29 @@ final class _SyncSettingsPassphraseFlows {
     }
     if (bindingLost()) return;
 
-    final result = await showAppDialog<PassphraseDialogResult>(
-      context: context,
-      barrierDismissible: false,
-      builder: (context) => SyncPassphraseDialog(
-        isNewUser: isNewUser,
-        isPendingIdentityRetry: isPendingIdentityRetry,
-        isLockedOut: isLockedOut,
-        remainingAttempts: attemptsRemaining,
-        // The limit only matters next to a count.
-        maxAttempts: attemptsRemaining == null || isLockedOut
-            ? null
-            : controller.maxDecryptionAttempts,
-        errorMessage: errorMessage,
-        identityResetOffered: ref.read(syncIdentityResetOfferedProvider),
-      ),
-    );
-
+    final prompts = ref.read(syncUnlockPromptCoordinatorProvider.notifier);
+    if (!prompts.claim()) return;
+    final PassphraseDialogResult? result;
+    try {
+      result = await showAppDialog<PassphraseDialogResult>(
+        context: context,
+        barrierDismissible: false,
+        builder: (context) => SyncPassphraseDialog(
+          isNewUser: isNewUser,
+          isPendingIdentityRetry: isPendingIdentityRetry,
+          isLockedOut: isLockedOut,
+          remainingAttempts: attemptsRemaining,
+          // The limit only matters next to a count.
+          maxAttempts: attemptsRemaining == null || isLockedOut
+              ? null
+              : controller.maxDecryptionAttempts,
+          errorMessage: errorMessage,
+          identityResetOffered: ref.read(syncIdentityResetOfferedProvider),
+        ),
+      );
+    } finally {
+      prompts.releaseClaim();
+    }
     if (result == null || result.passphrase == null) {
       controller.cancelLocalAccountReset();
       if (result?.forgotPassphrase == true && mounted) {

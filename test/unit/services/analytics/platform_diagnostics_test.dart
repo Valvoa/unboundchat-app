@@ -16,6 +16,9 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:flutter/services.dart';
 import 'package:http/http.dart' as http;
 import 'package:http/testing.dart';
+// Sentry Flutter accepts this platform fixture through its transitive SDK.
+// ignore: depend_on_referenced_packages
+import 'package:sentry/src/platform/platform.dart' as sdk;
 import 'package:sentry_flutter/src/integrations/flutter_error_integration.dart';
 import 'package:sentry_flutter/src/integrations/on_error_integration.dart';
 import 'package:sentry_flutter/src/utils/platform_dispatcher_wrapper.dart';
@@ -1851,33 +1854,133 @@ isolate_instructions: 7526344980, vm_instructions: 752633f000
     ]);
   });
 
-  test('desktop Dart errors use HTTP only after a yes', () async {
-    if (!Platform.isWindows && !Platform.isLinux) return;
-    final lane = _RepeatHarness();
-    final requests = <http.Request>[];
-    for (final consent in [false, true]) {
-      final options = sentry.SentryFlutterOptions();
+  for (final (os, native) in [
+    (sdk.OperatingSystem.windows, false),
+    (sdk.OperatingSystem.linux, false),
+    (sdk.OperatingSystem.android, true),
+    (sdk.OperatingSystem.ios, true),
+    (sdk.OperatingSystem.macos, true),
+  ]) {
+    test('native crash reporting on ${os.name}', () {
+      final options = sentry.SentryFlutterOptions(platform: _SdkPlatform(os));
+      final lane = _RepeatHarness();
       lane.adapter.configureOptionsForTesting(
         options,
         play.DiagnosticsConfiguration(
           endpoint: lane.options.dsn!,
-          consentGranted: consent,
+          consentGranted: true,
           privacy: lane.policy,
         ),
       );
-      expect(options.autoInitializeNativeSdk, isFalse);
-      options.httpClient = MockClient((request) async {
-        requests.add(request);
-        return http.Response('{}', 200);
-      });
-      final client = sentry.SentryClient(options);
-      addTearDown(client.close);
-      await client.captureEvent(_exception());
-      expect(requests, hasLength(consent ? 1 : 0));
-    }
-    expect(requests.single.method, 'POST');
-    expect(requests.single.url.path, endsWith('/envelope/'));
+      expect(options.autoInitializeNativeSdk, native);
+      expect(options.enableNativeCrashHandling, native);
+      expect(options.nativeDatabasePath, isNull);
+    });
+  }
+
+  test(
+    'desktop startup sends Dart errors over HTTP only with consent',
+    () async {
+      if (!Platform.isWindows && !Platform.isLinux) return;
+      final lane = _RepeatHarness();
+      final requests = <http.Request>[];
+      final adapter = lane.adapter;
+      var starts = 0;
+      await http.runWithClient(
+        () async {
+          for (final consent in [false, true]) {
+            await adapter.initialize(
+              play.DiagnosticsConfiguration(
+                endpoint: lane.options.dsn!,
+                consentGranted: consent,
+                privacy: lane.policy,
+              ),
+              () => starts++,
+            );
+            expect(adapter.isActive, consent);
+            await adapter.captureReport(
+              play.DiagnosticReport(message: 'application_error'),
+            );
+            expect(requests, hasLength(consent ? 1 : 0));
+          }
+          adapter.withdrawConsent();
+          await adapter.captureReport(
+            play.DiagnosticReport(message: 'platform_error'),
+          );
+          await adapter.close();
+        },
+        () => MockClient((request) async {
+          requests.add(request);
+          return http.Response('{}', 200);
+        }),
+      );
+      expect(starts, 2);
+      expect(requests.single.method, 'POST');
+      expect(requests.single.url.path, endsWith('/envelope/'));
+    },
+  );
+
+  test('withdrawal cancels HTTP sends still preparing the envelope', () async {
+    final lane = _RepeatHarness();
+    final wire = _RecordingClient();
+    lane.options.httpClient = wire;
+    final client = sentry.SentryClient(lane.options);
+    addTearDown(client.close);
+    sentry.SentryEnvelope envelope() =>
+        sentry.SentryEnvelope.fromEvent(_exception(), lane.options.sdk);
+
+    await client.captureEnvelope(envelope());
+    expect(wire.posts, 1);
+    // HttpTransport has accepted these but still awaits request creation.
+    final pending = [
+      for (var i = 0; i < 3; i++) client.captureEnvelope(envelope()),
+    ];
+    lane.adapter.withdrawConsent();
+    await Future.wait(pending);
+    expect(wire.posts, 1);
   });
+
+  test(
+    'withdrawal blocks queued envelopes at the native handoff across a new yes',
+    () async {
+      final lane = _RepeatHarness();
+      final transport = _Transport();
+      sentry.SentryClient start() {
+        final options = sentry.SentryFlutterOptions()..transport = transport;
+        lane.adapter.configureOptionsForTesting(
+          options,
+          play.DiagnosticsConfiguration(
+            endpoint: lane.options.dsn!,
+            consentGranted: true,
+            privacy: lane.policy,
+          ),
+        );
+        final client = sentry.SentryClient(options);
+        addTearDown(client.close);
+        return client;
+      }
+
+      final old = start();
+      await old.captureEvent(_exception());
+      await old.captureEvent(_exception()); // A pending client report.
+      expect(transport.envelopes, hasLength(1));
+      final queued = sentry.SentryEnvelope.fromEvent(
+        _exception(),
+        lane.options.sdk,
+      );
+      lane.adapter.withdrawConsent();
+      await old.captureEnvelope(queued);
+      await lane.adapter.close();
+      final fresh = start();
+      await old.captureEnvelope(queued);
+      await fresh.captureEvent(_exception());
+      expect(transport.envelopes, hasLength(2));
+      expect(transport.envelopes.last.items.map((item) => item.header.type), [
+        'event',
+      ]);
+      expect(transport.envelopes, isNot(contains(queued)));
+    },
+  );
 
   test('SDK emits only an aggregate discard report on a later event', () async {
     final lane = _RepeatHarness();
@@ -2201,6 +2304,22 @@ class _RecordRequestProcessor extends sentry.EventProcessor {
   @override
   sentry.SentryEvent apply(sentry.SentryEvent event, sentry.Hint hint) =>
       event..request = sentry.SentryRequest(method: 'GET');
+}
+
+class _RecordingClient extends http.BaseClient {
+  int posts = 0;
+  bool _closed = false;
+
+  @override
+  Future<http.StreamedResponse> send(http.BaseRequest request) async {
+    if (_closed) throw http.ClientException('closed');
+    posts++;
+    await request.finalize().drain<void>();
+    return http.StreamedResponse(Stream.value(utf8.encode('{}')), 200);
+  }
+
+  @override
+  void close() => _closed = true;
 }
 
 class _Transport extends sentry.Transport {
@@ -2712,4 +2831,10 @@ class _FrameworkStack implements StackTrace {
     if (++reads == 2) onSecondRead();
     return _queryFrame;
   }
+}
+
+class _SdkPlatform extends sdk.Platform {
+  const _SdkPlatform(this.operatingSystem);
+  @override
+  final sdk.OperatingSystem operatingSystem;
 }

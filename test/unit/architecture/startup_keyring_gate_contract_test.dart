@@ -17,6 +17,26 @@ void main() {
     expect(source, matches(RegExp(r"startup\.wait\(\s*'keyring',")));
   });
 
+  test('headless Hermes registers before a PIN read can wait for Retry', () {
+    final send = source.indexOf('container.read(hermesBackgroundSendProvider)');
+    expect(send, isNonNegative);
+    expect(source.indexOf("await startup.wait('app_lock'"), greaterThan(send));
+  });
+
+  test('both entry points resolve the lock after pending restore', () {
+    final starts = source.split('void _agentTestMain() {');
+    expect(starts, hasLength(2));
+    for (final start in starts) {
+      final cleanup = start.indexOf(
+        'await clearPreviousInstallPin(preferences)',
+      );
+      final open = start.indexOf('() => initializeStartupLocalDataIdentity(');
+      expect(cleanup, greaterThan(start.indexOf('probeDesktopKeyring()')));
+      expect(open, greaterThan(cleanup));
+      expect(start.indexOf("await startup.wait('app_lock'"), greaterThan(open));
+    }
+  });
+
   test('each recovery screen follows a probe on Linux only', () {
     final screens = offsetsOf('StartupStorageUnavailableApp(').toList();
     expect(screens, hasLength(2));

@@ -4003,6 +4003,13 @@ class AppLocalizationsFa extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'خصوصی';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'با Pro، داده‌های این حساب به‌طور خودکار همگام می‌شوند، از جمله گفتگوها، پروژه‌ها، مهارت‌ها، خاطرات، فایل‌های فضای کاری، تنظیمات، کلیدهای API و موارد دیگر. تصاویر و فایل‌های پیوست‌شده به گفتگوها فقط در صورتی همگام می‌شوند که «همگام‌سازی پیوست‌ها» را هم روشن کنید. نسخه‌های ذخیره‌شده در فضاهای کاری گفتگوها و پروژه‌ها بدون این گزینه هم همگام می‌شوند. محتوا پیش از بارگذاری روی این دستگاه رمزگذاری می‌شود. سوابق استفاده و هزینه رمزگذاری نمی‌شوند. اگر این گزینه را خاموش بگذارید، همگام‌سازی زمانی شروع می‌شود که روی «همگام‌سازی اکنون» بزنید یا دوباره وارد این حساب شوید.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'همگام‌سازی این حساب با Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'ساخت حساب با ایمیل، یک حساب جداگانه ایجاد می‌کند. این حساب ناشناس و داده‌های آن با عبارت بازیابی شما در این دستگاه یا دستگاهی دیگر همچنان قابل دسترسی است.';
 
@@ -5958,7 +5965,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'غیرفعال کردن همگام‌سازی پیوست‌ها تمام پیوست‌های شما را از ابر حذف خواهد کرد. پیام‌های شما همگام‌سازی شده باقی می‌مانند. این عمل قابل بازگشت نیست.';
+      'با خاموش کردن این گزینه، تصاویر و فایل‌های پیوست‌شده به پیام‌هایتان از فضای ابری حذف می‌شوند. همه‌چیز در فضاهای کاری گفتگوها و پروژه‌ها باقی می‌ماند، از جمله نسخه‌های کپی آن پیوست‌ها. تا وقتی همگام‌سازی ابری روشن است، فایل‌ها و نسخه‌های کپی جدید در فضاهای کاری همچنان با محتوای رمزگذاری‌شده بارگذاری می‌شوند. همگام‌سازی پیام‌هایتان نیز ادامه می‌یابد. این عمل قابل بازگشت نیست.';
 
   @override
   String get deleteBackup => 'حذف پشتیبان';
@@ -8679,6 +8686,10 @@ class AppLocalizationsFa extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'با زدن روی «همگام‌سازی اکنون»، همگام‌سازی ابری برای کل این حساب فعال می‌شود، از جمله برای گفتگوها، پروژه‌ها، مهارت‌ها، خاطرات، فایل‌های فضای کاری، تنظیمات، کلیدهای API و موارد دیگر. محتوا پیش از بارگذاری روی این دستگاه رمزگذاری می‌شود. سوابق استفاده و هزینه رمزگذاری نمی‌شوند.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'داده‌های واردشده به‌صورت محلی ذخیره شده است. اکنون با فضای کاری ابری رمزگذاری‌شده این حساب همگام‌سازی شود؟';
 
@@ -9587,6 +9598,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get onboardingNoAccountRequired => 'برای شروع نیازی به حساب نیست.';
 
   @override
+  String get onboardingOpenSource =>
+      'متن‌باز است. کد را ببینید یا مشارکت کنید.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'صفحهٔ $current از $total';
   }
@@ -9640,6 +9655,19 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'کلید API اوپن‌روتر';
+
+  @override
+  String get openSourceNewsBody =>
+      'کد متنی است که برنامه از آن ساخته می‌شود. اکنون هر کسی می‌تواند ببیند برنامه چگونه کار می‌کند، مشکلی را گزارش دهد یا به بهتر شدن آن کمک کند. چت‌های شما بخشی از آن نیستند و لازم نیست کاری انجام دهید.';
+
+  @override
+  String get openSourceNewsCode => 'دیدن کد';
+
+  @override
+  String get openSourceNewsHelp => 'چگونه کمک کنید';
+
+  @override
+  String get openSourceNewsTitle => 'کد UnboundChat اکنون عمومی است';
 
   @override
   String openSourceUrl(String url) {
@@ -13304,6 +13332,9 @@ class AppLocalizationsFa extends AppLocalizations {
       'پخش نشانه‌های صوتی برای ارسال، دریافت و سایر اقدامات';
 
   @override
+  String get sourceCode => 'کد منبع';
+
+  @override
   String get sourceLabel => 'منبع';
 
   @override
@@ -13525,6 +13556,10 @@ class AppLocalizationsFa extends AppLocalizations {
   String get startupStartFresh => 'شروع دوباره در این دستگاه…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat نمی‌تواند داده‌های محلی این حساب را باز کند.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'هرچه در نسخه پشتیبان است: در $settings › $backup بازیابی کنید';
   }
@@ -13541,6 +13576,10 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'شروع دوباره';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'مخزن کلیدهای این دستگاه آسیب دیده است. از حساب خود خارج می‌شوید و باید کلیدهای API ذخیره‌شده را دوباره وارد کنید. فایل قبلی حفظ می‌شود.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13731,7 +13770,7 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'شامل تصاویر و فایل‌ها در همگام‌سازی';
+      'همگام‌سازی تصاویر و فایل‌های پیام‌هایتان';
 
   @override
   String get syncBackToPassphrase => 'بازگشت به عبارت عبور';

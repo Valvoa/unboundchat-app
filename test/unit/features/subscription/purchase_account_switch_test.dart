@@ -202,6 +202,28 @@ void main() {
       return action;
     }
 
+    for (final switched in [false, true]) {
+      test('closing the app clears staged words (switched: $switched)', () {
+        final app = ProviderContainer();
+        final action = app
+            .read(pendingIdentityActionProvider.notifier)
+            .stageRecoveryHandoff(
+              email: 'recovered@anon.unboundchat.app',
+              password: 'test-only-password',
+              salt: salt,
+              now: now,
+            )!;
+        if (switched) {
+          app
+              .read(localDataIdentityProvider.notifier)
+              .setForTesting(LocalDataIdentity.authenticated('first'));
+        }
+        app.dispose();
+        expect(action.hasRecoveryCredentials, isFalse);
+        expect(pending(), isNull);
+      });
+    }
+
     test('stands in for the pending action and gives it back', () {
       final purchase = recordPurchase();
       final staged = stage();

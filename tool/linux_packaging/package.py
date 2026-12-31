@@ -167,7 +167,7 @@ def rpm_spec(version, private_sonames=()):
 Version: {upstream}
 Release: {build}
 Summary: UnboundChat private AI chat application
-License: LicenseRef-Proprietary
+License: MIT
 URL: https://unboundchat.net
 BuildArch: x86_64
 {requires}

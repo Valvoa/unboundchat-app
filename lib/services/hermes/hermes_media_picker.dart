@@ -320,7 +320,7 @@ final class HermesMediaPicker
     try {
       final picked = paths == null
           ? await files.pickProjectFiles(
-              allowMultiple: true,
+              maxSourceBytes: FilePickerService.maxBitmapSourceBytes,
               rejectedFiles: rejected,
             )
           : [
@@ -484,6 +484,25 @@ final class HermesMediaPicker
     }
   }
 
+  static bool _acceptImageMetadata(String name, String mimeType) {
+    final supported = HermesMediaStoreIntent.imageMimeTypes.contains(mimeType);
+    if (supported &&
+        name.runes.length <= HermesMediaStoreIntent.maximumNameRunes) {
+      return true;
+    }
+    AppLogger.instance.event(
+      LogEvents.storageFilePickerDegraded,
+      fields: {
+        'mode': LogValue.token('image_header'),
+        'reason': LogValue.token(
+          supported ? 'image_name_too_long' : 'unsupported_image_type',
+        ),
+        'fallback': LogValue.token('original_metadata'),
+      },
+    );
+    return false;
+  }
+
   /// Imported bytes never enter the ordinary attachment/model pipeline.
   Future<void> importAndUse({
     required String path,
@@ -495,13 +514,48 @@ final class HermesMediaPicker
     required Future<void> Function(HermesStoredMedia) use,
   }) async {
     final file = File(path);
+    final size = await file.length();
+    if (kind != HermesMediaKind.voice &&
+        size <= FilePickerService.maxBitmapSourceBytes) {
+      final image = await FilePickerService.imageFileMetadata(
+        path,
+        name,
+        mimeType,
+      );
+      if (image.bitmap) {
+        if (!isCurrent()) return;
+        final png = await FilePickerService.bitmapFileToPng(path);
+        final converted = FilePickerService.imageMetadata(
+          png,
+          name,
+          'image/png',
+        );
+        return importBytesAndUse(
+          bytes: png,
+          name: _acceptImageMetadata(converted.name, converted.mimeType)
+              ? converted.name
+              : name,
+          mimeType: 'image/png',
+          kind: HermesMediaKind.image,
+          isCurrent: isCurrent,
+          onCancel: onCancel,
+          use: use,
+        );
+      }
+      if (image.mimeType.startsWith('image/') &&
+          _acceptImageMetadata(image.name, image.mimeType)) {
+        kind = HermesMediaKind.image;
+        name = image.name;
+        mimeType = image.mimeType;
+      }
+    }
     final intent = HermesMediaStoreIntent(
       version: HermesMediaAssetVersion(const Uuid().v4(), 1),
       direction: HermesMessageDirection.outbound,
       kind: kind,
       mimeType: mimeType,
       displayName: name,
-      size: await file.length(),
+      size: size,
     );
     await _importAndUse(
       intent: intent,

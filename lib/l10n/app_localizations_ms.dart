@@ -3994,6 +3994,14 @@ class AppLocalizationsMs extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PERSENDIRIAN';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Dengan Pro, data akaun ini disegerakkan secara automatik, termasuk perbualan, projek, kemahiran, memori, fail ruang kerja, tetapan, kunci API dan banyak lagi. Imej dan fail yang dilampirkan pada perbualan hanya disegerakkan jika anda turut menghidupkan “Segerak Lampiran”. Salinan yang disimpan dalam ruang kerja perbualan dan projek tetap disegerakkan walaupun pilihan ini dimatikan. Kandungan disulitkan pada peranti ini sebelum dimuat naik. Rekod penggunaan dan kos tidak disulitkan. Jika pilihan ini kekal dimatikan, penyegerakan hanya bermula apabila anda menekan “Segerak Sekarang” atau log masuk semula ke akaun ini.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Segerakkan akaun ini dengan Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Mencipta akaun dengan e-mel akan menghasilkan akaun yang berasingan. Akaun tanpa nama ini dan datanya kekal boleh diakses dengan frasa pemulihan anda pada peranti ini atau peranti lain.';
 
@@ -5965,7 +5973,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Mematikan penyegerakan lampiran akan memadam semua lampiran anda dari awan. Mesej anda akan kekal disegerakkan. Ini tidak boleh dibuat asal.';
+      'Jika anda mematikan pilihan ini, imej dan fail yang dilampirkan pada mesej anda akan dipadamkan daripada awan. Semua kandungan dalam ruang kerja perbualan dan projek kekal di sana, termasuk salinan lampiran tersebut. Selagi Penyegerakan Awan dihidupkan, fail dan salinan baharu dalam ruang kerja terus dimuat naik selepas kandungannya disulitkan. Mesej anda juga akan terus disegerakkan. Tindakan ini tidak boleh dibuat asal.';
 
   @override
   String get deleteBackup => 'Padam Sandaran';
@@ -8696,6 +8704,10 @@ class AppLocalizationsMs extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Menekan “Segerak Sekarang” akan menghidupkan Penyegerakan Awan untuk seluruh akaun ini, termasuk perbualan, projek, kemahiran, memori, fail ruang kerja, tetapan, kunci API dan banyak lagi. Kandungan disulitkan pada peranti ini sebelum dimuat naik. Rekod penggunaan dan kos tidak disulitkan.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Data yang diimport disimpan secara setempat. Segerakkannya ke ruang kerja awan disulitkan akaun ini sekarang?';
 
@@ -9606,6 +9618,10 @@ class AppLocalizationsMs extends AppLocalizations {
       'Tiada akaun diperlukan untuk bermula.';
 
   @override
+  String get onboardingOpenSource =>
+      'Sumber terbuka. Lihat kod atau turut serta.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Halaman $current daripada $total';
   }
@@ -9659,6 +9675,19 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Kunci API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Kod ialah teks yang digunakan untuk membina aplikasi. Kini sesiapa sahaja boleh melihat cara aplikasi berfungsi, melaporkan masalah atau membantu menambah baiknya. Sembang anda bukan sebahagian daripadanya, dan anda tidak perlu melakukan apa-apa.';
+
+  @override
+  String get openSourceNewsCode => 'Lihat kod';
+
+  @override
+  String get openSourceNewsHelp => 'Cara membantu';
+
+  @override
+  String get openSourceNewsTitle => 'Kod UnboundChat kini terbuka kepada umum';
 
   @override
   String openSourceUrl(String url) {
@@ -13331,6 +13360,9 @@ class AppLocalizationsMs extends AppLocalizations {
       'Mainkan isyarat audio untuk hantar, terima, dan tindakan lain';
 
   @override
+  String get sourceCode => 'Kod sumber';
+
+  @override
   String get sourceLabel => 'Sumber';
 
   @override
@@ -13551,6 +13583,10 @@ class AppLocalizationsMs extends AppLocalizations {
   String get startupStartFresh => 'Mula semula pada peranti ini…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat tidak dapat membuka data setempat akaun ini.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Semua dalam sandaran: pulihkan di $settings › $backup';
   }
@@ -13567,6 +13603,10 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Mula semula';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Storan kunci pada peranti ini rosak. Anda akan dilog keluar daripada akaun dan perlu memasukkan semula kunci API yang disimpan. Fail lama dikekalkan.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13756,7 +13796,7 @@ class AppLocalizationsMs extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Sertakan imej dan fail dalam penyegerakan';
+      'Segerakkan imej dan fail dalam mesej anda';
 
   @override
   String get syncBackToPassphrase => 'Kembali ke frasa laluan';

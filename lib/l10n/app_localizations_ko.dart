@@ -3841,6 +3841,13 @@ class AppLocalizationsKo extends AppLocalizations {
   String get anonymousAccountPrivateBadge => '비공개';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Pro에서는 이 계정의 채팅, 프로젝트, 스킬, 기억, 작업공간 파일, 설정, API 키 등의 데이터가 자동으로 동기화됩니다. 채팅에 첨부된 이미지와 파일은 ‘첨부 파일 동기화’도 켜야 동기화됩니다. 채팅 및 프로젝트 작업공간에 보관된 사본은 이 옵션을 꺼도 동기화됩니다. 콘텐츠는 업로드 전에 이 기기에서 암호화됩니다. 사용량 및 비용 기록은 암호화되지 않습니다. 이 옵션을 꺼 두면 ‘지금 동기화’를 누르거나 이 계정에 다시 로그인할 때까지 동기화가 시작되지 않습니다.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle => 'Pro로 이 계정 동기화';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       '이메일 계정을 만들면 별도의 계정이 생성됩니다. 이 익명 계정과 데이터는 이 기기나 다른 기기에서 복구 문구로 계속 이용할 수 있습니다.';
 
@@ -5740,7 +5747,7 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      '첨부 파일 동기화를 끄면 클라우드의 모든 첨부 파일이 삭제됩니다. 메시지는 계속 동기화됩니다. 이 작업은 되돌릴 수 없습니다.';
+      '이 옵션을 끄면 메시지에 첨부한 이미지와 파일이 클라우드에서 삭제됩니다. 채팅 및 프로젝트 작업공간에 있는 모든 항목은 해당 첨부 파일의 사본을 포함해 그대로 남습니다. 클라우드 동기화가 켜져 있는 동안에는 작업공간의 새 파일과 사본도 내용이 암호화된 후 계속 업로드됩니다. 메시지도 계속 동기화됩니다. 이 작업은 되돌릴 수 없습니다.';
 
   @override
   String get deleteBackup => '백업 삭제';
@@ -8335,6 +8342,10 @@ class AppLocalizationsKo extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '‘지금 동기화’를 누르면 이 계정 전체에 클라우드 동기화가 켜집니다. 채팅, 프로젝트, 스킬, 기억, 작업공간 파일, 설정, API 키 등의 데이터가 포함됩니다. 콘텐츠는 업로드 전에 이 기기에서 암호화됩니다. 사용량 및 비용 기록은 암호화되지 않습니다.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       '가져온 데이터는 로컬에 저장되어 있습니다. 지금 이 계정의 암호화된 클라우드 작업 공간에 동기화할까요?';
 
@@ -9217,6 +9228,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get onboardingNoAccountRequired => '시작하는 데 계정이 필요하지 않습니다.';
 
   @override
+  String get onboardingOpenSource => '오픈 소스입니다. 코드를 살펴보거나 개발에 참여하세요.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return '$total페이지 중 $current페이지';
   }
@@ -9269,6 +9283,19 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API 키';
+
+  @override
+  String get openSourceNewsBody =>
+      '코드는 앱을 만드는 데 쓰이는 글입니다. 이제 누구나 앱이 어떻게 작동하는지 보고, 문제를 신고하거나, 개선을 도울 수 있습니다. 회원님의 채팅은 포함되지 않으며, 따로 하실 일은 없습니다.';
+
+  @override
+  String get openSourceNewsCode => '코드 보기';
+
+  @override
+  String get openSourceNewsHelp => '도움을 주는 방법';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat의 코드가 공개되었습니다';
 
   @override
   String openSourceUrl(String url) {
@@ -12808,6 +12835,9 @@ class AppLocalizationsKo extends AppLocalizations {
   String get soundEffectsDescription => '메시지 전송, 수신 및 기타 작업에 대한 오디오 신호 재생';
 
   @override
+  String get sourceCode => '소스 코드';
+
+  @override
   String get sourceLabel => '출처';
 
   @override
@@ -13022,6 +13052,10 @@ class AppLocalizationsKo extends AppLocalizations {
   String get startupStartFresh => '이 기기에서 새로 시작…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat에서 이 계정의 로컬 데이터를 열 수 없습니다.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return '백업에 있는 모든 항목: $settings › $backup에서 복원';
   }
@@ -13038,6 +13072,10 @@ class AppLocalizationsKo extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => '새로 시작';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      '이 기기의 키 저장소가 손상되었어요. 계정에서 로그아웃되며 저장된 API 키를 다시 입력해야 해요. 기존 파일은 그대로 보관돼요.';
 
   @override
   String get startupStartFreshFailed =>
@@ -13219,7 +13257,7 @@ class AppLocalizationsKo extends AppLocalizations {
   String get syncAttachmentsDeleteFailed => '동기화된 첨부 파일을 삭제할 수 없습니다. 다시 시도하세요.';
 
   @override
-  String get syncAttachmentsDescription => '동기화에 이미지와 파일 포함';
+  String get syncAttachmentsDescription => '메시지의 이미지 및 파일 동기화';
 
   @override
   String get syncBackToPassphrase => '암호문으로 돌아가기';

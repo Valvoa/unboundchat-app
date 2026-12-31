@@ -18,6 +18,17 @@ import '../../../helpers/fake_sync_server.dart';
 import '../../../helpers/mock_services.dart';
 import '../../../helpers/sync_fixtures.dart';
 
+MockSecureStorageService storageWithWitness() {
+  final storage = MockSecureStorageService();
+  String? witness;
+  const key = 'synced_keys_witness_v1';
+  when(() => storage.read(key)).thenAnswer((_) async => witness);
+  when(() => storage.write(key, any())).thenAnswer((call) async {
+    witness = call.positionalArguments.last as String;
+  });
+  return storage;
+}
+
 void main() {
   test(
     'unknown API key write preserves agreement and next push reads revision',
@@ -37,7 +48,7 @@ void main() {
       when(
         () => auth.ensureCurrentResetGeneration(),
       ).thenAnswer((_) async => true);
-      final storage = MockSecureStorageService();
+      final storage = storageWithWitness();
       when(
         () => storage.compareAndReplaceApiKeys(
           any(),
@@ -156,7 +167,7 @@ void main() {
     when(
       () => auth.ensureCurrentResetGeneration(),
     ).thenAnswer((_) async => true);
-    final storage = MockSecureStorageService();
+    final storage = storageWithWitness();
     when(
       () => storage.compareAndReplaceApiKeys(
         any(),
@@ -213,7 +224,7 @@ void main() {
     when(
       () => auth.ensureCurrentResetGeneration(),
     ).thenAnswer((_) async => false);
-    final storage = MockSecureStorageService();
+    final storage = storageWithWitness();
     when(
       () => storage.compareAndReplaceApiKeys(
         any(),
@@ -259,7 +270,7 @@ void main() {
       when(
         () => auth.ensureCurrentResetGeneration(),
       ).thenAnswer((_) async => true);
-      final storage = MockSecureStorageService();
+      final storage = storageWithWitness();
       when(
         () => storage.compareAndReplaceApiKeys(
           any(),
@@ -312,7 +323,7 @@ void main() {
       () => auth.ensureCurrentResetGeneration(),
     ).thenAnswer((_) async => true);
     var localKeys = const {'api_key_openrouter': 'old-secret'};
-    final storage = MockSecureStorageService();
+    final storage = storageWithWitness();
     when(
       () => storage.compareAndReplaceApiKeys(
         any(),

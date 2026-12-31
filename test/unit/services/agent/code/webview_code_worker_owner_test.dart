@@ -1,22 +1,56 @@
 // SPDX-License-Identifier: MIT
 import 'dart:async';
 import 'dart:io';
+import 'dart:math';
 
 import 'package:flutter_test/flutter_test.dart';
 import 'package:unboundchat/services/agent/code/agent_code_sandbox.dart';
 import 'package:unboundchat/services/agent/code/webview_code_sandbox.dart';
 
+import '../../../../helpers/code_rpc_join_clock.dart';
+import '../../../../helpers/controlled_deadline_clock.dart';
 import 'fixed_pdf_native_test.dart' show pdf;
 import 'worker_browser_handle.dart';
+
+/// Each case starts real Chromium twice. The case moves the work clock itself,
+/// so only this limit depends on the host, and it only ends a hang.
+const _browserCaseLimit = Timeout(Duration(minutes: 3));
+
+/// Work clock for tool-call cases, which read elapsed time on every tick.
+final class _SteppedClock {
+  Duration now = Duration.zero;
+  int _reads = 0;
+
+  Duration read() {
+    _reads++;
+    return now;
+  }
+
+  /// Waits until the deadline has looked at [now], or has [expired].
+  Future<void> observed(bool Function() expired) async {
+    final until = _reads + 2;
+    while (_reads < until && !expired()) {
+      await Future<void>.delayed(const Duration(milliseconds: 10));
+    }
+  }
+}
 
 void main() {
   final available = WorkerBrowserHandle.available;
   Future<CodeRunResult> run(CodeRunRequest request, [CodeRpcHandler? rpc]) {
     final view = WorkerBrowserHandle();
-    final sandbox = WebViewCodeSandbox(factory: () => view);
-    return rpc == null
-        ? sandbox.run(request)
-        : sandbox.runWithRpc(request, rpc, clockPaused: () => false);
+    final sandbox = WebViewCodeSandbox(
+      factory: () => view,
+      rpcElapsedTime: () => Duration.zero,
+    );
+    // The clock never moves: the result must come from the code itself.
+    if (rpc != null) {
+      return sandbox.runWithRpc(request, rpc, clockPaused: () => false);
+    }
+    return ControlledDeadlineClock().runWithDeadline(
+      Duration(milliseconds: request.timeoutMs),
+      () => sandbox.run(request),
+    );
   }
 
   Future<void> freshOwnerRuns() async {
@@ -25,23 +59,31 @@ void main() {
     expect(result.result, 42);
   }
 
-  test('fresh owners complete date math promptly without tools', () async {
-    for (var i = 0; i < 2; i++) {
-      final timer = Stopwatch()..start();
-      final result = await run(
-        CodeRunRequest(
-          code: "return new Date('2026-10-06T00:00:00Z').getUTCDate()+1;",
-          stdlibSource: await File(
-            'assets/agent_code/stdlib.js',
-          ).readAsString(),
-          timeoutMs: 10000,
-        ),
-      );
-      expect(result.result, 7);
-      expect(result.ok, true);
-      expect(timer.elapsedMilliseconds, lessThan(15000));
-    }
-  }, skip: !available);
+  test(
+    'fresh owners complete date math promptly without tools',
+    () async {
+      final guestMs = <int>[];
+      for (var i = 0; i < 2; i++) {
+        final result = await run(
+          CodeRunRequest(
+            code: "return new Date('2026-10-06T00:00:00Z').getUTCDate()+1;",
+            stdlibSource: await File(
+              'assets/agent_code/stdlib.js',
+            ).readAsString(),
+            timeoutMs: 10000,
+          ),
+        );
+        expect(result.result, 7);
+        expect(result.ok, true);
+        guestMs.add(result.elapsedMs);
+      }
+      // Time inside the guest, without browser start. Slow code is slow in both
+      // runs; a host that stands still once is not.
+      expect(guestMs.reduce(min), lessThan(10000));
+    },
+    skip: !available,
+    timeout: _browserCaseLimit,
+  );
 
   for (final timeout in [false, true]) {
     for (final module in [false, true]) {
@@ -50,29 +92,50 @@ void main() {
         () async {
           final view = WorkerBrowserHandle();
           final cancel = Completer<void>();
-          final running = WebViewCodeSandbox(factory: () => view).run(
-            CodeRunRequest(
-              code: module ? 'return 1;' : 'while(true){}',
-              pdfSource: module
-                  ? 'await new Promise(()=>{}); export const GlobalWorkerOptions={};'
-                  : '',
-              timeoutMs: 10000,
-              cancellationSignal: cancel.future,
+          final clock = ControlledDeadlineClock();
+          var expired = false;
+          final running = clock.runWithDeadline(
+            const Duration(seconds: 10),
+            () => WebViewCodeSandbox(factory: () => view).run(
+              CodeRunRequest(
+                code: module
+                    ? 'return 1;'
+                    : '${WorkerBrowserHandle.guestEntry} while(true){}',
+                pdfSource: module
+                    ? '${WorkerBrowserHandle.guestEntry} await new Promise(()=>{}); export const GlobalWorkerOptions={};'
+                    : '',
+                timeoutMs: 10000,
+                cancellationSignal: cancel.future,
+                onWorkTimeout: () => expired = true,
+              ),
             ),
           );
-          await view.started.future;
-          if (!timeout) {
-            await Future<void>.delayed(const Duration(milliseconds: 100));
-            cancel.complete();
+          try {
+            await Future.any<void>([view.guestEntered.future, running]);
+            expect(view.guestEntered.isCompleted, true);
+            if (timeout) {
+              clock.elapse(const Duration(milliseconds: 9999));
+              await pumpEventQueue();
+              expect(expired, false);
+              clock.elapse(const Duration(milliseconds: 1));
+              await pumpEventQueue();
+              expect(expired, true, reason: 'The deadline is 10 seconds.');
+            } else {
+              cancel.complete();
+            }
+            final result = await running;
+            expect(result.ok, false);
+            expect(result.timedOut, timeout);
+            expect(result.cancelled, !timeout);
+          } finally {
+            if (!cancel.isCompleted) cancel.complete();
           }
-          final result = await running;
-          expect(result.timedOut, timeout);
-          expect(result.cancelled, !timeout);
           expect(view.stopped.isCompleted, true);
           expect(view.disposed, true);
           await freshOwnerRuns();
         },
         skip: !available,
+        timeout: _browserCaseLimit,
       );
     }
     test(
@@ -83,32 +146,54 @@ void main() {
         final entered = Completer<void>();
         final effect = Completer<Map<String, Object?>>();
         var settled = false;
-        final running = WebViewCodeSandbox(factory: () => view)
-            .runWithRpc(
-              CodeRunRequest(
-                code: 'return await tools.read_file({path:"held"});',
-                rpc: true,
-                timeoutMs: 10000,
-                cancellationSignal: cancel.future,
+        final clock = _SteppedClock();
+        var expired = false;
+        final sandbox = WebViewCodeSandbox(
+          factory: () => view,
+          rpcElapsedTime: clock.read,
+        );
+        final joinClock = CodeRpcJoinClock();
+        final running = joinClock
+            .run(
+              () => sandbox.runWithRpc(
+                CodeRunRequest(
+                  code: 'return await tools.read_file({path:"held"});',
+                  rpc: true,
+                  timeoutMs: 10000,
+                  cancellationSignal: cancel.future,
+                  onWorkTimeout: () => expired = true,
+                ),
+                (_, _) {
+                  entered.complete();
+                  return effect.future;
+                },
+                clockPaused: () => false,
               ),
-              (_, _) {
-                entered.complete();
-                return effect.future;
-              },
-              clockPaused: () => false,
             )
             .then((value) {
               settled = true;
               return value;
             });
         try {
-          await entered.future;
-          if (!timeout) cancel.complete();
+          await Future.any<void>([entered.future, running]);
+          expect(entered.isCompleted, true);
+          if (timeout) {
+            clock.now = const Duration(milliseconds: 9999);
+            await clock.observed(() => expired);
+            expect(expired, false);
+            clock.now = const Duration(seconds: 10);
+            await clock.observed(() => expired);
+            expect(expired, true, reason: 'The deadline is 10 seconds.');
+          } else {
+            cancel.complete();
+          }
           await view.stopped.future;
+          await joinClock.advancePastCellLifetime();
           expect(view.disposed, false);
           expect(settled, false);
           effect.complete({'content': 'effect settled'});
           final result = await running;
+          expect(result.ok, false);
           expect(result.cancelled, !timeout);
           expect(result.timedOut, timeout);
           expect(view.disposed, true);
@@ -120,22 +205,28 @@ void main() {
         await freshOwnerRuns();
       },
       skip: !available,
+      timeout: _browserCaseLimit,
     );
   }
 
-  test('corrupt module fails clearly before deadline and recovers', () async {
-    final result = await run(
-      CodeRunRequest(
-        code: 'return 1;',
-        pdfSource: 'export const = invalid;',
-        timeoutMs: 10000,
-      ),
-    );
-    expect(result.ok, false);
-    expect(result.timedOut, false);
-    expect(result.error?['name'], 'SyntaxError');
-    await freshOwnerRuns();
-  }, skip: !available);
+  test(
+    'corrupt module fails clearly before deadline and recovers',
+    () async {
+      final result = await run(
+        CodeRunRequest(
+          code: 'return 1;',
+          pdfSource: 'export const = invalid;',
+          timeoutMs: 10000,
+        ),
+      );
+      expect(result.ok, false);
+      expect(result.timedOut, false);
+      expect(result.error?['name'], 'SyntaxError');
+      await freshOwnerRuns();
+    },
+    skip: !available,
+    timeout: _browserCaseLimit,
+  );
 
   test(
     'bundled PDF text and XLSX roundtrip work with RPC afterwards',
@@ -179,5 +270,6 @@ void main() {
       await freshOwnerRuns();
     },
     skip: !available,
+    timeout: _browserCaseLimit,
   );
 }

@@ -191,6 +191,66 @@ void _registerSchedulerConsentRegressions() {
       ),
     );
   });
+  test('sync switched on again does not wait for the retry delay', () async {
+    var stored = 'true';
+    final storage = MockSecureStorageService();
+    when(() => storage.read('sync_enabled')).thenAnswer((_) async => stored);
+    final engine = MockSyncService();
+    when(() => engine.unsubscribeFromRealtime()).thenAnswer((_) async {});
+    when(
+      () => engine.subscribeToRealtimeUpdates(),
+    ).thenAnswer((_) async => true);
+    var cycles = 0;
+    when(() => engine.sync()).thenAnswer((_) async {
+      cycles++;
+      return SyncResult(success: false);
+    });
+    final auth = MockSyncAuthService();
+    when(() => auth.ensureValidToken()).thenAnswer((_) async => true);
+    final connectivity = _Connectivity();
+    when(
+      () => connectivity.isSupabaseReachable(),
+    ).thenAnswer((_) async => true);
+    final now = DateTime.utc(2030);
+    final container = ProviderContainer(
+      overrides: [
+        secureStorageProvider.overrideWithValue(storage),
+        syncServiceProvider.overrideWithValue(engine),
+        syncAuthProvider.overrideWithValue(auth),
+        supabaseConnectivityProvider.overrideWithValue(connectivity),
+        isSyncReadyProvider.overrideWithValue(true),
+        syncAccessProvider.overrideWithValue(true),
+        syncEnabledProvider.overrideWith((ref) async => stored == 'true'),
+        syncSchedulerProvider.overrideWith((ref) {
+          final scheduler = SyncScheduler(ref, now: () => now);
+          ref.onDispose(scheduler.dispose);
+          return scheduler;
+        }),
+      ],
+    );
+    addTearDown(container.dispose);
+    final scheduler = container.read(syncSchedulerProvider)
+      ..startPeriodicSyncForTesting();
+    Future<void> store(String value) async {
+      stored = value;
+      container.invalidate(syncEnabledProvider);
+      await container.read(syncEnabledProvider.future);
+      await container.pump();
+    }
+
+    await container.read(syncEnabledProvider.future);
+    await scheduler.triggerSyncForTesting();
+    expect(cycles, 1);
+    await store('true');
+    await scheduler.triggerSyncForTesting();
+    expect(cycles, 1, reason: 'only a change from off to on ends the delay');
+
+    await store('false');
+    await store('true');
+    await scheduler.triggerSyncForTesting();
+
+    expect(cycles, 2);
+  });
   for (final value in ['false', null]) {
     test(
       'consent change sync_enabled=$value tears down only explicit off',

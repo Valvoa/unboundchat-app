@@ -17,7 +17,6 @@ import '../logging/log_events.dart';
 import '../logging/log_fields.dart';
 import '../logging/failure_diagnostics.dart';
 import '../subscription/subscription_providers.dart' show EntitlementDecision;
-import 'attachment_sync_operation.dart';
 import 'attachment_sync_service.dart';
 import 'bounded_postgrest.dart';
 import 'ciphertext_migration_coordinator.dart';
@@ -40,6 +39,7 @@ import 'sync_pipeline/read_status_sync.dart';
 import 'runtime_v2_sync_service.dart';
 import 'sync_pipeline/realtime_subscription.dart';
 import 'sync_pipeline/sync_progress_reporter.dart';
+import 'sync_pipeline/sync_push_diagnostics.dart';
 import 'sync_pipeline/sync_state_machine.dart';
 import 'sync_push_refresh_failure.dart';
 import 'sync_log.dart';
@@ -344,6 +344,7 @@ class SyncService {
        _runtimeV2Sync = runtimeV2Sync,
        _cursors = CursorManager(db),
        _state = SyncStateMachine(sentry) {
+    _runtimeV2Sync?.requireSyncOn = _requireSyncOn;
     _ownershipGuard =
         ownershipGuard ??
         SyncIdentityGuard.fromCurrentSession(
@@ -369,6 +370,7 @@ class SyncService {
       ownershipGuard: _ownershipGuard,
       timeouts: timeouts,
       folderSyncIdForConversation: runtimeV2Sync?.folderSyncIdForConversation,
+      requireSyncOn: _requireSyncOn,
     );
     _pull = PullPipeline(
       db: _db,
@@ -405,6 +407,8 @@ class SyncService {
       ownerCanTransfer: () =>
           !isWiping && (attachmentOwnerCanTransfer?.call() ?? true),
       registerStop: registerAttachmentStop,
+      syncIsOff: () async =>
+          await _explicitlyDisabled('batch') || !_attachments.enabled,
       ownershipGuard: _ownershipGuard,
       timeouts: timeouts,
     );
@@ -415,6 +419,7 @@ class SyncService {
       queueManager: _queueManager,
       auth: _auth,
       healthMonitor: _healthMonitor,
+      requireSyncOn: _requireSyncOn,
       timeouts: timeouts,
     );
     _realtimeTrigger = RealtimeSyncTrigger(
@@ -434,35 +439,23 @@ class SyncService {
     );
   }
 
-  ReadStatusSync _readStatusForConsent({required bool allowTransfers}) =>
-      ReadStatusSync(
-        db: _db,
-        encryption: _encryption,
-        auth: _auth,
-        supabase: _supabase,
-        realtime: _realtime,
-        queueManager: _queueManager,
-        state: _state,
-        isReady: () => allowTransfers && isReady,
-        ownershipGuard: _ownershipGuard,
-        timeouts: _timeouts,
-        folderSyncIdForConversation:
-            _runtimeV2Sync?.folderSyncIdForConversation,
-      );
+  ReadStatusSync _readStatus([Future<bool> Function()? off]) => ReadStatusSync(
+    db: _db,
+    encryption: _encryption,
+    auth: _auth,
+    supabase: _supabase,
+    realtime: _realtime,
+    queueManager: _queueManager,
+    state: _state,
+    isReady: () => isReady,
+    syncIsOff: off ?? () => _explicitlyDisabled('read_status'),
+    ownershipGuard: _ownershipGuard,
+    timeouts: _timeouts,
+    folderSyncIdForConversation: _runtimeV2Sync?.folderSyncIdForConversation,
+  );
 
   /// Publish failed admission; the consent reader owns its failure receipt.
-  void reportDeviceConsentReadFailure() {
-    if (_state.currentStatus.state == SyncState.error &&
-        _state.currentStatus.reason == SyncStatusReason.fullSyncFailed) {
-      return;
-    }
-    _state.setStatus(
-      SyncStatus(
-        state: SyncState.error,
-        reason: SyncStatusReason.fullSyncFailed,
-      ),
-    );
-  }
+  void reportDeviceConsentReadFailure() => _state.setConsentUnreadable();
 
   @useResult
   Future<bool> _explicitlyDisabled(String trigger) async {
@@ -487,6 +480,10 @@ class SyncService {
     }
     await _realtime.unsubscribe();
     return true;
+  }
+
+  Future<void> _requireSyncOn() async {
+    if (await _explicitlyDisabled('batch')) throw deviceSyncStopped;
   }
 
   @useResult
@@ -636,11 +633,13 @@ class SyncService {
     // A read marker whose own merge failed waits for a cycle that reached the
     // server; an offline device never gets here, so it never retries in a
     // loop.
-    if (result.success) {
-      final disabled = await _explicitlyDisabled('read_status');
-      await _readStatusForConsent(allowTransfers: !disabled).retryPending();
-    }
-    return result;
+    if (!result.success) return result;
+    var stopped = false;
+    Future<bool> syncIsOff() async =>
+        stopped = await _explicitlyDisabled('read_status') || stopped;
+    if (!await syncIsOff()) await _readStatus(syncIsOff).retryPending();
+    // One failed read counts too, even when the next one succeeds.
+    return await syncIsOff() ? SyncResult(success: false) : result;
   }
 
   Future<SyncResult> _runSync(
@@ -905,12 +904,12 @@ class SyncService {
       if (!await _refreshArgon2idWriteGate()) {
         return SyncResult(success: false);
       }
-      final phaseFailure = _fullSyncQuiescingFailure(this, runId);
+      final phaseFailure = pausedSync(_ciphertextMigration, runId);
       if (phaseFailure != null) return phaseFailure;
       if (writesAllowed && _ciphertextMigration.writesQuiescing) {
         writesAllowed = false;
         writeBlockReason = SyncBlockReason.writesPaused;
-        _logFullSyncWritesQuiescing(runId);
+        logFullSyncWritesQuiescing(runId);
       }
 
       stateFailureCode = AppErrorCode.syncPreparationStateInvalid;
@@ -1096,12 +1095,16 @@ class SyncService {
         noteQuarantined(result.quarantined);
         if (writesAllowed) {
           stateFailureCode = AppErrorCode.syncPushStateInvalid;
-          final pushed = await runtime.pushPhase(RuntimeV2SyncPhase.dependents);
+          final pushed = await runtime.pushPhase(
+            RuntimeV2SyncPhase.dependents,
+            beforeBatch: () => _maySend(this),
+          );
           totalPushed += pushed.changedCount;
           if (pushed.writeBlockReason != null) {
             writeBlockReason = pushed.writeBlockReason;
             writesAllowed = false;
           } else if (pushed.changedCount > 0) {
+            await _requireSyncOn();
             await _realtime.incrementVersion();
           }
         }
@@ -1136,9 +1139,7 @@ class SyncService {
       );
     } catch (e, stackTrace) {
       totalStopwatch.stop();
-      if (identical(e, AttachmentSyncOperation.cancelled)) {
-        return _cancelledAttachmentCycle(runId);
-      }
+      if (_state.stoppedCycle(e, runId) case final stopped?) return stopped;
       return _postSync.finalizeError(
         e,
         stackTrace,
@@ -1285,48 +1286,87 @@ class SyncService {
       final runtime = _runtimeV2Sync;
       var runtimeResult = runtime == null
           ? const RuntimeV2SyncOutcome()
-          : (await runtime.reconcileDeviceTaskReminders()).combine(
-              await runtime.pushPhase(
-                RuntimeV2SyncPhase.parents,
-                onDeferred: countDeferredPhase,
-              ),
-            );
-      final pushResult = runtimeResult.writeBlockReason != null
-          ? SyncResult.failure(runtimeResult.writeBlockReason!)
-          : await _push.drain(
-              runId: runId,
-              deferRefreshFailure: true,
-              onItemCompleted: () {
-                completedItems++;
-                _state.setStatus(
-                  _state.currentStatus.copyWith(
-                    completedItems: completedItems,
-                    progress: completedItems / pendingCount,
-                  ),
-                );
-              },
-            );
+          : await runtime.reconcileDeviceTaskReminders();
+      var pushResult = SyncResult.success();
+      Future<void> pushChats() async {
+        final projects = await runtime?.pushPhase(
+          RuntimeV2SyncPhase.projects,
+          onDeferred: countDeferredPhase,
+          beforeBatch: () => _maySend(this),
+        );
+        if (projects != null) runtimeResult = runtimeResult.combine(projects);
+        // This drain adds to what the earlier ones sent.
+        runtimeResult = runtimeResult.combine(
+          RuntimeV2SyncOutcome(changedCount: pushResult.pushedCount),
+        );
+        pushResult = runtimeResult.writeBlockReason != null
+            ? SyncResult.failure(runtimeResult.writeBlockReason!)
+            : await _push.drain(
+                runId: runId,
+                deferRefreshFailure: true,
+                onItemCompleted: () {
+                  completedItems++;
+                  _state.setStatus(
+                    _state.currentStatus.copyWith(
+                      completedItems: completedItems,
+                      progress: completedItems / pendingCount,
+                    ),
+                  );
+                },
+              );
+        pushedCount = runtimeResult.changedCount + pushResult.pushedCount;
+      }
 
-      pushedCount = runtimeResult.changedCount + pushResult.pushedCount;
+      var allowed = true;
+      var announced = 0;
+      Future<void> announce() async {
+        if (!pushResult.success || pushedCount <= announced) return;
+        await _requireSyncOn();
+        await _realtime.incrementVersion();
+        announced = pushedCount;
+      }
+
+      await pushChats();
+      if (pushResult.success && runtime != null) {
+        final skills = await runtime.pushPhase(
+          RuntimeV2SyncPhase.skills,
+          onDeferred: countDeferredPhase,
+          beforeBatch: () async =>
+              (allowed = await _maySend(this, pushChats, announce)) &&
+              pushResult.success,
+        );
+        runtimeResult = runtimeResult.combine(skills);
+        pushedCount += skills.changedCount;
+        if (allowed && pushResult.success && skills.writeBlockReason == null) {
+          allowed = await _maySend(this, pushChats);
+        }
+      }
       if (deferredPushRefreshFailure(pushResult.cause) != null) {
         throw pushResult.cause!;
       }
 
-      if (pushResult.success && runtime != null) {
-        runtimeResult = runtimeResult.combine(
-          await runtime.pushPhase(
-            RuntimeV2SyncPhase.dependents,
-            onDeferred: countDeferredPhase,
-          ),
+      if (allowed &&
+          pushResult.success &&
+          runtimeResult.writeBlockReason == null &&
+          runtime != null) {
+        final dependents = await runtime.pushPhase(
+          RuntimeV2SyncPhase.dependents,
+          onDeferred: countDeferredPhase,
+          beforeBatch: () async => allowed = await _maySend(this),
         );
+        runtimeResult = runtimeResult.combine(dependents);
       }
 
-      return await _finalizePushOnly(runId, runtime, runtimeResult, pushResult);
+      return await _finalizePushOnly(
+        runId,
+        runtime,
+        runtimeResult,
+        pushResult,
+        announce: allowed,
+      );
       // log-hygiene: ignore Both quick-push failure finalizers report the terminal event.
     } catch (e, stackTrace) {
-      if (identical(e, AttachmentSyncOperation.cancelled)) {
-        return _cancelledAttachmentCycle(runId);
-      }
+      if (_state.stoppedCycle(e, runId) case final stopped?) return stopped;
       final refresh = deferredPushRefreshFailure(e);
       if (refresh == null) {
         return reportPushOnlyFailure(_state, runId, e, stackTrace);
@@ -1346,12 +1386,6 @@ class SyncService {
     }
   }
 
-  SyncResult _cancelledAttachmentCycle(String runId) {
-    AttachmentSyncOperation.reportCancellation(runId);
-    _state.clearCancelledCycleProgress();
-    return SyncResult.failure('Attachment phase retired');
-  }
-
   Future<void> _prepareFullSync(
     String runId,
     SyncProgressReporter progress,
@@ -1365,15 +1399,7 @@ class SyncService {
       updateKind: UpdateKind.update,
     );
     if (clearedCount > 0) {
-      AppLogger.instance.event(
-        LogEvents.syncCycleAuditObserved,
-        fields: {
-          'runRef': LogValue.ref(SyncLog.runRef(runId)),
-          'stage': LogValue.token('stale_flags_cleared'),
-          'entityType': LogValue.token('cost_event'),
-          'itemCount': LogValue.count(clearedCount),
-        },
-      );
+      logStaleCostFlagsCleared(runId, clearedCount);
     }
 
     await progress.initialize(
@@ -1381,7 +1407,6 @@ class SyncService {
       countAttachments: () => _attachments.countPendingForProgress(runId),
     );
 
-    // === SYNC DIAGNOSTIC: Start Audit ===
     final diagQueueOps = await _queueManager.getPendingOperations(limit: 100);
     AppLogger.instance.event(
       LogEvents.syncCycleAuditObserved,
@@ -1471,19 +1496,7 @@ class SyncService {
         );
       }
     }
-    AppLogger.instance.event(
-      LogEvents.syncCycleAuditObserved,
-      fields: {
-        'runRef': LogValue.ref(SyncLog.runRef(runId)),
-        'stage': LogValue.token('cursor_snapshot'),
-        'hasFolderCursor': LogValue.flag(progress.lastFolderSync != null),
-        'hasConversationCursor': LogValue.flag(progress.lastConvSync != null),
-        'hasMessageCursor': LogValue.flag(progress.lastMsgSync != null),
-        'hasToolDataCursor': LogValue.flag(progress.lastToolDataSync != null),
-        'hasCostEventCursor': LogValue.flag(progress.lastCostEventSync != null),
-      },
-    );
-    // === END SYNC DIAGNOSTIC ===
+    logCursorSnapshot(runId, progress);
   }
 
   Future<({int totalPushed, bool writesAllowed, String? writeBlockReason})>
@@ -1497,18 +1510,17 @@ class SyncService {
     String? writeBlockReason,
     int totalPushed,
   ) async {
-    if (writesAllowed) {
-      // Push local changes first
-      progress.setPhase(SyncStatusReason.uploadingChanges);
+    var unannounced = 0;
+    // Notify other devices via realtime sync_version bump
+    Future<void> announce() async {
+      if (!writesAllowed || unannounced == 0) return;
+      await _requireSyncOn();
+      await _realtime.incrementVersion();
+      unannounced = 0;
+    }
 
-      if (runtime != null) {
-        final pushed = await runtime.pushPhase(RuntimeV2SyncPhase.parents);
-        totalPushed += pushed.changedCount;
-        if (pushed.writeBlockReason != null) {
-          writeBlockReason = pushed.writeBlockReason;
-          writesAllowed = false;
-        }
-      }
+    if (writesAllowed) {
+      progress.setPhase(SyncStatusReason.uploadingChanges);
 
       final pushSw = Stopwatch()..start();
       AppLogger.instance.event(
@@ -1518,63 +1530,56 @@ class SyncService {
           'itemCount': LogValue.count(progress.pendingBefore),
         },
       );
-      final pushResult = writesAllowed
-          ? await _push.drain(
-              onItemCompleted: progress.advance,
-              onItemQueued: progress.noteItemQueued,
-              runId: runId,
-              heldEntityTypes: quarantinedRows
-                  .map((row) => row.entityType)
-                  .toSet(),
-            )
-          : SyncResult.failure(writeBlockReason!);
-      observation.revisionConflictCount += pushResult.conflictCount;
-      final pushWriteDenied =
-          !pushResult.success &&
-          (pushResult.error == SyncBlockReason.subscriptionRequired ||
-              pushResult.error == SyncBlockReason.serverWriteDenied);
-      if (pushWriteDenied) {
-        writeBlockReason = pushResult.error;
-        // The server has rejected this cycle's write authority. Avoid
-        // compounding the failure with attachment/profile/realtime writes;
-        // the pull remains available so the user can retrieve data.
+      void count(int pushed, String? blockReason) {
+        totalPushed += pushed;
+        unannounced += pushed;
+        if (blockReason == null) return;
+        // The server refused this account's writes: send nothing more in this
+        // cycle, but still pull, so the person can retrieve data.
+        writeBlockReason = blockReason;
         writesAllowed = false;
       }
-      final pushNeedsFullReconciliation =
-          !pushResult.success && pushResult.error == 'REVISION_CONFLICT';
-      if (pushResult.error == SyncBlockReason.subscriptionRequired) {
-        AppLogger.instance.event(
-          LogEvents.syncPushBlocked,
-          fields: {
-            'runRef': LogValue.ref(SyncLog.runRef(runId)),
-            'reason': LogValue.token('subscription_required'),
-            'continuation': LogValue.token('pull'),
-          },
+
+      Future<void> pushChats() async {
+        final held = {for (final row in quarantinedRows) row.entityType};
+        final projects = await runtime?.pushPhase(
+          RuntimeV2SyncPhase.projects,
+          beforeBatch: () => _maySend(this),
         );
-      } else if (pushNeedsFullReconciliation) {
-        await _cursors.clearFor(pushResult.conflictedEntityTypes);
-        AppLogger.instance.event(
-          LogEvents.syncPushObserved,
-          fields: {
-            'runRef': LogValue.ref(SyncLog.runRef(runId)),
-            'state': LogValue.token('stale_revision'),
-            'action': LogValue.token('cursor_reset'),
-          },
-        );
-      } else if (pushResult.error == SyncBlockReason.serverWriteDenied) {
-        AppLogger.instance.event(
-          LogEvents.syncPushBlocked,
-          fields: {
-            'runRef': LogValue.ref(SyncLog.runRef(runId)),
-            'reason': LogValue.token('server_write_denied'),
-            'continuation': LogValue.token('pull'),
-          },
-        );
-      } else if (!pushResult.success) {
-        throw pushResult.cause ??
-            const SyncReasonException(SyncStatusReason.pushFailed);
+        final chats = projects?.writeBlockReason == null
+            ? await _push.drain(
+                onItemCompleted: progress.advance,
+                onItemQueued: progress.noteItemQueued,
+                runId: runId,
+                heldEntityTypes: held,
+              )
+            : SyncResult.failure(projects!.writeBlockReason!);
+        observation.revisionConflictCount += chats.conflictCount;
+        if (!chats.success) {
+          if (chats.error == 'REVISION_CONFLICT') {
+            await _cursors.clearFor(chats.conflictedEntityTypes);
+          } else if (chats.writeDenial == null) {
+            throw chats.cause ??
+                const SyncReasonException(SyncStatusReason.pushFailed);
+          }
+          reportFullSyncPushStopped(runId, chats.error);
+        }
+        count(projects?.changedCount ?? 0, null);
+        count(chats.pushedCount, chats.writeDenial);
       }
-      totalPushed += pushResult.pushedCount;
+
+      await pushChats();
+      if (runtime != null && writesAllowed) {
+        final skills = await runtime.pushPhase(
+          RuntimeV2SyncPhase.skills,
+          beforeBatch: () async => writesAllowed =
+              await _maySend(this, pushChats, announce) && writesAllowed,
+        );
+        count(skills.changedCount, skills.writeBlockReason);
+        if (writesAllowed) {
+          writesAllowed = await _maySend(this, pushChats) && writesAllowed;
+        }
+      }
       // Account for pushed items that will reappear in pull phase
       // (server returns them with updated_at > lastSyncTime; pull dedup
       // skips insertion but still calls onItemCompleted for progress)
@@ -1594,10 +1599,7 @@ class SyncService {
       progress.setPhase(SyncStatusReason.downloadingChanges);
     }
 
-    // Notify other devices via realtime sync_version bump
-    if (writesAllowed && totalPushed > 0) {
-      await _realtime.incrementVersion();
-    }
+    await announce();
 
     return (
       totalPushed: totalPushed,
@@ -1698,8 +1700,9 @@ class SyncService {
     String runId,
     RuntimeV2SyncService? runtime,
     RuntimeV2SyncOutcome runtimeResult,
-    SyncResult pushResult,
-  ) async {
+    SyncResult pushResult, {
+    required bool announce,
+  }) async {
     final runtimePushed = runtimeResult.changedCount;
     final repairRequiredCount = await _queueManager.getRepairRequiredCount();
     Future<SyncRemainingWork> readRemainingWork() async => SyncRemainingWork(
@@ -1712,6 +1715,7 @@ class SyncService {
         writeBlock == SyncBlockReason.serverWriteDenied) {
       final reason = writeDenialStatusReason(writeBlock);
       final remainingWork = await readRemainingWork();
+      await _requireSyncOn();
       final remainingCount = remainingWork.pending;
       _healthMonitor.recordFailure(reason: reason.code);
       _state.setStatus(
@@ -1736,11 +1740,13 @@ class SyncService {
     }
 
     // Notify other devices via realtime sync_version bump
-    if (pushResult.pushedCount + runtimePushed > 0) {
+    if (announce && pushResult.pushedCount + runtimePushed > 0) {
+      await _requireSyncOn();
       await _realtime.incrementVersion();
     }
 
     final remainingWork = await readRemainingWork();
+    await _requireSyncOn();
     final remainingCount = remainingWork.pending;
 
     final pendingReason = !pushResult.success
@@ -1857,12 +1863,9 @@ class SyncService {
 
   /// Persists and pushes a monotonic read marker under the sync lock.
   Future<void> syncLastReadAt(int conversationId, {DateTime? readAt}) async {
-    final disabled = await _explicitlyDisabled('read_status');
     // A blocked merge must still persist the local marker and its retry intent.
     // The helper's not-ready path does both without touching the server.
-    await _readStatusForConsent(
-      allowTransfers: !disabled,
-    ).push(conversationId, readAt: readAt);
+    await _readStatus().push(conversationId, readAt: readAt);
   }
 
   /// Quiesce a retired provider before closing its state streams.

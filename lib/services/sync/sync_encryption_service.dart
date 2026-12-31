@@ -867,6 +867,15 @@ class SyncEncryptionService extends Notifier<SyncEncryptionState> {
     }
   }
 
+  /// The smallest block size that fits; very large data gets no extra padding.
+  static int _blockFor(int bytes) =>
+      _blockSizes.firstWhere((size) => size >= bytes, orElse: () => bytes);
+
+  /// Length of the text that [encryptJson] makes of [data]: version prefix (3)
+  /// and base64 of the padded bytes (header 8) with their GCM tag (16).
+  static int encryptedLength(Map<String, dynamic> data) =>
+      3 + (_blockFor(8 + utf8.encode(jsonEncode(data)).length) + 18) ~/ 3 * 4;
+
   /// Encrypt a JSON object with padding for security
   ///
   /// Adds random padding to hide the actual message size from traffic analysis.
@@ -919,11 +928,7 @@ class SyncEncryptionService extends Notifier<SyncEncryptionState> {
     const headerSize = 8;
     final totalNeeded = headerSize + data.length;
 
-    // Find smallest block size that fits
-    int targetSize = _blockSizes.firstWhere(
-      (size) => size >= totalNeeded,
-      orElse: () => totalNeeded, // For very large data, no extra padding
-    );
+    final targetSize = _blockFor(totalNeeded);
 
     // Create padded buffer
     final padded = Uint8List(targetSize);

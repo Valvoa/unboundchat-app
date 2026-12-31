@@ -7,6 +7,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../core/errors/exceptions.dart';
 import '../../core/local_data/local_data_identity.dart';
+import '../../core/local_data/local_data_partition_controller.dart';
 import '../../core/config/supabase_providers.dart';
 import '../../features/settings/presentation/widgets/sync_auth_dialog.dart';
 import '../../services/logging/app_logger.dart';
@@ -259,10 +260,25 @@ final pendingIdentityActionProvider =
 
 class PendingIdentityActionNotifier extends Notifier<PendingIdentityAction?> {
   static const expiry = Duration(minutes: 15);
+  LocalDataIdentity? _recoveryAccount;
 
   @override
   PendingIdentityAction? build() {
-    // Deliberately in-memory: a partition switch does not restart the process.
+    // A Guest recovery may cross into its account, never out of it.
+    PendingIdentityAction? pending;
+    listenSelf((_, next) {
+      pending = next;
+      _recoveryAccount = null;
+    });
+    ref.onDispose(() => pending?.clearRecoveryCredentials());
+    ref.listen(localDataIdentityProvider, (_, current) {
+      final action = state;
+      if (_recoveryAccount != null &&
+          current != _recoveryAccount &&
+          action != null) {
+        clear(action);
+      }
+    });
     return null;
   }
 
@@ -373,6 +389,28 @@ class PendingIdentityActionNotifier extends Notifier<PendingIdentityAction?> {
     }
     stageRecoveryCredentials(expected: staged, password: password, salt: salt);
     return staged;
+  }
+
+  /// Authentication succeeded but opening this account stopped at the
+  /// missing-key card. The normal resumer still owns this sign-in.
+  bool retainForStartFresh(PendingIdentityAction staged, String? errorCode) {
+    if (errorCode != AppErrorCode.syncAuthPartitionUnavailable ||
+        !ref.mounted ||
+        !identical(state, staged) ||
+        !ref.exists(localDataPartitionControllerProvider)) {
+      return false;
+    }
+    final failure = ref.read(localDataPartitionControllerProvider);
+    final user = ref.read(supabaseClientProvider).auth.currentUser;
+    if (!failure.canStartFresh ||
+        user == null ||
+        !staged.isForAnonymousAccount(user.email) ||
+        failure.activeIdentity.userId != user.id ||
+        failure.activeIdentity != ref.read(localDataIdentityProvider)) {
+      return false;
+    }
+    _recoveryAccount = failure.activeIdentity;
+    return true;
   }
 
   /// Takes [staged] back after its sign-in failed. Once it was claimed or

@@ -39,11 +39,11 @@ class CohortContracts(unittest.TestCase):
         source = (ROOT / 'stock-hermes-v2026.8.31.py').read_text()
         baseline = json.loads((ROOT / 'stock-proof-assertions.json').read_text())
         cohorts.verify_proof(source, baseline)
-        self.assertEqual(sum(baseline.values()), 371)
+        self.assertEqual(sum(baseline.values()), 372)
         with self.assertRaisesRegex(ValueError, 'assertion_inventory_changed'):
             cohorts.verify_proof(source.replace('assert result.success', 'pass # removed', 1), baseline)
         changed = source.replace('assert result.success', 'assert not result.success', 1)
-        self.assertEqual(sum(cohorts.assertion_inventory(changed).values()), 371)
+        self.assertEqual(sum(cohorts.assertion_inventory(changed).values()), 372)
         with self.assertRaisesRegex(ValueError, 'assertion_inventory_changed'):
             cohorts.verify_proof(changed, baseline)
 

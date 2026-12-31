@@ -4088,6 +4088,14 @@ class AppLocalizationsPl extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'PRYWATNE';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'W planie Pro dane tego konta synchronizują się automatycznie. Dotyczy to czatów, projektów, umiejętności, wspomnień, plików obszaru roboczego, ustawień, kluczy API i innych danych. Obrazy i pliki dołączone do czatów synchronizują się tylko po włączeniu także opcji „Synchronizuj załączniki”. Kopie przechowywane w obszarach roboczych czatów i projektów synchronizują się także wtedy, gdy ta opcja jest wyłączona. Treść jest szyfrowana na tym urządzeniu przed wysłaniem. Rejestry użycia i kosztów nie są szyfrowane. Jeśli nie włączysz tej opcji, synchronizacja rozpocznie się dopiero po naciśnięciu przycisku „Synchronizuj teraz” lub ponownym zalogowaniu się na to konto.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Synchronizuj to konto z planem Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Utworzenie konta z adresem e-mail tworzy osobne konto. To anonimowe konto i jego dane pozostaną dostępne za pomocą frazy odzyskiwania na tym lub innym urządzeniu.';
 
@@ -6084,7 +6092,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Wyłączenie synchronizacji załączników usunie wszystkie załączniki z chmury. Wiadomości pozostaną zsynchronizowane. Tej operacji nie można cofnąć.';
+      'Jeśli wyłączysz tę opcję, obrazy i pliki dołączone do Twoich wiadomości zostaną usunięte z chmury. Cała zawartość obszarów roboczych czatów i projektów pozostanie na miejscu, w tym kopie tych załączników. Dopóki opcja „Synchronizacja w chmurze” jest włączona, nowe pliki i kopie w obszarach roboczych będą nadal przesyłane po zaszyfrowaniu ich zawartości. Twoje wiadomości również będą nadal synchronizowane. Tej operacji nie można cofnąć.';
 
   @override
   String get deleteBackup => 'Usuń kopię zapasową';
@@ -8838,6 +8846,10 @@ class AppLocalizationsPl extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Naciśnięcie przycisku „Synchronizuj teraz” włącza funkcję „Synchronizacja w chmurze” dla całego konta. Dotyczy to czatów, projektów, umiejętności, wspomnień, plików obszaru roboczego, ustawień, kluczy API i innych danych. Treść jest szyfrowana na tym urządzeniu przed wysłaniem. Rejestry użycia i kosztów nie są szyfrowane.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Zaimportowane dane są przechowywane lokalnie. Zsynchronizować je teraz z zaszyfrowanym obszarem roboczym tego konta w chmurze?';
 
@@ -9760,6 +9772,10 @@ class AppLocalizationsPl extends AppLocalizations {
       'Na początek nie potrzebujesz konta.';
 
   @override
+  String get onboardingOpenSource =>
+      'Otwarty kod źródłowy. Zobacz kod lub dołącz do projektu.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Strona $current z $total';
   }
@@ -9813,6 +9829,19 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'Klucz API OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'To tekst, z którego powstaje aplikacja. Każdy może teraz zobaczyć, jak działa aplikacja, zgłosić problem lub pomóc ją ulepszyć. Twoje czaty nie są jego częścią i nie musisz nic robić.';
+
+  @override
+  String get openSourceNewsCode => 'Zobacz kod';
+
+  @override
+  String get openSourceNewsHelp => 'Jak pomóc';
+
+  @override
+  String get openSourceNewsTitle => 'Kod UnboundChat jest teraz publiczny';
 
   @override
   String openSourceUrl(String url) {
@@ -13577,6 +13606,9 @@ class AppLocalizationsPl extends AppLocalizations {
       'Odtwarzaj sygnały dźwiękowe podczas wysyłania, odbierania i innych działań';
 
   @override
+  String get sourceCode => 'Kod źródłowy';
+
+  @override
   String get sourceLabel => 'Źródło';
 
   @override
@@ -13801,6 +13833,10 @@ class AppLocalizationsPl extends AppLocalizations {
   String get startupStartFresh => 'Zacznij od nowa na tym urządzeniu…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat nie może otworzyć lokalnych danych tego konta.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Wszystko z kopii zapasowej: przywróć w $settings › $backup';
   }
@@ -13818,6 +13854,10 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Zacznij od nowa';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Magazyn kluczy na tym urządzeniu jest uszkodzony. Nastąpi wylogowanie z konta i konieczne będzie ponowne wprowadzenie zapisanych kluczy API. Stary plik zostanie zachowany.';
 
   @override
   String get startupStartFreshFailed =>
@@ -14008,7 +14048,7 @@ class AppLocalizationsPl extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Uwzględnij obrazy i pliki w synchronizacji';
+      'Synchronizuj obrazy i pliki z wiadomości';
 
   @override
   String get syncBackToPassphrase => 'Wróć do hasła';

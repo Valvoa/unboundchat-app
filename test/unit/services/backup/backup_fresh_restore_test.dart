@@ -11,6 +11,8 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'package:unboundchat/core/database/database.dart';
 import 'package:unboundchat/core/database/restore_open_guard.dart';
 import 'package:unboundchat/core/database/tables.dart';
+import 'package:unboundchat/core/local_data/local_data_set_aside.dart';
+import 'package:unboundchat/services/backup/backup_file_service.dart';
 import 'package:unboundchat/core/local_data/local_data_identity.dart';
 import 'package:unboundchat/core/local_data/local_data_partition_controller.dart';
 import 'package:unboundchat/core/utils/app_directories.dart';
@@ -155,6 +157,22 @@ void main() {
           useProductionHooks: true,
         );
         await sourceDevice.delete(recursive: true);
+        final db = await AppDatabase.getDatabaseFile(identity: identity);
+        await db.writeAsString('lost');
+        await LocalDataSetAside().run(
+          database: db,
+          identity: identity,
+          appVersion: 'test',
+          reason: 'missing_key',
+        );
+        final files = BackupFileService(identity: identity);
+        final old = await files.saveBackupFile(
+          await File(created.filePath!).readAsBytes(),
+          await files.generateBackupFileName(),
+        );
+        await old.setLastModified(DateTime.utc(2020));
+        await files.cleanupOldBackups(0);
+        expect(await old.exists(), isTrue);
         if (failRebuild) {
           when(
             fixture.scheduler.rebindActiveIdentity,
@@ -183,6 +201,8 @@ void main() {
           filePath: created.filePath!,
         );
         expect(result.success, !failRebuild, reason: result.error);
+        await files.cleanupOldBackups(0);
+        expect(await old.exists(), isTrue);
         if (failRebuild) {
           expect(
             lines.where(

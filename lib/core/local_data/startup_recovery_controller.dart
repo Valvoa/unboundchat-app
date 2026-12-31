@@ -33,6 +33,7 @@ final class StartupRecoveryResult {
     this.status, {
     this.retryDelay,
     this.pausedReason,
+    this.accountDeletionStarted = false,
     this.retryUnavailable = false,
   });
 
@@ -41,6 +42,9 @@ final class StartupRecoveryResult {
   final StartupRecoveryStatus status;
   final Duration? retryDelay;
   final StartupRecoveryPausedReason? pausedReason;
+
+  /// An unresolved startup alone does not establish a deletion intent.
+  final bool accountDeletionStarted;
 
   /// A retry in this process is unlikely to help; the next launch may.
   final bool retryUnavailable;
@@ -272,6 +276,7 @@ final class StartupRecoveryController extends ChangeNotifier {
     _publish(
       StartupRecoveryResult(
         StartupRecoveryStatus.paused,
+        accountDeletionStarted: _lastResult?.accountDeletionStarted ?? false,
         pausedReason: _userPaused
             ? StartupRecoveryPausedReason.user
             : StartupRecoveryPausedReason.background,

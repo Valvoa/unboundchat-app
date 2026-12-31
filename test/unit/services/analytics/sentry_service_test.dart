@@ -1,6 +1,7 @@
 // SPDX-License-Identifier: MIT
 import '../../../helpers/diagnostics_sdk_test_bridge.dart';
 import '../../../helpers/deployment_fixtures.dart';
+import '../../../support/sentry_boundary_harness.dart';
 
 import 'dart:async';
 import 'dart:convert';
@@ -510,16 +511,33 @@ void main() {
     );
     await analytics.initialize();
     expect(analytics.deviceId, isNotNull);
-    final service = _SpySentryService(analytics: analytics);
+    final boundary = SentryBoundaryHarness();
+    final service = boundary.serviceFor(analytics);
+    addTearDown(Sentry.close);
+    addTearDown(service.dispose);
     await service.initialize(() {});
-    expect(service.persistentScope.user?.id, analytics.deviceId);
+    late Scope original;
+    await Sentry.configureScope((scope) {
+      original = scope;
+    });
+    expect(original.user?.id, analytics.deviceId);
+    await original.setTag('session_id', 'previous');
 
     await analytics.setEnabled(false);
     await service.setEnabled(false);
 
     expect(service.isEnabled, isFalse);
-    expect(service.persistentScope.user, isNull);
-    expect(service.persistentScope.tags, isNot(contains('session_id')));
+    expect(Sentry.isEnabled, isFalse);
+    // Inspect the next SDK scope before the app sets its new identity.
+    await analytics.setEnabled(true);
+    await boundary.startSdk(service.privacyPolicy);
+    late Scope fresh;
+    await Sentry.configureScope((scope) {
+      fresh = scope;
+    });
+    expect(fresh, isNot(same(original)));
+    expect(fresh.user, isNull);
+    expect(fresh.tags, isNot(contains('session_id')));
   });
 
   test('pre-init queue is bounded, ordered, and drains exactly once', () async {

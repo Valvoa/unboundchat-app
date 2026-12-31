@@ -40,6 +40,7 @@ class ReadStatusSync {
   final SupabaseClient _supabase;
   final RealtimeSubscription _realtime;
   final bool Function() _isReady;
+  final Future<bool> Function()? _syncIsOff;
   final SyncQueueManager _queueManager;
   final SyncStateMachine _state;
   late final SyncIdentityGuard _ownershipGuard;
@@ -55,6 +56,7 @@ class ReadStatusSync {
     required SyncQueueManager queueManager,
     required SyncStateMachine state,
     required bool Function() isReady,
+    Future<bool> Function()? syncIsOff,
     SyncIdentityGuard? ownershipGuard,
     SyncTimeouts timeouts = const SyncTimeouts(),
     Future<String?> Function(Conversation)? folderSyncIdForConversation,
@@ -67,6 +69,7 @@ class ReadStatusSync {
        _state = state,
        _realtime = realtime,
        _isReady = isReady,
+       _syncIsOff = syncIsOff,
        _folderSyncIdForConversation = folderSyncIdForConversation {
     _ownershipGuard =
         ownershipGuard ??
@@ -213,7 +216,7 @@ class ReadStatusSync {
   /// need it from this merge.
   Future<_MergeOutcome> _pushLocked(int conversationId) async {
     _requireOwner();
-    if (!_isReady()) {
+    if (!_isReady() || (await _syncIsOff?.call() ?? false)) {
       AppLogger.instance.event(
         LogEvents.syncReadStatusTrace,
         fields: {'reason': LogValue.token('not_ready')},

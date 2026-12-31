@@ -148,12 +148,20 @@ class RuntimeV2SyncService {
 
   final Future<int?> Function() _storedResetGeneration;
   int _remoteCleanupPendingCount = 0;
+
+  /// Throws [deviceSyncStopped] once device sync is off. The cycle owner sets it.
+  Future<void> Function()? requireSyncOn;
   final RemoteBlobStore _blobStore;
   final WorkspaceStoragePaths? _workspaceStorage;
   final LocalDataWorkAdmissionBarrier? _workspaceAdmission;
   final int? _workspaceAdmissionGeneration;
   final SyncTimeouts _timeouts;
   static const _uuid = Uuid();
+
+  /// Sync IDs from groups whose first read or write did not succeed. They go
+  /// alone from then on, until a restart, so a line that drops every group still
+  /// makes progress.
+  final _sendAlone = <String>{};
 
   String _owner() => _ownershipGuard.requireOwnedAuthenticatedPartition();
 
@@ -263,17 +271,21 @@ class RuntimeV2SyncService {
 
   Iterable<String> _phaseTypes(RuntimeV2SyncPhase phase) => switch (phase) {
     RuntimeV2SyncPhase.parents => _runtimeV2SyncTypes.take(3),
+    RuntimeV2SyncPhase.projects => _runtimeV2SyncTypes.take(1),
+    RuntimeV2SyncPhase.skills => _runtimeV2SyncTypes.skip(1).take(2),
     RuntimeV2SyncPhase.dependents => _runtimeV2SyncTypes.skip(3),
   };
 
   /// Pushes one phase. [onDeferred] opts into stopping on refresh failure
   /// and receives acknowledged progress for the interrupted phase.
+  /// [beforeBatch] runs before each group of rows; false ends the phase.
   Future<RuntimeV2SyncOutcome> pushPhase(
     RuntimeV2SyncPhase phase, {
     void Function(int)? onDeferred,
+    Future<bool> Function()? beforeBatch,
   }) async {
     _owner();
-    if (phase == RuntimeV2SyncPhase.parents) {
+    if (_phaseTypes(phase).contains('agent_skill')) {
       await _normalizeSkillIdentities();
     }
     var result = phase == RuntimeV2SyncPhase.dependents
@@ -284,7 +296,9 @@ class RuntimeV2SyncService {
         ? null
         : (int count) => onDeferred(result.changedCount + count);
     for (final type in _phaseTypes(phase)) {
-      result = result.combine(await _pushType(type, heldParents, reportCount));
+      result = result.combine(
+        await _pushType(type, heldParents, reportCount, beforeBatch),
+      );
     }
     return result;
   }

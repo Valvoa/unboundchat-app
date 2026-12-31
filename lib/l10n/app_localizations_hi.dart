@@ -4009,6 +4009,14 @@ class AppLocalizationsHi extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'निजी';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'Pro के साथ इस खाते का डेटा अपने आप सिंक होता है। इसमें चैट, प्रोजेक्ट, कौशल, यादें, कार्यस्थान की फ़ाइलें, सेटिंग्स, API कुंजियाँ और अन्य डेटा शामिल हैं। चैट में अटैच की गई इमेज और फ़ाइलें तभी सिंक होती हैं जब आप “अटैचमेंट सिंक करें” भी चालू करते हैं। चैट और प्रोजेक्ट के कार्यस्थानों में रखी गई कॉपियाँ इस विकल्प के बंद होने पर भी सिंक होती हैं। अपलोड से पहले सामग्री को इसी डिवाइस पर एन्क्रिप्ट किया जाता है। इस्तेमाल और खर्च के रिकॉर्ड एन्क्रिप्ट नहीं किए जाते। अगर आप यह विकल्प बंद रखते हैं, तो सिंक तभी शुरू होगा जब आप “अभी सिंक करें” दबाएँगे या इस खाते में दोबारा साइन इन करेंगे।';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Pro के साथ इस खाते को सिंक करें';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'ईमेल खाता बनाने से एक अलग खाता बनता है। यह गुमनाम खाता और इसका डेटा आपके रिकवरी वाक्यांश से इस या किसी अन्य डिवाइस पर उपलब्ध रहेगा।';
 
@@ -5976,7 +5984,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'अटैचमेंट सिंक बंद करने से आपके सभी अटैचमेंट क्लाउड से हट जाएंगे। आपके संदेश सिंक रहेंगे। यह पूर्ववत नहीं किया जा सकता।';
+      'इसे बंद करने पर आपके संदेशों के साथ अटैच की गई इमेज और फ़ाइलें क्लाउड से हट जाएँगी। चैट और प्रोजेक्ट के कार्यस्थानों में मौजूद सभी चीज़ें वहीं रहेंगी, जिनमें इन अटैचमेंट की कॉपियाँ भी शामिल हैं। जब तक क्लाउड सिंक चालू है, कार्यस्थानों की नई फ़ाइलें और कॉपियाँ उनकी सामग्री एन्क्रिप्ट करने के बाद अपलोड होती रहेंगी। आपके संदेश भी सिंक होते रहेंगे। यह कार्रवाई पूर्ववत नहीं की जा सकती।';
 
   @override
   String get deleteBackup => 'बैकअप हटाएं';
@@ -8705,6 +8713,10 @@ class AppLocalizationsHi extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      '“अभी सिंक करें” दबाने पर इस पूरे खाते के लिए क्लाउड सिंक चालू हो जाता है। इसमें चैट, प्रोजेक्ट, कौशल, यादें, कार्यस्थान की फ़ाइलें, सेटिंग्स, API कुंजियाँ और अन्य डेटा शामिल हैं। अपलोड से पहले सामग्री को इसी डिवाइस पर एन्क्रिप्ट किया जाता है। इस्तेमाल और खर्च के रिकॉर्ड एन्क्रिप्ट नहीं किए जाते।';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'आयात किया गया डेटा डिवाइस पर संग्रहीत है। क्या इसे अब इस खाते के एन्क्रिप्ट किए गए क्लाउड वर्कस्पेस से सिंक करना है?';
 
@@ -9618,6 +9630,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'शुरू करने के लिए खाते की आवश्यकता नहीं है।';
 
   @override
+  String get onboardingOpenSource => 'ओपन सोर्स। कोड देखें या योगदान दें।';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'पृष्ठ $current / $total';
   }
@@ -9671,6 +9686,19 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'OpenRouter API कुंजी';
+
+  @override
+  String get openSourceNewsBody =>
+      'यह वह टेक्स्ट है जिससे ऐप बनता है। अब कोई भी देख सकता है कि ऐप कैसे काम करता है, समस्या की रिपोर्ट कर सकता है या इसे बेहतर बनाने में मदद कर सकता है। आपकी चैट इसका हिस्सा नहीं हैं और आपको कुछ भी करने की ज़रूरत नहीं है।';
+
+  @override
+  String get openSourceNewsCode => 'कोड देखें';
+
+  @override
+  String get openSourceNewsHelp => 'मदद कैसे करें';
+
+  @override
+  String get openSourceNewsTitle => 'UnboundChat का कोड अब सार्वजनिक है';
 
   @override
   String openSourceUrl(String url) {
@@ -13345,6 +13373,9 @@ class AppLocalizationsHi extends AppLocalizations {
       'भेजने, प्राप्त करने और अन्य क्रियाओं के लिए ऑडियो संकेत चलाएं';
 
   @override
+  String get sourceCode => 'सोर्स कोड';
+
+  @override
   String get sourceLabel => 'स्रोत';
 
   @override
@@ -13565,6 +13596,10 @@ class AppLocalizationsHi extends AppLocalizations {
   String get startupStartFresh => 'इस डिवाइस पर नए सिरे से शुरू करें…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat इस खाते का स्थानीय डेटा नहीं खोल पा रहा है।';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'बैकअप में मौजूद सब कुछ: $settings › $backup में पुनर्स्थापित करें';
   }
@@ -13581,6 +13616,10 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'नए सिरे से शुरू करें';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'इस डिवाइस का कुंजी भंडार क्षतिग्रस्त है। आप अपने खाते से साइन आउट हो जाएँगे और आपको सेव की गई API कुंजियाँ फिर से दर्ज करनी होंगी। पुरानी फ़ाइल सुरक्षित रखी जाएगी।';
 
   @override
   String get startupStartFreshFailed =>
@@ -13772,7 +13811,7 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'सिंक में छवियां और फ़ाइलें शामिल करें';
+      'अपने संदेशों की छवियां और फ़ाइलें सिंक करें';
 
   @override
   String get syncBackToPassphrase => 'पासफ़्रेज़ पर वापस जाएं';

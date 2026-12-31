@@ -50,7 +50,12 @@ Future<void> showAgentBrowserLivePanel({
       context: context,
       builder: (dialogContext) => SizedBox(
         width: math.min(1120, size.width - AppSpacing.xxl * 2),
-        height: size.height * 0.9,
+        // Three 44 px controls, 72 px of spacing, a ~40 px takeover banner
+        // and 76 px of page need 320 px. Preserve the page in shorter frames.
+        height: switch (MediaQuery.sizeOf(dialogContext).height) {
+          < 320 => size.height * 0.9,
+          final free => math.min(size.height * 0.9, free),
+        },
         child: AgentBrowserLivePanel(
           runSyncId: runSyncId,
           runId: runId,

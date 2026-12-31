@@ -41,6 +41,51 @@ void main() {
     return container;
   }
 
+  for (final identity in [
+    const LocalDataIdentity.guest(),
+    LocalDataIdentity.authenticated('first'),
+  ]) {
+    for (final hasKey in [true, false]) {
+      test(
+        'lost settings guard backups for ${identity.kind.name} with key $hasKey',
+        () async {
+          SharedPreferences.setMockInitialValues({
+            'desktop_settings_lost_v1': true,
+          });
+          when(() => storage.localDataIdentity).thenReturn(identity);
+          when(
+            () => storage.hasBackupEncryptionKey(),
+          ).thenAnswer((_) async => hasKey);
+          when(
+            () => storage.ensureBackupEncryptionVerifier(),
+          ).thenAnswer((_) async {});
+          when(
+            () => storage.ensureBackupV2KeyMaterial(),
+          ).thenAnswer((_) async {});
+          final container = createContainer();
+          final notifier = container.read(
+            backupEncryptionStateProvider.notifier,
+          );
+          await notifier.waitForResolution();
+          final state = container.read(backupEncryptionStateProvider);
+          expect(state.isEncryptionEnabled, isTrue);
+          expect(state.hasEncryptionKey, hasKey);
+          await notifier.disableEncryption();
+          final prefs = await LocalDataPreferences.getInstance(identity);
+          expect(prefs.getBool('backup_encryption_enabled'), isFalse);
+          final reopened = createContainer();
+          await reopened
+              .read(backupEncryptionStateProvider.notifier)
+              .waitForResolution();
+          expect(
+            reopened.read(backupEncryptionStateProvider).isEncryptionEnabled,
+            isFalse,
+          );
+        },
+      );
+    }
+  }
+
   test(
     'a successful empty key read resolves to configured plaintext',
     () async {
@@ -84,6 +129,30 @@ void main() {
       expect(state.hasEncryptionKey, isTrue);
     },
   );
+
+  for (final identity in [
+    const LocalDataIdentity.guest(),
+    LocalDataIdentity.authenticated('first'),
+  ]) {
+    test('saved encryption without its key stays on for '
+        '${identity.kind.name}', () async {
+      SharedPreferences.setMockInitialValues({
+        localDataPreferenceKey(identity, 'backup_encryption_enabled'): true,
+      });
+      when(() => storage.localDataIdentity).thenReturn(identity);
+      when(
+        () => storage.hasBackupEncryptionKey(),
+      ).thenAnswer((_) async => false);
+      final container = createContainer();
+      final notifier = container.read(backupEncryptionStateProvider.notifier);
+      await notifier.waitForResolution();
+
+      final state = container.read(backupEncryptionStateProvider);
+      expect(state.isResolved, isTrue);
+      expect(state.isEncryptionEnabled, isTrue);
+      expect(state.hasEncryptionKey, isFalse);
+    });
+  }
 
   test(
     'credential read error remains unresolved and throws typed error',

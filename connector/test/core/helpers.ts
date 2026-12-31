@@ -1,4 +1,6 @@
 // SPDX-License-Identifier: MIT
+import { assertReleased } from "../support/ports";
+import { Database } from "bun:sqlite";
 import { mkdtempSync, readFileSync, rmSync } from "node:fs";
 import { createHmac } from "node:crypto";
 import { join } from "node:path";
@@ -50,6 +52,23 @@ export class Hermes {
     return (await this.next()).result;
   }
 }
+function phoneUrls(running: RunningConnector) {
+  return running.status().bindings.flatMap(binding => binding.mcpUrl ? [binding.mcpUrl] : []);
+}
+
+export async function stopAndCheckPhones(running: RunningConnector, urls = phoneUrls(running)) {
+  await running.stop();
+  assertReleased(urls);
+}
+
+// These fixtures never publish the phone endpoint. Let the OS assign a new
+// port after shutdown. The MCP lifecycle test covers stable endpoint recovery.
+export function resetPhonePort(dir: string) {
+  const db = new Database(join(dir, "delivery.sqlite"));
+  try { db.exec("UPDATE phone_mcp_config SET port=0"); }
+  finally { db.close(); }
+}
+
 export async function harness(name: string, options: CoreOptions = {}, configOverrides: Pick<ConnectorConfig, "devPlaintext" | "hermes"> = {}) {
   const dir = mkdtempSync(join(process.env.UNBOUND_CONNECTOR_TASK_ROOT ?? import.meta.dir, `.data-${name}-`));
   let started: RunningConnector | undefined;
@@ -58,6 +77,8 @@ export async function harness(name: string, options: CoreOptions = {}, configOve
     const core = createConnectorCore(options);
     const created = await core.createBinding(config, "main");
     let running: RunningConnector = started = await core.startConnector(config);
+    // A caller may stop the connector and edit its saved ports before restart.
+    let phones = phoneUrls(running);
     const credentials = await (await fetch(running.listenUrl + "/relay/enroll", { method: "POST", body: JSON.stringify({ enrollmentToken: created.enrollmentToken, gatewayId: created.binding.id }) })).json() as {
       gatewayId: string;
       secret: string;
@@ -92,8 +113,10 @@ export async function harness(name: string, options: CoreOptions = {}, configOve
         return (await (await request("/conversations?after=0")).json() as any).conversations[0];
       },
       async restart() {
-        await running.stop();
+        await stopAndCheckPhones(running, phones);
+        resetPhonePort(dir);
         running = started = await core.startConnector(config);
+        phones = phoneUrls(running);
       },
       async cleanup() {
         await running.stop();

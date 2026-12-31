@@ -9,6 +9,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:sentry_flutter/sentry_flutter.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import 'package:unboundchat/core/config/interaction_budgets.dart';
 import 'package:unboundchat/features/settings/data/providers/settings_service_providers.dart'
     as settings;
 import 'package:unboundchat/features/settings/presentation/providers/app_version_provider.dart';
@@ -195,8 +196,7 @@ void main() {
   }
 
   testWidgets(
-    'a saved choice whose guard removal fails shows the live state, not a '
-    'failed save',
+    'a saved choice stays effective when cleanup fails or times out',
     (tester) async {
       final lines = <String>[];
       AppLogger.instance.installSessionSink(lines.add);
@@ -329,6 +329,49 @@ void main() {
         analytics.dispose();
         await settle(tester);
       }
+
+      // Hold Android's deletion after a live refusal has been saved.
+      lines.clear();
+      final prefs = _GuardPreferences({});
+      final (analytics, sentry, _) = await pumpTile(tester, prefs);
+      await tester.tap(find.text(l10n.helpImproveApp));
+      await settle(tester);
+      expect(sentry.isActive, isTrue);
+      final deletion = Completer<void>();
+      var deleting = false;
+      final unregister = analytics.registerCrashQueueCleanup(({
+        required prepareForOptIn,
+      }) {
+        deleting = !prepareForOptIn;
+        return deletion.future;
+      });
+      try {
+        await tester.tap(find.text(l10n.helpImproveApp));
+        await settle(tester);
+        expect(deleting, isTrue);
+        expect(prefs.values[AnalyticsService.enabledPreferenceKey], isFalse);
+        expect(switchValue(tester), isFalse);
+        expect(find.text(l10n.helpImproveAppOffIncomplete), findsNothing);
+
+        await tester.pump(InteractionBudgets.storage);
+        await settle(tester);
+        expect(find.text(l10n.helpImproveAppOffIncomplete), findsOneWidget);
+        expect(find.text(failed), findsNothing);
+        expect(preferenceFailures(lines), 1);
+        expect(sentry.isEnabled, isFalse);
+        expect(analytics.isEnabled, isFalse);
+      } finally {
+        deletion.complete();
+        await settle(tester);
+        unregister();
+        AppLogger.instance.clearRemoteSink();
+        sentry.dispose();
+        analytics.dispose();
+        await settle(tester);
+      }
+      expect(prefs.values[AnalyticsService.enabledPreferenceKey], isFalse);
+      expect(switchValue(tester), isFalse);
+      expect(preferenceFailures(lines), 1);
     },
   );
 }

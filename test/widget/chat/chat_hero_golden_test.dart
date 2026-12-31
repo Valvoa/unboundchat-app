@@ -173,7 +173,7 @@ void main() {
               conversationSystemPromptProvider(
                 conversation.id,
               ).overrideWithValue(const AsyncData(null)),
-              chatNowProvider.overrideWithValue(now),
+              chatClockProvider.overrideWithValue(() => now),
             ],
             home: _ChatGoldenHost(
               desktop: formFactor.isDesktop,

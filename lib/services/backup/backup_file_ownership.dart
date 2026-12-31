@@ -42,5 +42,11 @@ Future<List<CloudBackupInfo>> _ownedCloudBackups(
       'protectedCount': LogValue.count(backups.length - owned.length),
     },
   );
-  return owned;
+  final retention = await BackupRetention.read(identity);
+  if (retention == null) return [];
+  return retention.rank(
+    owned,
+    (b) => b.fileName,
+    (b) => b.creationTimeKnown ? b.createdAt : null,
+  );
 }

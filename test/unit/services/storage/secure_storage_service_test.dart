@@ -1033,7 +1033,14 @@ void main() {
           'unboundchat.pending_local_account_erasure_user_id_v1': 'intent',
         });
 
+        const witness = 'synced_keys_witness_v1';
+        await deletedStorage.write(witness, 'scope');
+        expect(secureStore['$deletedPrefix$witness'], 'scope');
+        expect(await deletedStorage.exportAllApiKeys(), {
+          'api_key_openrouter': 'secret',
+        });
         await deletedStorage.deleteAccountNamespace();
+        expect(await deletedStorage.read(witness), isNull);
 
         expect(
           secureStore.keys.where((key) => key.startsWith(deletedPrefix)),

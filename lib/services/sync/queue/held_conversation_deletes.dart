@@ -169,3 +169,12 @@ class HeldConversationDeletes {
     await (_db.delete(_db.folders)..where((t) => t.id.equals(folderId))).go();
   }
 }
+
+/// Whether a change that was never tried waits in the queue. One that failed
+/// waits for its retry time instead.
+Future<bool> hasUntriedChanges(AppDatabase db) async {
+  final untried = db.select(db.syncQueue)
+    ..where((t) => t.lastAttempt.isNull() & isHeldConversationDelete(t).not())
+    ..limit(1);
+  return await untried.getSingleOrNull() != null;
+}

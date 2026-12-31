@@ -4062,6 +4062,14 @@ class AppLocalizationsUk extends AppLocalizations {
   String get anonymousAccountPrivateBadge => 'ПРИВАТНИЙ';
 
   @override
+  String get anonymousAccountSyncChoiceBody =>
+      'З Pro дані цього облікового запису синхронізуються автоматично. Це чати, проєкти, навички, спогади, файли робочої області, налаштування, ключі API та інші дані. Зображення й файли, прикріплені до чатів, синхронізуються, лише якщо ви також увімкнете «Синхронізувати вкладення». Копії, збережені в робочих областях чатів і проєктів, синхронізуються й без цієї опції. Перед надсиланням вміст шифрується на цьому пристрої. Записи про використання й витрати не шифруються. Якщо залишити цю опцію вимкненою, синхронізація почнеться лише тоді, коли ви натиснете «Синхронізувати зараз» або знову ввійдете в цей обліковий запис.';
+
+  @override
+  String get anonymousAccountSyncChoiceTitle =>
+      'Синхронізувати цей обліковий запис за підпискою Pro';
+
+  @override
   String get anonymousEmailCreatesSeparateAccount =>
       'Створення облікового запису з електронною поштою створює окремий обліковий запис. Цей анонімний обліковий запис і його дані залишаться доступними за фразою відновлення на цьому або іншому пристрої.';
 
@@ -4332,7 +4340,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get authDataSharingNotice =>
-      'Хмарна синхронізація шифрує синхронізований вміст перед завантаженням. Для запитів до ШІ та підключених сервісів діють окремі правила передавання даних.';
+      'Хмарна синхронізація шифрує синхронізований вміст перед надсиланням. Для запитів до ШІ та підключених сервісів діють окремі правила передавання даних.';
 
   @override
   String get authExchangeFailed =>
@@ -6088,7 +6096,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get deleteAttachmentsWarning =>
-      'Вимкнення синхронізації вкладень видалить всі ваші вкладення з хмари. Ваші повідомлення залишаться синхронізованими. Цю дію неможливо скасувати.';
+      'Якщо вимкнути цю опцію, з хмари буде видалено зображення та файли, прикріплені до ваших повідомлень. Увесь вміст робочих областей чатів і проєктів залишиться на місці, зокрема й копії цих вкладень. Поки ввімкнено «Хмарна синхронізація», нові файли й копії в робочих областях і далі завантажуються в хмару із зашифрованим вмістом. Ваші повідомлення теж продовжать синхронізуватися. Цю дію неможливо скасувати.';
 
   @override
   String get deleteBackup => 'Видалити резервну копію';
@@ -8842,6 +8850,10 @@ class AppLocalizationsUk extends AppLocalizations {
   }
 
   @override
+  String get legacyGuestWorkspaceSyncAccountScope =>
+      'Натиснувши «Синхронізувати зараз», ви ввімкнете функцію «Хмарна синхронізація» для всього облікового запису. Синхронізуватимуться чати, проєкти, навички, спогади, файли робочої області, налаштування, ключі API та інші дані. Перед надсиланням вміст шифрується на цьому пристрої. Записи про використання й витрати не шифруються.';
+
+  @override
   String get legacyGuestWorkspaceSyncBody =>
       'Імпортовані дані зберігаються локально. Синхронізувати їх зараз із зашифрованим хмарним робочим простором цього облікового запису?';
 
@@ -9764,6 +9776,10 @@ class AppLocalizationsUk extends AppLocalizations {
       'Для початку обліковий запис не потрібен.';
 
   @override
+  String get onboardingOpenSource =>
+      'Відкритий вихідний код. Переглянути код або долучитися.';
+
+  @override
   String onboardingPagePosition(String current, String total) {
     return 'Сторінка $current з $total';
   }
@@ -9817,6 +9833,19 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get openRouterApiKey => 'API-ключ OpenRouter';
+
+  @override
+  String get openSourceNewsBody =>
+      'Код — це текст, з якого створено застосунок. Тепер кожен може подивитися, як він працює, повідомити про проблему або допомогти його покращити. Ваших чатів у ньому немає, і робити нічого не потрібно.';
+
+  @override
+  String get openSourceNewsCode => 'Переглянути код';
+
+  @override
+  String get openSourceNewsHelp => 'Як допомогти';
+
+  @override
+  String get openSourceNewsTitle => 'Код UnboundChat тепер відкритий';
 
   @override
   String openSourceUrl(String url) {
@@ -13587,6 +13616,9 @@ class AppLocalizationsUk extends AppLocalizations {
       'Відтворювати звукові сигнали для надсилання, отримання та інших дій';
 
   @override
+  String get sourceCode => 'Вихідний код';
+
+  @override
   String get sourceLabel => 'Джерело';
 
   @override
@@ -13812,6 +13844,10 @@ class AppLocalizationsUk extends AppLocalizations {
   String get startupStartFresh => 'Почати заново на цьому пристрої…';
 
   @override
+  String get startupStartFreshAccount =>
+      'UnboundChat не може відкрити локальні дані цього облікового запису.';
+
+  @override
   String startupStartFreshBackup(String settings, String backup) {
     return 'Усе з резервної копії: відновіть у «$settings › $backup»';
   }
@@ -13828,6 +13864,10 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get startupStartFreshConfirm => 'Почати заново';
+
+  @override
+  String get startupStartFreshDeviceKeys =>
+      'Сховище ключів на цьому пристрої пошкоджено. Ви вийдете з облікового запису, і збережені ключі API доведеться ввести знову. Старий файл буде збережено.';
 
   @override
   String get startupStartFreshFailed =>
@@ -14017,7 +14057,7 @@ class AppLocalizationsUk extends AppLocalizations {
 
   @override
   String get syncAttachmentsDescription =>
-      'Включати зображення та файли в синхронізацію';
+      'Синхронізувати зображення та файли з повідомлень';
 
   @override
   String get syncBackToPassphrase => 'Назад до парольної фрази';
